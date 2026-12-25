@@ -34,7 +34,7 @@
 body {
   --tone: var(--blue);
   color: var(--ink);
-  font: 11pt/1.5 var(--text-font);
+  font: 11pt/1.45 var(--text-font);
   margin: 0;
   padding: 0 25mm;
   width: 160mm;
@@ -197,7 +197,7 @@ pre {
 img,
 .diagram {
   display: block;
-  margin: 14pt auto;
+  margin: 9pt auto;
   max-width: 100%;
 }
 
@@ -252,10 +252,10 @@ summary {
 }
 
 /* Page breaks */
-/* The sections of a lesson follow each other, with a line between them. The text fills the pages. */
-.lesson .cover ~ section:has(> h2 > .number):not(.cover + section) {
-  border-top: 1.5pt solid var(--line);
-  padding-top: 20pt;
+/* In a lesson, each numbered section starts on a new page. Inside a section, the text fills the pages. */
+.lesson section:not(.before + section):has(> h2 > .number) {
+  break-before: page;
+  margin-top: 0;
 }
 
 /* The author adds a break with <!-- page break --> on its own line. */
