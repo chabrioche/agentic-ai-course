@@ -234,10 +234,26 @@ summary {
 }
 
 /* Page breaks */
+/* In a lesson, each numbered section and the key points start on a new page. */
+.lesson section:not(.before + section):has(> h2 > .number),
+.lesson .key-points {
+  break-before: page;
+  margin-top: 0;
+}
+
+/* The author adds a break with <!-- page break --> on its own line. */
+.page-break {
+  break-after: page;
+}
+
+.page-break + * {
+  margin-top: 0;
+}
+
 h2,
 h3,
 summary,
-p:has(+ pre, + table, + p > .diagram, + p > img) {
+p:has(+ pre, + table, + ul, + ol, + p > .diagram, + p > img) {
   break-after: avoid;
 }
 

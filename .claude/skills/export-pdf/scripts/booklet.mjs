@@ -33,6 +33,13 @@ export function makeBooklet({ kind, label }) {
       else if (kind === 'lesson') heading(node, ++questions)
       parts.push(section)
     }
+    if (node.nodeType === Node.COMMENT_NODE && node.data.trim() === 'page break') {
+      const pageBreak = document.createElement('div')
+      pageBreak.className = 'page-break'
+      node.remove()
+      parts.at(-1).append(pageBreak)
+      continue
+    }
     parts.at(-1).append(node)
   }
   document.body.className = kind

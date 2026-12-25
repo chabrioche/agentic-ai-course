@@ -43,6 +43,8 @@ A **parameter** is a number that training adjusts.
 > was trained on 15.6 trillion tokens ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
 > There is no official threshold.
 
+<!-- page break -->
+
 There are roughly two categories of LLMs: 
 
 - Closed-weight models, which require very expensive hardware infrastructure (highly specialized data centers, expensive GPUs)
@@ -80,6 +82,8 @@ The numbers in the diagram correspond to these steps:
 
 The tokens and their numbers are real, and come from the `o200k_base` vocabulary of OpenAI.
 The values of the vectors are invented.
+
+<!-- page break -->
 
 ### Tokenization
 
@@ -126,6 +130,8 @@ The numbers in the diagram correspond to these steps:
    Each layer has the same structure, but its own parameters.
 5. **Softmax**: the last vector is converted into one probability for each token of the vocabulary.
 
+<!-- page break -->
+
 ### Attention
 
 Attention computes, for each token, how much it should use each of the previous tokens.
@@ -146,6 +152,8 @@ The words after "it" are not used, because the model must predict them.
 The diagram is simplified.
 A layer computes many sets of weights in parallel, called **attention heads**: 32 per layer in Llama 3 8B.
 Their role is often difficult to interpret.
+
+<!-- page break -->
 
 ### From scores to probabilities
 
@@ -168,6 +176,8 @@ With three possible tokens and invented scores of 3, 2 and 1:
 
 Values are rounded.
 A low temperature favors the most likely token, and a high temperature gives more varied text.
+
+<!-- page break -->
 
 ### Generation
 
@@ -239,6 +249,8 @@ The result is a **base model**.
 It continues a document, but it does not reliably follow an instruction.
 A question may be continued with other questions.
 
+<!-- page break -->
+
 ### Post-training
 
 The model is then trained on examples of good answers, and on **feedback** that indicates which answers
@@ -286,6 +298,8 @@ The numbers in the diagram correspond to these parts:
 4. **Question**: the last message of the user.
 5. **Model**: it reads all of this text to compute each token of its answer.
    Each new token also takes space in the window.
+
+<!-- page break -->
 
 In December 2026, the main models of [OpenAI](https://developers.openai.com/api/docs/models) and
 [Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview) accept about 1 million
@@ -352,6 +366,8 @@ The parameters contain nothing about events after the training data was collecte
 This date is the **knowledge cutoff**.
 
 More recent information must come from the context.
+
+<!-- page break -->
 
 ### Sycophancy
 
