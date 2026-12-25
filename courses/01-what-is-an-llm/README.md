@@ -24,19 +24,18 @@ that could come next. To write a full answer, the model applies this function ag
 
 ### Where LLMs fit within AI
 
-LLMs are a part of `deep learning`, which is itself a part of `machine learning`. In the diagram, 
-each box contains a more specific field, with an example on the right.
-
-- **Artificial intelligence**: any program that performs a task associated with `human intelligence`.
-- **Machine learning**: the program derives its behavior from `data`, not from `rules written by hand`.
-- **Deep learning**: machine learning with `neural networks` that have many layers.
-- **LLM**: a `deep network` trained on very `large amounts of text`.
+LLMs are a part of `deep learning`, which is itself a part of `machine learning`.
 
 <div align="center">
   
 ![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../docs/images/01-what-is-an-llm/ai-family.svg)
 
 </div>
+
+- **Artificial intelligence**: any program that performs a task associated with `human intelligence`.
+- **Machine learning**: the program derives its behavior from `data`, not from `rules written by hand`.
+- **Deep learning**: machine learning with `neural networks` that have many layers.
+- **LLM**: a `deep network` trained on very `large amounts of text`.
 
 ### Why "Large" Language Models
 
@@ -71,8 +70,9 @@ are closed-weight models, and their API is billed based on `token consumption`, 
 that the model writes than for those that it reads.
 
 However, there are other players, less well-known to the general public but increasingly used in development and 
-automation. Examples include DeepSeek and Qwen (Chinese models), as well as models from Mistral (Europe). One 
-provider can also offer both categories: OpenAI, for example, published the open-weight model gpt-oss 
+automation. Examples include DeepSeek and Qwen (Chinese models), as well as models from Mistral (Europe). 
+
+One provider can also offer both categories: OpenAI, for example, published the open-weight model gpt-oss 
 ([OpenAI, 2025](https://openai.com/index/introducing-gpt-oss/)).
 
 ### Low-tier, mid-tier and frontier models
@@ -80,28 +80,36 @@ provider can also offer both categories: OpenAI, for example, published the open
 We can broadly classify models into three categories. Here, `autonomy` means the ability to complete a task in many 
 steps without help.
 
-1. **Low-tier** models: these are lightweight models designed to be `fast`, `inexpensive`, and `effective` for tasks 
-   that do not require a high degree of autonomy. Many open-weight ones can be run directly on small-scale hardware.
-2. **Mid-tier** models: these models offer `greater autonomy` than low-tier ones, though they do not necessarily rank 
-   at the top of benchmarks.
-   - They are useful for a developer's daily tasks, which require a certain level of autonomy.
-   - The open-weight ones can be run on in-house hardware, but such setups are very expensive.
-   - They are clearly more expensive than low-tier models, but remain affordable.
-3. **Frontier** models: these serve as the `flagship` offerings from providers.
-   - They are the most sophisticated and autonomous models available.
-   - They are also the most expensive.
+#### Low-tier models
+
+These are lightweight models designed to be `fast`, `inexpensive`, and `effective` for tasks 
+that do not require a high degree of autonomy. Many open-weight ones can be run directly on small-scale hardware.
+
+#### Mid-tier models
+
+These models offer `greater autonomy` than low-tier ones, though they do not necessarily rank 
+at the top of benchmarks.
+- They are useful for a developer's daily tasks, which require a certain level of autonomy.
+- The open-weight ones can be run on in-house hardware, but such setups are very expensive.
+- They are clearly more expensive than low-tier models, but remain affordable.
+  
+#### Frontier models 
+
+These serve as the `flagship` offerings from providers.
+- They are the most sophisticated and autonomous models available.
+- They are also the most expensive.
+
+#### Examples of models' tier and prices
 
 The table compares the prices of two providers in December 2026, in dollars per million tokens 
 ([OpenAI](https://developers.openai.com/api/docs/models), 
 [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)). They are the same for both:
 
-| Tier | OpenAI | Anthropic | Input | Output |
+| Tier | OpenAI | Anthropic | Input ($/Mtk) | Output ($/Mtk) |
 | --- | --- | --- | --- | --- |
-| Low | GPT-6 Luna | Claude Haiku 5.5 | 0.10 | 0.50 |
-| Mid | GPT-6.2 Sol | Claude Sonnet 5.6 | 2 | 10 |
-| Frontier | GPT-6.3 Astra | Claude Fable 5.2 | 8 | 40 |
-
-The price of Claude Haiku 5.5 is for prompts of up to 100,000 tokens.
+| Low | GPT-6 Luna | Claude Haiku 5.5 | 0.10$ | 0.50$ |
+| Mid | GPT-6.2 Sol | Claude Sonnet 5.6 | 2$ | 10$ |
+| Frontier | GPT-6.3 Astra | Claude Fable 5.2 | 8$ | 40$ |
 
 > [!NOTE]
 > These tiers are not an official standard. Some models are between two tiers, and a frontier model of today can be a
