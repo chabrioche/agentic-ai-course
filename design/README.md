@@ -12,6 +12,7 @@ their colors, fonts and layouts from it.
 - `README.md`: the rules. Read it before making slides, a handout or an image.
 - `base.css`: colors, fonts and components shared by slides and handouts.
 - `slides.css` and `handout.css`: the layout of each format.
+- `example/`: a presentation and a handout that show every layout.
 - `fonts/` and `backgrounds/`: files used by the CSS.
 
 ## Add a design
@@ -23,4 +24,4 @@ Copy `dither/` under a new name, then change its rules and styles. Keep the file
 npm run export -- 01-what-is-an-llm --design my-design
 ```
 
-To make it the default, change `DEFAULT_DESIGN` in `.claude/skills/export-pdf/scripts/design.mjs`.
+`npm run export -- --example --design my-design` shows all its layouts. To make it the default, change `DEFAULT_DESIGN` in `.claude/skills/export-pdf/scripts/design.mjs`.

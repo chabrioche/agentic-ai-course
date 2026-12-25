@@ -3,7 +3,7 @@
 Dithering draws many shades with few colors, by placing dots closer or further apart. Early computer
 screens needed it. It fits this course: a simple rule, repeated many times, makes a rich picture.
 
-![Example slides](preview-slides.png)
+![Every slide layout](preview-slides.png)
 
 ![Example handout](preview-handout.png)
 
@@ -34,8 +34,9 @@ The style is inspired by Claude Code: a warm page, clay, serif titles, dark term
 thin border. Do not use the logo, mascot or name of Claude or Anthropic as decoration: this course is
 not an official one.
 
-Dithered images use the brighter tones `#D97757`, `#6A9BCC` and `#788C5D`. They are too light for text.
-Every text color above has a contrast of at least 7 on its background, because projectors make
+Dithered images use the brighter tones `#D97757`, `#6A9BCC` and `#788C5D`. They are too light for text on a pale
+background. The `statement` layout uses `#D97757` behind very large ink text.
+Every text color in the table has a contrast of at least 7 on its background, because projectors make
 colors look paler.
 
 In a diagram, use ink for text and arrows, and thick lines. Never use color alone to carry information:
@@ -71,12 +72,43 @@ Text on a diagram or chart in a slide is at least 28 px high at the size of the 
 
 ## Slide layouts
 
-| Layout | Use |
-| --- | --- |
-| `<!-- _class: title -->` | First slide: the topic and its question, on 3 short lines at most |
-| `<!-- _class: section -->` | Opens a new part: a title on 2 lines at most |
-| No class | One idea: a title and its content |
-| `<!-- _class: split -->` | A title, then exactly two blocks side by side, such as code and a note |
+[`example/slides/slides.md`](example/slides/slides.md) shows every layout, and
+[`slides.pdf`](example/slides/slides.pdf) is the result. Copy a slide from it, then change the words.
+
+| Layout | Use it to | Content |
+| --- | --- | --- |
+| `title` | Open the presentation | `#` topic, then its question. 3 short lines at most |
+| `section` | Open a part | `#` title, on 2 lines at most |
+| `statement` | Say the one sentence to remember | `#` sentence, then a short line |
+| `definition` | Introduce a new term | `##` term, its meaning, then an optional detail |
+| No class | Explain one idea | `##` title, then bullets, a table, an image or code |
+| `compare` | Put two things side by side | `##` title, then twice: `###` name and one list or paragraph |
+| `steps` | Show a process | `##` title, then a numbered list of 3 or 4 steps |
+| `split` | Comment on code or a diagram | `##` title, then exactly two blocks |
+| `![bg left:42%](...)` | Set a scene with a picture | An image on the side, `##` title and text |
+| `number` | Make a number memorable | `#` number of 1 to 4 characters, then its meaning |
+| `quiz` | Ask the room | `##` question, then a numbered list of 2 to 4 answers |
+| `terminal` | Show a demo or a conversation | `##` title, then a `text` or code block |
+| `activity` | Make students work | `##` "Your turn", `###` time, then a numbered list |
+| `recap` | Close the presentation | `##` title, then 3 points |
+
+Write the layout before the content of the slide: `<!-- _class: quiz -->`. A quiz takes two slides: the
+question, then the same list with the right answer in `**bold**`.
+
+### Rhythm
+
+- Do not use the same layout more than 3 times in a row.
+- Ask something of the room, with `quiz` or `activity`, about every 10 minutes.
+- Use `statement` once or twice in a presentation. More often, it loses its effect.
+- Choose the layout for the content. Do not add a slide only for variety.
+
+### Landscapes
+
+Each part opens on a different landscape: night peaks, dunes, a green valley, then a canyon. The export
+chooses them in this order and starts again after the fourth. To choose one, write
+`<!-- _class: section scene-3 -->`.
+
+### Limits
 
 On a slide, stay within these limits:
 
@@ -98,3 +130,6 @@ npm run dither -- photo.jpg docs/images/NN-topic/photo.png --color blue --cells 
 - `--cells` is the number of dots across the image. Fewer dots give a stronger effect and less detail.
 - Choose an image with one clear subject and strong contrast.
 - Do not dither a screenshot, a chart or a diagram, because its text becomes hard to read.
+
+`npm run dither -- --backgrounds` draws the landscapes again after a change in
+`.claude/skills/export-pdf/scripts/dither.mjs`.

@@ -12,7 +12,8 @@ import githubAlerts from 'markdown-it-github-alerts'
 import { DEFAULT_DESIGN, ROOT, designFolder, launchBrowser, readStyle } from './design.mjs'
 
 const REPO_URL = 'https://github.com/chabrioche/agentic-ai-course/blob/main/'
-const USAGE = 'Usage: npm run export -- <topic-folder> [--only handout|slides] [--out <folder>] [--design <name>]'
+const USAGE = 'Usage: npm run export -- <topic-folder> [--only handout|slides] [--out <folder>] [--design <name>]\n' +
+  '       npm run export -- --example [--design <name>]      show every layout of a design'
 
 function fail(message) {
   console.error(message)
@@ -132,6 +133,7 @@ try {
   args = parseArgs({
     allowPositionals: true,
     options: {
+      example: { type: 'boolean', default: false },
       design: { type: 'string', default: DEFAULT_DESIGN },
       only: { type: 'string' },
       out: { type: 'string' },
@@ -142,10 +144,12 @@ try {
 }
 const { positionals, values } = args
 const [topic] = positionals
-if (positionals.length !== 1 || (values.only && !['handout', 'slides'].includes(values.only))) {
+if (positionals.length !== (values.example ? 0 : 1) || (values.only && !['handout', 'slides'].includes(values.only))) {
   fail(USAGE)
 }
-const course = join(ROOT, 'courses', topic)
+const course = values.example
+  ? join(ROOT, 'design', values.design, 'example')
+  : join(ROOT, 'courses', topic)
 if (!existsSync(course)) fail(`No such topic: ${course}`)
 
 const isPreview = values.out !== undefined

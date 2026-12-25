@@ -14,7 +14,8 @@ They support someone who is speaking. The full explanation stays in the lesson.
 2. Read the topic's `README.md`. If it still contains `TODO`, write the lesson first with the
    `write-lesson` skill.
 3. If `slides.md` is missing, copy `templates/slides.md`.
-4. Plan one slide per idea, in the order of the lesson. Aim for 10 to 20 slides.
+4. Plan one slide per idea, in the order of the lesson. Aim for 10 to 20 slides. Give each slide the
+   layout that fits its content, and follow "Rhythm" in the design rules.
 5. Write the slides, then put what the speaker says in an HTML comment at the end of each slide. Marp
    treats it as speaker notes.
 6. Export with the `export-pdf` skill, and look at every page.

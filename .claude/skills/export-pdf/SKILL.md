@@ -12,6 +12,7 @@ npm install                                            # first time only
 npm run export -- 01-what-is-an-llm                    # handout and slides
 npm run export -- 01-what-is-an-llm --only handout     # or: --only slides
 npm run export -- 01-what-is-an-llm --out /tmp/preview # write somewhere else
+npm run export -- --example                            # every layout of the design
 ```
 
 The styles are in `design/dither/`. Another folder of `design/` works with `--design <name>`.

@@ -26,12 +26,44 @@ const DAY = {
     ['#4f7fb0', '#6a9bcc', '#a9c6e2', '#dbe7f1'],
   ],
 }
+const SNOW = {
+  sky: '#faf9f5',
+  ramps: [
+    ['#24507a', '#6a9bcc', '#c3d6e8', '#faf9f5'],
+    ['#6e2f1b', '#d97757', '#efc4b0', '#faf0ea'],
+    ['#cf9a6c', '#e6c39c', '#f7e6d0', '#faf9f5'],
+  ],
+}
 const NIGHT = {
   sky: '#141413',
   ramps: [
     ['#141413', '#6e2f1b', '#d97757', '#efc4b0'],
     ['#141413', '#5a3a2a', '#a8674a', '#d9a483'],
     ['#141413', '#2b3a49', '#46637f', '#6a9bcc'],
+  ],
+}
+const DUSK = {
+  sky: '#6e2f1b',
+  ramps: [
+    ['#141413', '#3d2a22', '#a8482a', '#e6a07f'],
+    ['#3d2a22', '#a8482a', '#d97757', '#f3d3c4'],
+    ['#a8482a', '#d97757', '#e6c39c', '#f7e6d0'],
+  ],
+}
+const VALLEY = {
+  sky: '#343d26',
+  ramps: [
+    ['#141413', '#435230', '#788c5d', '#c8d1b5'],
+    ['#2a3220', '#586a3f', '#a3b384', '#dfe5d0'],
+    ['#46637f', '#6a9bcc', '#a9c6e2', '#dbe7f1'],
+  ],
+}
+const CANYON = {
+  sky: '#1f4468',
+  ramps: [
+    ['#141413', '#24384c', '#46739f', '#a9c6e2'],
+    ['#24384c', '#a8482a', '#d97757', '#f3d3c4'],
+    ['#6a9bcc', '#a9c6e2', '#efc4b0', '#faf0ea'],
   ],
 }
 const TYPES = {
@@ -43,7 +75,8 @@ const TYPES = {
 }
 
 // Mountains seen from above the ground, like the "loss landscape" that training moves through.
-function landscape(columns, rows, { seed, horizon }) {
+// `detail` goes from 1 (smooth dunes) to 4 (sharp rocks), and `steps` cuts the slopes into terraces.
+function landscape(columns, rows, { seed, horizon = 0.5, detail = 4, steps = 0, sun }) {
   const hash = (x, z) => {
     const value = Math.sin(x * 127.1 + z * 311.7 + seed * 74.7) * 43758.5453
     return value - Math.floor(value)
@@ -58,9 +91,14 @@ function landscape(columns, rows, { seed, horizon }) {
   }
   const height = (x, z) => {
     let total = 0
-    for (let octave = 0, size = 1; octave < 4; octave++, size *= 0.42) {
+    for (let octave = 0, size = 1; octave < detail; octave++, size *= 0.42) {
       const n = noise(x / (3.2 * size), z / (3.2 * size))
       total += (1 - Math.abs(2 * n - 1)) ** 1.4 * size
+    }
+    if (steps) {
+      const level = total * steps
+      const slope = Math.max(0, (level % 1) - 0.7) / 0.3
+      total = (Math.floor(level) + slope) / steps
     }
     // Flat ground in front, high mountains behind it.
     return total * Math.min(3.4, 0.25 + z * 0.24)
@@ -68,6 +106,15 @@ function landscape(columns, rows, { seed, horizon }) {
 
   const light = new Float32Array(columns * rows).fill(1)
   const distance = new Float32Array(columns * rows).fill(-1) // -1 is the sky
+  if (sun) {
+    for (let i = 0; i < light.length; i++) {
+      const x = ((i % columns) - sun.x * columns) / sun.radius
+      const y = (Math.floor(i / columns) - sun.y * rows) / sun.radius
+      if (Math.hypot(x, y) > 1) continue
+      light[i] = 0.98 - Math.max(0, y + 0.2) * 0.45
+      distance[i] = 1
+    }
+  }
   const camera = 1.9
   for (let column = 0; column < columns; column++) {
     let top = rows
@@ -90,6 +137,16 @@ function landscape(columns, rows, { seed, horizon }) {
     }
   }
   return { light: [...light], distance: [...distance] }
+}
+
+// A plain color that breaks into dots toward the bottom right corner.
+function edge(columns, rows, color, dark) {
+  const light = Array.from({ length: columns * rows }, (_, i) => {
+    const x = (i % columns) / columns
+    const y = Math.floor(i / columns) / rows
+    return 1 - Math.max(0, Math.min(1, (x * 0.7 + y - 1.12) / 0.58)) * 0.8
+  })
+  return { light, columns, rows, ramps: [[dark, color]], cell: 8 }
 }
 
 // Runs in the browser, which reads every image format and writes the PNG.
@@ -156,10 +213,17 @@ function backgrounds() {
     rows,
     cell: 8,
   })
+  const file = (name) => join(designFolder('dither'), 'backgrounds', name)
   return [
-    scene('title.png', 256, 72, DAY, { seed: 7, horizon: 0.5 }),
-    scene('section.png', 256, 72, NIGHT, { seed: 2, horizon: 0.5 }),
-    scene('handout.png', 320, 64, DAY, { seed: 7, horizon: 0.5 }),
+    { output: file('statement.png'), ...edge(256, 144, '#d97757', '#8a3418') },
+    { output: file('activity.png'), ...edge(256, 144, '#435230', '#788c5d') },
+    scene('title.png', 256, 72, DAY, { seed: 7 }),
+    scene('section-1.png', 256, 72, NIGHT, { seed: 2 }),
+    scene('section-2.png', 256, 72, DUSK, { seed: 5, detail: 1, sun: { x: 0.78, y: 0.2, radius: 13 } }),
+    scene('section-3.png', 256, 72, VALLEY, { seed: 9, detail: 2 }),
+    scene('section-4.png', 256, 72, CANYON, { seed: 4, detail: 2, steps: 3 }),
+    scene('recap.png', 256, 72, SNOW, { seed: 14, detail: 3 }),
+    scene('handout.png', 320, 64, DAY, { seed: 7 }),
   ]
 }
 
