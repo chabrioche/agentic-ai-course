@@ -5,21 +5,15 @@
 
   @bottom-left {
     color: #59636e;
-    content: "Agentic AI Course";
-    font:
-      9pt "Plex Sans",
-      Arial,
-      sans-serif;
+    content: 'Agentic AI Course';
+    font: 9pt 'Plex Sans', Arial, sans-serif;
     padding-left: 25mm;
   }
 
   @bottom-right {
     color: #59636e;
-    content: counter(page) " / " counter(pages);
-    font:
-      9pt "Plex Sans",
-      Arial,
-      sans-serif;
+    content: counter(page) ' / ' counter(pages);
+    font: 9pt 'Plex Sans', Arial, sans-serif;
     padding-right: 25mm;
   }
 }
@@ -69,7 +63,7 @@ body {
 
 /* The picture gives way when the text is long, down to its smallest height. */
 .picture {
-  background: url("backgrounds/cover-lesson.png") top / 100% auto no-repeat;
+  background: url('backgrounds/cover-lesson.png') top / 100% auto no-repeat;
   flex: 0 1 182mm;
   image-rendering: pixelated;
   margin: auto -25mm 0;
@@ -77,7 +71,7 @@ body {
 }
 
 .lab .picture {
-  background-image: url("backgrounds/cover-lab.png");
+  background-image: url('backgrounds/cover-lab.png');
 }
 
 .cover > :not(.picture) {
@@ -240,7 +234,7 @@ summary {
 
 .check::before {
   border: 1.5pt solid var(--green);
-  content: "";
+  content: '';
   height: 8pt;
   left: 10pt;
   position: absolute;
@@ -277,16 +271,7 @@ h2,
 h3,
 h4,
 summary,
-p:has(
-  + pre,
-  + .formula,
-  + table,
-  + ul,
-  + ol,
-  + p > .diagram,
-  + p > img,
-  + div[align]
-) {
+p:has(+ pre, + .formula, + table, + ul, + ol, + p > .diagram, + p > img, + div[align]) {
   break-after: avoid;
 }
 
