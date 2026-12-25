@@ -171,7 +171,7 @@ function edge(columns, rows, color, dark) {
 }
 
 // Runs in the browser, which reads every image format and writes the PNG.
-async function drawDithered({ source, light, distance, sky, columns, rows, ramps, cell, title }) {
+async function drawDithered({ source, light, distance, sky, columns, rows, ramps, cell }) {
   const canvas = document.createElement('canvas')
   const context = canvas.getContext('2d')
   if (source) {
@@ -206,14 +206,6 @@ async function drawDithered({ source, light, distance, sky, columns, rows, ramps
       context.fillStyle = distance?.[i] === -1 ? sky : pick(ramp, light[i] * (ramp.length - 1), 0, 0)
       context.fillRect(x * cell, y * cell, cell, cell)
     }
-  }
-  if (title) {
-    const face = new FontFace('Title', `url(${title.font})`, { weight: '100 700' })
-    document.fonts.add(await face.load())
-    context.font = '700 208px Title'
-    context.textAlign = 'center'
-    context.fillStyle = title.color
-    context.fillText(title.words, canvas.width / 2, 224)
   }
   return canvas.toDataURL('image/png')
 }
@@ -260,26 +252,29 @@ function backgrounds() {
   ]
 }
 
+// The part of a landscape that starts just above its highest mountain.
+function skyline(columns, height, rows, view) {
+  const { light, distance } = landscape(columns, height, { horizon: 0.76, ...view })
+  const top = Math.max(0, Math.floor(distance.findIndex((value) => value !== -1) / columns) - 1)
+  const crop = (list) => list.slice(top * columns, (top + rows) * columns)
+  return { light: crop(light), distance: crop(distance) }
+}
+
 // The same mountains by day and by night, for the light and dark modes of GitHub.
-// The night sky is transparent, so the banner has the background of the page in every dark theme.
+// They have no text and a transparent sky, because the mode of the browser can differ from the theme of GitHub.
 function banners() {
-  const path = join(designFolder('dither'), 'fonts', 'ibm-plex-sans.woff2')
-  const font = `data:font/woff2;base64,${readFileSync(path).toString('base64')}`
-  const [columns, rows] = [320, 100]
-  const view = landscape(columns, rows, { seed: 7, horizon: 0.76 })
-  const banner = (name, palette, color) => ({
+  const [columns, rows] = [320, 56]
+  const view = skyline(columns, 100, rows, { seed: 7 })
+  const banner = (name, palette) => ({
     output: join(ROOT, 'docs', 'images', name),
     ...view,
     ...palette,
+    sky: 'transparent',
     columns,
     rows,
     cell: 8,
-    title: { words: 'Agentic AI Course', font, color },
   })
-  return [
-    banner('banner-light.png', DAY, '#1f2328'),
-    banner('banner-dark.png', { ...CANYON, sky: 'transparent' }, '#ffffff'),
-  ]
+  return [banner('banner-light.png', DAY), banner('banner-dark.png', CANYON)]
 }
 
 // Thin strips that separate the sections of a lesson on GitHub. They have no text, so every lesson uses the
@@ -297,14 +292,10 @@ function sectionBanners() {
     { seed: 2 },
   ]
   return strips.flatMap((strip, i) => {
-    const view = landscape(columns, height, { horizon: 0.76, ...strip })
-    // Keep the strip that starts just above the highest mountain.
-    const top = Math.max(0, Math.floor(view.distance.findIndex((value) => value !== -1) / columns) - 1)
-    const crop = (list) => list.slice(top * columns, (top + rows) * columns)
+    const view = skyline(columns, height, rows, strip)
     const banner = (mode, palette) => ({
       output: join(ROOT, 'docs', 'images', 'sections', `section-${i + 1}-${mode}.png`),
-      light: crop(view.light),
-      distance: crop(view.distance),
+      ...view,
       ...palette,
       sky: 'transparent',
       columns,

@@ -3,9 +3,11 @@
 <p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.png">
-    <img alt="Agentic AI Course" src="docs/images/banner-light.png" width="100%">
+    <img alt="" src="docs/images/banner-light.png" width="100%">
   </picture>
 </p>
+
+# Agentic AI Course
 
 **Learn to use LLMs at work, and understand how they work.**
 
