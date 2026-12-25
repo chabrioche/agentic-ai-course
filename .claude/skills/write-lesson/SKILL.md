@@ -25,6 +25,8 @@ The lesson is `courses/NN-topic/README.md`. Slides and handout are made from it,
 ## Format
 
 - Length: 10 to 20 minutes of reading, with 3 to 6 main sections.
+- Keep paragraphs to 1 to 3 sentences, and start each sentence on a new line in the Markdown file. The
+  author reads and edits this file directly.
 - Images and diagrams follow `design/README.md`, which gives diagrams to start from.
 - Diagrams are SVG or PNG files in `docs/images/NN-topic/`, with alt text. Mermaid blocks do not
   render in the PDF.
