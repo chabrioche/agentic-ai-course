@@ -8,6 +8,7 @@ description: Use when creating or updating a lab, a hands-on exercise or practic
 In a lab, students practise the lesson by doing. It lives in `courses/NN-topic/lab/`:
 
 - `README.md`: the instructions.
+- `lab.pdf`: the same instructions to print, made with the `export-pdf` skill.
 - `starter/`: the files students begin with.
 - `solution/`: a complete, commented solution. Students can see it.
 
@@ -25,6 +26,7 @@ In a lab, students practise the lesson by doing. It lives in `courses/NN-topic/l
 6. Write the instructions, with one check per step. Remove the "In preparation" note.
 7. Follow the instructions from a fresh copy of `starter/`, exactly as a student would. Correct every
    place where something was missing.
+8. Export `lab.pdf` with the `export-pdf` skill.
 
 ## Format
 

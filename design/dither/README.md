@@ -5,10 +5,10 @@ screens needed it. It fits this course: a simple rule, repeated many times, make
 
 ![Every slide layout](preview-slides.jpg)
 
-The full example: [slides](example/slides.pdf) and [handout](example/handout.pdf). Layouts, limits and
-diagrams are the same for every design: see [`design/README.md`](../README.md).
+The full example: [slides](example/slides.pdf), [lesson](example/handout.pdf) and
+[lab](example/lab.pdf). Layouts, limits and diagrams are the same for every design: see [`design/README.md`](../README.md).
 
-![Example handout](preview-handout.png)
+![Every page of a lesson and a lab](preview-booklets.jpg)
 
 ## Principles
 
@@ -24,7 +24,7 @@ diagrams are the same for every design: see [`design/README.md`](../README.md).
 
 | Name | Value | Use |
 | --- | --- | --- |
-| Page | `#FFFFFF` | Background of slides and of the handout |
+| Page | `#FFFFFF` | Background of slides and of the booklets |
 | Ink | `#1F2328` | Text, titles and the background of part slides |
 | Blue | `#0969DA` | Links, bullets, "Note" |
 | Blue tint | `#DDF4FF` | Background of notes |
@@ -40,8 +40,8 @@ The palette comes from [Primer](https://primer.style/), the design system of Git
 have the same colors in the PDF as in the lesson on GitHub. Dithered images also use lighter tones of
 the same blue, green and yellow. Those are too light for text.
 
-The `statement` layout uses `#FAE17D` behind very large ink text, and `activity` uses `#044F1E` behind white
-text. In diagrams, yellow is the model or the main part, blue is people and inputs, and green is tools.
+The `statement` layout and the key points of a lesson use `#FAE17D` behind ink text. The `activity`
+layout and the cover of a lab use `#044F1E` behind white text. In diagrams, yellow is the model or the main part, blue is people and inputs, and green is tools.
 
 Text is in ink, which has a contrast above 15 on white. The colors of links and labels have a contrast of
 at least 4.5. Use them for short and large words only on a slide.
@@ -57,12 +57,12 @@ Never use color alone to carry information: add a label.
 Both are free to share under the SIL Open Font License, included in `fonts/`. Titles are in sentence
 case and aligned left.
 
-| | Slides (1280 x 720) | Handout (A4) |
+| | Slides (1280 x 720) | Booklets (A4) |
 | --- | --- | --- |
-| Main title | 104 px | 34 pt |
-| Slide or section title | 52 px | 18 pt |
-| Text | 34 px | 11.5 pt |
-| Code | 27 px, or 24 px in a split slide | 9 pt |
+| Main title | 104 px | 46 pt |
+| Slide or section title | 52 px | 20 pt |
+| Text | 34 px | 11 pt |
+| Code | 27 px, or 24 px in a split slide | 9.5 pt |
 | Page number | 20 px | 9 pt |
 
 ## Notes
@@ -77,6 +77,8 @@ case and aligned left.
 
 - **Openings**: each part of a presentation opens on other mountains: night peaks, dunes by a lake, a
   green valley, then a canyon.
+- **Covers**: a lesson opens on day mountains under a white sky, and a lab on green mountains under a
+  dark one. The picture gets shorter when the text of the cover is long.
 - **Peaks, valley, dunes**: the pictures of the `picture` layout.
 
 The mountains change color with distance: blue, then green, then yellow. Do not add other subjects, such
