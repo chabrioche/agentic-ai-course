@@ -12,6 +12,7 @@ import MarkdownIt from 'markdown-it'
 import githubAlerts from 'markdown-it-github-alerts'
 import { makeBooklet } from './booklet.mjs'
 import { DEFAULT_DESIGN, ROOT, designFolder, inlineDiagrams, launchBrowser, readStyle } from './design.mjs'
+import { mathBlocks } from './math.mjs'
 
 const REPO_URL = 'https://github.com/chabrioche/agentic-ai-course/blob/main/'
 const USAGE = 'Usage: npm run export -- <topic-folder> [--only handout|slides|lab] [--out <folder>] [--design <name>]\n' +
@@ -39,7 +40,7 @@ async function exportBooklet(source, output, isPreview, design, { kind, label })
     linkify: true,
     highlight: (code, lang) =>
       hljs.getLanguage(lang) ? hljs.highlight(code, { language: lang }).value : '',
-  }).use(githubAlerts).use(inlineDiagrams, { folder: dirname(source) }).disable('replacements')
+  }).use(githubAlerts).use(mathBlocks).use(inlineDiagrams, { folder: dirname(source) }).disable('replacements')
   const body = md.render(readSource(source, isPreview))
   const css = readStyle(design, 'base.css') + readStyle(design, 'handout.css')
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
