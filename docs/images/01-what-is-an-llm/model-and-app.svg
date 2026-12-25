@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="1136" height="450" viewBox="0 0 1136 450" fill="#141413" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="box box-you" x="2" y="150" width="180" height="150" rx="20" fill="#c3d6e8" stroke="#141413" stroke-width="3"/>
+  <text x="92" y="217" font-size="36" font-weight="700">You</text>
+  <text x="92" y="259">ask</text>
+  <path class="line" d="M202 225H292" fill="none" stroke="#141413" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(310 225) rotate(0)"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(184 225) rotate(180)"/>
+  <rect class="box" x="312" y="2" width="822" height="446" rx="20" fill="#ffffff" stroke="#141413" stroke-width="3"/>
+  <text x="342" y="54" font-size="36" font-weight="700" text-anchor="start">Application</text>
+  <text x="1104" y="54" text-anchor="end">ChatGPT, Claude, Gemini</text>
+  <rect class="box box-main" x="346" y="84" width="360" height="340" rx="20" fill="#efc4b0" stroke="#141413" stroke-width="3"/>
+  <text x="526" y="225" font-size="36" font-weight="700">Model</text>
+  <text x="526" y="267">reads tokens,</text>
+  <text x="526" y="309">writes tokens</text>
+  <rect class="box box-tool" x="790" y="84" width="310" height="156" rx="20" fill="#c8d1b5" stroke="#141413" stroke-width="3"/>
+  <text x="945" y="154" font-size="36" font-weight="700">Memory</text>
+  <text x="945" y="196">saved text</text>
+  <rect class="box box-tool" x="790" y="268" width="310" height="156" rx="20" fill="#c8d1b5" stroke="#141413" stroke-width="3"/>
+  <text x="945" y="338" font-size="36" font-weight="700">Tools</text>
+  <text x="945" y="380">web search, files</text>
+  <path class="line" d="M726 162H770" fill="none" stroke="#141413" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(788 162) rotate(0)"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(708 162) rotate(180)"/>
+  <path class="line" d="M726 346H770" fill="none" stroke="#141413" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(788 346) rotate(0)"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(708 346) rotate(180)"/>
+</svg>
