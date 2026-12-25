@@ -30,6 +30,13 @@ This repository gathers learning materials to help you:
 > official reference. LLM tools change very quickly, so some content may be out of date when you
 > read it. Always check the official documentation of the tools you use.
 
+## Topics
+
+- **LLMs**: what is an LLM, and how does it work?
+- **Closed-source and open-source models**: what is the difference, and who are the main players?
+- **Agentic harnesses**: what is a harness, and why use one?
+- **Agents and skills**: what is an agent, and what is a skill?
+
 ## What you will find
 
 The materials will be slides, PDF documents and ready-to-use code. The first courses are being
