@@ -59,6 +59,19 @@ Rules:
   understand the diagram without the speaker.
 - Describe the diagram in the alt text.
 
+## Formulas
+
+Write a formula in LaTeX, in a `math` block. It is drawn on GitHub, in the booklets and in the slides:
+
+````md
+```math
+p_i = \frac{\exp(\text{score}_i / T)}{\sum_j \exp(\text{score}_j / T)}
+```
+````
+
+Put words in `\text{...}`, and explain each symbol in a sentence next to the formula. The export stops
+when the LaTeX has a mistake.
+
 ## Booklets
 
 A lesson becomes `handout.pdf` and a lab becomes `lab/lab.pdf`. Both are A4 booklets: a full cover, then

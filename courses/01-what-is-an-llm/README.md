@@ -19,8 +19,8 @@ and which limits follow from this design.
 An LLM is a function based on probabilities. It takes a sequence of tokens and returns a 
 probability for every token that could come next:
 
-```text
-P(next token | previous tokens) = p
+```math
+P(\text{next token} \mid \text{previous tokens}) = p
 ```
 
 A **token** is a unit of text, such as a word or a part of a word. To write a full answer, the 
@@ -178,9 +178,11 @@ The **softmax** function converts these scores into probabilities.
 
 The **temperature** T changes how concentrated they are:
 
-```text
-p(i) = exp(score(i) / T) / sum over j of exp(score(j) / T)
+```math
+p_i = \frac{\exp(\text{score}_i / T)}{\sum_j \exp(\text{score}_j / T)}
 ```
+
+Here, *i* is one token, and the sum covers every token *j* of the vocabulary.
 
 With three possible tokens and invented scores of 3, 2 and 1:
 

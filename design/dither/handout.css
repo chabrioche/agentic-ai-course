@@ -169,6 +169,15 @@ li {
   margin-bottom: 3pt;
 }
 
+/* Both edges of the text are straight, like in a printed book. */
+section:not(.sources) :is(p, li) {
+  text-align: justify;
+}
+
+blockquote {
+  margin-right: 0;
+}
+
 pre,
 table,
 details,
@@ -253,11 +262,11 @@ summary {
 h2,
 h3,
 summary,
-p:has(+ pre, + table, + ul, + ol, + p > .diagram, + p > img, + div[align]) {
+p:has(+ pre, + .formula, + table, + ul, + ol, + p > .diagram, + p > img, + div[align]) {
   break-after: avoid;
 }
 
-p:has(+ pre, + table, + p > .diagram, + p > img, + div[align]),
+p:has(+ pre, + .formula, + table, + p > .diagram, + p > img, + div[align]),
 li,
 pre,
 table,
@@ -267,7 +276,8 @@ img,
 .markdown-alert,
 .key-points,
 .mistakes ul,
-.check {
+.check,
+.formula {
   break-inside: avoid;
 }
 

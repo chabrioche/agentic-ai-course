@@ -181,6 +181,18 @@ blockquote {
   width: 1em;
 }
 
+/* Formulas, from ```math blocks */
+.formula {
+  font-size: 0.9em;
+  margin: 0.8em 0;
+  text-align: center;
+}
+
+.formula svg {
+  display: inline-block;
+  max-width: 100%;
+}
+
 /* Diagrams: the same SVG file takes the colors of each design. */
 .diagram {
   display: block;

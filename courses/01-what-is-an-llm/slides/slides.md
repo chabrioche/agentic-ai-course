@@ -22,8 +22,8 @@ The session follows the path of a text through the model: representation, comput
 
 An LLM (large language model) is a neural network trained on very large amounts of text. It is a function based on probabilities: it takes a sequence of tokens and returns a probability for every token that could come next.
 
-```text
-P(next token | previous tokens) = p
+```math
+P(\text{next token} \mid \text{previous tokens}) = p
 ```
 
 - A **token** is a unit of text, such as a word or a part of a word.
@@ -189,10 +189,10 @@ Simplified: a layer computes many sets of weights in parallel, called attention 
 
 ## Softmax turns scores into probabilities
 
-The last layer gives one score to each token of the vocabulary. The **softmax** function converts these scores into probabilities that add up to 1. The **temperature** T is a setting that changes how concentrated they are.
+The last layer gives one score to each token. The **softmax** function converts these scores into probabilities, and the **temperature** T changes how concentrated they are.
 
-```text
-p(i) = exp(score(i) / T) / sum over j of exp(score(j) / T)
+```math
+p_i = \frac{\exp(\text{score}_i / T)}{\sum_j \exp(\text{score}_j / T)}
 ```
 
 | Temperature | “report”, score 3 | “file”, score 2 | “invoice”, score 1 |
@@ -201,7 +201,7 @@ p(i) = exp(score(i) / T) / sum over j of exp(score(j) / T)
 | 1 | 67% | 24% | 9% |
 | 2: more varied text | 51% | 31% | 19% |
 
-The scores are invented for the example, and the percentages are rounded.
+Here, *i* is one token and the sum covers every token *j*. Scores are invented, percentages are rounded.
 
 <!--
 A low temperature concentrates the probability on the most likely token. A high temperature spreads it.

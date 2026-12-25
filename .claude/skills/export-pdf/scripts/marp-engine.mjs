@@ -1,6 +1,7 @@
 // Marp with one of the designs in design/
 import githubAlerts from 'markdown-it-github-alerts'
 import { DEFAULT_DESIGN, inlineDiagrams, readLayouts, readStyle } from './design.mjs'
+import { mathBlocks } from './math.mjs'
 
 const SCENES = 4
 
@@ -23,5 +24,5 @@ export default ({ marp }) => {
   marp.themeSet.add(readStyle(design, 'base.css'))
   marp.themeSet.add(readLayouts())
   marp.themeSet.add(readStyle(design, 'slides.css'))
-  return marp.use(githubAlerts).use(changeScenery).use(inlineDiagrams, { folder: process.env.COURSE_FOLDER })
+  return marp.use(githubAlerts).use(mathBlocks).use(changeScenery).use(inlineDiagrams, { folder: process.env.COURSE_FOLDER })
 }
