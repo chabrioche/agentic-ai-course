@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="560" height="228" viewBox="-24 -24 1184 482" fill="#1f2328" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="560" height="231" viewBox="-24 -24 1184 488" fill="#1f2328" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
   <style>
     @media (prefers-color-scheme: dark) {
       .diagram { fill: #f0f6fc; }
@@ -7,55 +7,48 @@
       .diagram .box-main { fill: #5c4400; }
       .diagram .box-you { fill: #0c3a78; }
       .diagram .box-tool { fill: #14532d; }
-      .diagram .score { fill: #4493f8; }
-      .diagram .price { fill: #9198a1; }
       .diagram .line { stroke: #f0f6fc; }
     }
   </style>
-  <rect class="back" x="-24" y="-24" width="1184" height="482" rx="16" fill="#ffffff"/>
-  <text x="2" y="30" text-anchor="start" font-weight="700">Tier</text>
-  <text x="156" y="30" text-anchor="start" font-weight="700">Model</text>
-  <text x="430" y="30" text-anchor="start" font-weight="700">Benchmark score</text>
-  <text x="790" y="30" text-anchor="start" font-weight="700">Input price ($/Mtk)</text>
-  <path class="line" d="M2 50H1134" fill="none" stroke="#1f2328" stroke-width="4"/>
-  <text x="2" y="92" text-anchor="start" font-weight="700">Low-tier</text>
-  <text x="156" y="92" text-anchor="start">GPT-6 Luna</text>
-  <rect class="score" x="430" y="71" width="91.2" height="22" rx="4" fill="#0969da"/>
-  <text x="533.2" y="92" text-anchor="start">24</text>
-  <rect class="price" x="790" y="71" width="3.1" height="22" rx="1.55" fill="#59636e"/>
-  <text x="805.1" y="92" text-anchor="start">0.10$</text>
-  <text x="156" y="140" text-anchor="start">Claude Haiku 5.5</text>
-  <rect class="score" x="430" y="119" width="129.2" height="22" rx="4" fill="#0969da"/>
-  <text x="571.2" y="140" text-anchor="start">34</text>
-  <rect class="price" x="790" y="119" width="3.1" height="22" rx="1.55" fill="#59636e"/>
-  <text x="805.1" y="140" text-anchor="start">0.10$</text>
-  <path class="line" d="M2 162H1134" fill="none" stroke="#1f2328" stroke-width="2" opacity="0.3"/>
-  <text x="2" y="204" text-anchor="start" font-weight="700">Mid-tier</text>
-  <text x="156" y="204" text-anchor="start">GPT-6.2 Sol</text>
-  <rect class="score" x="430" y="183" width="205.2" height="22" rx="4" fill="#0969da"/>
-  <text x="647.2" y="204" text-anchor="start">54</text>
-  <rect class="price" x="790" y="183" width="62" height="22" rx="4" fill="#59636e"/>
-  <text x="864" y="204" text-anchor="start">2$</text>
-  <text x="156" y="252" text-anchor="start">Claude Sonnet 5.6</text>
-  <rect class="score" x="430" y="231" width="224.2" height="22" rx="4" fill="#0969da"/>
-  <text x="666.2" y="252" text-anchor="start">59</text>
-  <rect class="price" x="790" y="231" width="62" height="22" rx="4" fill="#59636e"/>
-  <text x="864" y="252" text-anchor="start">2$</text>
-  <path class="line" d="M2 274H1134" fill="none" stroke="#1f2328" stroke-width="2" opacity="0.3"/>
-  <text x="2" y="316" text-anchor="start" font-weight="700">Frontier</text>
-  <text x="156" y="316" text-anchor="start">GPT-6.3 Astra</text>
-  <rect class="score" x="430" y="295" width="231.8" height="22" rx="4" fill="#0969da"/>
-  <text x="673.8" y="316" text-anchor="start">61</text>
-  <rect class="price" x="790" y="295" width="248" height="22" rx="4" fill="#59636e"/>
-  <text x="1050" y="316" text-anchor="start">8$</text>
-  <text x="156" y="364" text-anchor="start">Claude Fable 5.2</text>
-  <rect class="score" x="430" y="343" width="235.6" height="22" rx="4" fill="#0969da"/>
-  <text x="677.6" y="364" text-anchor="start">62</text>
-  <rect class="price" x="790" y="343" width="248" height="22" rx="4" fill="#59636e"/>
-  <text x="1050" y="364" text-anchor="start">8$</text>
-  <text x="156" y="412" text-anchor="start">Claude Opus 5.6</text>
-  <rect class="score" x="430" y="391" width="247" height="22" rx="4" fill="#0969da"/>
-  <text x="689" y="412" text-anchor="start">65</text>
-  <rect class="price" x="790" y="391" width="124" height="22" rx="4" fill="#59636e"/>
-  <text x="926" y="412" text-anchor="start">4$</text>
+  <rect class="back" x="-24" y="-24" width="1184" height="488" rx="16" fill="#ffffff"/>
+  <text x="242" y="34" text-anchor="start" font-weight="700">Example of task</text>
+  <text x="538" y="34" text-anchor="start" font-weight="700">Autonomy</text>
+  <text x="872" y="34" text-anchor="start" font-weight="700">Price</text>
+  <rect class="box box-you" x="2" y="66" width="216" height="108" rx="20" fill="#ddf4ff" stroke="#1f2328" stroke-width="3"/>
+  <text x="110" y="132" font-size="36" font-weight="700">Low-tier</text>
+  <text x="242" y="113" text-anchor="start">Sort</text>
+  <text x="242" y="149" text-anchor="start">an email</text>
+  <circle class="box box-you" cx="554" cy="120" r="15" fill="#ddf4ff" stroke="#1f2328" stroke-width="3"/>
+  <text x="872" y="108" text-anchor="start" font-weight="700">0.10$</text>
+  <rect class="arrow" x="872" y="124" width="3" height="26"/>
+  <rect class="box box-main" x="2" y="192" width="216" height="108" rx="20" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
+  <text x="110" y="258" font-size="36" font-weight="700">Mid-tier</text>
+  <text x="242" y="239" text-anchor="start">Fix a bug</text>
+  <text x="242" y="275" text-anchor="start">in a program</text>
+  <path class="line" d="M554 246H734" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <circle class="box box-main" cx="554" cy="246" r="15" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-main" cx="614" cy="246" r="15" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-main" cx="674" cy="246" r="15" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-main" cx="734" cy="246" r="15" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
+  <text x="872" y="234" text-anchor="start" font-weight="700">2$</text>
+  <rect class="arrow" x="872" y="250" width="60" height="26"/>
+  <rect class="box box-tool" x="2" y="318" width="216" height="108" rx="20" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <text x="110" y="384" font-size="36" font-weight="700">Frontier</text>
+  <text x="242" y="365" text-anchor="start">Build a whole</text>
+  <text x="242" y="401" text-anchor="start">application</text>
+  <path class="line" d="M554 348H794" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <circle class="box box-tool" cx="554" cy="348" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-tool" cx="614" cy="348" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-tool" cx="674" cy="348" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-tool" cx="734" cy="348" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-tool" cx="794" cy="348" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <path class="line" d="M554 396H794" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <circle class="box box-tool" cx="554" cy="396" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-tool" cx="614" cy="396" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-tool" cx="674" cy="396" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-tool" cx="734" cy="396" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-tool" cx="794" cy="396" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <path class="line" d="M809 348Q834 348 834 372T809 396" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <text x="872" y="360" text-anchor="start" font-weight="700">8$</text>
+  <rect class="arrow" x="872" y="376" width="240" height="26"/>
 </svg>
