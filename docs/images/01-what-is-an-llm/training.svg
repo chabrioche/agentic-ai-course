@@ -17,7 +17,7 @@
   <text x="152" y="161">web, books, code</text>
   <path class="line" d="M302 127H398" fill="none" stroke="#1f2328" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(416 127) rotate(0)"/>
-  <rect class="box" x="420" y="62" width="330" height="130" rx="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <rect class="box box-main" x="420" y="62" width="330" height="130" rx="20" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
   <text x="585" y="119" font-size="36" font-weight="700">Base model</text>
   <text x="585" y="161">continues a text</text>
   <text x="2" y="282" font-size="36" font-weight="700" text-anchor="start">Stage 2: post-training</text>
