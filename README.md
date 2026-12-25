@@ -4,8 +4,8 @@
 
 **Learn to use LLMs at work, and understand how they work.**
 
-![Status: in progress](https://img.shields.io/badge/status-in_progress-0969da?style=flat-square&labelColor=24292f)
-![Language: English](https://img.shields.io/badge/language-English-0969da?style=flat-square&labelColor=24292f)
+![Topics: LLMs, agents and AI at work](https://img.shields.io/badge/topics-LLMs_%7C_Agents_%7C_AI_at_work-0969da?style=flat-square&labelColor=24292f)
+![Formats: slides, PDF and code](https://img.shields.io/badge/formats-Slides_%7C_PDF_%7C_Code-0969da?style=flat-square&labelColor=24292f)
 
 </div>
 
