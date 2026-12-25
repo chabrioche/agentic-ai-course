@@ -36,8 +36,9 @@ Rules:
 
 - Keep `class="diagram"` on the `<svg>` tag. The diagram then takes the colors and fonts of the design.
   On GitHub, it uses the colors written in the file.
-- Keep the `<style>` block and the `back` rectangle at the top of the file. They give the diagram its
-  own background and colors in light and dark mode.
+- Keep the `back` rectangle at the top of the file. It gives the diagram its own background.
+- Write the light version only. `npm run diagrams` makes `name-dark.svg` from it, with the colors of
+  `design/dither/diagrams-dark.css`. Run it after each change in a diagram.
 - Use the classes `box`, `line` and `arrow`. For color, add `box-main` for the model or the main part,
   `box-you` for people and inputs, and `box-tool` for tools and results.
   In a process, keep these meanings in every diagram: blue enters the model, yellow is the model, and green is
@@ -50,11 +51,16 @@ Rules:
   ```md
   <div align="center">
 
-  ![Description of the diagram](../../docs/images/NN-topic/name.svg)
+  ![Description of the diagram](../../docs/images/NN-topic/name.svg#gh-light-mode-only)
+  ![Description of the diagram](../../docs/images/NN-topic/name-dark.svg#gh-dark-mode-only)
 
   </div>
   ```
 
+- Show both versions, as above. The end of each address tells GitHub which one to show in its light or dark
+  mode. Do not use `prefers-color-scheme` or `<picture>`: they can follow the computer instead of the theme
+  chosen on GitHub ([discussion](https://github.com/orgs/community/discussions/210983)).
+- In slides, use only the light version, without the `#` part.
 - Use at most 5 boxes, and 1 to 6 words in each. Label an arrow when its meaning is not obvious.
 - Do not use an `id`, because two diagrams on the same page would share it.
 - Number the parts with small circles, and explain each number in a list under the diagram. A reader must

@@ -8,7 +8,8 @@
   },
   "scripts": {
     "export": "node .claude/skills/export-pdf/scripts/export.mjs",
-    "dither": "node .claude/skills/export-pdf/scripts/dither.mjs"
+    "dither": "node .claude/skills/export-pdf/scripts/dither.mjs",
+    "diagrams": "node .claude/skills/export-pdf/scripts/diagrams.mjs"
   },
   "devDependencies": {
     "@marp-team/marp-cli": "^4.5.1",

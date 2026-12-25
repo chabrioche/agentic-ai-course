@@ -32,6 +32,13 @@ export function readLayouts() {
   return readFileSync(join(ROOT, 'design/layouts.css'), 'utf8')
 }
 
+// GitHub shows one image for its light mode and one for its dark mode. A PDF only needs the light one.
+export function keepLightImages(text) {
+  return text
+    .replace(/(!\[[^\]]*\]\([^)]*#gh-dark-mode-only\)|<img [^>]*#gh-dark-mode-only[^>]*>)\n?/g, '')
+    .replaceAll('#gh-light-mode-only', '')
+}
+
 // Put diagrams inside the page, where they take the colors and fonts of the design.
 // A diagram is an SVG file whose <svg> tag has class="diagram".
 export function inlineDiagrams(md, { folder }) {
@@ -42,8 +49,7 @@ export function inlineDiagrams(md, { folder }) {
     if (/^[a-z]+:/i.test(source) || !source.endsWith('.svg') || !existsSync(file)) {
       return showImage(tokens, index, ...rest)
     }
-    // The dark mode of the file is only for GitHub.
-    const svg = readFileSync(file, 'utf8').replace(/\s*<style>[\s\S]*?<\/style>/, '')
+    const svg = readFileSync(file, 'utf8')
     if (!/<svg[^>]*class="diagram"/.test(svg)) return showImage(tokens, index, ...rest)
     const label = md.utils.escapeHtml(tokens[index].content)
     return svg.slice(svg.indexOf('<svg')).replace('<svg', `<svg role="img" aria-label="${label}"`)

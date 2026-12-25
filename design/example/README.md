@@ -46,7 +46,8 @@ It writes one token, adds it to the text, and starts again. The answer that appe
 
 <div align="center">
 
-![The text becomes tokens, the model reads them and adds the next token, then starts again](images/token-loop.svg)
+![The text becomes tokens, the model reads them and adds the next token, then starts again](images/token-loop.svg#gh-light-mode-only)
+![The text becomes tokens, the model reads them and adds the next token, then starts again](images/token-loop-dark.svg#gh-dark-mode-only)
 
 </div>
 

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="560" height="217" viewBox="-24 -24 1184 458" fill="#1f2328" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <style>
+    .diagram { fill: #f0f6fc; }
+    .diagram .back { fill: #0d1117; }
+    .diagram .box { fill: #212830; stroke: #9198a1; }
+    .diagram .box-main { fill: #5c4400; }
+    .diagram .box-you { fill: #0c3a78; }
+    .diagram .box-tool { fill: #14532d; }
+    .diagram .line { stroke: #f0f6fc; }
+  </style>
+  <rect class="back" x="-24" y="-24" width="1184" height="458" rx="16" fill="#ffffff"/>
+  <circle class="box" cx="24" cy="52" r="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text x="24" y="62">1</text>
+  <text x="60" y="64" font-size="36" font-weight="700" text-anchor="start">Text</text>
+  <circle class="box" cx="24" cy="160" r="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text x="24" y="170">2</text>
+  <text x="60" y="172" font-size="36" font-weight="700" text-anchor="start">Tokens</text>
+  <circle class="box" cx="24" cy="268" r="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text x="24" y="278">3</text>
+  <text x="60" y="280" font-size="36" font-weight="700" text-anchor="start">Numbers</text>
+  <circle class="box" cx="24" cy="376" r="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text x="24" y="386">4</text>
+  <text x="60" y="388" font-size="36" font-weight="700" text-anchor="start">Vectors</text>
+  <rect class="box box-you" x="300" y="12" width="834" height="80" rx="20" fill="#ddf4ff" stroke="#1f2328" stroke-width="3"/>
+  <text x="717" y="64" font-size="36" font-weight="700">unbelievable</text>
+  <rect class="box" x="300" y="120" width="260" height="80" rx="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text x="430" y="172" font-size="36" font-weight="700">un</text>
+  <text x="430" y="278">373</text>
+  <text x="430" y="386">[0.2, -1.1, ...]</text>
+  <path class="line" d="M430 92V100" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(430 119) rotate(90)"/>
+  <path class="line" d="M430 200V224" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(430 242) rotate(90)"/>
+  <path class="line" d="M430 296V332" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(430 350) rotate(90)"/>
+  <rect class="box" x="587" y="120" width="260" height="80" rx="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text x="717" y="172" font-size="36" font-weight="700">bel</text>
+  <text x="717" y="278">9880</text>
+  <text x="717" y="386">[0.7, 0.4, ...]</text>
+  <path class="line" d="M717 92V100" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(717 119) rotate(90)"/>
+  <path class="line" d="M717 200V224" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(717 242) rotate(90)"/>
+  <path class="line" d="M717 296V332" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(717 350) rotate(90)"/>
+  <rect class="box" x="874" y="120" width="260" height="80" rx="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text x="1004" y="172" font-size="36" font-weight="700">ievable</text>
+  <text x="1004" y="278">45794</text>
+  <text x="1004" y="386">[-0.5, 0.9, ...]</text>
+  <path class="line" d="M1004 92V100" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(1004 119) rotate(90)"/>
+  <path class="line" d="M1004 200V224" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(1004 242) rotate(90)"/>
+  <path class="line" d="M1004 296V332" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(1004 350) rotate(90)"/>
+</svg>

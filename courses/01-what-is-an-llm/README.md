@@ -14,10 +14,10 @@ It then presents the types of models and their limits.
 4. Separate the model from the application around it
 5. Compare the types of models, and recognize their limits
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-1-dark.png">
-  <img alt="" src="../../docs/images/sections/section-1-light.png" width="100%">
-</picture>
+<p>
+  <img alt="" src="../../docs/images/sections/section-1-light.png#gh-light-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-1-dark.png#gh-dark-mode-only" width="100%">
+</p>
 
 ## What is an LLM?
 
@@ -40,7 +40,8 @@ the next one, with an example on the right.
 
 <div align="center">
 
-![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../docs/images/01-what-is-an-llm/ai-family.svg)
+![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../docs/images/01-what-is-an-llm/ai-family.svg#gh-light-mode-only)
+![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../docs/images/01-what-is-an-llm/ai-family-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -59,7 +60,8 @@ A **neural network** is made of small calculation units, called **neurons**. The
 
 <div align="center">
 
-![A small neural network. The words "Please find attached the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: report 67%, file 24%, invoice 9%. Thick lines show the strongest connections](../../docs/images/01-what-is-an-llm/neural-network.svg)
+![A small neural network. The words "Please find attached the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: report 67%, file 24%, invoice 9%. Thick lines show the strongest connections](../../docs/images/01-what-is-an-llm/neural-network.svg#gh-light-mode-only)
+![A small neural network. The words "Please find attached the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: report 67%, file 24%, invoice 9%. Thick lines show the strongest connections](../../docs/images/01-what-is-an-llm/neural-network-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -90,10 +92,10 @@ the small network above has 60 of them. An LLM has billions.
 > For example, Llama 3 405B, published in 2024, has 405 billion parameters. It was trained on 15.6 trillion tokens
 > ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-2-dark.png">
-  <img alt="" src="../../docs/images/sections/section-2-light.png" width="100%">
-</picture>
+<p>
+  <img alt="" src="../../docs/images/sections/section-2-light.png#gh-light-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-2-dark.png#gh-dark-mode-only" width="100%">
+</p>
 
 ## How is text represented?
 
@@ -106,7 +108,8 @@ The diagram shows the four steps for one word.
 
 <div align="center">
 
-![The word unbelievable is cut into three tokens: un, bel and ievable. Each token becomes a number, then a vector](../../docs/images/01-what-is-an-llm/tokens.svg)
+![The word unbelievable is cut into three tokens: un, bel and ievable. Each token becomes a number, then a vector](../../docs/images/01-what-is-an-llm/tokens.svg#gh-light-mode-only)
+![The word unbelievable is cut into three tokens: un, bel and ievable. Each token becomes a number, then a vector](../../docs/images/01-what-is-an-llm/tokens-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -149,10 +152,10 @@ result, tokens used in similar contexts get `similar vectors`.
 
 The model also receives the `position` of each token, because the order of the words changes the meaning of a sentence.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-3-dark.png">
-  <img alt="" src="../../docs/images/sections/section-3-light.png" width="100%">
-</picture>
+<p>
+  <img alt="" src="../../docs/images/sections/section-3-light.png#gh-light-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-3-dark.png#gh-dark-mode-only" width="100%">
+</p>
 
 ## How does the model compute the next token?
 
@@ -166,7 +169,8 @@ Most LLMs use the same architecture, called the **Transformer**. Researchers at 
 
 <div align="center">
 
-![The vectors pass through many layers, made of attention and a feed-forward network. Softmax then gives the probabilities](../../docs/images/01-what-is-an-llm/transformer.svg)
+![The vectors pass through many layers, made of attention and a feed-forward network. Softmax then gives the probabilities](../../docs/images/01-what-is-an-llm/transformer.svg#gh-light-mode-only)
+![The vectors pass through many layers, made of attention and a feed-forward network. Softmax then gives the probabilities](../../docs/images/01-what-is-an-llm/transformer-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -189,7 +193,8 @@ because it needs a signature".
 
 <div align="center">
 
-![In the sentence "The report is late because it", a strong link goes from "it" back to "report", and weak links go to the other words](../../docs/images/01-what-is-an-llm/attention.svg)
+![In the sentence "The report is late because it", a strong link goes from "it" back to "report", and weak links go to the other words](../../docs/images/01-what-is-an-llm/attention.svg#gh-light-mode-only)
+![In the sentence "The report is late because it", a strong link goes from "it" back to "report", and weak links go to the other words](../../docs/images/01-what-is-an-llm/attention-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -217,11 +222,15 @@ p_i = \frac{\exp(\text{score}_i / T)}{\sum_j \exp(\text{score}_j / T)}
 Here, *i* is one token, and the sum covers every token *j* of the vocabulary. The table shows the result for three 
 tokens, with invented scores of 3, 2 and 1. The percentages are rounded.
 
+<div align="center">
+
 | Temperature | "report" (3) | "file" (2) | "invoice" (1) |
-| --- | --- | --- | --- |
+| :--- | :---: | :---: | :---: |
 | 0.5 | 87% | 12% | 2% |
 | 1 | 67% | 24% | 9% |
 | 2 | 51% | 31% | 19% |
+
+</div>
 
 - A `low temperature` favors the most likely token, so the answers are more stable.
 - A `high temperature` gives more chances to the other tokens, so the answers are more varied.
@@ -235,7 +244,8 @@ text to predict the next token. This process is called **autoregressive** genera
 
 <div align="center">
 
-![The model reads the text, gives a probability to each token, and one is chosen. The new token joins the text and the loop starts again](../../docs/images/01-what-is-an-llm/writing-loop.svg)
+![The model reads the text, gives a probability to each token, and one is chosen. The new token joins the text and the loop starts again](../../docs/images/01-what-is-an-llm/writing-loop.svg#gh-light-mode-only)
+![The model reads the text, gives a probability to each token, and one is chosen. The new token joins the text and the loop starts again](../../docs/images/01-what-is-an-llm/writing-loop-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -271,10 +281,10 @@ intermediate steps before its answer, and it can use these steps to find a bette
 > rhyme before it wrote the line that ends with this rhyme
 > ([Anthropic, 2025](https://www.anthropic.com/research/tracing-thoughts-language-model)).
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-4-dark.png">
-  <img alt="" src="../../docs/images/sections/section-4-light.png" width="100%">
-</picture>
+<p>
+  <img alt="" src="../../docs/images/sections/section-4-light.png#gh-light-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-4-dark.png#gh-dark-mode-only" width="100%">
+</p>
 
 ## How is an LLM trained?
 
@@ -287,7 +297,8 @@ The diagram shows the two stages, and what each one produces.
 
 <div align="center">
 
-![Pre-training turns raw text into a base model, which continues a text. Post-training uses examples and feedback to produce an assistant, which follows instructions](../../docs/images/01-what-is-an-llm/training.svg)
+![Pre-training turns raw text into a base model, which continues a text. Post-training uses examples and feedback to produce an assistant, which follows instructions](../../docs/images/01-what-is-an-llm/training.svg#gh-light-mode-only)
+![Pre-training turns raw text into a base model, which continues a text. Post-training uses examples and feedback to produce an assistant, which follows instructions](../../docs/images/01-what-is-an-llm/training-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -338,10 +349,10 @@ parameters. A conversation therefore teaches `nothing` to the model.
 > A provider may still store conversations, and use them to train a later model. This depends on its terms and on our
 > settings.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-5-dark.png">
-  <img alt="" src="../../docs/images/sections/section-5-light.png" width="100%">
-</picture>
+<p>
+  <img alt="" src="../../docs/images/sections/section-5-light.png#gh-light-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-5-dark.png#gh-dark-mode-only" width="100%">
+</p>
 
 ## What information does the model use to answer?
 
@@ -353,11 +364,15 @@ the request.
 The **context window** is the text that the model can read at one time. Its size is limited, and counted in tokens. The 
 answer of the model also takes space in it.
 
+<div align="center">
+
 | | Parameters | Context window |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | Content | Patterns learned in training | Text of the current request |
 | Updated | Only by new training | At each request |
 | Precision | Approximate, without a source | The exact text is available |
+
+</div>
 
 ### What the context window contains
 
@@ -365,7 +380,8 @@ The question of the user is only one part of what the model reads. The diagram s
 
 <div align="center">
 
-![The context window contains the instructions, the earlier messages, the documents and the question. The model reads all of it](../../docs/images/01-what-is-an-llm/context-window.svg)
+![The context window contains the instructions, the earlier messages, the documents and the question. The model reads all of it](../../docs/images/01-what-is-an-llm/context-window.svg#gh-light-mode-only)
+![The context window contains the instructions, the earlier messages, the documents and the question. The model reads all of it](../../docs/images/01-what-is-an-llm/context-window-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -397,7 +413,8 @@ and tools. The diagram shows the role of each part.
 
 <div align="center">
 
-![The application surrounds the model and adds memory and tools](../../docs/images/01-what-is-an-llm/model-and-app.svg)
+![The application surrounds the model and adds memory and tools](../../docs/images/01-what-is-an-llm/model-and-app.svg#gh-light-mode-only)
+![The application surrounds the model and adds memory and tools](../../docs/images/01-what-is-an-llm/model-and-app-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -414,10 +431,10 @@ The model is **stateless**: it keeps nothing between two requests. This is why t
 > [!NOTE]
 > An application can change its model without changing its interface. The user does not always know which model answers.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-6-dark.png">
-  <img alt="" src="../../docs/images/sections/section-6-light.png" width="100%">
-</picture>
+<p>
+  <img alt="" src="../../docs/images/sections/section-6-light.png#gh-light-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-6-dark.png#gh-dark-mode-only" width="100%">
+</p>
 
 ## Which types of models exist?
 
@@ -444,7 +461,8 @@ categories: OpenAI, for example, published the open-weight model gpt-oss
 
 <div align="center">
 
-![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../docs/images/01-what-is-an-llm/open-and-closed.svg)
+![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../docs/images/01-what-is-an-llm/open-and-closed.svg#gh-light-mode-only)
+![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../docs/images/01-what-is-an-llm/open-and-closed-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -467,7 +485,8 @@ which is the ability to complete a task in many steps without help.
 
 <div align="center">
 
-![Comparison of three tiers. Low-tier: sorts an email, in one step, for 0.10$. Mid-tier: fixes a bug in a program, in several steps, for 2$. Frontier: builds a whole application, in many steps, for 8$](../../docs/images/01-what-is-an-llm/model-tiers.svg)
+![Comparison of three tiers. Low-tier: sorts an email, in one step, for 0.10$. Mid-tier: fixes a bug in a program, in several steps, for 2$. Frontier: builds a whole application, in many steps, for 8$](../../docs/images/01-what-is-an-llm/model-tiers.svg#gh-light-mode-only)
+![Comparison of three tiers. Low-tier: sorts an email, in one step, for 0.10$. Mid-tier: fixes a bug in a program, in several steps, for 2$. Frontier: builds a whole application, in many steps, for 8$](../../docs/images/01-what-is-an-llm/model-tiers-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -504,20 +523,24 @@ reads (input). The table compares two providers in December 2026, and their pric
 ([OpenAI](https://developers.openai.com/api/docs/models), 
 [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)).
 
+<div align="center">
+
 | Tier | OpenAI | Anthropic | Input ($/Mtk) | Output ($/Mtk) |
-| --- | --- | --- | --- | --- |
+| :--- | :--- | :--- | :---: | :---: |
 | Low | GPT-6 Luna | Claude Haiku 5.5 | 0.10$ | 0.50$ |
 | Mid | GPT-6.2 Sol | Claude Sonnet 5.6 | 2$ | 10$ |
 | Frontier | GPT-6.3 Astra | Claude Fable 5.2 | 8$ | 40$ |
+
+</div>
 
 > [!NOTE]
 > These tiers are not an official standard. Some models are between two tiers, and a frontier model of today can be a
 > mid-tier model next year.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-7-dark.png">
-  <img alt="" src="../../docs/images/sections/section-7-light.png" width="100%">
-</picture>
+<p>
+  <img alt="" src="../../docs/images/sections/section-7-light.png#gh-light-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-7-dark.png#gh-dark-mode-only" width="100%">
+</p>
 
 ## What are the limits of LLMs?
 
@@ -533,10 +556,14 @@ OpenAI argues that the usual tests make this problem worse. Most of them give no
 that guesses gets a better score. The table compares two of its models on difficult factual questions 
 ([OpenAI, 2025](https://openai.com/index/why-language-models-hallucinate/)):
 
+<div align="center">
+
 | Model | No answer | Correct | Wrong |
-| --- | --- | --- | --- |
+| :--- | :---: | :---: | :---: |
 | gpt-5-thinking-mini | 52% | 22% | 26% |
 | o4-mini | 1% | 24% | 75% |
+
+</div>
 
 The two models give almost the same number of correct answers. However, o4-mini is wrong almost `three times as often`, 
 because it almost never says that it does not know. These questions were chosen to be difficult, so these 
@@ -574,10 +601,10 @@ A well-written answer is `not always a correct answer`. When we use an LLM at wo
 - `Verify` the figures, the references, the legal points and the recent facts in an independent source.
 - `Provide the source` in the context window when it exists. Do not rely only on the parameters.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-8-dark.png">
-  <img alt="" src="../../docs/images/sections/section-8-light.png" width="100%">
-</picture>
+<p>
+  <img alt="" src="../../docs/images/sections/section-8-light.png#gh-light-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-8-dark.png#gh-dark-mode-only" width="100%">
+</p>
 
 ## Key points
 

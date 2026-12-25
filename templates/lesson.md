@@ -13,19 +13,19 @@
 
 <!-- TODO: link the earlier lessons it builds on, or write "Nothing. You can start here." -->
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-1-dark.png">
-  <img alt="" src="../../docs/images/sections/section-1-light.png" width="100%">
-</picture>
+<p>
+  <img alt="" src="../../docs/images/sections/section-1-light.png#gh-light-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-1-dark.png#gh-dark-mode-only" width="100%">
+</p>
 
 ## First question?
 
 <!-- TODO: answer in one or two sentences, then an example, then the details. Repeat this section for each idea. -->
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-2-dark.png">
-  <img alt="" src="../../docs/images/sections/section-2-light.png" width="100%">
-</picture>
+<p>
+  <img alt="" src="../../docs/images/sections/section-2-light.png#gh-light-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-2-dark.png#gh-dark-mode-only" width="100%">
+</p>
 
 ## Key points
 

@@ -1,0 +1,7 @@
+.diagram { fill: #f0f6fc; }
+.diagram .back { fill: #0d1117; }
+.diagram .box { fill: #212830; stroke: #9198a1; }
+.diagram .box-main { fill: #5c4400; }
+.diagram .box-you { fill: #0c3a78; }
+.diagram .box-tool { fill: #14532d; }
+.diagram .line { stroke: #f0f6fc; }
