@@ -42,7 +42,8 @@ export function inlineDiagrams(md, { folder }) {
     if (/^[a-z]+:/i.test(source) || !source.endsWith('.svg') || !existsSync(file)) {
       return showImage(tokens, index, ...rest)
     }
-    const svg = readFileSync(file, 'utf8')
+    // The dark mode of the file is only for GitHub.
+    const svg = readFileSync(file, 'utf8').replace(/\s*<style>[\s\S]*?<\/style>/, '')
     if (!/<svg[^>]*class="diagram"/.test(svg)) return showImage(tokens, index, ...rest)
     const label = md.utils.escapeHtml(tokens[index].content)
     return svg.slice(svg.indexOf('<svg')).replace('<svg', `<svg role="img" aria-label="${label}"`)
