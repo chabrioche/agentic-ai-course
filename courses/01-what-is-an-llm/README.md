@@ -46,7 +46,8 @@ A **parameter** is a number that training adjusts.
 There are roughly two categories of LLMs: 
 
 - Closed-weight models, which require very expensive hardware infrastructure (highly specialized data centers, expensive GPUs)
-- Open-weight LLMs, which can be used directly on a computer. 
+- Open-weight LLMs, whose parameters can be downloaded.
+  The smaller ones can be used directly on a computer.
 
 Open-weight LLMs are becoming `increasingly optimized`, as are CPUs and GPUs, which makes running them more 
 and more feasible. Some examples that can be run on a recent CPU:
