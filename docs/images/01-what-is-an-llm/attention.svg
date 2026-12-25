@@ -12,7 +12,7 @@
   </style>
   <rect class="back" x="-24" y="-24" width="1184" height="503" rx="16" fill="#ffffff"/>
   <text x="70" y="284" font-size="36" font-weight="700">The</text>
-  <rect class="box box-tool" x="150" y="230" width="170" height="84" rx="20" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <rect class="box box-you" x="150" y="230" width="170" height="84" rx="20" fill="#ddf4ff" stroke="#1f2328" stroke-width="3"/>
   <text x="235" y="284" font-size="36" font-weight="700">report</text>
   <text x="390" y="284" font-size="36" font-weight="700">is</text>
   <text x="505" y="284" font-size="36" font-weight="700">late</text>

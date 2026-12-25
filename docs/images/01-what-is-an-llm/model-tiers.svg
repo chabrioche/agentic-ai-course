@@ -13,7 +13,7 @@
   <rect class="back" x="-24" y="-24" width="1184" height="488" rx="16" fill="#ffffff"/>
   <text x="242" y="34" text-anchor="start" font-weight="700">Example of task</text>
   <text x="538" y="34" text-anchor="start" font-weight="700">Autonomy</text>
-  <text x="872" y="34" text-anchor="start" font-weight="700">Price</text>
+  <text x="872" y="34" text-anchor="start" font-weight="700">Input price ($/Mtk)</text>
   <rect class="box box-you" x="2" y="66" width="216" height="108" rx="20" fill="#ddf4ff" stroke="#1f2328" stroke-width="3"/>
   <text x="110" y="132" font-size="36" font-weight="700">Low-tier</text>
   <text x="242" y="113" text-anchor="start">Sort</text>
