@@ -19,7 +19,7 @@ export function makeBooklet({ kind, label }) {
   }
   const capital = (text) => text[0].toUpperCase() + text.slice(1)
 
-  // These banners separate the sections on GitHub. The booklet has a line instead.
+  // These banners separate the sections on GitHub. In the booklet, each section already starts a new page.
   for (const image of document.querySelectorAll('img[src*="images/sections/"]')) {
     const block = image.parentElement === document.body ? image : image.parentElement
     block.remove()
