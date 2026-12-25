@@ -44,11 +44,11 @@ img {
 
 /* Code looks like a dark terminal on slides. The handout keeps a light one, which saves ink. */
 pre {
-  --clay: #e59a7f;
-  --olive: #b4c596;
-  --blue: #9cc0e4;
-  --muted: #c0bdb2;
-  background: #1f1e1d;
+  --blue: #a9cfea;
+  --slate: #bfd5da;
+  --gold: #f8dd94;
+  --muted: #b4c3d0;
+  background: var(--ink);
   border: 0;
   color: var(--page);
   font-size: 29px;
@@ -259,8 +259,8 @@ section.quiz li::before {
 }
 
 section.quiz li:has(> strong) {
-  background: var(--olive);
-  border-color: var(--olive);
+  background: var(--slate);
+  border-color: var(--slate);
   color: var(--page);
 }
 
@@ -291,7 +291,7 @@ section.activity li::marker {
 
 /* A demo: the whole slide is a terminal */
 section.terminal {
-  background: #1f1e1d;
+  background: var(--ink);
 }
 
 section.terminal h2 {
@@ -313,7 +313,7 @@ section.terminal::after {
   color: var(--page);
 }
 
-/* A picture on the left third, chosen with a second class: planet, plant or mountain */
+/* A picture on the left third, chosen with a second class: peaks, valley or dunes */
 section.picture {
   background: var(--page) left / auto 100% no-repeat;
   padding-left: 520px;

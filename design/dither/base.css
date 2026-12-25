@@ -27,21 +27,20 @@
 }
 
 :root {
-  --page: #faf9f5;
-  --ink: #141413;
-  --clay: #8a3418;
-  --blue: #24507a;
-  --olive: #435230;
-  --gold: #664700;
-  --muted: #4f4d46;
-  --line: #d9d6ca;
-  --surface: #f0eee6;
-  --accent: var(--clay);
+  --page: #f7fafc;
+  --ink: #0f1b2d;
+  --blue: #1d5585;
+  --slate: #24414a;
+  --gold: #5c4300;
+  --muted: #46566a;
+  --line: #ccd8e2;
+  --surface: #e9f0f5;
+  --accent: var(--blue);
   --box: #ffffff;
   --box-line: var(--ink);
-  --box-main: #efc4b0;
-  --box-you: #c3d6e8;
-  --box-tool: #c8d1b5;
+  --box-main: #f8dd94;
+  --box-you: #a9cfea;
+  --box-tool: #bfd5da;
   --label-font: 'Atkinson Next', Arial, sans-serif;
   --title-font: 'Source Serif', Georgia, serif;
   --text-font: 'Atkinson Next', Arial, sans-serif;
@@ -69,13 +68,13 @@ h3 {
 }
 
 a {
-  color: var(--clay);
+  color: var(--blue);
   text-decoration-thickness: 0.06em;
   text-underline-offset: 0.15em;
 }
 
 li::marker {
-  color: var(--clay);
+  color: var(--blue);
 }
 
 code {
@@ -106,16 +105,16 @@ pre code {
 .hljs-keyword,
 .hljs-built_in,
 .hljs-title {
-  color: var(--clay);
+  color: var(--blue);
 }
 
 .hljs-string {
-  color: var(--olive);
+  color: var(--slate);
 }
 
 .hljs-number,
 .hljs-literal {
-  color: var(--blue);
+  color: var(--gold);
 }
 
 table {
@@ -142,7 +141,7 @@ blockquote {
   padding-left: 1em;
 }
 
-/* Blue explains, olive shows, gold warns. The box looks like a panel in a terminal. */
+/* Blue explains, slate shows, gold warns. The box looks like a panel in a terminal. */
 .markdown-alert {
   --tone: var(--blue);
   border: 0.1em solid var(--tone);
@@ -151,7 +150,7 @@ blockquote {
 }
 
 .markdown-alert-tip {
-  --tone: var(--olive);
+  --tone: var(--slate);
 }
 
 .markdown-alert-warning,

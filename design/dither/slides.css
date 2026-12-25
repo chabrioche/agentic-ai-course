@@ -18,17 +18,17 @@ section.section {
 
 /* The export gives the next scene to each new part. */
 section.scene-2 {
-  background-color: #6e2f1b;
+  background-color: #143a5e;
   background-image: url('backgrounds/section-2.png');
 }
 
 section.scene-3 {
-  background-color: #343d26;
+  background-color: var(--slate);
   background-image: url('backgrounds/section-3.png');
 }
 
 section.scene-4 {
-  background-color: #1f4468;
+  background-color: #2b4f73;
   background-image: url('backgrounds/section-4.png');
 }
 
@@ -37,12 +37,12 @@ section.section h1 {
 }
 
 section.statement {
-  background: #d97757 url('backgrounds/statement.png') center / 100% auto no-repeat;
+  background: #f2c550 url('backgrounds/statement.png') center / 100% auto no-repeat;
   image-rendering: pixelated;
 }
 
 section.activity {
-  background: var(--olive) url('backgrounds/activity.png') center / 100% auto no-repeat;
+  background: var(--slate) url('backgrounds/activity.png') center / 100% auto no-repeat;
   color: var(--page);
   image-rendering: pixelated;
 }
@@ -63,16 +63,16 @@ section.picture {
   image-rendering: pixelated;
 }
 
-section.planet {
-  background-image: url('backgrounds/planet.png');
+section.peaks {
+  background-image: url('backgrounds/peaks.png');
 }
 
-section.plant {
-  background-image: url('backgrounds/plant.png');
+section.valley {
+  background-image: url('backgrounds/valley.png');
 }
 
-section.mountain {
-  background-image: url('backgrounds/mountain.png');
+section.dunes {
+  background-image: url('backgrounds/dunes.png');
 }
 
 /* Page numbers would sit on the pictures */
@@ -82,12 +82,12 @@ section.section footer,
 section.section::after,
 section.statement footer,
 section.statement::after,
+section.activity::after,
 section.recap footer,
 section.recap::after {
   display: none;
 }
 
-section.activity footer,
-section.activity::after {
+section.activity footer {
   color: var(--page);
 }

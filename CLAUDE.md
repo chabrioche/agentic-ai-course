@@ -37,8 +37,8 @@ requests. In conversation, reply in the language the author uses.
 ## Design
 
 Before making slides, a handout, a diagram or an image, read `design/README.md` for the layouts and
-diagrams, then `design/dither/README.md` for the style. Pictures show mountains, planets or
-plants. Change a style in the design folder, never in one lesson or one deck.
+diagrams, then `design/dither/README.md` for the style. Pictures show only
+mountains. Change a style in the design folder, never in one lesson or one deck.
 
 ## Accuracy
 

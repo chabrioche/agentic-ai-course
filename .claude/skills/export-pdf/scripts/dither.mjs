@@ -1,5 +1,5 @@
 // Dithered images in the course's colors.
-//   npm run dither -- photo.jpg docs/images/NN-topic/photo.png [--color multi|clay|blue|olive] [--cells 200]
+//   npm run dither -- photo.jpg docs/images/NN-topic/photo.png [--color multi|blue|gold|slate] [--cells 200]
 //   npm run dither -- --backgrounds      draw design/dither/backgrounds/ again
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, extname, join, resolve } from 'node:path'
@@ -7,63 +7,63 @@ import { parseArgs } from 'node:util'
 import { designFolder, launchBrowser } from './design.mjs'
 
 const USAGE =
-  'Usage: npm run dither -- <image> <output.png> [--color multi|clay|blue|olive] [--cells <columns>]\n' +
+  'Usage: npm run dither -- <image> <output.png> [--color multi|blue|gold|slate] [--cells <columns>]\n' +
   '       npm run dither -- --backgrounds'
 
 // Each ramp goes from dark to light. The bright middle tones only exist in dithered images.
 const RAMPS = {
-  multi: ['#3d2a22', '#d97757', '#e3b58f', '#c5d3df', '#faf9f5'],
-  clay: ['#3d2a22', '#d97757', '#efc4b0', '#faf9f5'],
-  blue: ['#25374a', '#6a9bcc', '#c3d6e8', '#faf9f5'],
-  olive: ['#343d26', '#788c5d', '#c8d1b5', '#faf9f5'],
+  multi: ['#0f1b2d', '#2a6a9e', '#85a9b3', '#f8dd94', '#f7fafc'],
+  blue: ['#0f1b2d', '#2a6a9e', '#5b9bd0', '#a9cfea', '#f7fafc'],
+  gold: ['#0f1b2d', '#b5851b', '#f8dd94', '#f7fafc'],
+  slate: ['#0f1b2d', '#47707c', '#bfd5da', '#f7fafc'],
 }
 // The mountains change color with distance, from the front to the back.
 const DAY = {
-  sky: '#faf9f5',
+  sky: '#f7fafc',
   ramps: [
-    ['#6e2f1b', '#c65f3e', '#d97757', '#f3d3c4'],
-    ['#8a5a3a', '#cf9a6c', '#e6c39c', '#f7e6d0'],
-    ['#4f7fb0', '#6a9bcc', '#a9c6e2', '#dbe7f1'],
+    ['#2a6a9e', '#5b9bd0', '#a9cfea', '#e3f1fa'],
+    ['#47707c', '#85a9b3', '#bfd5da', '#eaf2f4'],
+    ['#eebf4e', '#f8dd94', '#fdf4d8', '#f7fafc'],
   ],
 }
 const SNOW = {
-  sky: '#faf9f5',
+  sky: '#f7fafc',
   ramps: [
-    ['#24507a', '#6a9bcc', '#c3d6e8', '#faf9f5'],
-    ['#6e2f1b', '#d97757', '#efc4b0', '#faf0ea'],
-    ['#cf9a6c', '#e6c39c', '#f7e6d0', '#faf9f5'],
+    ['#b5851b', '#eebf4e', '#f8dd94', '#fdf4d8'],
+    ['#2a6a9e', '#5b9bd0', '#a9cfea', '#e3f1fa'],
+    ['#85a9b3', '#bfd5da', '#eaf2f4', '#f7fafc'],
   ],
 }
 const NIGHT = {
-  sky: '#141413',
+  sky: '#0f1b2d',
   ramps: [
-    ['#141413', '#6e2f1b', '#d97757', '#efc4b0'],
-    ['#141413', '#5a3a2a', '#a8674a', '#d9a483'],
-    ['#141413', '#2b3a49', '#46637f', '#6a9bcc'],
+    ['#0f1b2d', '#143a5e', '#5b9bd0', '#a9cfea'],
+    ['#0f1b2d', '#24414a', '#47707c', '#bfd5da'],
+    ['#0f1b2d', '#5c4300', '#b5851b', '#eebf4e'],
   ],
 }
 const DUSK = {
-  sky: '#6e2f1b',
+  sky: '#143a5e',
   ramps: [
-    ['#141413', '#3d2a22', '#a8482a', '#e6a07f'],
-    ['#3d2a22', '#a8482a', '#d97757', '#f3d3c4'],
-    ['#a8482a', '#d97757', '#e6c39c', '#f7e6d0'],
+    ['#0f1b2d', '#143a5e', '#2a6a9e', '#a9cfea'],
+    ['#143a5e', '#2a6a9e', '#5b9bd0', '#e3f1fa'],
+    ['#b5851b', '#eebf4e', '#f8dd94', '#fdf4d8'],
   ],
 }
 const VALLEY = {
-  sky: '#343d26',
+  sky: '#24414a',
   ramps: [
-    ['#141413', '#435230', '#788c5d', '#c8d1b5'],
-    ['#2a3220', '#586a3f', '#a3b384', '#dfe5d0'],
-    ['#46637f', '#6a9bcc', '#a9c6e2', '#dbe7f1'],
+    ['#0f1b2d', '#47707c', '#85a9b3', '#bfd5da'],
+    ['#24414a', '#47707c', '#bfd5da', '#eaf2f4'],
+    ['#b5851b', '#eebf4e', '#f8dd94', '#fdf4d8'],
   ],
 }
 const CANYON = {
-  sky: '#1f4468',
+  sky: '#2b4f73',
   ramps: [
-    ['#141413', '#24384c', '#46739f', '#a9c6e2'],
-    ['#24384c', '#a8482a', '#d97757', '#f3d3c4'],
-    ['#6a9bcc', '#a9c6e2', '#efc4b0', '#faf0ea'],
+    ['#0f1b2d', '#143a5e', '#2a6a9e', '#a9cfea'],
+    ['#143a5e', '#b5851b', '#eebf4e', '#fdf4d8'],
+    ['#85a9b3', '#bfd5da', '#a9cfea', '#e3f1fa'],
   ],
 }
 const TYPES = {
@@ -139,35 +139,6 @@ function landscape(columns, rows, { seed, horizon = 0.5, detail = 4, steps = 0, 
   return { light: [...light], distance: [...distance] }
 }
 
-// A planet with bands, a ring and stars. The ring uses the second ramp.
-function planet(columns, rows) {
-  const light = new Float32Array(columns * rows)
-  const distance = new Float32Array(columns * rows).fill(-1)
-  const [centerX, centerY, radius, tilt] = [columns * 0.5, rows * 0.5, columns * 0.27, -0.38]
-  for (let i = 0; i < light.length; i++) {
-    const [x, y] = [((i % columns) - centerX) / radius, (Math.floor(i / columns) - centerY) / radius]
-    const along = x * Math.cos(tilt) + y * Math.sin(tilt)
-    const across = y * Math.cos(tilt) - x * Math.sin(tilt)
-    const ring = Math.hypot(along, across / 0.27)
-    const isRing = ring > 1.28 && ring < 1.8 && Math.abs(ring - 1.56) > 0.035
-    const isPlanet = Math.hypot(x, y) < 1
-    if (isRing && (across > 0 || !isPlanet)) {
-      light[i] = 0.72 + 0.25 * Math.sin(ring * 14) - (across < 0 ? 0.25 : 0)
-      distance[i] = 1
-    } else if (isPlanet) {
-      const z = Math.sqrt(1 - x * x - y * y)
-      const bands = 0.12 * Math.sin(across * 13 + Math.sin(along * 4) * 0.8)
-      const shadow = across > 0.02 && ring > 1 && ring < 1.28 ? 0.2 : 0
-      light[i] = Math.max(0, Math.min(1, -0.55 * x - 0.5 * y + 0.6 * z + bands - shadow))
-      distance[i] = 0
-    } else if (Math.abs(Math.sin(i * 127.1) * 43758.5453) % 1 > 0.994) {
-      light[i] = 0.9
-      distance[i] = 1
-    }
-  }
-  return { light: [...light], distance: [...distance] }
-}
-
 // A plain color that breaks into dots toward the bottom right corner.
 function edge(columns, rows, color, dark) {
   const light = Array.from({ length: columns * rows }, (_, i) => {
@@ -234,33 +205,21 @@ async function writeImages(jobs) {
 }
 
 function backgrounds() {
+  const file = (name) => join(designFolder('dither'), 'backgrounds', name)
   const scene = (name, columns, rows, palette, view) => ({
-    output: join(designFolder('dither'), 'backgrounds', name),
+    output: file(name),
     ...landscape(columns, rows, view),
     ...palette,
     columns,
     rows,
     cell: 8,
   })
-  const portrait = { columns: 92, rows: 144, cell: 8 }
-  const file = (name) => join(designFolder('dither'), 'backgrounds', name)
   return [
-    { output: file('statement.png'), ...edge(256, 144, '#d97757', '#8a3418') },
-    { output: file('activity.png'), ...edge(256, 144, '#435230', '#788c5d') },
-    {
-      output: file('planet.png'),
-      ...planet(92, 144),
-      ...portrait,
-      sky: '#141413',
-      ramps: [RAMPS.clay, ['#141413', '#46637f', '#a9c6e2', '#faf9f5']],
-    },
-    {
-      output: file('plant.png'),
-      source: readSource(join(designFolder('dither'), 'sources/plant.svg')),
-      ...portrait,
-      ramps: [['#1d2417', '#435230', '#788c5d', '#c8d1b5', '#faf9f5']],
-    },
-    scene('mountain.png', 92, 144, DUSK, { seed: 7, horizon: 0.72, detail: 3, sun: { x: 0.68, y: 0.24, radius: 11 } }),
+    { output: file('statement.png'), ...edge(256, 144, '#f2c550', '#b5851b') },
+    { output: file('activity.png'), ...edge(256, 144, '#24414a', '#85a9b3') },
+    scene('peaks.png', 92, 144, NIGHT, { seed: 11, horizon: 0.62, sun: { x: 0.3, y: 0.2, radius: 9 } }),
+    scene('valley.png', 92, 144, VALLEY, { seed: 21, horizon: 0.66, detail: 3 }),
+    scene('dunes.png', 92, 144, DUSK, { seed: 7, horizon: 0.72, detail: 3, sun: { x: 0.68, y: 0.24, radius: 11 } }),
     scene('title.png', 256, 72, DAY, { seed: 7 }),
     scene('section-1.png', 256, 72, NIGHT, { seed: 2 }),
     scene('section-2.png', 256, 72, DUSK, { seed: 5, detail: 1, sun: { x: 0.78, y: 0.2, radius: 13 } }),

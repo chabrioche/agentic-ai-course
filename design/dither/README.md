@@ -16,29 +16,27 @@ diagrams are the same for every design: see [`design/README.md`](../README.md).
    contrast. If the content does not fit, make two slides. Never make the text smaller.
 2. **Dither is for pictures.** Use it on openings and illustrations. Text, tables, code and diagrams
    stay on a plain background.
-3. **Color has a meaning.** Blue explains, olive shows an example, gold warns.
+3. **Color has a meaning.** Blue explains, slate shows an example, gold warns.
 4. **One strong element per page.** The rest stays quiet, with a lot of empty space.
 
 ## Colors
 
 | Name | Value | Use |
 | --- | --- | --- |
-| Page | `#FAF9F5` | Background of slides. The handout stays white for printing |
-| Ink | `#141413` | Text, titles and the background of part slides |
-| Clay | `#8A3418` | Links, bullets and code |
-| Blue | `#24507A` | "Note" |
-| Olive | `#435230` | "Tip" |
-| Gold | `#664700` | "Warning" |
-| Muted | `#4F4D46` | Page numbers and code comments |
-| Line | `#D9D6CA` | Table lines |
-| Surface | `#F0EEE6` | Background of code in the handout |
+| Page | `#F7FAFC` | Background of slides. The handout stays white for printing |
+| Ink | `#0F1B2D` | Text, titles, code slides and the first opening |
+| Blue | `#1D5585` | Links, bullets, code and "Note" |
+| Slate | `#24414A` | "Tip" and the `activity` layout |
+| Gold | `#5C4300` | "Warning" and numbers in code |
+| Muted | `#46566A` | Page numbers and code comments |
+| Line | `#CCD8E2` | Table lines |
+| Surface | `#E9F0F5` | Background of code in the handout |
 
-The style is inspired by Claude Code: a warm page, clay, serif titles, dark terminals and boxes with a
-thin border. Do not use the logo, mascot or name of Claude or Anthropic as decoration: this course is
-not an official one.
+Dithered images use the brighter tones `#5B9BD0`, `#EEBF4E` and `#85A9B3`. They are too light for text on a
+pale background. The `statement` layout uses yellow, `#F2C550`, behind very large ink text.
 
-Dithered images use the brighter tones `#D97757`, `#6A9BCC` and `#788C5D`. They are too light for text on a pale
-background. The `statement` layout uses `#D97757` behind very large ink text.
+In diagrams, yellow is the model or the main part, blue is people and inputs, and slate is tools.
+
 Every text color in the table has a contrast of at least 7 on its background, because projectors make
 colors look paler.
 
@@ -67,24 +65,26 @@ case and aligned left.
 | Markdown | Color | Use it for |
 | --- | --- | --- |
 | `> [!NOTE]` | Blue | A definition or useful context |
-| `> [!TIP]` | Olive | An example or something to try |
+| `> [!TIP]` | Slate | An example or something to try |
 | `> [!WARNING]` | Gold | A limit or a risk |
 
 ## Pictures
 
-- **Mountains**: each part of a presentation opens on another landscape: night peaks, dunes, a green
-  valley, then a canyon.
-- **Planet, plant, mountain**: the pictures of the `picture` layout.
+- **Openings**: each part of a presentation opens on another landscape: night peaks, dunes, a valley, then
+  a canyon.
+- **Peaks, valley, dunes**: the pictures of the `picture` layout.
+
+Their ridge lines look a little like a signal. Do not add other subjects, such as planets, plants or objects.
 
 `npm run dither -- --backgrounds` draws them again after a change in
-`.claude/skills/export-pdf/scripts/dither.mjs` or in `sources/`.
+`.claude/skills/export-pdf/scripts/dither.mjs`.
 
-To give the same style to your own photo of a mountain, a planet or a plant:
+To give the same style to your own photo of a mountain:
 
 ```bash
-npm run dither -- photo.jpg docs/images/NN-topic/photo.png --color olive --cells 120
+npm run dither -- photo.jpg docs/images/NN-topic/photo.png --color blue --cells 120
 ```
 
-- `--color` is `multi` by default. Use `clay`, `blue` or `olive` for a quieter image.
+- `--color` is `multi` by default. Use `blue`, `gold` or `slate` for a quieter image.
 - `--cells` is the number of dots across the image. Fewer dots give a stronger effect and less detail.
 - Do not dither a screenshot, a chart or a diagram, because its text becomes hard to read.

@@ -5,8 +5,7 @@ their colors, fonts and pictures from it.
 
 | Design | Style |
 | --- | --- |
-| [`dither/`](dither) | Landscapes, planets and plants drawn with dots. The default design |
-| [`clay/`](clay) | Hand-drawn pictures on flat, warm colors |
+| [`dither/`](dither) | Mountains drawn with dots, in blue and yellow. The default design |
 
 A design contains:
 
@@ -21,8 +20,7 @@ with every design.
 
 ## Pictures
 
-Use only **mountains, planets and plants**. They come with the `picture` layout and with the openings of
-parts.
+Use only **mountains**. They come with the `picture` layout and with the openings of parts.
 
 ## Diagrams
 
@@ -59,7 +57,7 @@ change the words. The result is in the `example/slides.pdf` file of each design.
 | `compare` | Put two things side by side | `##` title, then twice: `###` name and one list or paragraph |
 | `steps` | Show a process | `##` title, then a numbered list of 3 or 4 steps |
 | `split` | Comment on code or a diagram | `##` title, then exactly two blocks |
-| `picture planet`, `picture plant` or `picture mountain` | Add a picture to a text or a table | `##` title, then up to 5 bullets or a small table |
+| `picture peaks`, `picture valley` or `picture dunes` | Add a picture to a text or a table | `##` title, then up to 5 bullets or a small table |
 | `diagram-slide` | Show how parts work together | `##` title, then one diagram |
 | `number` | Make a number memorable | `#` number of 1 to 4 characters, then its meaning |
 | `quiz` | Ask the room | `##` question, then a numbered list of 2 to 4 answers |
