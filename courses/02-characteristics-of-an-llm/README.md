@@ -1,84 +1,85 @@
-# Limits and reliability
+# How do you characterize an LLM?
 
-**Why do LLMs make things up, and how do you check their answers?**
+**Which characteristics help us to understand and compare LLMs?**
 
-This lesson will explain where the errors of an LLM come from, and how to check an answer before using it at work.
+This lesson will present the main characteristics of an LLM: its context window, its modalities and its cognitive
+capabilities. It will also explain why an LLM can hallucinate.
 
 > [!NOTE]
 > In preparation. This lesson is not written yet, and its plan can change.
 
 ## What you will learn
 
-1. Explain why an LLM can give a false answer
-2. Recognize the tasks with a high risk of error
-3. Check an answer with a method adapted to the risk
+1. Explain what a context window is, and what its size changes
+2. Describe how the context changes during a conversation
+3. Explain why an LLM can hallucinate
+4. Compare LLMs by their modalities and cognitive capabilities
 
 ## Before you start
 
-Read these lessons first:
+Read this lesson first:
 
 - [What is an LLM?](../01-what-is-an-llm/README.md)
-- [Prompts and context](../02-prompts-and-context/README.md)
 
 <p>
   <img alt="" src="../../docs/images/sections/section-1-light.png#gh-light-mode-only" width="100%">
   <img alt="" src="../../docs/images/sections/section-1-dark.png#gh-dark-mode-only" width="100%">
 </p>
 
-## Why do LLMs make things up?
+## What is a context window?
 
 <!-- TODO: write this section. -->
 
 Planned content:
 
-- Hallucination, and its link with next-token prediction
-- Missing, old or contradictory information
-- Why a confident tone is not a proof
+- The text that the model can read at one time, counted in tokens
+- What fills the context window
+- Why a larger window does not always give a better answer
 
 <p>
   <img alt="" src="../../docs/images/sections/section-2-light.png#gh-light-mode-only" width="100%">
   <img alt="" src="../../docs/images/sections/section-2-dark.png#gh-dark-mode-only" width="100%">
 </p>
 
-## Which tasks are the most at risk?
+## What happens in the context when you talk to an agent, and why can an LLM hallucinate?
 
 <!-- TODO: write this section. -->
 
 Planned content:
 
-- Facts, quotes, sources and numbers
-- Calculation and long documents
-- Answers that change between two runs
+- What is added at each message: instructions, history, documents and tool results
+- What happens when the context window is full
+- Missing, old or contradictory information, and its link with hallucinations
 
 <p>
   <img alt="" src="../../docs/images/sections/section-3-light.png#gh-light-mode-only" width="100%">
   <img alt="" src="../../docs/images/sections/section-3-dark.png#gh-dark-mode-only" width="100%">
 </p>
 
-## How do you reduce errors?
+## What is multimodality?
 
 <!-- TODO: write this section. -->
 
 Planned content:
 
-- Giving reliable documents to the model
-- Asking for sources, and allowing "I do not know"
-- Using a tool for calculation or search
+- Text, image, audio and video, as input and as output
+- How an image becomes tokens
+- Example: reading a scanned invoice, and the possible errors
 
 <p>
   <img alt="" src="../../docs/images/sections/section-4-light.png#gh-light-mode-only" width="100%">
   <img alt="" src="../../docs/images/sections/section-4-dark.png#gh-dark-mode-only" width="100%">
 </p>
 
-## How do you check an answer?
+## What are the cognitive capabilities of an LLM?
 
 <!-- TODO: write this section. -->
 
 Planned content:
 
-- Going back to the original source
-- Tests and automatic checks
-- Human review, and who is responsible for the result
+- Reasoning, planning, following instructions and using tools
+- Reasoning models, and the cost of longer reasoning
+- Benchmarks: what they measure, and their limits
 
 <p>
   <img alt="" src="../../docs/images/sections/section-5-light.png#gh-light-mode-only" width="100%">

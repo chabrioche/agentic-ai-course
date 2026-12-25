@@ -1,86 +1,85 @@
-# Tools and MCP
+# What is a harness?
 
-**How can a model act on files, APIs and other software?**
+**What is a harness, and why is it important to set one up?**
 
-This lesson will explain how an application gives tools to a model.
-It will then present the Model Context Protocol (MCP), a standard way to connect tools.
+A harness is the software around the model that makes it work as an agent.
+This lesson will explain its parts, with this repository as an example.
 
 > [!NOTE]
 > In preparation. This lesson is not written yet, and its plan can change.
 
 ## What you will learn
 
-1. Describe the steps of a tool call
-2. Write a clear tool definition
-3. Explain the role of MCP
-4. Limit what a tool can do
+1. Define a harness and name its main parts
+2. Explain how a harness changes the result of the same model
+3. Read and adapt a small harness
 
 ## Before you start
 
 Read these lessons first:
 
-- [What is an LLM?](../01-what-is-an-llm/README.md)
-- [Prompts and context](../02-prompts-and-context/README.md)
+- [What is an agent?](../03-what-is-an-agent/README.md)
+- [What is a skill?](../04-what-is-a-skill/README.md)
 
 <p>
   <img alt="" src="../../docs/images/sections/section-1-light.png#gh-light-mode-only" width="100%">
   <img alt="" src="../../docs/images/sections/section-1-dark.png#gh-dark-mode-only" width="100%">
 </p>
 
-## What is a tool?
+## What is a harness?
 
 <!-- TODO: write this section. -->
 
 Planned content:
 
-- A function that the model can ask to use
-- The model asks, and the application runs the tool
-- Example: reading a calendar
+- The model, and everything around it
+- Model, agent and harness: the differences
+- Examples of existing harnesses
 
 <p>
   <img alt="" src="../../docs/images/sections/section-2-light.png#gh-light-mode-only" width="100%">
   <img alt="" src="../../docs/images/sections/section-2-dark.png#gh-dark-mode-only" width="100%">
 </p>
 
-## How does a tool call work?
+## What does a harness contain?
 
 <!-- TODO: write this section. -->
 
 Planned content:
 
-- Name, description and parameters of a tool
-- The path from the question to the final answer
-- Errors, and how the model receives them
+- Instructions, tools and skills
+- Context and memory management
+- Permissions, isolated environments and automatic checks
 
 <p>
   <img alt="" src="../../docs/images/sections/section-3-light.png#gh-light-mode-only" width="100%">
   <img alt="" src="../../docs/images/sections/section-3-dark.png#gh-dark-mode-only" width="100%">
 </p>
 
-## What is MCP?
+## Why is it important to set up a harness?
 
 <!-- TODO: write this section. -->
 
 Planned content:
 
-- The problem that a common standard solves
-- Host, client and server
-- Tools, resources and prompts
+- More regular results on long tasks
+- Rules shared by a team, and limits on what the agent can do
+- The limits: maintenance, complexity and cost
 
 <p>
   <img alt="" src="../../docs/images/sections/section-4-light.png#gh-light-mode-only" width="100%">
   <img alt="" src="../../docs/images/sections/section-4-dark.png#gh-dark-mode-only" width="100%">
 </p>
 
-## How do you use tools safely?
+## How is the harness of this course made?
 
 <!-- TODO: write this section. -->
 
 Planned content:
 
-- Read access and write access
-- Human approval before an important action
-- Trust in an external MCP server
+- The rules in `CLAUDE.md`
+- The skills in `.claude/skills/`
+- From a request to a finished lesson
 
 <p>
   <img alt="" src="../../docs/images/sections/section-5-light.png#gh-light-mode-only" width="100%">

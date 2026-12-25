@@ -1,85 +1,85 @@
-# Agentic harnesses
+# What is an agent?
 
-**What is a harness, and why use one?**
+**What is an agent, and how is it different from a chatbot?**
 
-A harness is the software around the model that makes it work as an agent.
-This lesson will explain its parts, with this repository as an example.
+This lesson will explain how an agent uses tools, in several steps, to reach a goal.
 
 > [!NOTE]
 > In preparation. This lesson is not written yet, and its plan can change.
 
 ## What you will learn
 
-1. Define a harness and name its main parts
-2. Explain how a harness changes the result of the same model
-3. Read and adapt a small harness
+1. Distinguish a chatbot from an agent
+2. Describe the loop of an agent
+3. Explain how a model uses tools
+4. Decide when an agent is useful
 
 ## Before you start
 
 Read these lessons first:
 
-- [Tools and MCP](../07-tools-and-mcp/README.md)
-- [Agents and skills](../08-agents-and-skills/README.md)
+- [What is an LLM?](../01-what-is-an-llm/README.md)
+- [How do you characterize an LLM?](../02-characteristics-of-an-llm/README.md)
 
 <p>
   <img alt="" src="../../docs/images/sections/section-1-light.png#gh-light-mode-only" width="100%">
   <img alt="" src="../../docs/images/sections/section-1-dark.png#gh-dark-mode-only" width="100%">
 </p>
 
-## What is a harness?
+## What is the difference between a chatbot and an agent?
 
 <!-- TODO: write this section. -->
 
 Planned content:
 
-- The model, and everything around it
-- Harness, agent and framework: the differences
-- Examples of existing harnesses
+- A chatbot answers a message, and an agent works towards a goal
+- The same work request, given to a chatbot and to an agent
+- Cases between the two: a chatbot that uses tools
 
 <p>
   <img alt="" src="../../docs/images/sections/section-2-light.png#gh-light-mode-only" width="100%">
   <img alt="" src="../../docs/images/sections/section-2-dark.png#gh-dark-mode-only" width="100%">
 </p>
 
-## What does a harness contain?
+## How does an agent work?
 
 <!-- TODO: write this section. -->
 
 Planned content:
 
-- Instructions, tools and skills
-- Context and memory management
-- Permissions, isolated environments and automatic checks
+- The loop: decide, act, observe
+- The context that grows at each step
+- When the agent must stop or ask for help
 
 <p>
   <img alt="" src="../../docs/images/sections/section-3-light.png#gh-light-mode-only" width="100%">
   <img alt="" src="../../docs/images/sections/section-3-dark.png#gh-dark-mode-only" width="100%">
 </p>
 
-## Why use a harness?
+## How does an agent act on other software?
 
 <!-- TODO: write this section. -->
 
 Planned content:
 
-- More regular results on long tasks
-- Rules shared by a team
-- The limits: maintenance, complexity and cost
+- Tools: the model asks, and the application runs the tool
+- The Model Context Protocol (MCP), a standard way to connect tools
+- Read access and write access
 
 <p>
   <img alt="" src="../../docs/images/sections/section-4-light.png#gh-light-mode-only" width="100%">
   <img alt="" src="../../docs/images/sections/section-4-dark.png#gh-dark-mode-only" width="100%">
 </p>
 
-## How is the harness of this course made?
+## When should you use an agent?
 
 <!-- TODO: write this section. -->
 
 Planned content:
 
-- The rules in `CLAUDE.md`
-- The skills in `.claude/skills/`
-- From a request to a finished lesson
+- Tasks where the steps are not known in advance
+- Cost, time and errors that accumulate
+- Cases where a chatbot or a script is enough
 
 <p>
   <img alt="" src="../../docs/images/sections/section-5-light.png#gh-light-mode-only" width="100%">
