@@ -12,8 +12,8 @@ The full example: [slides](example/slides.pdf), [lesson](example/handout.pdf) an
 
 ## Principles
 
-1. **The last row can read it.** Slides are made for a lecture hall: large text, few words and strong
-   contrast. If the content does not fit, make two slides. Never make the text smaller.
+1. **A slide is clear without the speaker.** Text is medium-sized, in full sentences, with strong contrast.
+   Every diagram comes with its explanation. If the content does not fit, make two slides.
 2. **Dither is for pictures.** Use it on openings and illustrations. Text, tables, code and diagrams
    stay on a plain background.
 3. **Color has a meaning.** Blue explains, green shows an example, yellow warns.
@@ -60,10 +60,10 @@ case and aligned left.
 | | Slides (1280 x 720) | Booklets (A4) |
 | --- | --- | --- |
 | Main title | 104 px | 46 pt |
-| Slide or section title | 52 px | 20 pt |
-| Text | 34 px | 11 pt |
-| Code | 27 px, or 24 px in a split slide | 9.5 pt |
-| Page number | 20 px | 9 pt |
+| Slide or section title | 40 px | 20 pt |
+| Text | 24 px, or 22 px under a diagram | 11 pt |
+| Code | 22 px, or 20 px in a split slide | 9.5 pt |
+| Page number | 18 px | 9 pt |
 
 ## Notes
 

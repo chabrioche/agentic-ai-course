@@ -10,10 +10,16 @@
   <text x="1040" y="284">needs ...</text>
   <path class="line" d="M880 230C880 20 235 20 235 206" fill="none" stroke="#141413" stroke-width="7"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(235 228) rotate(90)"/>
-  <text x="558" y="48">strong link: “it” means “report”</text>
+  <text x="568" y="48">strong link: “it” means “report”</text>
   <path class="line" d="M880 316C880 430 70 430 70 306" fill="none" stroke="#141413" stroke-width="2" stroke-dasharray="4 8"/>
   <path class="line" d="M880 316C880 430 390 430 390 306" fill="none" stroke="#141413" stroke-width="2" stroke-dasharray="4 8"/>
   <path class="line" d="M880 316C880 400 505 400 505 306" fill="none" stroke="#141413" stroke-width="2" stroke-dasharray="4 8"/>
   <path class="line" d="M880 316C880 400 685 400 685 306" fill="none" stroke="#141413" stroke-width="2" stroke-dasharray="4 8"/>
   <text x="475" y="440">weak links</text>
+  <circle class="box" cx="910" cy="215" r="20" fill="#ffffff" stroke="#141413" stroke-width="3"/>
+  <text x="910" y="225">1</text>
+  <circle class="box" cx="348" cy="38" r="20" fill="#ffffff" stroke="#141413" stroke-width="3"/>
+  <text x="348" y="48">2</text>
+  <circle class="box" cx="380" cy="430" r="20" fill="#ffffff" stroke="#141413" stroke-width="3"/>
+  <text x="380" y="440">3</text>
 </svg>

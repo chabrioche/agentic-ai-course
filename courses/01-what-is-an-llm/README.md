@@ -26,21 +26,31 @@ P(next token | previous tokens)
 
 A **token** is a unit of text, such as a word or a part of a word. To write a full answer, the model applies this function again and again.
 
-LLMs are a part of deep learning, which is itself a part of machine learning.
+LLMs are a part of deep learning, which is itself a part of machine learning. In the diagram, each box contains a more specific field, with an example on the right.
 
 ![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../docs/images/01-what-is-an-llm/ai-family.svg)
 
-- **Machine learning**: the program derives its behavior from data, not from rules written by hand.
-- **Deep learning**: machine learning with neural networks that have many layers.
+- **Artificial intelligence**: any program that performs a task associated with human intelligence. A chess program can use rules written by hand.
+- **Machine learning**: the program derives its behavior from data, not from rules written by hand. A spam filter learns from emails already marked as spam.
+- **Deep learning**: machine learning with neural networks that have many layers. It is used for face recognition, for example.
 - **LLM**: a deep network trained on very large amounts of text.
 
 "Large" describes the number of parameters and the amount of training data. A **parameter** is a number that training adjusts. Llama 3 405B, published in 2024, has 405 billion parameters and was trained on 15.6 trillion tokens ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)). There is no official threshold.
 
 ## How is text represented?
 
-A neural network computes with numbers, so text is converted in two steps: it is cut into tokens, then each token becomes a vector.
+A neural network computes with numbers, so text must be converted. It is cut into tokens, and each token becomes a vector.
 
-![The word unbelievable is cut into three tokens: un, bel and ievable. Each token has its own number](../../docs/images/01-what-is-an-llm/tokens.svg)
+![The word unbelievable is cut into three tokens: un, bel and ievable. Each token becomes a number, then a vector](../../docs/images/01-what-is-an-llm/tokens.svg)
+
+The numbers in the diagram correspond to these steps:
+
+1. **Text**: the input, here the word "unbelievable".
+2. **Tokens**: the text is cut into pieces taken from a fixed list. This word gives three tokens.
+3. **Numbers**: each token is replaced by its position in the list. The number itself has no meaning.
+4. **Vectors**: each number is replaced by a list of values that represents how the token is used. The layers of the model compute with these vectors.
+
+The tokens and their numbers are real, and come from the `o200k_base` vocabulary of OpenAI. The values of the vectors are invented.
 
 ### Tokenization
 
@@ -58,18 +68,27 @@ The vectors pass through a stack of layers. The last vector is then converted in
 
 ![Tokens become embeddings, pass through many layers made of attention and a feed-forward network, and give probabilities](../../docs/images/01-what-is-an-llm/transformer.svg)
 
-Each layer has two parts:
+The numbers in the diagram correspond to these steps:
 
-- **Attention** moves information between tokens.
-- **The feed-forward network** transforms each token separately.
-
-Llama 3 8B has 32 layers, and the 405B model has 126.
+1. **Vectors**: the input contains one vector for each token of the text.
+2. **Attention**: each vector receives information from the vectors of the previous tokens.
+3. **Feed-forward network**: each vector is then transformed separately, by the same calculation.
+4. **Repetition**: steps 2 and 3 form one layer. The output of a layer is the input of the next one. Each layer has the same structure, but its own parameters.
+5. **Softmax**: the last vector is converted into one probability for each token of the vocabulary.
 
 ### Attention
 
-Attention computes, for each token, how much it should use each of the previous tokens. In the sentence below, "it" refers to "report". A high weight on "report" lets the model add this information to the vector of "it".
+Attention computes, for each token, how much it should use each of the previous tokens. The diagram shows this for one token, in the sentence "The report is late because it needs a signature".
 
 ![In the sentence "The report is late because it", a strong link goes from "it" back to "report", and weak links go to the other words](../../docs/images/01-what-is-an-llm/attention.svg)
+
+The numbers in the diagram correspond to these elements:
+
+1. **The current token**: the model processes "it". Alone, this word does not say what it refers to.
+2. **Strong link**: "report" receives a high weight. Its information is added to the vector of "it", which now represents "it, the report".
+3. **Weak links**: the other previous words receive low weights and contribute little.
+
+The words after "it" are not used, because the model must predict them.
 
 The diagram is simplified. A layer computes many sets of weights in parallel, called **attention heads**: 32 per layer in Llama 3 8B. Their role is often difficult to interpret.
 
@@ -93,9 +112,18 @@ Values are rounded. A low temperature favors the most likely token, and a high t
 
 ### Generation
 
-One token is drawn from these probabilities, a step called **sampling**. It is added to the text, and the computation starts again. This is **autoregressive** generation.
+An answer is produced one token at a time. This process is called **autoregressive** generation: each output becomes a part of the next input.
 
 ![The model reads the text, gives a probability to each token, and one is chosen. The new token joins the text and the loop starts again](../../docs/images/01-what-is-an-llm/writing-loop.svg)
+
+The numbers in the diagram correspond to these steps:
+
+1. **Text**: the model receives all the text written so far.
+2. **Model**: the text passes through all the layers, which produce one score per token of the vocabulary.
+3. **Probabilities**: softmax converts the scores. Here, "report" is the most likely token. The lengths of the bars are invented.
+4. **Addition**: one token is drawn from the probabilities, a step called **sampling**. It is added to the text, and the loop starts again.
+
+The loop stops when the model produces a special end token, or when it reaches a maximum length.
 
 Two consequences follow:
 
@@ -109,6 +137,13 @@ Predicting one token at a time does not mean that the computation is limited to 
 Training has two stages. Pre-training teaches the model to predict text. Post-training turns this predictor into an assistant.
 
 ![Pre-training turns raw text into a base model, which continues a text. Post-training uses examples and feedback to produce an assistant, which follows instructions](../../docs/images/01-what-is-an-llm/training.svg)
+
+The numbers in the diagram correspond to these steps:
+
+1. **Raw text**: web pages, books and code, in very large amounts.
+2. **Base model**: the result of pre-training. It can continue any text.
+3. **Feedback**: examples of good answers, and rankings of several answers to the same question.
+4. **Assistant**: the result of post-training. It starts from the base model, and learns to follow instructions.
 
 ### Pre-training
 
@@ -143,7 +178,15 @@ It uses two sources: the knowledge stored in its parameters, and the text in its
 
 The **context window** is the maximum number of tokens that the model can process at one time, including its own answer.
 
-![The context window contains the instructions, the earlier messages, the documents and your question. The model reads all of it](../../docs/images/01-what-is-an-llm/context-window.svg)
+![The context window contains the instructions, the earlier messages, the documents and the question. The model reads all of it](../../docs/images/01-what-is-an-llm/context-window.svg)
+
+The numbers in the diagram correspond to these parts:
+
+1. **Instructions**: text written by the developers of the application, often called the **system prompt**. The user usually does not see it.
+2. **Earlier messages**: the conversation so far, sent again with each request.
+3. **Documents**: files added by the user, or results found by a tool.
+4. **Question**: the last message of the user.
+5. **Model**: it reads all of this text to compute each token of its answer. Each new token also takes space in the window.
 
 In December 2026, the main models of [OpenAI](https://developers.openai.com/api/docs/models) and [Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview) accept about 1 million tokens, or about 750,000 English words.
 
@@ -155,7 +198,14 @@ ChatGPT is not a model. It is an application that calls a model and adds instruc
 
 ![The application surrounds the model and adds memory and tools](../../docs/images/01-what-is-an-llm/model-and-app.svg)
 
-The model itself is **stateless**: it keeps nothing between two requests. The application usually sends the whole conversation again each time ([Claude documentation](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)). Its "memory" is saved text that it inserts into the context window. In the same way, a web search is run by the application, and its results are added to the context.
+The numbers in the diagram correspond to these parts:
+
+1. **User**: writes a request in the application, not directly to the model.
+2. **Model**: receives tokens and produces tokens. It does nothing else.
+3. **Memory**: text saved by the application, and inserted into the context window when it is useful.
+4. **Tools**: functions run by the application, such as a web search. The model writes a request for a tool, the application runs it, and the result is added to the context.
+
+The model itself is **stateless**: it keeps nothing between two requests. The application usually sends the whole conversation again each time ([Claude documentation](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)). An application can also change its model without changing its interface.
 
 ## What are the limits of LLMs?
 
