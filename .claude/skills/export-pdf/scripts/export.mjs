@@ -9,11 +9,11 @@ import { parseArgs } from 'node:util'
 import hljs from 'highlight.js'
 import MarkdownIt from 'markdown-it'
 import githubAlerts from 'markdown-it-github-alerts'
-import puppeteer from 'puppeteer-core'
+import { DEFAULT_DESIGN, ROOT, designFolder, inlineDiagrams, launchBrowser, readStyle } from './design.mjs'
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..')
 const REPO_URL = 'https://github.com/chabrioche/agentic-ai-course/blob/main/'
-const USAGE = 'Usage: npm run export -- <topic-folder> [--only handout|slides] [--out <folder>]'
+const USAGE = 'Usage: npm run export -- <topic-folder> [--only handout|slides] [--out <folder>] [--design <name>]\n' +
+  '       npm run export -- --example [--design <name>]      show every layout of a design'
 
 function fail(message) {
   console.error(message)
@@ -29,24 +29,15 @@ function readSource(path, isPreview) {
   return text
 }
 
-function launchBrowser() {
-  const executablePath = process.env.CHROME_PATH
-  return puppeteer.launch({
-    ...(executablePath ? { executablePath } : { channel: 'chrome' }),
-    // Chrome cannot use its sandbox when it runs as root, for example in a container.
-    args: process.getuid?.() === 0 ? ['--no-sandbox'] : [],
-  })
-}
-
-async function exportHandout(source, output, isPreview) {
+async function exportHandout(source, output, isPreview, design) {
   const md = new MarkdownIt({
     html: true,
     linkify: true,
     highlight: (code, lang) =>
       hljs.getLanguage(lang) ? hljs.highlight(code, { language: lang }).value : '',
-  }).use(githubAlerts)
+  }).use(githubAlerts).use(inlineDiagrams, { folder: dirname(source) })
   const body = md.render(readSource(source, isPreview))
-  const css = readFileSync(join(ROOT, 'templates/handout.css'), 'utf8')
+  const css = readStyle(design, 'base.css') + readStyle(design, 'handout.css')
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <base href="${pathToFileURL(source)}"><style>${css}</style></head><body>${body}</body></html>`
 
@@ -74,23 +65,36 @@ async function exportHandout(source, output, isPreview) {
     )
     if (missing.length) throw new Error(`Missing images:\n${missing.join('\n')}`)
 
-    await page.pdf({
-      path: output,
-      format: 'A4',
-      printBackground: true,
-      displayHeaderFooter: true,
-      headerTemplate: '<span></span>',
-      footerTemplate: `<div style="width:100%;font:8px sans-serif;color:#666;text-align:center">
-        Agentic AI Course · <span class="pageNumber"></span> / <span class="totalPages"></span></div>`,
-      margin: { top: '18mm', bottom: '18mm', left: '20mm', right: '20mm' },
-    })
+    await page.evaluate(() => document.fonts.ready)
+    await page.pdf({ path: output, preferCSSPageSize: true, printBackground: true })
   } finally {
     await browser?.close()
     rmSync(work, { recursive: true, force: true })
   }
 }
 
-function exportSlides(source, output, isPreview) {
+// Slides use large text, so content can go past the bottom without any message from Marp.
+async function findTallSlides(htmlFile) {
+  const browser = await launchBrowser()
+  try {
+    const page = await browser.newPage()
+    await page.goto(pathToFileURL(htmlFile).href, { waitUntil: 'load' })
+    return await page.evaluate(async () => {
+      await document.fonts.ready
+      return [...document.querySelectorAll('section')].flatMap((slide, index) => {
+        const limit = slide.clientHeight - parseFloat(getComputedStyle(slide).paddingBottom)
+        const isTooTall = [...slide.children].some(
+          (el) => el.tagName !== 'FOOTER' && el.offsetTop + el.offsetHeight > limit + 1,
+        )
+        return isTooTall ? [index + 1] : []
+      })
+    })
+  } finally {
+    await browser.close()
+  }
+}
+
+async function exportSlides(source, output, isPreview, design) {
   const text = readSource(source, isPreview)
   const images = [...text.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)].map((m) => m[1])
   const missing = images.filter(
@@ -101,44 +105,69 @@ function exportSlides(source, output, isPreview) {
   const require = createRequire(import.meta.url)
   const marpPackage = require.resolve('@marp-team/marp-cli/package.json')
   const marp = join(dirname(marpPackage), require(marpPackage).bin.marp)
-  const theme = join(ROOT, 'templates/slides-theme.css')
-  execFileSync(
-    process.execPath,
-    [marp, source, '--pdf', '--allow-local-files', '--no-stdin', '--theme-set', theme, '-o', output],
-    { stdio: 'inherit' },
-  )
+  const engine = fileURLToPath(new URL('marp-engine.mjs', import.meta.url))
+  const run = (...options) =>
+    execFileSync(process.execPath, [marp, source, '--no-stdin', '--engine', engine, ...options], {
+      stdio: 'inherit',
+      env: { ...process.env, COURSE_DESIGN: design, COURSE_FOLDER: dirname(source) },
+    })
+
+  const work = mkdtempSync(join(tmpdir(), 'slides-'))
+  try {
+    const htmlFile = join(work, 'slides.html')
+    run('--template', 'bare', '-o', htmlFile)
+    const tall = await findTallSlides(htmlFile)
+    if (tall.length) {
+      const message = `Too much content on slide ${tall.join(', ')}. Shorten or split it.`
+      if (!isPreview) throw new Error(message)
+      console.warn(message)
+    }
+  } finally {
+    rmSync(work, { recursive: true, force: true })
+  }
+  run('--pdf', '--allow-local-files', '-o', output)
 }
 
 let args
 try {
   args = parseArgs({
     allowPositionals: true,
-    options: { only: { type: 'string' }, out: { type: 'string' } },
+    options: {
+      example: { type: 'boolean', default: false },
+      design: { type: 'string', default: DEFAULT_DESIGN },
+      only: { type: 'string' },
+      out: { type: 'string' },
+    },
   })
 } catch (error) {
   fail(`${error.message}\n${USAGE}`)
 }
 const { positionals, values } = args
 const [topic] = positionals
-if (positionals.length !== 1 || (values.only && !['handout', 'slides'].includes(values.only))) {
+if (positionals.length !== (values.example ? 0 : 1) || (values.only && !['handout', 'slides'].includes(values.only))) {
   fail(USAGE)
 }
-const course = join(ROOT, 'courses', topic)
+const course = values.example
+  ? join(ROOT, 'design/example')
+  : join(ROOT, 'courses', topic)
 if (!existsSync(course)) fail(`No such topic: ${course}`)
 
-const isPreview = values.out !== undefined
-const outDir = isPreview ? resolve(values.out) : course
+const exampleDir = values.example ? join('design', values.design, 'example') : undefined
+const out = values.out ?? exampleDir
+const isPreview = out !== undefined
+const outDir = isPreview ? resolve(ROOT, out) : course
 mkdirSync(outDir, { recursive: true })
 
 try {
+  designFolder(values.design)
   if (values.only !== 'slides') {
     const output = join(outDir, 'handout.pdf')
-    await exportHandout(join(course, 'README.md'), output, isPreview)
+    await exportHandout(join(course, 'README.md'), output, isPreview, values.design)
     console.log(`Wrote ${output}`)
   }
   if (values.only !== 'handout') {
     const output = join(outDir, isPreview ? 'slides.pdf' : 'slides/slides.pdf')
-    exportSlides(join(course, 'slides/slides.md'), output, isPreview)
+    await exportSlides(join(course, 'slides/slides.md'), output, isPreview, values.design)
     console.log(`Wrote ${output}`)
   }
 } catch (error) {

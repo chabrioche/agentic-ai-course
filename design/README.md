@@ -1,0 +1,104 @@
+# Designs
+
+Each folder is a complete visual style (a "charte graphique"). The slides and the PDF handouts take
+their colors, fonts and pictures from it.
+
+| Design | Style |
+| --- | --- |
+| [`dither/`](dither) | Mountains drawn with dots, in blue, green and yellow. The default design |
+
+A design contains:
+
+- `README.md`: the rules for colors, fonts and pictures.
+- `base.css`: colors, fonts and components shared by slides and handouts.
+- `slides.css` and `handout.css`: the look of each format.
+- `fonts/` and `backgrounds/`: files used by the CSS.
+- `example/`: the same presentation and handout, in this design.
+
+`layouts.css` holds the slide layouts and text sizes. All designs share it, so every presentation works
+with every design.
+
+## Pictures
+
+Use only **mountains**. They come with the `picture` layout and with the openings of parts.
+
+## Diagrams
+
+Use a diagram to show steps, a loop, an exchange or parts inside other parts. Start from one of these
+files, copy it to `docs/images/NN-topic/`, then change it:
+
+- [`token-loop.svg`](example/images/token-loop.svg): steps in a line, with a way back;
+- [`agent-loop.svg`](example/images/agent-loop.svg): an exchange between parts;
+- [`harness-layers.svg`](example/images/harness-layers.svg): parts inside other parts.
+
+Rules:
+
+- Keep `class="diagram"` on the `<svg>` tag. The diagram then takes the colors and fonts of the design.
+  On GitHub, it uses the colors written in the file.
+- Use the classes `box`, `line` and `arrow`. For color, add `box-main` for the model or the main part,
+  `box-you` for people and inputs, and `box-tool` for tools and results.
+- Draw it 1136 wide and at most 470 high. Text is at least 28, and names of boxes are 36.
+- Use at most 5 boxes, and 1 to 6 words in each. Label an arrow when its meaning is not obvious.
+- Do not use an `id`, because two diagrams on the same page would share it.
+- Describe the diagram in the alt text.
+
+## Slide layouts
+
+[`example/slides/slides.md`](example/slides/slides.md) shows every layout. Copy a slide from it, then
+change the words. The result is in the `example/slides.pdf` file of each design.
+
+| Layout | Use it to | Content |
+| --- | --- | --- |
+| `title` | Open the presentation | `#` topic, then its question. 3 short lines at most |
+| `section` | Open a part | `#` title, on 2 lines at most |
+| `statement` | Say the one sentence to remember | `#` sentence, then a short line |
+| `definition` | Introduce a new term | `##` term, its meaning, then an optional detail |
+| No class | Explain one idea | `##` title, then bullets, a table, an image or code |
+| `compare` | Put two things side by side | `##` title, then twice: `###` name and one list or paragraph |
+| `steps` | Show a process | `##` title, then a numbered list of 3 or 4 steps |
+| `split` | Comment on code or a diagram | `##` title, then exactly two blocks |
+| `picture peaks`, `picture valley` or `picture dunes` | Add a picture to a text or a table | `##` title, then up to 5 bullets or a small table |
+| `diagram-slide` | Show how parts work together | `##` title, then one diagram |
+| `number` | Make a number memorable | `#` number of 1 to 4 characters, then its meaning |
+| `quiz` | Ask the room | `##` question, then a numbered list of 2 to 4 answers |
+| `terminal` | Show a demo or a conversation | `##` title, then a `text` or code block |
+| `activity` | Make students work | `##` "Your turn", `###` time, then a numbered list |
+| `recap` | Close the presentation | `##` title, then 3 points |
+
+Write the layout before the content of the slide: `<!-- _class: quiz -->`. A quiz takes two slides: the
+question, then the same list with the right answer in `**bold**`.
+
+### Rhythm
+
+- Do not use the same layout more than 3 times in a row.
+- Ask something of the room, with `quiz` or `activity`, about every 10 minutes.
+- Use `statement` once or twice in a presentation. More often, it loses its effect.
+- Choose the layout for the content. Do not add a slide only for variety.
+
+### Openings of parts
+
+Each part opens on a different picture. The export chooses them in order and starts again after the
+fourth. To choose one, write `<!-- _class: section scene-3 -->`.
+
+### Limits
+
+On a slide, stay within these limits. The export stops when a slide is too full.
+
+- a title of 40 characters, to stay on one line;
+- 6 bullets of 10 words, or 4 bullets and a note;
+- 10 lines of code, with 36 characters a line in a `split` slide and 60 in a normal one.
+
+Slides are shown in a lecture hall. If the content does not fit, make two slides. Never make the text
+smaller.
+
+## Add a design
+
+Copy a folder under a new name, then change its rules, styles and pictures. Keep the names of the files,
+the CSS variables and the `@theme` lines. Then export with it:
+
+```bash
+npm run export -- --example --design my-design
+npm run export -- 01-what-is-an-llm --design my-design
+```
+
+To make it the default, change `DEFAULT_DESIGN` in `.claude/skills/export-pdf/scripts/design.mjs`.

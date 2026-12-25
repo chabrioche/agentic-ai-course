@@ -61,5 +61,5 @@ The first courses are being prepared and will be added here.
 
 The courses are written with the help of [Claude Code](https://claude.com/product/claude-code). Its
 instructions are in this repository too, as a real example of a small harness: the rules are in
-[`CLAUDE.md`](CLAUDE.md), the skills in [`.claude/skills/`](.claude/skills), and the models for
-lessons, slides and labs in [`templates/`](templates).
+[`CLAUDE.md`](CLAUDE.md), the skills in [`.claude/skills/`](.claude/skills), the models for
+lessons, slides and labs in [`templates/`](templates), and the visual style in [`design/`](design).

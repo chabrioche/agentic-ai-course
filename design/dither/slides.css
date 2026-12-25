@@ -1,0 +1,97 @@
+/* @theme agentic-ai-course */
+@import 'agentic-ai-base';
+@import 'agentic-ai-layouts';
+
+/* First slide, and first slide of a part */
+section.title,
+section.section {
+  background: var(--page) url('backgrounds/title.png') bottom / 100% auto no-repeat;
+  image-rendering: pixelated;
+  padding-bottom: 300px;
+  padding-top: 72px;
+}
+
+section.section {
+  background-color: var(--ink);
+  background-image: url('backgrounds/section-1.png');
+}
+
+/* The export gives the next scene to each new part. */
+section.scene-2 {
+  background-color: #0a3069;
+  background-image: url('backgrounds/section-2.png');
+}
+
+section.scene-3 {
+  background-color: #044f1e;
+  background-image: url('backgrounds/section-3.png');
+}
+
+section.scene-4 {
+  background-color: var(--ink);
+  background-image: url('backgrounds/section-4.png');
+}
+
+section.section h1 {
+  color: var(--page);
+}
+
+section.statement {
+  background: #fae17d url('backgrounds/statement.png') center / 100% auto no-repeat;
+  image-rendering: pixelated;
+}
+
+section.activity {
+  background: #044f1e url('backgrounds/activity.png') center / 100% auto no-repeat;
+  color: var(--page);
+  image-rendering: pixelated;
+}
+
+section.activity h2,
+section.activity h3,
+section.activity li::marker {
+  color: var(--page);
+}
+
+section.recap {
+  background: var(--page) url('backgrounds/recap.png') center 450px / 100% auto no-repeat;
+  image-rendering: pixelated;
+  padding-bottom: 190px;
+}
+
+section.picture {
+  image-rendering: pixelated;
+}
+
+section.peaks {
+  background-image: url('backgrounds/peaks.png');
+}
+
+section.valley {
+  background-image: url('backgrounds/valley.png');
+}
+
+section.dunes {
+  background-image: url('backgrounds/dunes.png');
+}
+
+/* Page numbers would sit on the pictures */
+section.title footer,
+section.title::after,
+section.section footer,
+section.section::after,
+section.statement footer,
+section.statement::after,
+section.activity::after,
+section.recap footer,
+section.recap::after {
+  display: none;
+}
+
+section.activity footer {
+  color: var(--page);
+}
+
+section.compare h3 ~ h3 {
+  border-color: var(--green);
+}
