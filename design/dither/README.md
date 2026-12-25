@@ -87,6 +87,10 @@ as planets, plants or objects.
 `npm run dither -- --backgrounds` draws them again after a change in
 `.claude/skills/export-pdf/scripts/dither.mjs`.
 
+The banner of the main README shows the same mountains by day and by night, for the light and dark modes
+of GitHub. The night sky is transparent, so it takes the color of the page. `npm run dither -- --banner`
+draws both files, `docs/images/banner-light.png` and `docs/images/banner-dark.png`.
+
 To give the same style to your own photo of a mountain:
 
 ```bash

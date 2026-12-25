@@ -1,14 +1,16 @@
 // Dithered images in the course's colors.
 //   npm run dither -- photo.jpg docs/images/NN-topic/photo.png [--color multi|blue|green|yellow] [--cells 200]
 //   npm run dither -- --backgrounds      draw design/dither/backgrounds/ again
+//   npm run dither -- --banner           draw the banner of the main README again
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, extname, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import { designFolder, launchBrowser } from './design.mjs'
+import { designFolder, launchBrowser, ROOT } from './design.mjs'
 
 const USAGE =
   'Usage: npm run dither -- <image> <output.png> [--color multi|blue|green|yellow] [--cells <columns>]\n' +
-  '       npm run dither -- --backgrounds'
+  '       npm run dither -- --backgrounds\n' +
+  '       npm run dither -- --banner'
 
 // Each ramp goes from dark to light. The bright middle tones only exist in dithered images.
 const RAMPS = {
@@ -150,7 +152,7 @@ function edge(columns, rows, color, dark) {
 }
 
 // Runs in the browser, which reads every image format and writes the PNG.
-async function drawDithered({ source, light, distance, sky, columns, rows, ramps, cell }) {
+async function drawDithered({ source, light, distance, sky, columns, rows, ramps, cell, title }) {
   const canvas = document.createElement('canvas')
   const context = canvas.getContext('2d')
   if (source) {
@@ -185,6 +187,14 @@ async function drawDithered({ source, light, distance, sky, columns, rows, ramps
       context.fillStyle = distance?.[i] === -1 ? sky : pick(ramp, light[i] * (ramp.length - 1), 0, 0)
       context.fillRect(x * cell, y * cell, cell, cell)
     }
+  }
+  if (title) {
+    const face = new FontFace('Title', `url(${title.font})`, { weight: '100 700' })
+    document.fonts.add(await face.load())
+    context.font = '700 208px Title'
+    context.textAlign = 'center'
+    context.fillStyle = title.color
+    context.fillText(title.words, canvas.width / 2, 224)
   }
   return canvas.toDataURL('image/png')
 }
@@ -231,6 +241,28 @@ function backgrounds() {
   ]
 }
 
+// The same mountains by day and by night, for the light and dark modes of GitHub.
+// The night sky is transparent, so the banner has the background of the page in every dark theme.
+function banners() {
+  const path = join(designFolder('dither'), 'fonts', 'ibm-plex-sans.woff2')
+  const font = `data:font/woff2;base64,${readFileSync(path).toString('base64')}`
+  const [columns, rows] = [320, 100]
+  const view = landscape(columns, rows, { seed: 7, horizon: 0.76 })
+  const banner = (name, palette, color) => ({
+    output: join(ROOT, 'docs', 'images', name),
+    ...view,
+    ...palette,
+    columns,
+    rows,
+    cell: 8,
+    title: { words: 'Agentic AI Course', font, color },
+  })
+  return [
+    banner('banner-light.png', DAY, '#1f2328'),
+    banner('banner-dark.png', { ...CANYON, sky: 'transparent' }, '#ffffff'),
+  ]
+}
+
 function readSource(path) {
   const type = TYPES[extname(path).toLowerCase()]
   return `data:${type};base64,${readFileSync(path).toString('base64')}`
@@ -256,11 +288,13 @@ try {
     allowPositionals: true,
     options: {
       backgrounds: { type: 'boolean' },
+      banner: { type: 'boolean' },
       cells: { type: 'string', default: '200' },
       color: { type: 'string', default: 'multi' },
     },
   })
-  await writeImages(values.backgrounds ? backgrounds() : [imageJob(positionals, values)])
+  const drawings = [...(values.backgrounds ? backgrounds() : []), ...(values.banner ? banners() : [])]
+  await writeImages(drawings.length ? drawings : [imageJob(positionals, values)])
 } catch (error) {
   console.error(error.message)
   process.exit(1)
