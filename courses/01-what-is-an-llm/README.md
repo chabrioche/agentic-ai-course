@@ -16,15 +16,13 @@ and which limits follow from this design.
   
 ## What is an LLM?
 
-An LLM is a function based on probabilities. It takes a sequence of tokens and returns a 
-probability for every token that could come next:
+### Definition
 
-```math
-P(\text{next token} \mid \text{previous tokens}) = p
-```
+An LLM is a function based on probabilities. A **token** is a unit of text, such as a word or 
+a part of a word. The LLM takes a sequence of tokens and returns a probability for every token 
+that could come next. To write a full answer, the model applies this function again and again.
 
-A **token** is a unit of text, such as a word or a part of a word. To write a full answer, the 
-model applies this function again and again.
+### How to integrate LLMs into algorithmic sciences
 
 LLMs are a part of `deep learning`, which is itself a part of `machine learning`. In the diagram, 
 each box contains a more specific field, with an example on the right.
@@ -35,37 +33,53 @@ each box contains a more specific field, with an example on the right.
 - **LLM**: a `deep network` trained on very `large amounts of text`.
 
 <div align="center">
-
+  
 ![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../docs/images/01-what-is-an-llm/ai-family.svg)
 
 </div>
 
+### Why "Large" Language Models
+
 "Large" describes the `number of parameters` and the `amount of training data`. 
 A **parameter** is a number that training adjusts. 
 
-> Llama 3 405B, published in 2024, has 405 billion parameters and
+> For example, Llama 3 405B, published in 2024, has 405 billion parameters and
 > was trained on 15.6 trillion tokens ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
 > There is no official threshold.
 
 <!-- page break -->
 
-There are roughly two categories of LLMs: 
+### Closed- and open-weight models
 
-- Closed-weight models, which require very expensive hardware infrastructure (highly specialized data centers, expensive GPUs)
-- Open-weight LLMs, whose parameters can be downloaded.
-  The smaller ones can be used directly on a computer.
+There are roughly `two categories` of LLMs' providers: 
 
-Open-weight LLMs are becoming `increasingly optimized`, as are CPUs and GPUs, which makes running them more 
-and more feasible. Some examples that can be run on a recent CPU:
+- `Closed-weight` providers, which require very expensive hardware infrastructure (highly specialized data centers, GPUs)
+- `Open-weight` providers, whose models' parameters can be downloaded. Models' training is not always provided, but we have the option to continue it, or only use it on our own hardware.
 
-- **Gemma 4 E2B** (Google): about 2 billion effective parameters.
-  Google measured 30 tokens per second on the CPU of a recent Intel laptop
-  ([Google](https://developers.google.com/edge/litert-lm/models/gemma-4)).
-- **Qwen3.5 2B** (Alibaba): 2 billion parameters.
-  Compressed versions run with local tools such as llama.cpp or Ollama
-  ([Qwen](https://huggingface.co/Qwen/Qwen3.5-2B)).
-- **Ministral 3 3B** (Mistral AI): 3 billion parameters, designed for local use
-  ([Mistral AI](https://mistral.ai/news/mistral-3)).
+> [!NOTE]
+> The smaller open-weight ones can be used directly on a computer. Open-weight LLMs are becoming
+> `increasingly optimized`, as are CPUs and GPUs, which makes running them more and more feasible.
+
+The best-known models in the field are, naturally, those from major players like `OpenAI` (GPT) or 
+`Anthropic` (Claude). These are "closed-weight" models, for which you are billed based on token 
+consumption — or, more precisely, based on the energy consumed while using their infrastructure, 
+plus their profit margin.
+
+However, there are other players—less well-known to the general public but increasingly used 
+in development and automation. Examples include DeepSeek and Qwen (Chinese models), 
+as well as models from Mistral (Europe).
+
+### Low-tier, mid-tier and frontier models
+
+We can broadly classify models into three categories:
+
+1. "Low-tier" models: These are lightweight models designed to be `fast`, `inexpensive`, and `effective` for tasks that `do not` require a high degree of `autonomy`. Many low-tier models can be run directly on "small-scale" hardware.
+2. "Mid-tier" models: These models offer `greater autonomy` than low-tier ones, though they do not necessarily rank at the top of benchmarks:
+  - They are useful for a developer's daily tasks, which require a certain level of autonomy.
+  - While these models can be run on "in-house" hardware, such setups are very expensive.
+  - They are priced slightly higher than low-tier models but remain affordable.
+4. "Frontier" models: These serve as the flagship offerings from providers:
+  - They are the most sophisticated and autonomous models available.
 
 ## How is text represented?
 
@@ -89,14 +103,12 @@ The numbers in the diagram correspond to these steps:
    The layers of the model compute with these vectors.
 
 The tokens and their numbers are real, and come from the `o200k_base` vocabulary of OpenAI.
-The values of the vectors are invented.
 
 <!-- page break -->
 
 ### Tokenization
 
 The **vocabulary** is the fixed list of tokens that a model knows.
-Llama 3 has 128,000 of them.
 
 Using parts of words keeps this list limited, and still allows the model to represent any word.
 
