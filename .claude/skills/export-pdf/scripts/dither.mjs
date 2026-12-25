@@ -70,6 +70,23 @@ const MEADOW = {
     ['#fae17d', '#fae17d', '#fff8c5', '#ffffff'],
   ],
 }
+// For small pictures on a white page. No tone is close to white, so the shape of the mountains stays clear.
+const DAY_STRIP = {
+  sky: 'transparent',
+  ramps: [
+    ['#0a3069', '#0550ae', '#0969da', '#54aeff'],
+    ['#1a7f37', '#2da44e', '#6fdd8b', '#aceebb'],
+    ['#d4a72c', '#fae17d', '#fae17d', '#fae17d'],
+  ],
+}
+const MORNING_STRIP = {
+  sky: 'transparent',
+  ramps: [
+    ['#0a3069', '#0a3069', '#0550ae', '#0969da'],
+    ['#0550ae', '#0969da', '#54aeff', '#b6e3ff'],
+    ['#54aeff', '#80ccff', '#80ccff', '#b6e3ff'],
+  ],
+}
 const TYPES = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -268,7 +285,7 @@ function banners() {
 // Thin strips that separate the sections of a lesson on GitHub. They have no text, so every lesson uses the
 // same files. The sky is transparent in both modes.
 function sectionBanners() {
-  const [columns, rows, height] = [320, 34, 110]
+  const [columns, rows, height] = [208, 22, 72]
   const strips = [
     { seed: 3 },
     { seed: 5, detail: 2 },
@@ -294,7 +311,7 @@ function sectionBanners() {
       rows,
       cell: 8,
     })
-    return i % 2 ? [banner('light', MEADOW), banner('dark', NIGHT)] : [banner('light', DAY), banner('dark', CANYON)]
+    return i % 2 ? [banner('light', MORNING_STRIP), banner('dark', NIGHT)] : [banner('light', DAY_STRIP), banner('dark', CANYON)]
   })
 }
 
