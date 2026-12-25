@@ -81,7 +81,7 @@ There are roughly `two categories` of models:
   the option to continue the training on our own data, which is called **fine-tuning**, or only use the model on our 
   own hardware.
 
-> [!NOTE]
+> [!IMPORTANT]
 > The smaller open-weight models can be used directly on a computer, such as Gemma 4 E2B
 > ([Google](https://developers.google.com/edge/litert-lm/models/gemma-4)). The largest ones need very expensive
 > hardware: DeepSeek-V4-Pro has 1.6 trillion parameters ([DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro)).
