@@ -93,7 +93,7 @@ and GitHub in light mode, white words would be on a white page. `npm run dither 
 
 A lesson has a thin strip of mountains above each numbered section and above the key points, to separate them
 on GitHub. The strips have no text, so all lessons share the same files, in order: `docs/images/sections/section-1-light.png`
-and `section-1-dark.png`, up to 8. The booklet does not show them, because each section starts a new page.
+and `section-1-dark.png`, up to 8. The booklet does not show them, because it has a line between the sections.
 In light mode their colors are stronger than on the covers, because pale mountains
 disappear on a white page.
 `npm run dither -- --sections` draws them again.
