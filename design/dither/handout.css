@@ -253,11 +253,11 @@ summary {
 h2,
 h3,
 summary,
-p:has(+ pre, + table, + ul, + ol, + p > .diagram, + p > img) {
+p:has(+ pre, + table, + ul, + ol, + p > .diagram, + p > img, + div[align]) {
   break-after: avoid;
 }
 
-p:has(+ pre, + table, + p > .diagram, + p > img),
+p:has(+ pre, + table, + p > .diagram, + p > img, + div[align]),
 li,
 pre,
 table,

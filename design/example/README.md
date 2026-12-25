@@ -44,7 +44,11 @@ A count is exact for one model only. For another model, treat it as an estimate 
 
 It writes one token, adds it to the text, and starts again. The answer that appears on your screen was written this way, one piece after the other.
 
+<div align="center">
+
 ![The text becomes tokens, the model reads them and adds the next token, then starts again](images/token-loop.svg)
+
+</div>
 
 The model never goes back to correct a token. If it starts a sentence badly, it can only continue from there.
 

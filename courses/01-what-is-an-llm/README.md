@@ -34,7 +34,11 @@ each box contains a more specific field, with an example on the right.
 - **Deep learning**: machine learning with `neural networks` that have many layers.
 - **LLM**: a `deep network` trained on very `large amounts of text`.
 
+<div align="center">
+
 ![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../docs/images/01-what-is-an-llm/ai-family.svg)
+
+</div>
 
 "Large" describes the `number of parameters` and the `amount of training data`. 
 A **parameter** is a number that training adjusts. 
@@ -68,7 +72,11 @@ and more feasible. Some examples that can be run on a recent CPU:
 A neural network computes with `numbers`, so text must be converted.
 It is cut into tokens, and each token becomes a `vector`.
 
+<div align="center">
+
 ![The word unbelievable is cut into three tokens: un, bel and ievable. Each token becomes a number, then a vector](../../docs/images/01-what-is-an-llm/tokens.svg)
+
+</div>
 
 The numbers in the diagram correspond to these steps:
 
@@ -118,7 +126,11 @@ The last vector is then converted into probabilities.
 Most LLMs use the same architecture, the **Transformer**, introduced by researchers at Google in 2017
 ([Vaswani et al., 2017](https://arxiv.org/pdf/1706.03762)).
 
+<div align="center">
+
 ![Tokens become embeddings, pass through many layers made of attention and a feed-forward network, and give probabilities](../../docs/images/01-what-is-an-llm/transformer.svg)
+
+</div>
 
 The numbers in the diagram correspond to these steps:
 
@@ -137,7 +149,11 @@ The numbers in the diagram correspond to these steps:
 Attention computes, for each token, how much it should use each of the previous tokens.
 The diagram shows this for one token, in the sentence "The report is late because it needs a signature".
 
+<div align="center">
+
 ![In the sentence "The report is late because it", a strong link goes from "it" back to "report", and weak links go to the other words](../../docs/images/01-what-is-an-llm/attention.svg)
+
+</div>
 
 The numbers in the diagram correspond to these elements:
 
@@ -184,7 +200,11 @@ A low temperature favors the most likely token, and a high temperature gives mor
 An answer is produced one token at a time.
 This process is called **autoregressive** generation: each output becomes a part of the next input.
 
+<div align="center">
+
 ![The model reads the text, gives a probability to each token, and one is chosen. The new token joins the text and the loop starts again](../../docs/images/01-what-is-an-llm/writing-loop.svg)
+
+</div>
 
 The numbers in the diagram correspond to these steps:
 
@@ -222,7 +242,11 @@ Training has two stages.
 Pre-training teaches the model to predict text.
 Post-training turns this predictor into an assistant.
 
+<div align="center">
+
 ![Pre-training turns raw text into a base model, which continues a text. Post-training uses examples and feedback to produce an assistant, which follows instructions](../../docs/images/01-what-is-an-llm/training.svg)
+
+</div>
 
 The numbers in the diagram correspond to these steps:
 
@@ -286,7 +310,11 @@ It uses two sources: the knowledge stored in its parameters, and the text in its
 The **context window** is the maximum number of tokens that the model can process at one time, including
 its own answer.
 
+<div align="center">
+
 ![The context window contains the instructions, the earlier messages, the documents and the question. The model reads all of it](../../docs/images/01-what-is-an-llm/context-window.svg)
+
+</div>
 
 The numbers in the diagram correspond to these parts:
 
@@ -317,7 +345,11 @@ the available text.
 ChatGPT is not a model.
 It is an application that calls a model and adds instructions, memory and tools.
 
+<div align="center">
+
 ![The application surrounds the model and adds memory and tools](../../docs/images/01-what-is-an-llm/model-and-app.svg)
+
+</div>
 
 The numbers in the diagram correspond to these parts:
 

@@ -43,6 +43,16 @@ Rules:
 - Draw it 1136 wide and at most 470 high, plus a margin of 24 on each side. Text is at least 28, and
   names of boxes are 36. Then set the `width` of the file to 560 and its `height` to match, so that it
   stays small on GitHub.
+- In a lesson or a lab, center it on GitHub. Keep the empty lines around the image:
+
+  ```md
+  <div align="center">
+
+  ![Description of the diagram](../../docs/images/NN-topic/name.svg)
+
+  </div>
+  ```
+
 - Use at most 5 boxes, and 1 to 6 words in each. Label an arrow when its meaning is not obvious.
 - Do not use an `id`, because two diagrams on the same page would share it.
 - Number the parts with small circles, and explain each number in a list under the diagram. A reader must
