@@ -21,16 +21,16 @@
 }
 
 :root {
-  --blue: #034cff;
-  --blue-tint: #ecf1fe;
-  --green: #1d783c;
-  --green-tint: #e7f9ea;
-  --orange: #954c27;
-  --orange-tint: #ffe7dc;
-  --ink: #171311;
-  --muted: #5c5c5c;
-  --line: #dbdbdb;
-  --surface: #f7f7f7;
+  --blue: #0969da;
+  --blue-tint: #ddf4ff;
+  --green: #1a7f37;
+  --green-tint: #dafbe1;
+  --yellow: #9a6700;
+  --yellow-tint: #fff8c5;
+  --ink: #1f2328;
+  --muted: #59636e;
+  --line: #d1d9e0;
+  --surface: #f6f8fa;
   --text-font: 'Atkinson Next', Arial, sans-serif;
   --code-font: 'Atkinson Mono', Menlo, Consolas, monospace;
 }
@@ -98,7 +98,7 @@ pre code {
 
 .hljs-number,
 .hljs-literal {
-  color: var(--orange);
+  color: var(--yellow);
 }
 
 table {
@@ -125,7 +125,7 @@ blockquote {
   padding-left: 1em;
 }
 
-/* Blue explains, green shows, orange warns. */
+/* Blue explains, green shows, yellow warns. */
 .markdown-alert {
   --tone: var(--blue);
   background: var(--blue-tint);
@@ -139,8 +139,8 @@ blockquote {
 
 .markdown-alert-warning,
 .markdown-alert-caution {
-  --tone: var(--orange);
-  background: var(--orange-tint);
+  --tone: var(--yellow);
+  background: var(--yellow-tint);
 }
 
 .markdown-alert > * {

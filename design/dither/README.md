@@ -11,29 +11,30 @@ screens needed it. It fits this course: a simple rule, repeated many times, make
 
 1. **Dither is for pictures.** Use it on openings and illustrations. Text, tables, code and diagrams
    stay on a plain background, so they are easy to read.
-2. **Color has a meaning.** Blue explains, green shows an example, orange warns.
+2. **Color has a meaning.** Blue explains, green shows an example, yellow warns.
 3. **One strong element per page.** The rest stays quiet, with a lot of white space.
 4. **Many colors in pictures, few in text.** The mountains change color with distance. A text page
    uses ink, and one color for each kind of note.
+5. **Easy on the eyes.** Neighboring tones stay close to each other. Avoid black dots on bright colors.
 
 ## Colors
 
 | Name | Value | Use |
 | --- | --- | --- |
-| Ink | `#171311` | Text, titles and the background of part slides |
-| Blue | `#034CFF` | Links, bullets, "Note" |
-| Blue tint | `#ECF1FE` | Background of notes |
-| Green | `#1D783C` | "Tip" |
-| Green tint | `#E7F9EA` | Background of tips |
-| Orange | `#954C27` | "Warning" |
-| Orange tint | `#FFE7DC` | Background of warnings |
-| Muted | `#5C5C5C` | Page numbers and code comments |
-| Line | `#DBDBDB` | Table lines |
-| Surface | `#F7F7F7` | Background of code |
+| Ink | `#1F2328` | Text, titles and the background of part slides |
+| Blue | `#0969DA` | Links, bullets, "Note" |
+| Blue tint | `#DDF4FF` | Background of notes |
+| Green | `#1A7F37` | "Tip" |
+| Green tint | `#DAFBE1` | Background of tips |
+| Yellow | `#9A6700` | "Warning" |
+| Yellow tint | `#FFF8C5` | Background of warnings |
+| Muted | `#59636E` | Page numbers and code comments |
+| Line | `#D1D9E0` | Table lines |
+| Surface | `#F6F8FA` | Background of code |
 
-The palette is inspired by the light theme of [OpenCode](https://opencode.ai/): a neutral page, warm
-black text and several bright colors. Dithered images also use brighter tones, such as `#FC533A`,
-`#FF8648`, `#FFDC17` and `#65D9EB`. Those are too light for text.
+The palette comes from [Primer](https://primer.style/), the design system of GitHub. Notes therefore
+have the same colors in the PDF as in the lesson on GitHub. Dithered images also use lighter tones of
+the same blue, green and yellow. Those are too light for text.
 
 In a diagram, use the tints to fill shapes, and ink for text and arrows. Never use color alone to carry
 information: add a label.
@@ -60,7 +61,7 @@ case and aligned left.
 | --- | --- | --- |
 | `> [!NOTE]` | Blue | A definition or useful context |
 | `> [!TIP]` | Green | An example or something to try |
-| `> [!WARNING]` | Orange | A limit or a risk |
+| `> [!WARNING]` | Yellow | A limit or a risk |
 
 ## Slide layouts
 
@@ -82,7 +83,7 @@ npm run dither -- photo.jpg docs/images/NN-topic/photo.png
 npm run dither -- photo.jpg docs/images/NN-topic/photo.png --color blue --cells 120
 ```
 
-- `--color` is `multi` by default. Use `blue`, `green` or `orange` for a quieter image, or to follow
+- `--color` is `multi` by default. Use `blue`, `green` or `yellow` for a quieter image, or to follow
   the meaning of colors.
 - `--cells` is the number of dots across the image. Fewer dots give a stronger effect and less detail.
 - Choose an image with one clear subject and strong contrast.

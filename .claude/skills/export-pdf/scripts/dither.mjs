@@ -1,5 +1,5 @@
 // Dithered images in the course's colors.
-//   npm run dither -- photo.jpg docs/images/NN-topic/photo.png [--color multi|blue|green|orange] [--cells 200]
+//   npm run dither -- photo.jpg docs/images/NN-topic/photo.png [--color multi|blue|green|yellow] [--cells 200]
 //   npm run dither -- --backgrounds      draw design/dither/backgrounds/ again
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, extname, join, resolve } from 'node:path'
@@ -7,23 +7,33 @@ import { parseArgs } from 'node:util'
 import { designFolder, launchBrowser } from './design.mjs'
 
 const USAGE =
-  'Usage: npm run dither -- <image> <output.png> [--color multi|blue|green|orange] [--cells <columns>]\n' +
+  'Usage: npm run dither -- <image> <output.png> [--color multi|blue|green|yellow] [--cells <columns>]\n' +
   '       npm run dither -- --backgrounds'
 
 // Each ramp goes from dark to light. The bright middle tones only exist in dithered images.
 const RAMPS = {
-  multi: ['#171311', '#034cff', '#ff8648', '#ffdc17', '#ffffff'],
-  blue: ['#171311', '#034cff', '#8fb4ff', '#ffffff'],
-  green: ['#171311', '#1d783c', '#6bd586', '#ffffff'],
-  orange: ['#171311', '#d14a1f', '#ffa478', '#ffffff'],
+  multi: ['#0a3069', '#0969da', '#4ac26b', '#fae17d', '#ffffff'],
+  blue: ['#0a3069', '#0969da', '#80ccff', '#ffffff'],
+  green: ['#044f1e', '#2da44e', '#aceebb', '#ffffff'],
+  yellow: ['#7d4e00', '#d4a72c', '#fae17d', '#ffffff'],
 }
 // The mountains change color with distance, from the front to the back.
-const DISTANCES = [
-  ['#171311', '#034cff', '#65d9eb', '#ffffff'],
-  ['#171311', '#198b43', '#96e3a6', '#ffffff'],
-  ['#171311', '#fc533a', '#ffa478', '#ffffff'],
-  ['#ff8648', '#ffdc17', '#ffdc17', '#ffffff'],
-]
+const DAY = {
+  sky: '#ffffff',
+  ramps: [
+    ['#0550ae', '#54aeff', '#b6e3ff', '#ddf4ff'],
+    ['#1a7f37', '#6fdd8b', '#aceebb', '#dafbe1'],
+    ['#fae17d', '#fae17d', '#fff8c5', '#ffffff'],
+  ],
+}
+const NIGHT = {
+  sky: '#1f2328',
+  ramps: [
+    ['#1f2328', '#044f1e', '#1a7f37', '#4ac26b'],
+    ['#1f2328', '#0a3069', '#0550ae', '#218bff'],
+    ['#1f2328', '#0a3069', '#0a3069', '#0969da'],
+  ],
+}
 const TYPES = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -138,19 +148,18 @@ async function writeImages(jobs) {
 }
 
 function backgrounds() {
-  const scene = (name, columns, rows, sky, view) => ({
+  const scene = (name, columns, rows, palette, view) => ({
     output: join(designFolder('dither'), 'backgrounds', name),
     ...landscape(columns, rows, view),
-    sky,
+    ...palette,
     columns,
     rows,
-    ramps: DISTANCES,
     cell: 8,
   })
   return [
-    scene('title.png', 320, 90, '#ffffff', { seed: 7, horizon: 0.5 }),
-    scene('section.png', 320, 90, '#171311', { seed: 2, horizon: 0.5 }),
-    scene('handout.png', 320, 64, '#ffffff', { seed: 7, horizon: 0.5 }),
+    scene('title.png', 320, 90, DAY, { seed: 7, horizon: 0.5 }),
+    scene('section.png', 320, 90, NIGHT, { seed: 2, horizon: 0.5 }),
+    scene('handout.png', 320, 64, DAY, { seed: 7, horizon: 0.5 }),
   ]
 }
 
