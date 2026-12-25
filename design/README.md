@@ -1,6 +1,6 @@
 # Designs
 
-Each folder is a complete visual style (a "charte graphique"). The slides and the PDF handouts take
+Each folder is a complete visual style (a "charte graphique"). The slides and the PDF booklets take
 their colors, fonts and pictures from it.
 
 | Design | Style |
@@ -10,10 +10,11 @@ their colors, fonts and pictures from it.
 A design contains:
 
 - `README.md`: the rules for colors, fonts and pictures.
-- `base.css`: colors, fonts and components shared by slides and handouts.
-- `slides.css` and `handout.css`: the look of each format.
+- `base.css`: colors, fonts and components shared by slides and booklets.
+- `slides.css`: the look of the slides.
+- `handout.css`: the look of the booklets, for lessons and labs.
 - `fonts/` and `backgrounds/`: files used by the CSS.
-- `example/`: the same presentation and handout, in this design.
+- `example/`: the same presentation, lesson and lab, in this design.
 
 `layouts.css` holds the slide layouts and text sizes. All designs share it, so every presentation works
 with every design.
@@ -41,6 +42,31 @@ Rules:
 - Use at most 5 boxes, and 1 to 6 words in each. Label an arrow when its meaning is not obvious.
 - Do not use an `id`, because two diagrams on the same page would share it.
 - Describe the diagram in the alt text.
+
+## Booklets
+
+A lesson becomes `handout.pdf` and a lab becomes `lab/lab.pdf`. Both are A4 booklets: a full cover, then
+one column of text. The lesson is blue with a white cover, and the lab is green with a dark cover.
+
+The export builds the booklet from the headings of [`templates/lesson.md`](../templates/lesson.md) and
+[`templates/lab.md`](../templates/lab.md), so keep their exact words:
+
+| Markdown | In the booklet |
+| --- | --- |
+| `#` title, the bold question and the introduction | The cover |
+| `## What you will learn` | The goals, on the cover |
+| Your own `##` questions in a lesson | Numbered sections: 1, 2, 3 |
+| `## Key points` | A yellow block |
+| `## Step 1: ...` in a lab | "Step 1" in green, then the name of the step |
+| `**Check:**` at the start of a paragraph in a lab | A box that students can tick |
+| An empty cell in a table | Room to write by hand |
+| `<details>` | Open, because a PDF cannot unfold it |
+
+Do not write the numbers of the sections yourself. On the cover, stay within a title of 2 lines, an
+introduction of 3 sentences and 5 goals. The export stops when a cover is too full.
+
+[`example/README.md`](example/README.md) and [`example/lab/README.md`](example/lab/README.md) show every
+element. The results are in the `example/` folder of each design.
 
 ## Slide layouts
 

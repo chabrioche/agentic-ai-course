@@ -226,7 +226,8 @@ function backgrounds() {
     scene('section-3.png', 320, 90, FOREST, { seed: 9, detail: 2 }),
     scene('section-4.png', 320, 90, CANYON, { seed: 4, detail: 3 }),
     scene('recap.png', 320, 90, MEADOW, { seed: 14, detail: 3 }),
-    scene('handout.png', 320, 64, DAY, { seed: 7 }),
+    scene('cover-lesson.png', 150, 130, DAY, { seed: 7 }),
+    scene('cover-lab.png', 150, 130, FOREST, { seed: 9, horizon: 0.55, detail: 3 }),
   ]
 }
 

@@ -53,7 +53,7 @@ Each topic has its own folder in [`courses/`](courses), with the same content:
 - **`slides/`**: the slides.
 - **`handout.pdf`**: the lesson as a PDF, to print or read offline.
 - **`code/`**: ready-to-use code, when the topic needs it.
-- **`lab/`**: hands-on work, with instructions, files to start from and a solution.
+- **`lab/`**: hands-on work, with instructions (also as a PDF), files to start from and a solution.
 
 The first courses are being prepared and will be added here.
 

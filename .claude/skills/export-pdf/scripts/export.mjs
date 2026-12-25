@@ -1,4 +1,5 @@
-// Export a course topic to PDF: README.md -> handout.pdf, slides/slides.md -> slides/slides.pdf
+// Export a course topic to PDF:
+//   README.md -> handout.pdf, slides/slides.md -> slides/slides.pdf, lab/README.md -> lab/lab.pdf
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -9,10 +10,11 @@ import { parseArgs } from 'node:util'
 import hljs from 'highlight.js'
 import MarkdownIt from 'markdown-it'
 import githubAlerts from 'markdown-it-github-alerts'
+import { makeBooklet } from './booklet.mjs'
 import { DEFAULT_DESIGN, ROOT, designFolder, inlineDiagrams, launchBrowser, readStyle } from './design.mjs'
 
 const REPO_URL = 'https://github.com/chabrioche/agentic-ai-course/blob/main/'
-const USAGE = 'Usage: npm run export -- <topic-folder> [--only handout|slides] [--out <folder>] [--design <name>]\n' +
+const USAGE = 'Usage: npm run export -- <topic-folder> [--only handout|slides|lab] [--out <folder>] [--design <name>]\n' +
   '       npm run export -- --example [--design <name>]      show every layout of a design'
 
 function fail(message) {
@@ -29,22 +31,24 @@ function readSource(path, isPreview) {
   return text
 }
 
-async function exportHandout(source, output, isPreview, design) {
+// A booklet is a lesson or a lab, with a cover.
+async function exportBooklet(source, output, isPreview, design, { kind, label }) {
   const md = new MarkdownIt({
     html: true,
+    typographer: true, // curly quotes
     linkify: true,
     highlight: (code, lang) =>
       hljs.getLanguage(lang) ? hljs.highlight(code, { language: lang }).value : '',
-  }).use(githubAlerts).use(inlineDiagrams, { folder: dirname(source) })
+  }).use(githubAlerts).use(inlineDiagrams, { folder: dirname(source) }).disable('replacements')
   const body = md.render(readSource(source, isPreview))
   const css = readStyle(design, 'base.css') + readStyle(design, 'handout.css')
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <base href="${pathToFileURL(source)}"><style>${css}</style></head><body>${body}</body></html>`
 
-  const work = mkdtempSync(join(tmpdir(), 'handout-'))
+  const work = mkdtempSync(join(tmpdir(), 'booklet-'))
   let browser
   try {
-    const htmlFile = join(work, 'handout.html')
+    const htmlFile = join(work, 'booklet.html')
     writeFileSync(htmlFile, html)
     browser = await launchBrowser()
     const page = await browser.newPage()
@@ -52,8 +56,6 @@ async function exportHandout(source, output, isPreview, design) {
 
     const missing = await page.evaluate(
       (rootUrl, repoUrl) => {
-        // Answers are folded on GitHub, but a PDF cannot unfold them.
-        document.querySelectorAll('details').forEach((el) => (el.open = true))
         // Links to repository files must also work outside the repository.
         document.querySelectorAll('a[href]').forEach((a) => {
           if (a.href.startsWith(rootUrl)) a.href = repoUrl + a.href.slice(rootUrl.length)
@@ -66,6 +68,13 @@ async function exportHandout(source, output, isPreview, design) {
     if (missing.length) throw new Error(`Missing images:\n${missing.join('\n')}`)
 
     await page.evaluate(() => document.fonts.ready)
+    const { coverIsFull } = await page.evaluate(makeBooklet, { kind, label })
+    if (coverIsFull) {
+      const message = `Too much text on the cover of ${source}. Shorten the title, the introduction or the goals.`
+      if (!isPreview) throw new Error(message)
+      console.warn(message)
+    }
+    await page.evaluate(() => document.fonts.ready) // the booklet can need other weights
     await page.pdf({ path: output, preferCSSPageSize: true, printBackground: true })
   } finally {
     await browser?.close()
@@ -144,7 +153,7 @@ try {
 }
 const { positionals, values } = args
 const [topic] = positionals
-if (positionals.length !== (values.example ? 0 : 1) || (values.only && !['handout', 'slides'].includes(values.only))) {
+if (positionals.length !== (values.example ? 0 : 1) || (values.only && !['handout', 'slides', 'lab'].includes(values.only))) {
   fail(USAGE)
 }
 const course = values.example
@@ -160,15 +169,31 @@ mkdirSync(outDir, { recursive: true })
 
 try {
   designFolder(values.design)
-  if (values.only !== 'slides') {
+  const wants = (name) => !values.only || values.only === name
+  const number = topic ? ` ${parseInt(topic, 10)}` : ''
+  if (wants('handout')) {
     const output = join(outDir, 'handout.pdf')
-    await exportHandout(join(course, 'README.md'), output, isPreview, values.design)
+    const options = { kind: 'lesson', label: `Lesson${number}` }
+    await exportBooklet(join(course, 'README.md'), output, isPreview, values.design, options)
     console.log(`Wrote ${output}`)
   }
-  if (values.only !== 'handout') {
+  if (wants('slides')) {
     const output = join(outDir, isPreview ? 'slides.pdf' : 'slides/slides.pdf')
     await exportSlides(join(course, 'slides/slides.md'), output, isPreview, values.design)
     console.log(`Wrote ${output}`)
+  }
+  if (wants('lab')) {
+    const source = join(course, 'lab/README.md')
+    // The lab is written after the lesson, so it may not be ready yet.
+    const isReady = existsSync(source) && (isPreview || !readFileSync(source, 'utf8').includes('TODO'))
+    if (!isReady && !values.only) {
+      console.log('Skipped the lab, which is not written yet')
+    } else {
+      const output = join(outDir, isPreview ? 'lab.pdf' : 'lab/lab.pdf')
+      const options = { kind: 'lab', label: `Lab${number}` }
+      await exportBooklet(source, output, isPreview, values.design, options)
+      console.log(`Wrote ${output}`)
+    }
   }
 } catch (error) {
   fail(`Export failed: ${error.message}`)

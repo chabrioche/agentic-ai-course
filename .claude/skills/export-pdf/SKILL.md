@@ -1,6 +1,6 @@
 ---
 name: export-pdf
-description: Use when generating or refreshing handout.pdf or slides.pdf for a course topic, or when a PDF export fails.
+description: Use when generating or refreshing handout.pdf, slides.pdf or lab.pdf for a course topic, or when a PDF export fails.
 ---
 
 # Export PDFs
@@ -9,8 +9,8 @@ Run from the root of the repository:
 
 ```bash
 npm install                                            # first time only
-npm run export -- 01-what-is-an-llm                    # handout and slides
-npm run export -- 01-what-is-an-llm --only handout     # or: --only slides
+npm run export -- 01-what-is-an-llm                    # lesson, slides and lab
+npm run export -- 01-what-is-an-llm --only handout     # or: --only slides, --only lab
 npm run export -- 01-what-is-an-llm --out /tmp/preview # write somewhere else
 npm run export -- --example --design dither            # every layout, in one design
 ```
@@ -21,9 +21,13 @@ The styles are in `design/dither/`. Another folder of `design/` works with `--de
 | --- | --- | --- |
 | `README.md` | `handout.pdf` | `base.css` and `handout.css` |
 | `slides/slides.md` | `slides/slides.pdf` | `base.css` and `slides.css` |
+| `lab/README.md` | `lab/lab.pdf` | `base.css` and `handout.css` |
+
+The headings of the templates decide the layout of the lesson and the lab: see "Booklets" in
+`design/README.md`.
 
 An export into the course folder stops if the source still contains `TODO`. Use `--out` to preview a
-draft.
+draft. A lab that is not written yet is skipped, unless you ask for it with `--only lab`.
 
 ## After each export
 
@@ -42,4 +46,5 @@ rules for choosing an image are in `design/dither/README.md`.
 
 - **Chrome is not found**: install Chrome, or set `CHROME_PATH` to a Chrome or Chromium program.
 - **Too much content on slide N**: shorten the slide or split it in two.
+- **Too much text on the cover**: shorten the title, the introduction or the goals.
 - **An image is missing**: the export names the file. Paths are relative to the Markdown file.
