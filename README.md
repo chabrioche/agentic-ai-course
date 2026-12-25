@@ -2,6 +2,11 @@
 
 # Agentic AI Course
 
+<p>
+  <img alt="" src="docs/images/banner-light.png#gh-light-mode-only" width="100%">
+  <img alt="" src="docs/images/banner-dark.png#gh-dark-mode-only" width="100%">
+</p>
+
 **Learn to use LLMs at work, and understand how they work.**
 
 <img alt="Topic: LLMs" src="docs/images/badges/topic-llms.svg">
@@ -16,11 +21,6 @@
 <a href="https://www.skills.google/"><img alt="Google Skills" src="docs/images/badges/google-skills.svg"></a>
 <a href="https://www.boot.dev/courses/learn-ai-coding"><img alt="AI Coding with OpenCode, by Boot.dev" src="docs/images/badges/opencode-course.svg"></a>
 <a href="https://www.deeplearning.ai/courses/"><img alt="DeepLearning.AI" src="docs/images/badges/deeplearning-ai.svg"></a>
-
-<p>
-  <img alt="" src="docs/images/banner-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="docs/images/banner-dark.png#gh-dark-mode-only" width="100%">
-</p>
 
 </div>
 
