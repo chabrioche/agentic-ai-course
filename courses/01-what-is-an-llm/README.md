@@ -29,18 +29,27 @@ model applies this function again and again.
 LLMs are a part of `deep learning`, which is itself a part of `machine learning`. In the diagram, 
 each box contains a more specific field, with an example on the right.
 
-![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../docs/images/01-what-is-an-llm/ai-family.svg)
-
-- **Artificial intelligence**: any program that performs a task associated with `human intelligence`. A chess program can use rules written by hand.
-- **Machine learning**: the program derives its behavior from `data`, not from `rules written by hand`. A spam filter learns from emails already marked as spam.
-- **Deep learning**: machine learning with `neural networks` that have many layers. It is used for `face recognition`, for example.
+- **Artificial intelligence**: any program that performs a task associated with `human intelligence`.
+- **Machine learning**: the program derives its behavior from `data`, not from `rules written by hand`.
+- **Deep learning**: machine learning with `neural networks` that have many layers.
 - **LLM**: a `deep network` trained on very `large amounts of text`.
 
-"Large" describes the number of parameters and the amount of training data. A **parameter** is a number that training adjusts. Llama 3 405B, published in 2024, has 405 billion parameters and was trained on 15.6 trillion tokens ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)). There is no official threshold.
+![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../docs/images/01-what-is-an-llm/ai-family.svg)
 
-There are several categories of LLMs: there are so-called "frontier" models, which require very expensive hardware infrastructure (highly specialized data centers, expensive GPUs), and there are smaller LLMs, which can be used directly on a computer. Open-source LLMs are becoming increasingly optimized, as are CPUs, which makes running them more and more feasible.
+"Large" describes the `number of parameters` and the `amount of training data`. 
+A **parameter** is a number that training adjusts. 
 
-Some examples of open-source LLMs that can be run on a recent CPU:
+> Llama 3 405B, published in 2024, has 405 billion parameters and
+> was trained on 15.6 trillion tokens ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
+> There is no official threshold.
+
+There are roughly two categories of LLMs: 
+
+- Closed-weight models, which require very expensive hardware infrastructure (highly specialized data centers, expensive GPUs)
+- Open-weight LLMs, which can be used directly on a computer. 
+
+Open-weight LLMs are becoming `increasingly optimized`, as are CPUs and GPUs, which makes running them more 
+and more feasible. Some examples that can be run on a recent CPU:
 
 - **Gemma 4 E2B** (Google): about 2 billion effective parameters. Google measured 30 tokens per second on the CPU of a recent Intel laptop ([Google](https://developers.google.com/edge/litert-lm/models/gemma-4)).
 - **Qwen3.5 2B** (Alibaba): 2 billion parameters. Compressed versions run with local tools such as llama.cpp or Ollama ([Qwen](https://huggingface.co/Qwen/Qwen3.5-2B)).
