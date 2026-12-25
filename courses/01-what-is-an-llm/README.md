@@ -117,12 +117,21 @@ steps without help.
 
 <div align="center">
 
-![Comparison of three tiers. Low-tier: sorts an email, in one step, for 0.10$. Mid-tier: fixes a bug in a program, in several steps, for 2$. Frontier: builds a whole application, in many steps, for 8$](../../docs/images/01-what-is-an-llm/model-tiers.svg)
+![Benchmark score and input price of seven models. Low-tier: GPT-6 Luna, 24 and 0.10$; Claude Haiku 5.5, 34 and 0.10$. Mid-tier: GPT-6.2 Sol, 54 and 2$; Claude Sonnet 5.6, 59 and 2$. Frontier: GPT-6.3 Astra, 61 and 8$; Claude Fable 5.2, 62 and 8$; Claude Opus 5.6, 65 and 4$](../../docs/images/01-what-is-an-llm/model-tiers.svg)
 
 </div>
 
-Each dot is one step that the model completes without help. The number of dots is only an illustration. The 
-prices are for one million input tokens, and come from the table at the end of this section.
+A **benchmark** is a set of standard tests used to compare models. The score here is the Intelligence Index 5.1 of 
+Artificial Analysis, which combines nine tests of knowledge work, coding, science and general knowledge 
+([Artificial Analysis](https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1), 
+[LLM Leaderboard](https://llmleaderboard.com/benchmarks/artificial-analysis-intelligence-index)).
+
+- From low-tier to mid-tier, the score increases a lot, but the price is `20 times higher`.
+- From mid-tier to frontier, the score increases less, and the price is `2 to 4 times higher`.
+
+> [!NOTE]
+> Each model was tested with its highest reasoning setting, in December 2026. A benchmark does not measure how useful a
+> model is for our own task, so we should also test it on real examples.
 
 #### Low-tier models
 
@@ -538,6 +547,8 @@ Fluent writing is `not evidence of accuracy`. When we use an LLM at work, two ha
 - [Tracing the thoughts of a large language model, by Anthropic](https://www.anthropic.com/research/tracing-thoughts-language-model), checked on 2026-12-25
 - [Training language models to follow instructions with human feedback](https://arxiv.org/pdf/2203.02155), checked on 2026-12-25
 - [Models, by OpenAI](https://developers.openai.com/api/docs/models), checked on 2026-12-25
+- [Intelligence Index 5.1, by Artificial Analysis](https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1), checked on 2026-12-25
+- [Scores of the Intelligence Index, by LLM Leaderboard](https://llmleaderboard.com/benchmarks/artificial-analysis-intelligence-index), checked on 2026-12-25
 - [Pricing, by Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), checked on 2026-12-25
 - [Models overview, by Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview), checked on 2026-12-25
 - [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/pdf/2307.03172), checked on 2026-12-25
