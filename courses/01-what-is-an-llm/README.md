@@ -41,9 +41,10 @@ each box contains a more specific field, with an example on the right.
 There are several categories of LLMs: there are so-called "frontier" models, which require very expensive hardware infrastructure (highly specialized data centers, expensive GPUs), and there are smaller LLMs, which can be used directly on a computer. Open-source LLMs are becoming increasingly optimized, as are CPUs, which makes running them more and more feasible.
 
 Some examples of open-source LLMs that can be run on a recent CPU:
-- 
--
--
+
+- **Gemma 4 E2B** (Google): about 2 billion effective parameters. Google measured 30 tokens per second on the CPU of a recent Intel laptop ([Google](https://developers.google.com/edge/litert-lm/models/gemma-4)).
+- **Qwen3.5 2B** (Alibaba): 2 billion parameters. Compressed versions run with local tools such as llama.cpp or Ollama ([Qwen](https://huggingface.co/Qwen/Qwen3.5-2B)).
+- **Ministral 3 3B** (Mistral AI): 3 billion parameters, designed for local use ([Mistral AI](https://mistral.ai/news/mistral-3)).
 
 ## How is text represented?
 
@@ -257,6 +258,9 @@ Fluent writing is not evidence of accuracy. Figures, references, legal points an
 ## Sources
 
 - [The Llama 3 Herd of Models](https://ar5iv.labs.arxiv.org/html/2407.21783), checked on 2026-12-25
+- [Gemma 4 on LiteRT-LM, by Google](https://developers.google.com/edge/litert-lm/models/gemma-4), checked on 2026-12-25
+- [Qwen3.5 2B model card](https://huggingface.co/Qwen/Qwen3.5-2B), checked on 2026-12-25
+- [Introducing Mistral 3, by Mistral AI](https://mistral.ai/news/mistral-3), checked on 2026-12-25
 - [What are tokens and how to count them, by OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them), checked on 2026-12-25
 - [gpt-tokenizer, used for the tokens in the diagram, with the o200k_base vocabulary](https://www.npmjs.com/package/gpt-tokenizer), checked on 2026-12-25
 - [Language Model Tokenizers Introduce Unfairness Between Languages](https://arxiv.org/pdf/2305.15425.pdf), checked on 2026-12-25

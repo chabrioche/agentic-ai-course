@@ -333,6 +333,10 @@ section.diagram-slide p:has(> .diagram) {
   margin: 0 0 20px;
 }
 
+section .diagram {
+  width: 100%;
+}
+
 section.diagram-slide p:has(> .diagram):has(+ :is(p, ul, ol)) .diagram {
   height: 310px;
   margin: 0 auto;
