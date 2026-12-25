@@ -88,8 +88,8 @@ as planets, plants or objects.
 `.claude/skills/export-pdf/scripts/dither.mjs`.
 
 The banner of the main README shows the same mountains by day and by night, for the light and dark modes
-of GitHub. The night sky is transparent, so it takes the color of the page. `npm run dither -- --banner`
-draws both files, `docs/images/banner-light.png` and `docs/images/banner-dark.png`.
+of GitHub. The sky is transparent in both. Never put text in these pictures: when the browser is in dark mode
+and GitHub in light mode, white words would be on a white page. `npm run dither -- --banner` draws both files, `docs/images/banner-light.png` and `docs/images/banner-dark.png`.
 
 A lesson has a thin strip of mountains above each numbered section and above the key points, to separate them
 on GitHub. The strips have no text, so all lessons share the same files, in order: `docs/images/sections/section-1-light.png`
