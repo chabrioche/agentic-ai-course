@@ -36,9 +36,11 @@ Rules:
 
 - Keep `class="diagram"` on the `<svg>` tag. The diagram then takes the colors and fonts of the design.
   On GitHub, it uses the colors written in the file.
+- Keep the `<style>` block and the `back` rectangle at the top of the file. They give the diagram its
+  own background and colors in light and dark mode.
 - Use the classes `box`, `line` and `arrow`. For color, add `box-main` for the model or the main part,
   `box-you` for people and inputs, and `box-tool` for tools and results.
-- Draw it 1136 wide and at most 470 high. Text is at least 28, and names of boxes are 36.
+- Draw it 1136 wide and at most 470 high, plus a margin of 24 on each side. Text is at least 28, and names of boxes are 36.
 - Use at most 5 boxes, and 1 to 6 words in each. Label an arrow when its meaning is not obvious.
 - Do not use an `id`, because two diagrams on the same page would share it.
 - Number the parts with small circles, and explain each number in a list under the diagram. A reader must

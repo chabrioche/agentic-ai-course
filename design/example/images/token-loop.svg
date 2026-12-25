@@ -1,23 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="1136" height="380" viewBox="0 0 1136 380" fill="#141413" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <rect class="box box-you" x="2" y="20" width="232" height="150" rx="20" fill="#c3d6e8" stroke="#141413" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="1184" height="428" viewBox="-24 -24 1184 428" fill="#1f2328" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .diagram { fill: #f0f6fc; }
+      .diagram .back { fill: #0d1117; }
+      .diagram .box { fill: #212830; stroke: #9198a1; }
+      .diagram .box-main { fill: #5c4400; }
+      .diagram .box-you { fill: #0c3a78; }
+      .diagram .box-tool { fill: #14532d; }
+      .diagram .line { stroke: #f0f6fc; }
+    }
+  </style>
+  <rect class="back" x="-24" y="-24" width="1184" height="428" rx="16" fill="#ffffff"/>
+  <rect class="box box-you" x="2" y="20" width="232" height="150" rx="20" fill="#ddf4ff" stroke="#1f2328" stroke-width="3"/>
   <text x="118" y="89" font-size="36" font-weight="700">Text</text>
   <text x="118" y="131">“Hello you”</text>
-  <rect class="box" x="302" y="20" width="232" height="150" rx="20" fill="#ffffff" stroke="#141413" stroke-width="3"/>
+  <rect class="box" x="302" y="20" width="232" height="150" rx="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
   <text x="418" y="89" font-size="36" font-weight="700">Tokens</text>
   <text x="418" y="131">Hello | you</text>
-  <rect class="box box-main" x="602" y="20" width="232" height="150" rx="20" fill="#efc4b0" stroke="#141413" stroke-width="3"/>
+  <rect class="box box-main" x="602" y="20" width="232" height="150" rx="20" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
   <text x="718" y="89" font-size="36" font-weight="700">Model</text>
   <text x="718" y="131">reads numbers</text>
-  <rect class="box box-tool" x="902" y="20" width="232" height="150" rx="20" fill="#c8d1b5" stroke="#141413" stroke-width="3"/>
+  <rect class="box box-tool" x="902" y="20" width="232" height="150" rx="20" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
   <text x="1018" y="89" font-size="36" font-weight="700">Next token</text>
   <text x="1018" y="131">one at a time</text>
-  <path class="line" d="M234 95H282" fill="none" stroke="#141413" stroke-width="4"/>
+  <path class="line" d="M234 95H282" fill="none" stroke="#1f2328" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(300 95) rotate(0)"/>
-  <path class="line" d="M534 95H582" fill="none" stroke="#141413" stroke-width="4"/>
+  <path class="line" d="M534 95H582" fill="none" stroke="#1f2328" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(600 95) rotate(0)"/>
-  <path class="line" d="M834 95H882" fill="none" stroke="#141413" stroke-width="4"/>
+  <path class="line" d="M834 95H882" fill="none" stroke="#1f2328" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(900 95) rotate(0)"/>
-  <path class="line" d="M1018 170V290Q1018 312 996 312H440Q418 312 418 290V190" fill="none" stroke="#141413" stroke-width="4"/>
+  <path class="line" d="M1018 170V290Q1018 312 996 312H440Q418 312 418 290V190" fill="none" stroke="#1f2328" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(418 172) rotate(-90)"/>
   <text x="718" y="360">The new token joins the text, and the model starts again</text>
 </svg>

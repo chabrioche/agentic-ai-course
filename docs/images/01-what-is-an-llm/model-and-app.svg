@@ -1,35 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="1136" height="450" viewBox="0 0 1136 450" fill="#141413" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <rect class="box box-you" x="2" y="150" width="190" height="150" rx="20" fill="#c3d6e8" stroke="#141413" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="1184" height="498" viewBox="-24 -24 1184 498" fill="#1f2328" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .diagram { fill: #f0f6fc; }
+      .diagram .back { fill: #0d1117; }
+      .diagram .box { fill: #212830; stroke: #9198a1; }
+      .diagram .box-main { fill: #5c4400; }
+      .diagram .box-you { fill: #0c3a78; }
+      .diagram .box-tool { fill: #14532d; }
+      .diagram .line { stroke: #f0f6fc; }
+    }
+  </style>
+  <rect class="back" x="-24" y="-24" width="1184" height="498" rx="16" fill="#ffffff"/>
+  <rect class="box box-you" x="2" y="150" width="190" height="150" rx="20" fill="#ddf4ff" stroke="#1f2328" stroke-width="3"/>
   <text x="97" y="217" font-size="36" font-weight="700">User</text>
   <text x="97" y="259">request</text>
-  <path class="line" d="M212 225H292" fill="none" stroke="#141413" stroke-width="4"/>
+  <path class="line" d="M212 225H292" fill="none" stroke="#1f2328" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(310 225) rotate(0)"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(194 225) rotate(180)"/>
-  <rect class="box" x="312" y="2" width="822" height="446" rx="20" fill="#ffffff" stroke="#141413" stroke-width="3"/>
+  <rect class="box" x="312" y="2" width="822" height="446" rx="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
   <text x="342" y="54" font-size="36" font-weight="700" text-anchor="start">Application</text>
   <text x="1104" y="54" text-anchor="end">ChatGPT, Claude, Gemini</text>
-  <rect class="box box-main" x="346" y="84" width="360" height="340" rx="20" fill="#efc4b0" stroke="#141413" stroke-width="3"/>
+  <rect class="box box-main" x="346" y="84" width="360" height="340" rx="20" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
   <text x="526" y="225" font-size="36" font-weight="700">Model</text>
   <text x="526" y="267">reads tokens,</text>
   <text x="526" y="309">writes tokens</text>
-  <rect class="box box-tool" x="790" y="84" width="310" height="156" rx="20" fill="#c8d1b5" stroke="#141413" stroke-width="3"/>
+  <rect class="box box-tool" x="790" y="84" width="310" height="156" rx="20" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
   <text x="945" y="154" font-size="36" font-weight="700">Memory</text>
   <text x="945" y="196">saved text</text>
-  <rect class="box box-tool" x="790" y="268" width="310" height="156" rx="20" fill="#c8d1b5" stroke="#141413" stroke-width="3"/>
+  <rect class="box box-tool" x="790" y="268" width="310" height="156" rx="20" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
   <text x="945" y="338" font-size="36" font-weight="700">Tools</text>
   <text x="945" y="380">web search, files</text>
-  <path class="line" d="M726 162H770" fill="none" stroke="#141413" stroke-width="4"/>
+  <path class="line" d="M726 162H770" fill="none" stroke="#1f2328" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(788 162) rotate(0)"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(708 162) rotate(180)"/>
-  <path class="line" d="M726 346H770" fill="none" stroke="#141413" stroke-width="4"/>
+  <path class="line" d="M726 346H770" fill="none" stroke="#1f2328" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(788 346) rotate(0)"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(708 346) rotate(180)"/>
-  <circle class="box" cx="32" cy="180" r="20" fill="#ffffff" stroke="#141413" stroke-width="3"/>
+  <circle class="box" cx="32" cy="180" r="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
   <text x="32" y="190">1</text>
-  <circle class="box" cx="376" cy="114" r="20" fill="#ffffff" stroke="#141413" stroke-width="3"/>
+  <circle class="box" cx="376" cy="114" r="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
   <text x="376" y="124">2</text>
-  <circle class="box" cx="820" cy="114" r="20" fill="#ffffff" stroke="#141413" stroke-width="3"/>
+  <circle class="box" cx="820" cy="114" r="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
   <text x="820" y="124">3</text>
-  <circle class="box" cx="820" cy="298" r="20" fill="#ffffff" stroke="#141413" stroke-width="3"/>
+  <circle class="box" cx="820" cy="298" r="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
   <text x="820" y="308">4</text>
 </svg>
