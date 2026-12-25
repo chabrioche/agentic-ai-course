@@ -13,23 +13,30 @@ title: What is an LLM?
 What is a large language model, and how does it work?
 
 <!--
-The session follows the path of a text through the model: representation, computation, training, use, limits.
+The session follows the path of a text through the model: representation, computation, training, use. It ends with the types of models and their limits.
 -->
+
+---
+
+<!-- _class: section -->
+
+# What is an LLM?
+
+An LLM is a program that predicts the next piece of a text. It learned to do this from very large amounts of text.
 
 ---
 
 ## An LLM predicts the next token of a text
 
-An LLM (large language model) is a neural network trained on very large amounts of text. It is a function based on probabilities: it takes a sequence of tokens and returns a probability for every token that could come next.
+An LLM (large language model) is a function based on probabilities. It takes a sequence of tokens, and returns a probability for every token that could come next.
 
 ```math
 P(\text{next token} \mid \text{previous tokens}) = p
 ```
 
 - A **token** is a unit of text, such as a word or a part of a word.
+- For example, after “Please find attached the”, the token “report” gets a high probability, and the token “banana” gets a very low one.
 - To write a full answer, the model applies this function again and again.
-- After “Please find attached the”, the token “report” gets a high probability and “banana” a very low one.
-- Answering, translating and writing code all use this same mechanism.
 
 <!--
 The definition is short, but the rest of the session depends on it.
@@ -44,7 +51,7 @@ The definition is short, but the rest of the session depends on it.
 ![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../../docs/images/01-what-is-an-llm/ai-family.svg)
 
 - **Artificial intelligence**: any program that performs a task associated with human intelligence.
-- **Machine learning**: the program derives its behavior from data, not from rules written by hand.
+- **Machine learning**: the program learns from data, instead of following rules written by hand.
 - **Deep learning**: machine learning with neural networks that have many layers.
 - **LLM**: a deep network trained on very large amounts of text.
 
@@ -54,44 +61,36 @@ Go from the outside to the inside. The example of each field is on the right.
 
 ---
 
-## “Large” refers to parameters and data
+<!-- _class: diagram-slide -->
 
-A **parameter** is a number inside the model that training adjusts. The parameters contain everything that the model learned. The table gives the figures of Llama 3 405B, a model whose construction is published in detail.
+## A neural network computes through its connections
+
+![A small neural network. The words "Please find attached the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: report 67%, file 24%, invoice 9%. Thick lines show the strongest connections](../../../docs/images/01-what-is-an-llm/neural-network.svg)
+
+1. **Text**: the tokens enter the network as numbers.
+2. **Connections**: each line sends a number to the next layer, and multiplies it by a **weight**.
+3. **Neurons**: each neuron adds the numbers that it receives, and sends a result to the next layer.
+4. **Next token**: the last layer gives a probability to each possible token. The thick lines contribute the most to “report”.
+
+<!--
+The model does not choose one path. It computes all the connections, and some of them count more than others. The diagram is simplified and its values are invented. In the diagrams of a process, blue enters the model, yellow is the model, and green is what the model or the application produces.
+-->
+
+---
+
+## “Large” describes the parameters and the data
+
+A **parameter** is a number that the model adjusts during training. The weights of the connections are parameters. The small network of the previous slide has 60 of them, and an LLM has billions.
 
 | Llama 3 405B, published in 2024 | |
 | --- | --- |
 | Parameters | 405 billion |
 | Training data | 15.6 trillion tokens |
-| Vocabulary, the list of tokens it knows | 128,000 tokens |
-| Layers | 126 |
 
-There is no official threshold above which a model is “large”. Source: Llama 3 paper.
+“Large” describes the number of parameters, and also the amount of training data. There is no official threshold. Source: Llama 3 paper.
 
 <!--
 One trillion is 1,000 billion.
--->
-
----
-
-<!-- _class: compare -->
-
-## Not every LLM needs a data center
-
-### Closed-weight models
-
-- Their parameters are not published.
-- They require very expensive infrastructure: highly specialized data centers and expensive GPUs.
-
-### Open-weight models
-
-- Their parameters can be downloaded, and the smaller models run directly on a computer.
-- They are increasingly optimized, as are CPUs and GPUs. Some examples for a recent CPU:
-- **Gemma 4 E2B** (Google): about 2 billion effective parameters, 30 tokens per second on the CPU of a recent Intel laptop.
-- **Qwen3.5 2B** (Alibaba): 2 billion parameters.
-- **Ministral 3 3B** (Mistral AI): 3 billion parameters.
-
-<!--
-The Gemma speed was measured by Google. The three small models can be downloaded, and are published under the Apache 2.0 license.
 -->
 
 ---
@@ -100,7 +99,7 @@ The Gemma speed was measured by Google. The three small models can be downloaded
 
 # How is text represented?
 
-A neural network computes with numbers. The text is cut into tokens, and each token becomes a vector.
+A neural network computes with numbers, so it cannot read text directly. The text is cut into tokens, and each token becomes a list of numbers.
 
 ---
 
@@ -110,46 +109,46 @@ A neural network computes with numbers. The text is cut into tokens, and each to
 
 ![The word unbelievable is cut into three tokens: un, bel and ievable. Each token becomes a number, then a vector](../../../docs/images/01-what-is-an-llm/tokens.svg)
 
-1. **Text**: the input, here one word.
-2. **Tokens**: the text is cut into pieces taken from a fixed list, the vocabulary.
-3. **Numbers**: each token is replaced by its position in this list. The number has no meaning.
-4. **Vectors**: each number is replaced by values that represent how the token is used. The values shown are invented.
+1. **Text**: the input, here the word “unbelievable”.
+2. **Tokens**: the text is cut into pieces. This word gives three tokens.
+3. **Numbers**: each token is replaced by its position in a fixed list. This number has no meaning in itself.
+4. **Vectors**: each number is replaced by a **vector**, which is a list of numbers. The model computes with these vectors.
 
 <!--
-The tokens and numbers are real, from the o200k_base vocabulary of OpenAI.
+The tokens and numbers are real, from the o200k_base vocabulary of OpenAI. The values of the vectors are invented.
 -->
 
 ---
 
 <!-- _class: compare -->
 
-## Tokens and embeddings have practical effects
+## Tokens have a cost, and vectors have a meaning
 
-### Tokens
+### Tokenization
 
-- Parts of words keep the vocabulary limited, and still represent any word.
-- In English, 100 tokens are about 75 words.
-- Other languages can need more: a 2023 study of the ChatGPT tokenizer measured 1.6 times more for Italian, and 3 times more for Arabic.
+- **Tokenization** cuts the text into tokens. It uses a fixed list of tokens, called the **vocabulary**.
+- The list also contains parts of words, so the model can represent any word.
+- In English, 100 tokens are about 75 words. A 2023 study measured about 1.6 times more tokens for Italian than for English, and 3 times more for Arabic.
 - Price and maximum length are counted in tokens.
 
 ### Embeddings
 
-- An **embedding** is the vector of a token. Its values are learned during training.
+- An **embedding** is the vector that represents a token. The model learns its values during training.
 - Tokens used in similar contexts get similar vectors.
-- In Llama 3, a vector has 4,096 values in the 8B model, and 16,384 in the 405B model.
-- The model also receives the position of each token, because word order changes the meaning.
+- In Llama 3, this vector has 4,096 values in the 8B model, and 16,384 in the 405B model.
+- The model also receives the position of each token, because the order of the words changes the meaning.
 
 <!--
-Sources: OpenAI for the ratio, Petrov et al. 2023 for the languages. Newer vocabularies can give other ratios.
+Sources: OpenAI for the ratio, Petrov et al. 2023 for the languages, with the tokenizer of ChatGPT and GPT-4. Newer vocabularies can give other ratios.
 -->
 
 ---
 
 <!-- _class: section -->
 
-# How is the next token computed?
+# How does the model compute the next token?
 
-The vectors pass through a stack of layers. The result is converted into probabilities, and one token is chosen.
+The vectors pass through many layers, which combine the information of the text. The last layer gives a probability to each possible token.
 
 ---
 
@@ -159,11 +158,11 @@ The vectors pass through a stack of layers. The result is converted into probabi
 
 ![Tokens become vectors, pass through many layers made of attention and a feed-forward network, and give probabilities](../../../docs/images/01-what-is-an-llm/transformer.svg)
 
-1. **Vectors**: one for each token of the text.
+1. **Vectors**: one vector for each token of the text.
 2. **Attention**: each vector receives information from the previous tokens.
-3. **Feed-forward network**: each vector is then transformed separately.
-4. **Repetition**: steps 2 and 3 form one layer. The output of a layer is the input of the next.
-5. **Softmax**: the last vector gives one probability for each token of the vocabulary.
+3. **Feed-forward network**: each vector is transformed separately.
+4. **Repetition**: steps 2 and 3 form one layer. The model repeats this layer many times.
+5. **Softmax**: the last vector is converted into one probability for each token of the vocabulary.
 
 <!--
 Introduced by researchers at Google in 2017. Each layer has the same structure, but its own parameters.
@@ -177,48 +176,50 @@ Introduced by researchers at Google in 2017. Each layer has the same structure, 
 
 ![In the sentence The report is late because it, a strong link goes from it back to report, and weak links go to the other words](../../../docs/images/01-what-is-an-llm/attention.svg)
 
-1. **Current token**: alone, “it” does not say what it refers to.
-2. **Strong link**: “report” gets a high weight. Its information is added to the vector of “it”.
-3. **Weak links**: the other previous words get low weights. The words after “it” are not used, because the model must predict them.
+**Attention** computes, for each token, how much the model should use each of the previous tokens.
+
+1. **The current token**: the model processes “it”. Alone, this word does not say what it refers to.
+2. **Strong link**: the model uses “report” a lot. The information of “report” is added to the vector of “it”.
+3. **Weak links**: the model uses the other previous words very little.
 
 <!--
-Simplified: a layer computes many sets of weights in parallel, called attention heads. Llama 3 8B has 32 per layer, and their role is often difficult to interpret. The words after it are not used, because the model must predict them.
+Simplified: a layer computes many sets of links at the same time, called attention heads. Llama 3 8B has 32 per layer, and their role is often difficult to interpret. The words after it are not used, because the model must predict them.
 -->
 
 ---
 
 ## Softmax turns scores into probabilities
 
-The last layer gives one score to each token. The **softmax** function converts these scores into probabilities, and the **temperature** T changes how concentrated they are.
+The last layer gives one score to each token of the vocabulary. The **softmax** function converts these scores into probabilities. The **temperature** (T) changes the difference between high and low probabilities.
 
 ```math
 p_i = \frac{\exp(\text{score}_i / T)}{\sum_j \exp(\text{score}_j / T)}
 ```
 
 | Temperature | “report”, score 3 | “file”, score 2 | “invoice”, score 1 |
-| --- | --- | --- | --- |
-| 0.5: more stable text | 87% | 12% | 2% |
+| :--- | :---: | :---: | :---: |
+| 0.5: more stable answers | 87% | 12% | 2% |
 | 1 | 67% | 24% | 9% |
-| 2: more varied text | 51% | 31% | 19% |
+| 2: more varied answers | 51% | 31% | 19% |
 
 Here, *i* is one token and the sum covers every token *j*. Scores are invented, percentages are rounded.
 
 <!--
-A low temperature concentrates the probability on the most likely token. A high temperature spreads it.
+A low temperature favors the most likely token. A high temperature gives more chances to the other tokens.
 -->
 
 ---
 
 <!-- _class: diagram-slide -->
 
-## The answer is written one token at a time
+## The model writes one token at a time
 
 ![The model reads the text, gives a probability to each token, and one is chosen. The new token joins the text and the loop starts again](../../../docs/images/01-what-is-an-llm/writing-loop.svg)
 
 1. **Text**: the model receives all the text written so far.
-2. **Model**: the text passes through all the layers, which give one score per token.
-3. **Probabilities**: softmax converts the scores. Here “report” is the most likely. The bars are invented.
-4. **Addition**: one token is drawn (**sampling**) and added to the text. The loop starts again until an end token.
+2. **Model**: the layers compute one score for each token of the vocabulary.
+3. **Probabilities**: softmax converts the scores. Here, “report” is the most likely token.
+4. **Addition**: the model draws one token (**sampling**) and adds it to the text. The loop starts again, until a special end token.
 
 <!--
 This is autoregressive generation: each output becomes a part of the next input.
@@ -226,12 +227,12 @@ This is autoregressive generation: each output becomes a part of the next input.
 
 ---
 
-## This loop explains how LLMs behave
+## This way of writing has consequences for the user
 
-- **The same question can give different answers.** The next token is drawn from probabilities. One different token changes everything that follows.
-- **Temperature 0 does not guarantee identical answers.** In one experiment, 1,000 identical requests gave 80 different texts, because the grouping of requests on the server changed the calculations slightly (Thinking Machines Lab, 2025).
-- **Writing intermediate steps helps.** A **reasoning model** is trained to write steps before its answer. On the AIME 2024 mathematics exam, OpenAI reported 74% of problems solved by o1, a reasoning model, against 12% by GPT-4o.
-- **One token at a time does not mean one word of planning.** Anthropic observed a model selecting a rhyme before writing the line that ends with it (2025).
+- **The output varies.** The model draws each token, so the same question can receive different answers.
+- **A temperature of 0 does not guarantee identical answers.** In one experiment, 1,000 identical requests gave 80 different texts. The server grouped the requests in different ways, and this changed the calculations slightly (Thinking Machines Lab, 2025).
+- **Intermediate steps help.** A **reasoning model** is trained to write intermediate steps before its answer. On the 2024 AIME mathematics exam, OpenAI reported 74% of problems solved by o1, a reasoning model, against 12% by GPT-4o.
+- **The model can prepare the next words.** Anthropic observed one of its models choosing a rhyme before it wrote the line that ends with this rhyme (2025).
 
 <!--
 The o1 and GPT-4o figures come from OpenAI, about its own models.
@@ -243,7 +244,7 @@ The o1 and GPT-4o figures come from OpenAI, about its own models.
 
 # How is an LLM trained?
 
-Pre-training teaches the model to predict text. Post-training turns this predictor into an assistant.
+Training has two stages. Pre-training teaches the model to predict text, and post-training turns this model into an assistant.
 
 ---
 
@@ -254,9 +255,9 @@ Pre-training teaches the model to predict text. Post-training turns this predict
 ![Pre-training turns raw text into a base model, which continues a text. Post-training uses examples and feedback to produce an assistant, which follows instructions](../../../docs/images/01-what-is-an-llm/training.svg)
 
 1. **Raw text**: web pages, books and code, in very large amounts.
-2. **Base model**: it can continue any text, but does not reliably follow an instruction.
-3. **Feedback**: examples of good answers, and rankings of several answers.
-4. **Assistant**: it starts from the base model and learns to follow instructions.
+2. **Base model**: the result of pre-training. It continues a text, but it does not reliably follow an instruction.
+3. **Feedback**: examples of good answers, and rankings of several answers to the same question.
+4. **Assistant**: the result of post-training. It can follow instructions.
 
 <!--
 A base model may continue a question with other questions.
@@ -266,32 +267,48 @@ A base model may continue a question with other questions.
 
 <!-- _class: compare -->
 
-## Each stage has its own learning signal
+## Each stage teaches something different
 
 ### Pre-training
 
-- The model predicts each next token of a real text.
-- The **loss** measures the error: it is high when the real token had a low probability.
-- **Gradient descent** adjusts the parameters to reduce the loss.
-- The text itself gives the correct answer, so nobody labels the data. This is **self-supervised** learning.
+- The model reads real text, and gives a probability to each possible token.
+- The **loss** measures the error. It is high when the real token had a low probability.
+- An algorithm called **gradient descent** adjusts the parameters to reduce the loss.
+- Nobody has to label the data, because the correct answer is already in the text. This is called **self-supervised** learning.
 
 ### Post-training
 
-- The model first imitates examples of good answers.
-- In **RLHF** (reinforcement learning from human feedback), people rank answers. A second model learns their preferences and scores the LLM.
-- In 2022, evaluators preferred InstructGPT, with 1.3 billion parameters, to GPT-3, with 175 billion.
+- The model learns from examples of good answers, and from feedback.
+- In **RLHF** (reinforcement learning from human feedback), people rank several answers. A second model learns to predict these rankings. The LLM is trained to write answers that this second model ranks highly.
+- In 2022, people preferred the answers of InstructGPT, with 1.3 billion parameters, to those of GPT-3, with 175 billion.
 
 <!--
-After training the parameters are fixed. A conversation does not change them. The provider may still store it to train a later model: check its terms and your settings.
+After training, the parameters are fixed. Using the model is called inference, and a conversation teaches nothing to the model. A provider may still store conversations to train a later model. This depends on its terms and on our settings.
 -->
 
 ---
 
 <!-- _class: section -->
 
-# What does the model use to answer?
+# What information does the model use to answer?
 
-It uses its parameters, which are fixed after training, and the text of its context window, which changes at each request.
+It uses two sources: the knowledge stored in its parameters, and the text that it receives with the request.
+
+---
+
+## Parameters and context window have different roles
+
+The **context window** is the text that the model can read at one time. Its size is limited, and counted in tokens. The answer of the model also takes space in it.
+
+| | Parameters | Context window |
+| --- | --- | --- |
+| Content | Patterns learned in training | Text of the current request |
+| Updated | Only by new training | At each request |
+| Precision | Approximate, without a source | The exact text is available |
+
+<!--
+The parameters hold general knowledge. The context window holds the text of the current request.
+-->
 
 ---
 
@@ -301,29 +318,28 @@ It uses its parameters, which are fixed after training, and the text of its cont
 
 ![The context window contains the instructions, the earlier messages, the documents and the question. The model reads all of it](../../../docs/images/01-what-is-an-llm/context-window.svg)
 
-1. **Instructions**: written by the developers of the application (**system prompt**).
-2. **Earlier messages**: the conversation, sent again each time.
-3. **Documents**: files from the user, or results from a tool.
+1. **Instructions**: text written by the developers of the application, often called the **system prompt**.
+2. **Earlier messages**: the conversation so far, sent again with each request.
+3. **Documents**: files added by the user, or results found by a tool.
 4. **Question**: the last message of the user.
-5. **Model**: it reads all of this for each new token.
+5. **Model**: it reads all of this text to compute each token of its answer.
 
 <!--
-The context window is the maximum number of tokens that the model can process at one time, including its answer.
+The question of the user is only one part of what the model reads. The user usually does not see the instructions.
 -->
 
 ---
 
-## Parameters and context do not have the same role
+## The position of a document in a long text matters
 
-| | Parameters | Context window |
-| --- | --- | --- |
-| Content | Patterns learned in training | Text of the current request |
-| Updated | Only by new training | At each request |
-| Precision | Approximate, without a source | The exact text is available |
+In December 2026, the main models of OpenAI and Anthropic accept about 1 million tokens, or about 750,000 English words. However, a model does not use all the parts of a long text equally well. A 2023 test gave 20 documents to GPT-3.5, and only one of them was useful.
 
-- **Size**: in December 2026, the main OpenAI and Anthropic models accept about 1 million tokens, or about 750,000 English words.
-- **Limit**: a long context is not used evenly. In a 2023 test with 20 documents, GPT-3.5 was correct in 76% of cases when the useful document came first, and in 54% when it was in the middle. Recent models may differ.
-- **Consequence**: give the model the relevant text, not all the available text.
+| Place of the useful document | Correct answers |
+| :--- | :---: |
+| First | 76% |
+| In the middle | 54% |
+
+Recent models may behave differently. However, one principle remains useful: **provide the relevant text, not all the available text**.
 
 <!--
 Source of the test: Liu et al., 2023.
@@ -337,46 +353,135 @@ Source of the test: Liu et al., 2023.
 
 ![The application surrounds the model and adds memory and tools](../../../docs/images/01-what-is-an-llm/model-and-app.svg)
 
-1. **User**: writes to the application, not directly to the model.
-2. **Model**: receives and produces tokens. It keeps nothing between two requests.
-3. **Memory**: text saved by the application, and inserted into the context window.
-4. **Tools**: the model asks for a search, the application runs it and adds the result to the context.
+1. **User**: writes a request in the application, not directly to the model.
+2. **Model**: receives tokens and produces tokens. It is **stateless**: it keeps nothing between two requests.
+3. **Memory**: text saved by the application, which adds it to the context window when it is useful.
+4. **Tools**: functions run by the application, such as a web search. The model asks for a tool, and the result is added to the context window.
 
 <!--
-ChatGPT is not a model. It is an application that calls a model.
+ChatGPT is not a model. It is an application that calls a model. An application can change its model without changing its interface.
 -->
 
 ---
 
 <!-- _class: section -->
 
-# What are the limits?
+# Which types of models exist?
 
-The training objective is to produce likely text. Nothing in it guarantees that the text is true.
-
----
-
-## Four limits follow from the design
-
-- **Hallucination**: a false statement presented as a fact, such as a reference that does not exist. The text is likely, but not true.
-- **Knowledge cutoff**: the parameters contain nothing about events after the training data was collected. Recent information must come from the context.
-- **Sycophancy**: a tendency to agree with the user. Training on human preferences can reinforce it. OpenAI withdrew a version of GPT-4o in April 2025 for this reason.
-- **Unreliable explanations**: the explanation of an answer is also generated text. Asked how it added 36 and 59, Claude described the method taught at school, but its internal computation was different (Anthropic, 2025).
+We can compare models in two ways: by access to their parameters, and by their level of capability and price.
 
 ---
 
-## Accuracy alone hides wrong answers
+<!-- _class: compare -->
 
-OpenAI compared two of its models on difficult factual questions (2025). Most tests give no credit for “I don’t know”, so a model that guesses obtains a better score.
+## Access to the parameters separates two categories
+
+### Closed-weight models
+
+- The parameters stay with the provider.
+- We can only use the model through an application or an **API**, a service that our programs can call.
+- The model runs on the hardware of the provider.
+- The best-known models are closed-weight, such as GPT from OpenAI and Claude from Anthropic.
+
+### Open-weight models
+
+- We can download the parameters, and run the model on our own hardware.
+- We can continue the training on our own data. This is called **fine-tuning**.
+- The original training data is not always provided.
+- They are less well-known to the general public, but increasingly used in development and automation.
+
+---
+
+<!-- _class: diagram-slide -->
+
+## Some providers offer both categories
+
+![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../../docs/images/01-what-is-an-llm/open-and-closed.svg)
+
+- **License**: each open-weight model has its own license, and some licenses limit commercial use. Read it before you use a model in a company.
+- **Size**: open-weight does not mean small. Gemma 4 E2B can run on a laptop, but DeepSeek-V4-Pro has 1.6 trillion parameters and needs very expensive hardware.
+
+<!--
+Examples of providers by their main language models, in December 2026. This classification can change with each new model. Models, CPUs and GPUs are increasingly optimized, so running a model ourselves becomes easier.
+-->
+
+---
+
+<!-- _class: diagram-slide -->
+
+## Three tiers differ by autonomy and price
+
+![Comparison of three tiers. Low-tier: sorts an email, in one step, for 0.10$. Mid-tier: fixes a bug in a program, in several steps, for 2$. Frontier: builds a whole application, in many steps, for 8$](../../../docs/images/01-what-is-an-llm/model-tiers.svg)
+
+- **Low-tier**: fast and inexpensive, for simple tasks that do not require much autonomy.
+- **Mid-tier**: greater autonomy, for example for the daily tasks of a developer.
+- **Frontier**: the most capable, the most autonomous and the most expensive models.
+- **Autonomy** is the ability to complete a task in many steps without help. The number of dots is only an illustration.
+
+<!--
+Mid-tier models are not always at the top of benchmarks, which are standard tests used to compare models. Many low-tier open-weight models can run on small-scale hardware. Mid-tier ones need very expensive hardware.
+-->
+
+---
+
+## A higher tier costs much more per token
+
+API use is billed by the number of tokens. The tokens that the model writes (output) cost more than the tokens that it reads (input). Prices are in dollars per million tokens ($/Mtk).
+
+| Tier | OpenAI | Anthropic | Input ($/Mtk) | Output ($/Mtk) |
+| :--- | :--- | :--- | :---: | :---: |
+| Low | GPT-6 Luna | Claude Haiku 5.5 | 0.10$ | 0.50$ |
+| Mid | GPT-6.2 Sol | Claude Sonnet 5.6 | 2$ | 10$ |
+| Frontier | GPT-6.3 Astra | Claude Fable 5.2 | 8$ | 40$ |
+
+- In December 2026, the prices of the two providers are the same.
+- These tiers are not an official standard. Some models are between two tiers, and a frontier model of today can be a mid-tier model next year.
+
+<!--
+Sources: price pages of OpenAI and Anthropic, checked on 2026-12-25.
+-->
+
+---
+
+<!-- _class: section -->
+
+# What are the limits of LLMs?
+
+An LLM is trained to produce likely text. Nothing in this training guarantees that the text is true.
+
+---
+
+## Four limits come from the training of the model
+
+- **Hallucination**: a false statement presented as a fact, such as a reference that does not exist. It is difficult to notice, because the text is as fluent as a correct answer.
+- **Knowledge cutoff**: the date of the end of the training data. The parameters contain nothing about later events. More recent information must come from the context window.
+- **Sycophancy**: the tendency to agree with the user. Training on human feedback can reinforce it. OpenAI withdrew a version of GPT-4o in April 2025 for this reason.
+- **Unreliable explanations**: when a model explains its answer, this explanation is also generated text. Claude said that it added 36 and 59 with the method taught at school, but the analysis of its internal computation showed a different process (Anthropic, 2025).
+
+---
+
+## A model that guesses gets a better score
+
+Most tests give no credit for “I don’t know”. The table compares two OpenAI models on difficult factual questions (OpenAI, 2025).
 
 | Model | No answer | Correct | Wrong |
-| --- | --- | --- | --- |
+| :--- | :---: | :---: | :---: |
 | gpt-5-thinking-mini | 52% | 22% | 26% |
 | o4-mini | 1% | 24% | 75% |
 
-- By accuracy alone, o4-mini is slightly better. It is also wrong almost three times as often.
-- These questions are chosen to be difficult, so the rates do not describe ordinary use.
-- **For professional use**: verify figures, references, legal points and recent facts in an independent source.
+- The two models give almost the same number of correct answers. However, o4-mini is wrong almost three times as often, because it almost never says that it does not know.
+- These questions were chosen to be difficult, so these rates do not describe ordinary use.
+
+---
+
+<!-- _class: picture valley -->
+
+## At work, two habits reduce the risk
+
+A well-written answer is not always a correct answer.
+
+- **Verify** the figures, the references, the legal points and the recent facts in an independent source.
+- **Provide the source** in the context window when it exists. Do not rely only on the parameters.
 
 ---
 
@@ -384,12 +489,13 @@ OpenAI compared two of its models on difficult factual questions (2025). Most te
 
 ## Key points
 
-- An LLM computes a probability for each possible next token, and writes one token at a time.
-- The Transformer combines attention, which links tokens, and feed-forward networks, over many layers.
-- Pre-training teaches prediction, and post-training teaches the behavior of an assistant.
-- Parameters are fixed after training. Only the context window changes between requests.
-- The objective is likely text, not true text, so important facts must be verified.
+- An LLM gives a probability to each possible next token, and writes one token at a time.
+- The layers of the Transformer combine the vectors of the text with attention.
+- Pre-training teaches the model to predict text. Post-training makes it an assistant.
+- After training, only the context window changes between two requests.
+- Open-weight models can be downloaded. A higher tier brings more autonomy at a higher price.
+- An LLM produces likely text, not verified text, so we must check the important facts.
 
 <!--
-Next topic: prompts and context.
+Next lesson: how do you characterize an LLM?
 -->
