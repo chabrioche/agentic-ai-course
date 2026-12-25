@@ -20,10 +20,10 @@ The session follows the path of a text through the model: representation, comput
 
 ## An LLM predicts the next token of a text
 
-An LLM (large language model) is a neural network trained on very large amounts of text. It is a function: it takes a sequence of tokens and returns a probability for every token that could come next.
+An LLM (large language model) is a neural network trained on very large amounts of text. It is a function based on probabilities: it takes a sequence of tokens and returns a probability for every token that could come next.
 
 ```text
-P(next token | previous tokens)
+P(next token | previous tokens) = p
 ```
 
 - A **token** is a unit of text, such as a word or a part of a word.
@@ -69,6 +69,28 @@ There is no official threshold above which a model is “large”. Source: Llama
 
 <!--
 One trillion is 1,000 billion.
+-->
+
+---
+
+<!-- _class: compare -->
+
+## Not every LLM needs a data center
+
+### Frontier models
+
+- “Frontier” is the usual name for the most advanced models of the moment.
+- They require very expensive infrastructure: highly specialized data centers and expensive GPUs.
+
+### Smaller models
+
+- They can run directly on a computer. Open-source LLMs and CPUs are both improving, which makes this more and more feasible.
+- **Gemma 4 E2B** (Google): about 2 billion effective parameters, 30 tokens per second on the CPU of a recent Intel laptop.
+- **Qwen3.5 2B** (Alibaba): 2 billion parameters.
+- **Ministral 3 3B** (Mistral AI): 3 billion parameters.
+
+<!--
+The Gemma speed was measured by Google. The three small models can be downloaded, and are published under the Apache 2.0 license.
 -->
 
 ---
