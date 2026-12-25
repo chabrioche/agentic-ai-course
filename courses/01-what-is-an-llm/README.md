@@ -8,7 +8,7 @@ and which limits follow from this design.
 
 ## What you will learn
 
-1. Define an LLM and place it within AI
+1. Define an LLM, place it within AI, and compare the types of models
 2. Describe the path from a text to the next token
 3. Distinguish pre-training, post-training and use
 4. Separate the model from the application around it
@@ -22,7 +22,7 @@ An LLM is a function based on probabilities. A **token** is a unit of text, such
 a part of a word. The LLM takes a sequence of tokens and returns a probability for every token 
 that could come next. To write a full answer, the model applies this function again and again.
 
-### How to integrate LLMs into algorithmic sciences
+### Where LLMs fit within AI
 
 LLMs are a part of `deep learning`, which is itself a part of `machine learning`. In the diagram, 
 each box contains a more specific field, with an example on the right.
@@ -51,35 +51,58 @@ A **parameter** is a number that training adjusts.
 
 ### Closed- and open-weight models
 
-There are roughly `two categories` of LLMs' providers: 
+There are roughly `two categories` of models:
 
-- `Closed-weight` providers, which require very expensive hardware infrastructure (highly specialized data centers, GPUs)
-- `Open-weight` providers, whose models' parameters can be downloaded. Models' training is not always provided, but we have the option to continue it, or only use it on our own hardware.
+- `Closed-weight` models: the parameters stay with the provider.
+  We use the model through an application or an API, on the hardware of the provider.
+- `Open-weight` models: the parameters can be downloaded.
+  We can run the model on our own hardware, or continue its training on our own data, which is called **fine-tuning**.
+  The original training data is often not published.
+
+The best-known models are closed-weight, such as GPT from `OpenAI` and Claude from `Anthropic`.
+Their use through an API is billed by the number of tokens, with one price for the input and a higher price for the output.
+
+Other models are less known to the general public, but are used in development and automation.
+Examples of open-weight models are DeepSeek and Qwen (China), and Mistral (Europe).
+
+One provider can offer both categories.
+OpenAI, for example, also published the open-weight model gpt-oss
+([OpenAI, 2025](https://openai.com/index/introducing-gpt-oss/)).
 
 > [!NOTE]
-> The smaller open-weight ones can be used directly on a computer. Open-weight LLMs are becoming
-> `increasingly optimized`, as are CPUs and GPUs, which makes running them more and more feasible.
-
-The best-known models in the field are, naturally, those from major players like `OpenAI` (GPT) or 
-`Anthropic` (Claude). These are "closed-weight" models, for which you are billed based on token 
-consumption — or, more precisely, based on the energy consumed while using their infrastructure, 
-plus their profit margin.
-
-However, there are other players—less well-known to the general public but increasingly used 
-in development and automation. Examples include DeepSeek and Qwen (Chinese models), 
-as well as models from Mistral (Europe).
+> Open-weight does not mean small. Gemma 4 E2B, with about 2 billion effective parameters, runs on a recent laptop
+> ([Google](https://developers.google.com/edge/litert-lm/models/gemma-4)). DeepSeek-V4-Pro has 1.6 trillion parameters
+> ([DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro)), and needs the hardware of a data center.
+> Models and hardware are `increasingly optimized`, which makes local use more and more feasible.
 
 ### Low-tier, mid-tier and frontier models
 
-We can broadly classify models into three categories:
+We can broadly classify models into three categories.
+Here, `autonomy` means the ability to complete a task in many steps without help.
 
-1. "Low-tier" models: These are lightweight models designed to be `fast`, `inexpensive`, and `effective` for tasks that `do not` require a high degree of `autonomy`. Many low-tier models can be run directly on "small-scale" hardware.
-2. "Mid-tier" models: These models offer `greater autonomy` than low-tier ones, though they do not necessarily rank at the top of benchmarks:
-  - They are useful for a developer's daily tasks, which require a certain level of autonomy.
-  - While these models can be run on "in-house" hardware, such setups are very expensive.
-  - They are priced slightly higher than low-tier models but remain affordable.
-4. "Frontier" models: These serve as the flagship offerings from providers:
-  - They are the most sophisticated and autonomous models available.
+1. **Low-tier** models are `fast` and `inexpensive`.
+   They are effective for tasks that do not require much autonomy, such as sorting messages or extracting data.
+   Many open-weight ones run on a single computer.
+2. **Mid-tier** models offer `greater autonomy`, but are not always at the top of benchmarks.
+   They are useful for the daily tasks of a developer.
+   The open-weight ones can run on in-house hardware, but this hardware is expensive.
+3. **Frontier** models are the most capable and autonomous models of each provider.
+   They are also the most expensive.
+
+The prices show the difference, in dollars per million tokens, in December 2026:
+
+| Tier | OpenAI | Anthropic | Input | Output |
+| --- | --- | --- | --- | --- |
+| Low | GPT-6 Luna | Claude Haiku 5.5 | 0.10 | 0.50 |
+| Mid | GPT-6.2 Sol | Claude Sonnet 5.6 | 2 | 10 |
+| Frontier | GPT-6.3 Astra | Claude Fable 5.2 | 8 | 40 |
+
+The two providers have the same prices in this table ([OpenAI](https://developers.openai.com/api/docs/models),
+[Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)).
+The price of Claude Haiku 5.5 is for prompts of up to 100,000 tokens.
+
+These tiers are not an official standard.
+Some models are between two tiers, and a frontier model of today can be a mid-tier model next year.
 
 ## How is text represented?
 
@@ -103,6 +126,7 @@ The numbers in the diagram correspond to these steps:
    The layers of the model compute with these vectors.
 
 The tokens and their numbers are real, and come from the `o200k_base` vocabulary of OpenAI.
+The values of the vectors are invented.
 
 <!-- page break -->
 
@@ -442,6 +466,7 @@ When the source exists, put it in the context rather than relying on the paramet
 ## Key points
 
 - An LLM computes a probability for each possible next token, and generates text one token at a time.
+- Closed-weight models stay with their provider. Open-weight models can be downloaded.
 - The Transformer combines attention, which links tokens, and feed-forward networks, over many layers.
 - Pre-training teaches prediction, and post-training teaches the behavior of an assistant.
 - Parameters are fixed after training. Only the context window changes between requests.
@@ -451,8 +476,8 @@ When the source exists, put it in the context rather than relying on the paramet
 
 - [The Llama 3 Herd of Models](https://ar5iv.labs.arxiv.org/html/2407.21783), checked on 2026-12-25
 - [Gemma 4 on LiteRT-LM, by Google](https://developers.google.com/edge/litert-lm/models/gemma-4), checked on 2026-12-25
-- [Qwen3.5 2B model card](https://huggingface.co/Qwen/Qwen3.5-2B), checked on 2026-12-25
-- [Introducing Mistral 3, by Mistral AI](https://mistral.ai/news/mistral-3), checked on 2026-12-25
+- [Introducing gpt-oss, by OpenAI](https://openai.com/index/introducing-gpt-oss/), checked on 2026-12-25
+- [DeepSeek-V4-Pro model card](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro), checked on 2026-12-25
 - [What are tokens and how to count them, by OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them), checked on 2026-12-25
 - [gpt-tokenizer, used for the tokens in the diagram, with the o200k_base vocabulary](https://www.npmjs.com/package/gpt-tokenizer), checked on 2026-12-25
 - [Language Model Tokenizers Introduce Unfairness Between Languages](https://arxiv.org/pdf/2305.15425.pdf), checked on 2026-12-25
@@ -462,6 +487,7 @@ When the source exists, put it in the context rather than relying on the paramet
 - [Tracing the thoughts of a large language model, by Anthropic](https://www.anthropic.com/research/tracing-thoughts-language-model), checked on 2026-12-25
 - [Training language models to follow instructions with human feedback](https://arxiv.org/pdf/2203.02155), checked on 2026-12-25
 - [Models, by OpenAI](https://developers.openai.com/api/docs/models), checked on 2026-12-25
+- [Pricing, by Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), checked on 2026-12-25
 - [Models overview, by Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview), checked on 2026-12-25
 - [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/pdf/2307.03172), checked on 2026-12-25
 - [Working with messages, by Anthropic](https://platform.claude.com/docs/en/build-with-claude/working-with-messages), checked on 2026-12-25
