@@ -16,7 +16,7 @@ The lesson is `courses/NN-topic/README.md`. Slides and handout are made from it,
    explaining the same idea again.
 4. Propose the learning goals and the section titles to the author. Write the full text once they agree.
 5. Research every fact that can change, following "Accuracy" in `CLAUDE.md`.
-6. Write the lesson. Replace each `<!-- TODO: ... -->` in the template, and delete the comment.
+6. Write the lesson with the `clear-writing` skill. Replace each `<!-- TODO: ... -->` in the template, and delete the comment.
 7. If the topic needs code, copy `templates/code-readme.md` to `code/README.md`, add the example, and
    run it. Paste its real output in the lesson.
 8. Practice goes in `lab/`: use the `create-lab` skill once the lesson is written.
@@ -31,25 +31,8 @@ The lesson is `courses/NN-topic/README.md`. Slides and handout are made from it,
 - Diagrams are SVG or PNG files in `docs/images/NN-topic/`, with alt text. Mermaid blocks do not
   render in the PDF.
 - Notes use GitHub alerts, such as `> [!NOTE]`. They render on GitHub and in the PDF.
-- No quiz, game or exercise in the lesson. Practice goes in the lab.
-
-## Writing rules
-
-They come from [Google's style guide](https://developers.google.com/style/translation) and
-[technical writing course](https://developers.google.com/tech-writing/course-summaries/one),
-[TU Delft](https://tudelft.nl/teaching-support/didactics/develop/multimedia-foundations-combining-text-and-images)
-and [The Carpentries](https://carpentries.github.io/lesson-development-training/explanation.html).
-
-- Order the sections so that each idea uses only terms that are already defined.
-- Give the answer of a section in the 1 or 2 sentences under its title.
-- Put one idea in each sentence, with at most 25 words. Prefer the active voice and the present tense.
-- Use the same word for the same thing in the whole lesson. Avoid idioms, and pronouns that are not clear.
-- Use a numbered list when the order matters, and bullets when it does not.
-- Put a diagram next to its text: one sentence that introduces it, the diagram, then its explanation. If the
-  diagram has numbers, the list below explains each of them.
-- Use the same example in several sections when it is possible.
-- Remove what does not help the learning goals.
 - Put examples in a quote that starts with "For example", and limits or practical remarks in a note.
+- No quiz, game or exercise in the lesson. Practice goes in the lab.
 
 ## Check before finishing
 
