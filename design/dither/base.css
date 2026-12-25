@@ -20,17 +20,23 @@
   src: url('fonts/atkinson-mono.woff2') format('woff2');
 }
 
+@font-face {
+  font-family: 'Source Serif';
+  font-weight: 200 900;
+  src: url('fonts/source-serif.woff2') format('woff2');
+}
+
 :root {
-  --blue: #0969da;
-  --blue-tint: #ddf4ff;
-  --green: #1a7f37;
-  --green-tint: #dafbe1;
-  --yellow: #9a6700;
-  --yellow-tint: #fff8c5;
-  --ink: #1f2328;
-  --muted: #59636e;
-  --line: #d1d9e0;
-  --surface: #f6f8fa;
+  --page: #faf9f5;
+  --ink: #141413;
+  --clay: #8a3418;
+  --blue: #24507a;
+  --olive: #435230;
+  --gold: #664700;
+  --muted: #4f4d46;
+  --line: #d9d6ca;
+  --surface: #f0eee6;
+  --title-font: 'Source Serif', Georgia, serif;
   --text-font: 'Atkinson Next', Arial, sans-serif;
   --code-font: 'Atkinson Mono', Menlo, Consolas, monospace;
 }
@@ -39,12 +45,15 @@ h1,
 h2,
 h3 {
   color: var(--ink);
+  font-family: var(--title-font);
+  /* Low contrast between thick and thin strokes, so letters stay readable from far away. */
+  font-variation-settings: 'opsz' 14;
   letter-spacing: -0.015em;
   line-height: 1.15;
 }
 
 h1 {
-  font-weight: 750;
+  font-weight: 700;
 }
 
 h2,
@@ -53,13 +62,13 @@ h3 {
 }
 
 a {
-  color: var(--blue);
+  color: var(--clay);
   text-decoration-thickness: 0.06em;
   text-underline-offset: 0.15em;
 }
 
 li::marker {
-  color: var(--blue);
+  color: var(--clay);
 }
 
 code {
@@ -72,7 +81,8 @@ code {
 
 pre {
   background: var(--surface);
-  border-left: 0.25em solid var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 0.5em;
   padding: 0.9em 1.1em;
 }
 
@@ -89,16 +99,16 @@ pre code {
 .hljs-keyword,
 .hljs-built_in,
 .hljs-title {
-  color: var(--blue);
+  color: var(--clay);
 }
 
 .hljs-string {
-  color: var(--green);
+  color: var(--olive);
 }
 
 .hljs-number,
 .hljs-literal {
-  color: var(--yellow);
+  color: var(--blue);
 }
 
 table {
@@ -125,22 +135,21 @@ blockquote {
   padding-left: 1em;
 }
 
-/* Blue explains, green shows, yellow warns. */
+/* Blue explains, olive shows, gold warns. The box looks like a panel in a terminal. */
 .markdown-alert {
   --tone: var(--blue);
-  background: var(--blue-tint);
+  border: 0.1em solid var(--tone);
+  border-radius: 0.5em;
   padding: 0.8em 1.1em;
 }
 
 .markdown-alert-tip {
-  --tone: var(--green);
-  background: var(--green-tint);
+  --tone: var(--olive);
 }
 
 .markdown-alert-warning,
 .markdown-alert-caution {
-  --tone: var(--yellow);
-  background: var(--yellow-tint);
+  --tone: var(--gold);
 }
 
 .markdown-alert > * {

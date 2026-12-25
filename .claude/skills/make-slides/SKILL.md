@@ -23,7 +23,8 @@ They support someone who is speaking. The full explanation stays in the lesson.
 
 - The title is a full sentence that gives the message: "A model predicts the next token", not
   "Prediction".
-- The body is one example, one diagram, or at most 4 short bullets.
+- The slides are shown in a lecture hall. The body is one example, one diagram, or at most 4 bullets of
+  8 words. Split a full slide in two, and keep the text size.
 - Layouts and notes come from the design. Do not add `<style>` or colors in `slides.md`.
 - Put a blank line before each `---`. Without it, Markdown turns the text above into a title and joins
   the two slides.

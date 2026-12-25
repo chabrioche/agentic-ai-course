@@ -72,7 +72,28 @@ async function exportHandout(source, output, isPreview, design) {
   }
 }
 
-function exportSlides(source, output, isPreview, design) {
+// Slides use large text, so content can go past the bottom without any message from Marp.
+async function findTallSlides(htmlFile) {
+  const browser = await launchBrowser()
+  try {
+    const page = await browser.newPage()
+    await page.goto(pathToFileURL(htmlFile).href, { waitUntil: 'load' })
+    return await page.evaluate(async () => {
+      await document.fonts.ready
+      return [...document.querySelectorAll('section')].flatMap((slide, index) => {
+        const limit = slide.clientHeight - parseFloat(getComputedStyle(slide).paddingBottom)
+        const isTooTall = [...slide.children].some(
+          (el) => el.tagName !== 'FOOTER' && el.offsetTop + el.offsetHeight > limit + 1,
+        )
+        return isTooTall ? [index + 1] : []
+      })
+    })
+  } finally {
+    await browser.close()
+  }
+}
+
+async function exportSlides(source, output, isPreview, design) {
   const text = readSource(source, isPreview)
   const images = [...text.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)].map((m) => m[1])
   const missing = images.filter(
@@ -84,11 +105,26 @@ function exportSlides(source, output, isPreview, design) {
   const marpPackage = require.resolve('@marp-team/marp-cli/package.json')
   const marp = join(dirname(marpPackage), require(marpPackage).bin.marp)
   const engine = fileURLToPath(new URL('marp-engine.mjs', import.meta.url))
-  execFileSync(
-    process.execPath,
-    [marp, source, '--pdf', '--allow-local-files', '--no-stdin', '--engine', engine, '-o', output],
-    { stdio: 'inherit', env: { ...process.env, COURSE_DESIGN: design } },
-  )
+  const run = (...options) =>
+    execFileSync(process.execPath, [marp, source, '--no-stdin', '--engine', engine, ...options], {
+      stdio: 'inherit',
+      env: { ...process.env, COURSE_DESIGN: design },
+    })
+
+  const work = mkdtempSync(join(tmpdir(), 'slides-'))
+  try {
+    const htmlFile = join(work, 'slides.html')
+    run('--template', 'bare', '-o', htmlFile)
+    const tall = await findTallSlides(htmlFile)
+    if (tall.length) {
+      const message = `Too much content on slide ${tall.join(', ')}. Shorten or split it.`
+      if (!isPreview) throw new Error(message)
+      console.warn(message)
+    }
+  } finally {
+    rmSync(work, { recursive: true, force: true })
+  }
+  run('--pdf', '--allow-local-files', '-o', output)
 }
 
 let args
@@ -125,7 +161,7 @@ try {
   }
   if (values.only !== 'handout') {
     const output = join(outDir, isPreview ? 'slides.pdf' : 'slides/slides.pdf')
-    exportSlides(join(course, 'slides/slides.md'), output, isPreview, values.design)
+    await exportSlides(join(course, 'slides/slides.md'), output, isPreview, values.design)
     console.log(`Wrote ${output}`)
   }
 } catch (error) {

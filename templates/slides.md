@@ -16,7 +16,7 @@ The question this lesson answers?
 
 ---
 
-## By the end, you will be able to do these things
+## What you will be able to do
 
 - First goal
 - Second goal
@@ -32,7 +32,7 @@ The question this lesson answers?
 
 ---
 
-## The title gives the message in one sentence
+## The title gives the message
 
 One example, one diagram, or at most 4 short bullets.
 

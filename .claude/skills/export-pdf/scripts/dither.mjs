@@ -1,5 +1,5 @@
 // Dithered images in the course's colors.
-//   npm run dither -- photo.jpg docs/images/NN-topic/photo.png [--color multi|blue|green|yellow] [--cells 200]
+//   npm run dither -- photo.jpg docs/images/NN-topic/photo.png [--color multi|clay|blue|olive] [--cells 200]
 //   npm run dither -- --backgrounds      draw design/dither/backgrounds/ again
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, extname, join, resolve } from 'node:path'
@@ -7,31 +7,31 @@ import { parseArgs } from 'node:util'
 import { designFolder, launchBrowser } from './design.mjs'
 
 const USAGE =
-  'Usage: npm run dither -- <image> <output.png> [--color multi|blue|green|yellow] [--cells <columns>]\n' +
+  'Usage: npm run dither -- <image> <output.png> [--color multi|clay|blue|olive] [--cells <columns>]\n' +
   '       npm run dither -- --backgrounds'
 
 // Each ramp goes from dark to light. The bright middle tones only exist in dithered images.
 const RAMPS = {
-  multi: ['#0a3069', '#0969da', '#4ac26b', '#fae17d', '#ffffff'],
-  blue: ['#0a3069', '#0969da', '#80ccff', '#ffffff'],
-  green: ['#044f1e', '#2da44e', '#aceebb', '#ffffff'],
-  yellow: ['#7d4e00', '#d4a72c', '#fae17d', '#ffffff'],
+  multi: ['#3d2a22', '#d97757', '#e3b58f', '#c5d3df', '#faf9f5'],
+  clay: ['#3d2a22', '#d97757', '#efc4b0', '#faf9f5'],
+  blue: ['#25374a', '#6a9bcc', '#c3d6e8', '#faf9f5'],
+  olive: ['#343d26', '#788c5d', '#c8d1b5', '#faf9f5'],
 }
 // The mountains change color with distance, from the front to the back.
 const DAY = {
-  sky: '#ffffff',
+  sky: '#faf9f5',
   ramps: [
-    ['#0550ae', '#54aeff', '#b6e3ff', '#ddf4ff'],
-    ['#1a7f37', '#6fdd8b', '#aceebb', '#dafbe1'],
-    ['#fae17d', '#fae17d', '#fff8c5', '#ffffff'],
+    ['#6e2f1b', '#c65f3e', '#d97757', '#f3d3c4'],
+    ['#8a5a3a', '#cf9a6c', '#e6c39c', '#f7e6d0'],
+    ['#4f7fb0', '#6a9bcc', '#a9c6e2', '#dbe7f1'],
   ],
 }
 const NIGHT = {
-  sky: '#1f2328',
+  sky: '#141413',
   ramps: [
-    ['#1f2328', '#044f1e', '#1a7f37', '#4ac26b'],
-    ['#1f2328', '#0a3069', '#0550ae', '#218bff'],
-    ['#1f2328', '#0a3069', '#0a3069', '#0969da'],
+    ['#141413', '#6e2f1b', '#d97757', '#efc4b0'],
+    ['#141413', '#5a3a2a', '#a8674a', '#d9a483'],
+    ['#141413', '#2b3a49', '#46637f', '#6a9bcc'],
   ],
 }
 const TYPES = {
@@ -157,8 +157,8 @@ function backgrounds() {
     cell: 8,
   })
   return [
-    scene('title.png', 320, 90, DAY, { seed: 7, horizon: 0.5 }),
-    scene('section.png', 320, 90, NIGHT, { seed: 2, horizon: 0.5 }),
+    scene('title.png', 256, 72, DAY, { seed: 7, horizon: 0.5 }),
+    scene('section.png', 256, 72, NIGHT, { seed: 2, horizon: 0.5 }),
     scene('handout.png', 320, 64, DAY, { seed: 7, horizon: 0.5 }),
   ]
 }
