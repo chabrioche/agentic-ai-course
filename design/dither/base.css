@@ -20,29 +20,26 @@
   src: url('fonts/atkinson-mono.woff2') format('woff2');
 }
 
-@font-face {
-  font-family: 'Source Serif';
-  font-weight: 200 900;
-  src: url('fonts/source-serif.woff2') format('woff2');
-}
-
 :root {
-  --page: #f7fafc;
-  --ink: #0f1b2d;
-  --blue: #1d5585;
-  --slate: #24414a;
-  --gold: #5c4300;
-  --muted: #46566a;
-  --line: #ccd8e2;
-  --surface: #e9f0f5;
+  --page: #ffffff;
+  --blue: #0969da;
+  --blue-tint: #ddf4ff;
+  --green: #1a7f37;
+  --green-tint: #dafbe1;
+  --yellow: #9a6700;
+  --yellow-tint: #fff8c5;
+  --ink: #1f2328;
+  --muted: #59636e;
+  --line: #d1d9e0;
+  --surface: #f6f8fa;
   --accent: var(--blue);
   --box: #ffffff;
   --box-line: var(--ink);
-  --box-main: #f8dd94;
-  --box-you: #a9cfea;
-  --box-tool: #bfd5da;
+  --box-main: #fff8c5;
+  --box-you: #ddf4ff;
+  --box-tool: #dafbe1;
   --label-font: 'Atkinson Next', Arial, sans-serif;
-  --title-font: 'Source Serif', Georgia, serif;
+  --title-font: 'Atkinson Next', Arial, sans-serif;
   --text-font: 'Atkinson Next', Arial, sans-serif;
   --code-font: 'Atkinson Mono', Menlo, Consolas, monospace;
 }
@@ -52,14 +49,12 @@ h2,
 h3 {
   color: var(--ink);
   font-family: var(--title-font);
-  /* Low contrast between thick and thin strokes, so letters stay readable from far away. */
-  font-variation-settings: 'opsz' 14;
   letter-spacing: -0.015em;
   line-height: 1.15;
 }
 
 h1 {
-  font-weight: 700;
+  font-weight: 750;
 }
 
 h2,
@@ -87,8 +82,7 @@ code {
 
 pre {
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 0.5em;
+  border-left: 0.25em solid var(--ink);
   padding: 0.9em 1.1em;
 }
 
@@ -109,12 +103,12 @@ pre code {
 }
 
 .hljs-string {
-  color: var(--slate);
+  color: var(--green);
 }
 
 .hljs-number,
 .hljs-literal {
-  color: var(--gold);
+  color: var(--yellow);
 }
 
 table {
@@ -141,21 +135,22 @@ blockquote {
   padding-left: 1em;
 }
 
-/* Blue explains, slate shows, gold warns. The box looks like a panel in a terminal. */
+/* Blue explains, green shows, yellow warns. */
 .markdown-alert {
   --tone: var(--blue);
-  border: 0.1em solid var(--tone);
-  border-radius: 0.5em;
+  background: var(--blue-tint);
   padding: 0.8em 1.1em;
 }
 
 .markdown-alert-tip {
-  --tone: var(--slate);
+  --tone: var(--green);
+  background: var(--green-tint);
 }
 
 .markdown-alert-warning,
 .markdown-alert-caution {
-  --tone: var(--gold);
+  --tone: var(--yellow);
+  background: var(--yellow-tint);
 }
 
 .markdown-alert > * {

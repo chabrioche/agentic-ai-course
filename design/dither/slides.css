@@ -18,12 +18,12 @@ section.section {
 
 /* The export gives the next scene to each new part. */
 section.scene-2 {
-  background-color: #143a5e;
+  background-color: #0a3069;
   background-image: url('backgrounds/section-2.png');
 }
 
 section.scene-3 {
-  background-color: var(--slate);
+  background-color: #044f1e;
   background-image: url('backgrounds/section-3.png');
 }
 
@@ -37,12 +37,12 @@ section.section h1 {
 }
 
 section.statement {
-  background: #f2c550 url('backgrounds/statement.png') center / 100% auto no-repeat;
+  background: #fae17d url('backgrounds/statement.png') center / 100% auto no-repeat;
   image-rendering: pixelated;
 }
 
 section.activity {
-  background: var(--slate) url('backgrounds/activity.png') center / 100% auto no-repeat;
+  background: #044f1e url('backgrounds/activity.png') center / 100% auto no-repeat;
   color: var(--page);
   image-rendering: pixelated;
 }
@@ -54,9 +54,9 @@ section.activity li::marker {
 }
 
 section.recap {
-  background: var(--page) url('backgrounds/recap.png') bottom / 100% auto no-repeat;
+  background: var(--page) url('backgrounds/recap.png') center 450px / 100% auto no-repeat;
   image-rendering: pixelated;
-  padding-bottom: 240px;
+  padding-bottom: 190px;
 }
 
 section.picture {
@@ -67,8 +67,8 @@ section.peaks {
   background-image: url('backgrounds/peaks.png');
 }
 
-section.signal {
-  background-image: url('backgrounds/signal.png');
+section.valley {
+  background-image: url('backgrounds/valley.png');
 }
 
 section.dunes {
@@ -90,4 +90,8 @@ section.recap::after {
 
 section.activity footer {
   color: var(--page);
+}
+
+section.compare h3 ~ h3 {
+  border-color: var(--green);
 }

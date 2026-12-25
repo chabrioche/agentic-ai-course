@@ -42,15 +42,7 @@ img {
   max-width: 100%;
 }
 
-/* Code looks like a dark terminal on slides. The handout keeps a light one, which saves ink. */
 pre {
-  --blue: #a9cfea;
-  --slate: #bfd5da;
-  --gold: #f8dd94;
-  --muted: #b4c3d0;
-  background: var(--ink);
-  border: 0;
-  color: var(--page);
   font-size: 29px;
 }
 
@@ -259,8 +251,8 @@ section.quiz li::before {
 }
 
 section.quiz li:has(> strong) {
-  background: var(--slate);
-  border-color: var(--slate);
+  background: var(--green);
+  border-color: var(--green);
   color: var(--page);
 }
 
@@ -299,6 +291,13 @@ section.terminal h2 {
 }
 
 section.terminal pre {
+  --blue: #80ccff;
+  --green: #aceebb;
+  --yellow: #fae17d;
+  --muted: #b1bac4;
+  background: none;
+  border: 0;
+  color: var(--page);
   font-size: 34px;
   padding: 0;
 }
@@ -313,7 +312,7 @@ section.terminal::after {
   color: var(--page);
 }
 
-/* A picture on the left third, chosen with a second class: peaks, dunes or signal */
+/* A picture on the left third, chosen with a second class: peaks, valley or dunes */
 section.picture {
   background: var(--page) left / auto 100% no-repeat;
   padding-left: 520px;

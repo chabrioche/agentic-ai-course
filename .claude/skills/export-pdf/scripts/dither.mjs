@@ -1,5 +1,5 @@
 // Dithered images in the course's colors.
-//   npm run dither -- photo.jpg docs/images/NN-topic/photo.png [--color multi|blue|gold|slate] [--cells 200]
+//   npm run dither -- photo.jpg docs/images/NN-topic/photo.png [--color multi|blue|green|yellow] [--cells 200]
 //   npm run dither -- --backgrounds      draw design/dither/backgrounds/ again
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, extname, join, resolve } from 'node:path'
@@ -7,37 +7,64 @@ import { parseArgs } from 'node:util'
 import { designFolder, launchBrowser } from './design.mjs'
 
 const USAGE =
-  'Usage: npm run dither -- <image> <output.png> [--color multi|blue|gold|slate] [--cells <columns>]\n' +
+  'Usage: npm run dither -- <image> <output.png> [--color multi|blue|green|yellow] [--cells <columns>]\n' +
   '       npm run dither -- --backgrounds'
 
 // Each ramp goes from dark to light. The bright middle tones only exist in dithered images.
 const RAMPS = {
-  multi: ['#0f1b2d', '#2a6a9e', '#85a9b3', '#f8dd94', '#f7fafc'],
-  blue: ['#0f1b2d', '#2a6a9e', '#5b9bd0', '#a9cfea', '#f7fafc'],
-  gold: ['#0f1b2d', '#b5851b', '#f8dd94', '#f7fafc'],
-  slate: ['#0f1b2d', '#47707c', '#bfd5da', '#f7fafc'],
+  multi: ['#0a3069', '#0969da', '#4ac26b', '#fae17d', '#ffffff'],
+  blue: ['#0a3069', '#0969da', '#80ccff', '#ffffff'],
+  green: ['#044f1e', '#2da44e', '#aceebb', '#ffffff'],
+  yellow: ['#7d4e00', '#d4a72c', '#fae17d', '#ffffff'],
 }
-// The colors of a landscape: the sky, then [dark, light] for each range, from the back to the front.
+// The mountains change color with distance, from the front to the back.
 const DAY = {
-  sky: '#f7fafc',
-  ramps: [['#f7fafc', '#eebf4e'], ['#d5e6f3', '#5b9bd0'], ['#2a6a9e', '#143a5e']],
+  sky: '#ffffff',
+  ramps: [
+    ['#0550ae', '#54aeff', '#b6e3ff', '#ddf4ff'],
+    ['#1a7f37', '#6fdd8b', '#aceebb', '#dafbe1'],
+    ['#fae17d', '#fae17d', '#fff8c5', '#ffffff'],
+  ],
 }
 const NIGHT = {
-  sky: '#0f1b2d',
-  ramps: [['#0f1b2d', '#eebf4e'], ['#143a5e', '#5b9bd0'], ['#0f1b2d', '#2a6a9e']],
+  sky: '#1f2328',
+  ramps: [
+    ['#1f2328', '#044f1e', '#1a7f37', '#4ac26b'],
+    ['#1f2328', '#0a3069', '#0550ae', '#218bff'],
+    ['#1f2328', '#0a3069', '#0a3069', '#0969da'],
+  ],
 }
-const DUSK = {
-  sky: '#143a5e',
-  ramps: [['#143a5e', '#f8dd94'], ['#2a6a9e', '#a9cfea'], ['#143a5e', '#5b9bd0']],
+const LAKE = {
+  sky: '#0a3069',
+  ramps: [
+    ['#0a3069', '#0550ae', '#218bff', '#80ccff'],
+    ['#0550ae', '#54aeff', '#b6e3ff', '#ddf4ff'],
+    ['#d4a72c', '#fae17d', '#fff8c5', '#ffffff'],
+  ],
 }
-const SLATE = {
-  sky: '#24414a',
-  ramps: [['#24414a', '#eebf4e'], ['#47707c', '#bfd5da'], ['#24414a', '#85a9b3']],
+const FOREST = {
+  sky: '#044f1e',
+  ramps: [
+    ['#1f2328', '#044f1e', '#1a7f37', '#4ac26b'],
+    ['#1a7f37', '#4ac26b', '#aceebb', '#dafbe1'],
+    ['#54aeff', '#80ccff', '#b6e3ff', '#ddf4ff'],
+  ],
 }
-// One color for each line, on the color of the sky.
-const SIGNAL = {
-  sky: '#0f1b2d',
-  ramps: ['#eebf4e', '#eebf4e', '#f8dd94', '#e3f1fa', '#a9cfea', '#a9cfea', '#5b9bd0'].map((color) => ['#0f1b2d', color]),
+const CANYON = {
+  sky: '#1f2328',
+  ramps: [
+    ['#1f2328', '#0a3069', '#0969da', '#54aeff'],
+    ['#1f2328', '#044f1e', '#2da44e', '#6fdd8b'],
+    ['#1f2328', '#7d4e00', '#d4a72c', '#fae17d'],
+  ],
+}
+const MEADOW = {
+  sky: '#ffffff',
+  ramps: [
+    ['#1a7f37', '#6fdd8b', '#aceebb', '#dafbe1'],
+    ['#0550ae', '#54aeff', '#b6e3ff', '#ddf4ff'],
+    ['#fae17d', '#fae17d', '#fff8c5', '#ffffff'],
+  ],
 }
 const TYPES = {
   '.jpg': 'image/jpeg',
@@ -47,91 +74,69 @@ const TYPES = {
   '.webp': 'image/webp',
 }
 
-// Mountain ranges, one behind the other. Each range has only two colors: it is plain along its top
-// edge and breaks into dots below, so the shapes stay clear from far away.
-// A range is { base, height, width, seed }: `base` and `height` are parts of the image height, and
-// `width` is the usual distance between two summits, in dots.
-function landscape(columns, rows, { shape, ranges, sun, fade = 0.5 }) {
-  const light = new Array(columns * rows).fill(1)
-  const distance = new Array(columns * rows).fill(-1) // -1 is the sky
-  const last = ranges.length - 1 + (sun ? 1 : 0)
-  if (sun) {
-    for (let i = 0; i < light.length; i++) {
-      const x = (i % columns) + 0.5 - sun.x * columns
-      const y = Math.floor(i / columns) + 0.5 - sun.y * rows
-      if (Math.hypot(x, y) < sun.radius) distance[i] = 1
-    }
-  }
-  ranges.forEach((range, index) => {
-    for (const { top, isShaded } of SHAPES[shape](columns, range)) {
-      for (let x = 0; x < columns; x++) {
-        const edge = Math.round(rows * (range.base - range.height * top(x)))
-        for (let y = Math.max(0, edge); y < rows; y++) {
-          const depth = Math.max(0, (y - edge - 2) / rows)
-          light[y * columns + x] = Math.max(0, 1 - depth / fade) * (isShaded?.(x, y - edge) ? 0.4 : 1)
-          distance[y * columns + x] = index / last
-        }
-      }
-    }
-  })
-  return { light, distance }
-}
-
-function randomFrom(seed) {
-  return (i) => {
-    const value = Math.sin(i * 127.1 + seed * 311.7) * 43758.5453
+// Mountains seen from above the ground, like the "loss landscape" that training moves through.
+// `detail` goes from 1 (smooth dunes) to 4 (sharp rocks), and `steps` cuts the slopes into terraces.
+function landscape(columns, rows, { seed, horizon = 0.5, detail = 4, steps = 0, sun }) {
+  const hash = (x, z) => {
+    const value = Math.sin(x * 127.1 + z * 311.7 + seed * 74.7) * 43758.5453
     return value - Math.floor(value)
   }
-}
+  const noise = (x, z) => {
+    const [ix, iz] = [Math.floor(x), Math.floor(z)]
+    const ease = (t) => t * t * (3 - 2 * t)
+    const [u, v] = [ease(x - ix), ease(z - iz)]
+    const near = hash(ix, iz) * (1 - u) + hash(ix + 1, iz) * u
+    const far = hash(ix, iz + 1) * (1 - u) + hash(ix + 1, iz + 1) * u
+    return near * (1 - v) + far * v
+  }
+  const height = (x, z) => {
+    let total = 0
+    for (let octave = 0, size = 1; octave < detail; octave++, size *= 0.42) {
+      const n = noise(x / (3.2 * size), z / (3.2 * size))
+      total += (1 - Math.abs(2 * n - 1)) ** 1.4 * size
+    }
+    if (steps) {
+      const level = total * steps
+      const slope = Math.max(0, (level % 1) - 0.7) / 0.3
+      total = (Math.floor(level) + slope) / steps
+    }
+    // Flat ground in front, high mountains behind it.
+    return total * Math.min(3.4, 0.25 + z * 0.24)
+  }
 
-function summits(columns, { width, seed }) {
-  const random = randomFrom(seed)
-  const count = Math.ceil(columns / width) + 3
-  return Array.from({ length: count }, (_, i) => ({
-    x: (i - 1 + random(i) * 0.7) * width,
-    height: 0.4 + random(i + 50) * 0.6,
-    slope: 0.8 + random(i + 90) * 0.4,
-    seed: seed * 10 + i,
-  }))
-}
-
-// Each shape returns the outlines to draw, from the back to the front. `top` goes from 0 to 1.
-const SHAPES = {
-  // Sharp summits with a light side and a side in the shade. The low ones stand in front.
-  peaks: (columns, range) =>
-    summits(columns, range)
-      .sort((a, b) => b.height - a.height)
-      .map((summit) => {
-        const random = randomFrom(summit.seed)
-        const jagged = (x) => {
-          const [i, t] = [Math.floor(x / 5), (x / 5) % 1]
-          return random(i) * (1 - t) + random(i + 1) * t
-        }
-        return {
-          top: (x) => {
-            const away = Math.abs(x - summit.x) / range.width
-            return summit.height - summit.slope * away ** 0.88 - (jagged(x + 1000) - 0.3) * Math.min(0.1, away * 0.6)
-          },
-          isShaded: (x, depth) => {
-            const zigzag = (jagged(depth + Math.abs(x - summit.x) * 0.5 + 500) - 0.5) * 9
-            return x > summit.x + zigzag * Math.min(1, depth / 10) + depth * 0.12
-          },
-        }
-      }),
-  // Round hills that flow into each other.
-  dunes: (columns, range) => {
-    const hills = summits(columns, range)
-    return [
-      { top: (x) => hills.reduce((sum, hill) => sum + hill.height * Math.exp(-(((x - hill.x) / range.width) ** 2) * 3.2), 0) },
-    ]
-  },
-  // A line that stays quiet at the sides and moves in the middle, like a recorded signal.
-  signal: (columns, range) => {
-    const spikes = summits(columns, range)
-    const height = (x) =>
-      spikes.reduce((sum, spike) => sum + spike.height * Math.exp(-(((x - spike.x) / range.width) ** 2) * 9), 0)
-    return [{ top: (x) => 0.06 + height(x) * Math.exp(-(((x / columns - 0.5) / 0.24) ** 2)) }]
-  },
+  const light = new Float32Array(columns * rows).fill(1)
+  const distance = new Float32Array(columns * rows).fill(-1) // -1 is the sky
+  if (sun) {
+    for (let i = 0; i < light.length; i++) {
+      const x = ((i % columns) - sun.x * columns) / sun.radius
+      const y = (Math.floor(i / columns) - sun.y * rows) / sun.radius
+      if (Math.hypot(x, y) > 1) continue
+      light[i] = 0.98 - Math.max(0, y + 0.2) * 0.45
+      distance[i] = 1
+    }
+  }
+  const camera = 1.9
+  for (let column = 0; column < columns; column++) {
+    let top = rows
+    for (let z = 1.1; z < 17 && top > 0; z += 0.01 + z * 0.002) {
+      const x = ((column - columns / 2) / rows) * z * 0.7
+      const y = height(x, z)
+      const row = Math.max(0, Math.round(rows * (horizon + (camera - y) / z / 0.7)))
+      if (row >= top) continue
+      const step = 0.02 * z
+      const slopeX = (height(x + step, z) - y) / step
+      const slopeZ = (height(x, z + step) - y) / step
+      const shade = 0.42 + (slopeX * 0.8 - slopeZ * 0.12) / Math.hypot(1, slopeX, slopeZ)
+      const haze = Math.min(1, z / 17) ** 1.3 * 0.8
+      const value = Math.min(1, Math.max(0, shade)) * (1 - haze) + haze
+      for (let r = row; r < top; r++) {
+        light[r * columns + column] = value
+        distance[r * columns + column] = Math.min(1, Math.log(z / 1.8) / Math.log(17 / 1.8))
+      }
+      top = row
+    }
+  }
+  return { light: [...light], distance: [...distance] }
 }
 
 // A plain color that breaks into dots toward the bottom right corner.
@@ -201,46 +206,27 @@ async function writeImages(jobs) {
 
 function backgrounds() {
   const file = (name) => join(designFolder('dither'), 'backgrounds', name)
-  const scene = (name, columns, rows, { sky, ramps }, view) => ({
+  const scene = (name, columns, rows, palette, view) => ({
     output: file(name),
     ...landscape(columns, rows, view),
-    sky,
-    // The sun comes last, in one flat color.
-    ramps: [...ramps.slice(0, view.ranges.length), ...(view.sun ? [['#f8dd94']] : [])],
+    ...palette,
     columns,
     rows,
     cell: 8,
   })
-  const wide = (seed) => [
-    { base: 0.86, height: 0.8, width: 62, seed },
-    { base: 0.98, height: 0.62, width: 84, seed: seed + 1 },
-    { base: 1.08, height: 0.42, width: 120, seed: seed + 2 },
-  ]
-  const hills = (seed) => [
-    { base: 0.8, height: 0.5, width: 90, seed },
-    { base: 0.95, height: 0.42, width: 120, seed: seed + 1 },
-    { base: 1.06, height: 0.36, width: 150, seed: seed + 2 },
-  ]
-  const tall = (seed, width) => [
-    { base: 0.74, height: 0.42, width, seed },
-    { base: 0.88, height: 0.36, width: width * 1.3, seed: seed + 1 },
-    { base: 1, height: 0.24, width: width * 1.7, seed: seed + 2 },
-  ]
-  const signal = (count, first, height, width) =>
-    Array.from({ length: count }, (_, i) => ({ base: first + ((1 - first) * i) / (count - 0.5), height, width, seed: 31 + i }))
   return [
-    { output: file('statement.png'), ...edge(320, 180, '#f2c550', '#d9a22e') },
-    { output: file('activity.png'), ...edge(320, 180, '#24414a', '#47707c') },
-    scene('peaks.png', 115, 180, NIGHT, { shape: 'peaks', ranges: tall(11, 56) }),
-    scene('signal.png', 115, 180, SIGNAL, { shape: 'signal', ranges: signal(7, 0.4, 0.14, 19), fade: 0.02 }),
-    scene('dunes.png', 115, 180, DUSK, { shape: 'dunes', ranges: tall(7, 60), sun: { x: 0.68, y: 0.2, radius: 12 } }),
-    scene('title.png', 320, 90, DAY, { shape: 'peaks', ranges: wide(7) }),
-    scene('section-1.png', 320, 90, NIGHT, { shape: 'peaks', ranges: wide(2) }),
-    scene('section-2.png', 320, 90, DUSK, { shape: 'dunes', ranges: hills(5), sun: { x: 0.78, y: 0.22, radius: 14 } }),
-    scene('section-3.png', 320, 90, SLATE, { shape: 'peaks', ranges: wide(9) }),
-    scene('section-4.png', 320, 90, SIGNAL, { shape: 'signal', ranges: signal(5, 0.5, 0.29, 27), fade: 0.04 }),
-    scene('recap.png', 320, 60, DAY, { shape: 'dunes', ranges: hills(14) }),
-    scene('handout.png', 320, 64, { ...DAY, sky: '#ffffff' }, { shape: 'peaks', ranges: wide(7) }),
+    { output: file('statement.png'), ...edge(320, 180, '#fae17d', '#d4a72c') },
+    { output: file('activity.png'), ...edge(320, 180, '#044f1e', '#2da44e') },
+    scene('peaks.png', 115, 180, NIGHT, { seed: 11, horizon: 0.62 }),
+    scene('valley.png', 115, 180, DAY, { seed: 21, horizon: 0.66, detail: 3 }),
+    scene('dunes.png', 115, 180, LAKE, { seed: 7, horizon: 0.72, detail: 3, sun: { x: 0.68, y: 0.24, radius: 13 } }),
+    scene('title.png', 320, 90, DAY, { seed: 7 }),
+    scene('section-1.png', 320, 90, NIGHT, { seed: 2 }),
+    scene('section-2.png', 320, 90, LAKE, { seed: 5, detail: 1, sun: { x: 0.78, y: 0.2, radius: 16 } }),
+    scene('section-3.png', 320, 90, FOREST, { seed: 9, detail: 2 }),
+    scene('section-4.png', 320, 90, CANYON, { seed: 4, detail: 3 }),
+    scene('recap.png', 320, 90, MEADOW, { seed: 14, detail: 3 }),
+    scene('handout.png', 320, 64, DAY, { seed: 7 }),
   ]
 }
 

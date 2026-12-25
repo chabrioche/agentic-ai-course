@@ -5,7 +5,7 @@ their colors, fonts and pictures from it.
 
 | Design | Style |
 | --- | --- |
-| [`dither/`](dither) | Mountains drawn with dots, in blue and yellow. The default design |
+| [`dither/`](dither) | Mountains drawn with dots, in blue, green and yellow. The default design |
 
 A design contains:
 
@@ -57,7 +57,7 @@ change the words. The result is in the `example/slides.pdf` file of each design.
 | `compare` | Put two things side by side | `##` title, then twice: `###` name and one list or paragraph |
 | `steps` | Show a process | `##` title, then a numbered list of 3 or 4 steps |
 | `split` | Comment on code or a diagram | `##` title, then exactly two blocks |
-| `picture peaks`, `picture dunes` or `picture signal` | Add a picture to a text or a table | `##` title, then up to 5 bullets or a small table |
+| `picture peaks`, `picture valley` or `picture dunes` | Add a picture to a text or a table | `##` title, then up to 5 bullets or a small table |
 | `diagram-slide` | Show how parts work together | `##` title, then one diagram |
 | `number` | Make a number memorable | `#` number of 1 to 4 characters, then its meaning |
 | `quiz` | Ask the room | `##` question, then a numbered list of 2 to 4 answers |
