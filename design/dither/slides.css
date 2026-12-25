@@ -74,7 +74,7 @@ section.section {
 }
 
 section.section {
-  background-color: var(--violet);
+  background-color: var(--ink);
   background-image: url('backgrounds/section.png');
 }
 

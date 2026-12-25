@@ -21,15 +21,16 @@
 }
 
 :root {
-  --violet: #5b3fc4;
-  --violet-tint: #ede7ff;
-  --blue: #0759ae;
-  --blue-tint: #ddf4ff;
-  --amber: #8f4300;
-  --amber-tint: #ffefdb;
-  --ink: #241b45;
-  --muted: #645d7c;
-  --line: #d6cfeb;
+  --blue: #034cff;
+  --blue-tint: #ecf1fe;
+  --green: #1d783c;
+  --green-tint: #e7f9ea;
+  --orange: #954c27;
+  --orange-tint: #ffe7dc;
+  --ink: #171311;
+  --muted: #5c5c5c;
+  --line: #dbdbdb;
+  --surface: #f7f7f7;
   --text-font: 'Atkinson Next', Arial, sans-serif;
   --code-font: 'Atkinson Mono', Menlo, Consolas, monospace;
 }
@@ -52,17 +53,17 @@ h3 {
 }
 
 a {
-  color: var(--violet);
+  color: var(--blue);
   text-decoration-thickness: 0.06em;
   text-underline-offset: 0.15em;
 }
 
 li::marker {
-  color: var(--violet);
+  color: var(--blue);
 }
 
 code {
-  background: var(--violet-tint);
+  background: var(--surface);
   border-radius: 0.2em;
   font-family: var(--code-font);
   font-size: 0.92em;
@@ -70,8 +71,8 @@ code {
 }
 
 pre {
-  background: #f7f5fd;
-  border-left: 0.25em solid var(--violet);
+  background: var(--surface);
+  border-left: 0.25em solid var(--ink);
   padding: 0.9em 1.1em;
 }
 
@@ -88,16 +89,16 @@ pre code {
 .hljs-keyword,
 .hljs-built_in,
 .hljs-title {
-  color: var(--violet);
+  color: var(--blue);
 }
 
 .hljs-string {
-  color: var(--blue);
+  color: var(--green);
 }
 
 .hljs-number,
 .hljs-literal {
-  color: var(--amber);
+  color: var(--orange);
 }
 
 table {
@@ -124,22 +125,22 @@ blockquote {
   padding-left: 1em;
 }
 
-/* Violet explains, blue shows, amber warns. */
+/* Blue explains, green shows, orange warns. */
 .markdown-alert {
-  --tone: var(--violet);
-  background: var(--violet-tint);
+  --tone: var(--blue);
+  background: var(--blue-tint);
   padding: 0.8em 1.1em;
 }
 
 .markdown-alert-tip {
-  --tone: var(--blue);
-  background: var(--blue-tint);
+  --tone: var(--green);
+  background: var(--green-tint);
 }
 
 .markdown-alert-warning,
 .markdown-alert-caution {
-  --tone: var(--amber);
-  background: var(--amber-tint);
+  --tone: var(--orange);
+  background: var(--orange-tint);
 }
 
 .markdown-alert > * {

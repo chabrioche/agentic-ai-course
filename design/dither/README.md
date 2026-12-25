@@ -11,25 +11,32 @@ screens needed it. It fits this course: a simple rule, repeated many times, make
 
 1. **Dither is for pictures.** Use it on openings and illustrations. Text, tables, code and diagrams
    stay on a plain background, so they are easy to read.
-2. **Color has a meaning.** Violet explains, blue shows an example, amber warns.
+2. **Color has a meaning.** Blue explains, green shows an example, orange warns.
 3. **One strong element per page.** The rest stays quiet, with a lot of white space.
+4. **Many colors in pictures, few in text.** The mountains change color with distance. A text page
+   uses ink, and one color for each kind of note.
 
 ## Colors
 
 | Name | Value | Use |
 | --- | --- | --- |
-| Ink | `#241B45` | Text and titles |
-| Violet | `#5B3FC4` | Links, bullets, part slides, "Note" |
-| Violet tint | `#EDE7FF` | Background of notes and inline code |
-| Blue | `#0759AE` | "Tip" |
-| Blue tint | `#DDF4FF` | Background of tips |
-| Amber | `#8F4300` | "Warning" |
-| Amber tint | `#FFEFDB` | Background of warnings |
-| Muted | `#645D7C` | Page numbers and code comments |
-| Line | `#D6CFEB` | Table lines |
+| Ink | `#171311` | Text, titles and the background of part slides |
+| Blue | `#034CFF` | Links, bullets, "Note" |
+| Blue tint | `#ECF1FE` | Background of notes |
+| Green | `#1D783C` | "Tip" |
+| Green tint | `#E7F9EA` | Background of tips |
+| Orange | `#954C27` | "Warning" |
+| Orange tint | `#FFE7DC` | Background of warnings |
+| Muted | `#5C5C5C` | Page numbers and code comments |
+| Line | `#DBDBDB` | Table lines |
+| Surface | `#F7F7F7` | Background of code |
 
-Violet, blue and amber come from the topic badges of the main `README.md`. In a diagram, use the tints
-to fill shapes, and ink for text and arrows. Never use color alone to carry information: add a label.
+The palette is inspired by the light theme of [OpenCode](https://opencode.ai/): a neutral page, warm
+black text and several bright colors. Dithered images also use brighter tones, such as `#FC533A`,
+`#FF8648`, `#FFDC17` and `#65D9EB`. Those are too light for text.
+
+In a diagram, use the tints to fill shapes, and ink for text and arrows. Never use color alone to carry
+information: add a label.
 
 ## Type
 
@@ -51,9 +58,9 @@ case and aligned left.
 
 | Markdown | Color | Use it for |
 | --- | --- | --- |
-| `> [!NOTE]` | Violet | A definition or useful context |
-| `> [!TIP]` | Blue | An example or something to try |
-| `> [!WARNING]` | Amber | A limit or a risk |
+| `> [!NOTE]` | Blue | A definition or useful context |
+| `> [!TIP]` | Green | An example or something to try |
+| `> [!WARNING]` | Orange | A limit or a risk |
 
 ## Slide layouts
 
@@ -75,7 +82,8 @@ npm run dither -- photo.jpg docs/images/NN-topic/photo.png
 npm run dither -- photo.jpg docs/images/NN-topic/photo.png --color blue --cells 120
 ```
 
-- `--color` follows the meaning of colors: `violet`, `blue` or `amber`.
+- `--color` is `multi` by default. Use `blue`, `green` or `orange` for a quieter image, or to follow
+  the meaning of colors.
 - `--cells` is the number of dots across the image. Fewer dots give a stronger effect and less detail.
 - Choose an image with one clear subject and strong contrast.
 - Do not dither a screenshot, a chart or a diagram, because its text becomes hard to read.

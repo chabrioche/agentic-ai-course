@@ -1,5 +1,5 @@
 // Dithered images in the course's colors.
-//   npm run dither -- photo.jpg docs/images/NN-topic/photo.png [--color violet|blue|amber] [--cells 200]
+//   npm run dither -- photo.jpg docs/images/NN-topic/photo.png [--color multi|blue|green|orange] [--cells 200]
 //   npm run dither -- --backgrounds      draw design/dither/backgrounds/ again
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, extname, join, resolve } from 'node:path'
@@ -7,16 +7,23 @@ import { parseArgs } from 'node:util'
 import { designFolder, launchBrowser } from './design.mjs'
 
 const USAGE =
-  'Usage: npm run dither -- <image> <output.png> [--color violet|blue|amber] [--cells <columns>]\n' +
+  'Usage: npm run dither -- <image> <output.png> [--color multi|blue|green|orange] [--cells <columns>]\n' +
   '       npm run dither -- --backgrounds'
 
-// From dark to light. The middle tones only exist in dithered images.
+// Each ramp goes from dark to light. The bright middle tones only exist in dithered images.
 const RAMPS = {
-  violet: ['#241b45', '#5b3fc4', '#b5a4ee', '#ffffff'],
-  blue: ['#241b45', '#0759ae', '#8ecbf0', '#ffffff'],
-  amber: ['#241b45', '#8f4300', '#f0b678', '#ffffff'],
+  multi: ['#171311', '#034cff', '#ff8648', '#ffdc17', '#ffffff'],
+  blue: ['#171311', '#034cff', '#8fb4ff', '#ffffff'],
+  green: ['#171311', '#1d783c', '#6bd586', '#ffffff'],
+  orange: ['#171311', '#d14a1f', '#ffa478', '#ffffff'],
 }
-const ON_VIOLET = ['#241b45', '#5b3fc4']
+// The mountains change color with distance, from the front to the back.
+const DISTANCES = [
+  ['#171311', '#034cff', '#65d9eb', '#ffffff'],
+  ['#171311', '#198b43', '#96e3a6', '#ffffff'],
+  ['#171311', '#fc533a', '#ffa478', '#ffffff'],
+  ['#ff8648', '#ffdc17', '#ffdc17', '#ffffff'],
+]
 const TYPES = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -50,6 +57,7 @@ function landscape(columns, rows, { seed, horizon }) {
   }
 
   const light = new Float32Array(columns * rows).fill(1)
+  const distance = new Float32Array(columns * rows).fill(-1) // -1 is the sky
   const camera = 1.9
   for (let column = 0; column < columns; column++) {
     let top = rows
@@ -64,15 +72,18 @@ function landscape(columns, rows, { seed, horizon }) {
       const shade = 0.42 + (slopeX * 0.8 - slopeZ * 0.12) / Math.hypot(1, slopeX, slopeZ)
       const haze = Math.min(1, z / 17) ** 1.3 * 0.8
       const value = Math.min(1, Math.max(0, shade)) * (1 - haze) + haze
-      for (let r = row; r < top; r++) light[r * columns + column] = value
+      for (let r = row; r < top; r++) {
+        light[r * columns + column] = value
+        distance[r * columns + column] = Math.min(1, Math.log(z / 1.8) / Math.log(17 / 1.8))
+      }
       top = row
     }
   }
-  return [...light]
+  return { light: [...light], distance: [...distance] }
 }
 
 // Runs in the browser, which reads every image format and writes the PNG.
-async function drawDithered({ source, light, columns, rows, ramp, cell }) {
+async function drawDithered({ source, light, distance, sky, columns, rows, ramps, cell }) {
   const canvas = document.createElement('canvas')
   const context = canvas.getContext('2d')
   if (source) {
@@ -96,10 +107,15 @@ async function drawDithered({ source, light, columns, rows, ramp, cell }) {
   ;[canvas.width, canvas.height] = [columns * cell, rows * cell]
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < columns; x++) {
-      const tone = light[y * columns + x] * (ramp.length - 1)
-      const threshold = (grid[(y % 4) * 4 + (x % 4)] + 0.5) / 16
-      const index = Math.min(ramp.length - 1, Math.floor(tone) + (tone % 1 > threshold ? 1 : 0))
-      context.fillStyle = ramp[index]
+      const i = y * columns + x
+      const isAbove = (value, dx, dy) => value % 1 > (grid[((y + dy) % 4) * 4 + ((x + dx) % 4)] + 0.5) / 16
+      const pick = (list, position, dx, dy) => {
+        const index = Math.floor(position) + (isAbove(position, dx, dy) ? 1 : 0)
+        return list[Math.min(list.length - 1, index)]
+      }
+      const place = distance ? Math.max(0, distance[i]) * (ramps.length - 1) : 0
+      const ramp = pick(ramps, place, 2, 1)
+      context.fillStyle = distance?.[i] === -1 ? sky : pick(ramp, light[i] * (ramp.length - 1), 0, 0)
       context.fillRect(x * cell, y * cell, cell, cell)
     }
   }
@@ -122,18 +138,19 @@ async function writeImages(jobs) {
 }
 
 function backgrounds() {
-  const scene = (name, columns, rows, ramp, view) => ({
+  const scene = (name, columns, rows, sky, view) => ({
     output: join(designFolder('dither'), 'backgrounds', name),
-    light: landscape(columns, rows, view),
+    ...landscape(columns, rows, view),
+    sky,
     columns,
     rows,
-    ramp,
+    ramps: DISTANCES,
     cell: 8,
   })
   return [
-    scene('title.png', 320, 90, RAMPS.violet, { seed: 7, horizon: 0.5 }),
-    scene('section.png', 320, 90, ON_VIOLET, { seed: 2, horizon: 0.5 }),
-    scene('handout.png', 320, 64, RAMPS.violet, { seed: 7, horizon: 0.5 }),
+    scene('title.png', 320, 90, '#ffffff', { seed: 7, horizon: 0.5 }),
+    scene('section.png', 320, 90, '#171311', { seed: 2, horizon: 0.5 }),
+    scene('handout.png', 320, 64, '#ffffff', { seed: 7, horizon: 0.5 }),
   ]
 }
 
@@ -147,7 +164,7 @@ function imageJob([input, output], { color, cells }) {
     source: `data:${type};base64,${readFileSync(input).toString('base64')}`,
     output: resolve(output),
     columns: Math.round(columns),
-    ramp: RAMPS[color],
+    ramps: [RAMPS[color]],
     cell: 6,
   }
 }
@@ -158,7 +175,7 @@ try {
     options: {
       backgrounds: { type: 'boolean' },
       cells: { type: 'string', default: '200' },
-      color: { type: 'string', default: 'violet' },
+      color: { type: 'string', default: 'multi' },
     },
   })
   await writeImages(values.backgrounds ? backgrounds() : [imageJob(positionals, values)])

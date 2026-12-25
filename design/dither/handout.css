@@ -3,13 +3,13 @@
   size: A4;
 
   @bottom-left {
-    color: #645d7c;
+    color: #5c5c5c;
     content: 'Agentic AI Course';
     font: 9pt 'Atkinson Next', Arial, sans-serif;
   }
 
   @bottom-right {
-    color: #645d7c;
+    color: #5c5c5c;
     content: counter(page) ' / ' counter(pages);
     font: 9pt 'Atkinson Next', Arial, sans-serif;
   }
