@@ -57,3 +57,12 @@ The courses are written with the help of [Claude Code](https://claude.com/produc
 instructions are in this repository too, as a real example of a small harness: the rules are in
 [`CLAUDE.md`](CLAUDE.md), the skills in [`.claude/skills/`](.claude/skills), the models for
 lessons, slides and labs in [`templates/`](templates), and the visual style in [`design/`](design).
+
+## License
+
+- **Lessons, slides, PDFs, images and other text**: [CC BY 4.0](LICENSE). You can share and adapt them, even for
+  commercial use, if you credit `chabrioche`, link to this repository and to the license, and say what you changed.
+- **Code**: [MIT](LICENSE-CODE). This covers the scripts, the style sheets and the `code/`, `starter/` and
+  `solution/` folders.
+- **Fonts, icons and logos made by others**: they keep their own license, listed in
+  [`THIRD-PARTY.md`](THIRD-PARTY.md).
