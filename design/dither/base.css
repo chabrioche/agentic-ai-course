@@ -36,6 +36,13 @@
   --muted: #4f4d46;
   --line: #d9d6ca;
   --surface: #f0eee6;
+  --accent: var(--clay);
+  --box: #ffffff;
+  --box-line: var(--ink);
+  --box-main: #efc4b0;
+  --box-you: #c3d6e8;
+  --box-tool: #c8d1b5;
+  --label-font: 'Atkinson Next', Arial, sans-serif;
   --title-font: 'Source Serif', Georgia, serif;
   --text-font: 'Atkinson Next', Arial, sans-serif;
   --code-font: 'Atkinson Mono', Menlo, Consolas, monospace;
@@ -172,4 +179,41 @@ blockquote {
   fill: currentColor;
   height: 1em;
   width: 1em;
+}
+
+/* Diagrams: the same SVG file takes the colors of each design. */
+.diagram {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.diagram text {
+  fill: var(--ink);
+  font-family: var(--label-font);
+}
+
+.diagram .box {
+  fill: var(--box);
+  stroke: var(--box-line);
+}
+
+.diagram .box-main {
+  fill: var(--box-main);
+}
+
+.diagram .box-you {
+  fill: var(--box-you);
+}
+
+.diagram .box-tool {
+  fill: var(--box-tool);
+}
+
+.diagram .line {
+  stroke: var(--ink);
+}
+
+.diagram .arrow {
+  fill: var(--ink);
 }

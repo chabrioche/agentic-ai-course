@@ -3,7 +3,10 @@
 Dithering draws many shades with few colors, by placing dots closer or further apart. Early computer
 screens needed it. It fits this course: a simple rule, repeated many times, makes a rich picture.
 
-![Every slide layout](preview-slides.png)
+![Every slide layout](preview-slides.jpg)
+
+The full example: [slides](example/slides.pdf) and [handout](example/handout.pdf). Layouts, limits and
+diagrams are the same for every design: see [`design/README.md`](../README.md).
 
 ![Example handout](preview-handout.png)
 
@@ -39,8 +42,7 @@ background. The `statement` layout uses `#D97757` behind very large ink text.
 Every text color in the table has a contrast of at least 7 on its background, because projectors make
 colors look paler.
 
-In a diagram, use ink for text and arrows, and thick lines. Never use color alone to carry information:
-add a label.
+Never use color alone to carry information: add a label.
 
 ## Type
 
@@ -54,13 +56,11 @@ case and aligned left.
 
 | | Slides (1280 x 720) | Handout (A4) |
 | --- | --- | --- |
-| Main title | 120 px | 34 pt |
-| Slide or section title | 60 px | 18 pt |
-| Text | 42 px | 11.5 pt |
-| Code | 33 px, or 29 px in a split slide | 9 pt |
-| Page number | 24 px | 9 pt |
-
-Text on a diagram or chart in a slide is at least 28 px high at the size of the slide.
+| Main title | 104 px | 34 pt |
+| Slide or section title | 52 px | 18 pt |
+| Text | 34 px | 11.5 pt |
+| Code | 27 px, or 24 px in a split slide | 9 pt |
+| Page number | 20 px | 9 pt |
 
 ## Notes
 
@@ -70,66 +70,21 @@ Text on a diagram or chart in a slide is at least 28 px high at the size of the 
 | `> [!TIP]` | Olive | An example or something to try |
 | `> [!WARNING]` | Gold | A limit or a risk |
 
-## Slide layouts
+## Pictures
 
-[`example/slides/slides.md`](example/slides/slides.md) shows every layout, and
-[`slides.pdf`](example/slides/slides.pdf) is the result. Copy a slide from it, then change the words.
+- **Mountains**: each part of a presentation opens on another landscape: night peaks, dunes, a green
+  valley, then a canyon.
+- **Planet, plant, mountain**: the pictures of the `picture` layout.
 
-| Layout | Use it to | Content |
-| --- | --- | --- |
-| `title` | Open the presentation | `#` topic, then its question. 3 short lines at most |
-| `section` | Open a part | `#` title, on 2 lines at most |
-| `statement` | Say the one sentence to remember | `#` sentence, then a short line |
-| `definition` | Introduce a new term | `##` term, its meaning, then an optional detail |
-| No class | Explain one idea | `##` title, then bullets, a table, an image or code |
-| `compare` | Put two things side by side | `##` title, then twice: `###` name and one list or paragraph |
-| `steps` | Show a process | `##` title, then a numbered list of 3 or 4 steps |
-| `split` | Comment on code or a diagram | `##` title, then exactly two blocks |
-| `![bg left:42%](...)` | Set a scene with a picture | An image on the side, `##` title and text |
-| `number` | Make a number memorable | `#` number of 1 to 4 characters, then its meaning |
-| `quiz` | Ask the room | `##` question, then a numbered list of 2 to 4 answers |
-| `terminal` | Show a demo or a conversation | `##` title, then a `text` or code block |
-| `activity` | Make students work | `##` "Your turn", `###` time, then a numbered list |
-| `recap` | Close the presentation | `##` title, then 3 points |
+`npm run dither -- --backgrounds` draws them again after a change in
+`.claude/skills/export-pdf/scripts/dither.mjs` or in `sources/`.
 
-Write the layout before the content of the slide: `<!-- _class: quiz -->`. A quiz takes two slides: the
-question, then the same list with the right answer in `**bold**`.
-
-### Rhythm
-
-- Do not use the same layout more than 3 times in a row.
-- Ask something of the room, with `quiz` or `activity`, about every 10 minutes.
-- Use `statement` once or twice in a presentation. More often, it loses its effect.
-- Choose the layout for the content. Do not add a slide only for variety.
-
-### Landscapes
-
-Each part opens on a different landscape: night peaks, dunes, a green valley, then a canyon. The export
-chooses them in this order and starts again after the fourth. To choose one, write
-`<!-- _class: section scene-3 -->`.
-
-### Limits
-
-On a slide, stay within these limits:
-
-- a title of 35 characters, to stay on one line;
-- 4 bullets of 8 words, or 3 bullets and a note;
-- 8 lines of code, with 30 characters a line in a `split` slide and 50 in a normal one.
-
-## Images
-
-Turn a photo or a drawing into a dithered image:
+To give the same style to your own photo of a mountain, a planet or a plant:
 
 ```bash
-npm run dither -- photo.jpg docs/images/NN-topic/photo.png
-npm run dither -- photo.jpg docs/images/NN-topic/photo.png --color blue --cells 120
+npm run dither -- photo.jpg docs/images/NN-topic/photo.png --color olive --cells 120
 ```
 
-- `--color` is `multi` by default. Use `clay`, `blue` or `olive` for a quieter image, or to follow
-  the meaning of colors.
+- `--color` is `multi` by default. Use `clay`, `blue` or `olive` for a quieter image.
 - `--cells` is the number of dots across the image. Fewer dots give a stronger effect and less detail.
-- Choose an image with one clear subject and strong contrast.
 - Do not dither a screenshot, a chart or a diagram, because its text becomes hard to read.
-
-`npm run dither -- --backgrounds` draws the landscapes again after a change in
-`.claude/skills/export-pdf/scripts/dither.mjs`.

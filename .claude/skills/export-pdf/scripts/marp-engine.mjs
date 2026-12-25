@@ -1,6 +1,6 @@
 // Marp with one of the designs in design/
 import githubAlerts from 'markdown-it-github-alerts'
-import { DEFAULT_DESIGN, readStyle } from './design.mjs'
+import { DEFAULT_DESIGN, inlineDiagrams, readLayouts, readStyle } from './design.mjs'
 
 const SCENES = 4
 
@@ -21,6 +21,7 @@ function changeScenery(md) {
 export default ({ marp }) => {
   const design = process.env.COURSE_DESIGN ?? DEFAULT_DESIGN
   marp.themeSet.add(readStyle(design, 'base.css'))
+  marp.themeSet.add(readLayouts())
   marp.themeSet.add(readStyle(design, 'slides.css'))
-  return marp.use(githubAlerts).use(changeScenery)
+  return marp.use(githubAlerts).use(changeScenery).use(inlineDiagrams, { folder: process.env.COURSE_FOLDER })
 }

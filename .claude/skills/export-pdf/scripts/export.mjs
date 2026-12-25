@@ -9,7 +9,7 @@ import { parseArgs } from 'node:util'
 import hljs from 'highlight.js'
 import MarkdownIt from 'markdown-it'
 import githubAlerts from 'markdown-it-github-alerts'
-import { DEFAULT_DESIGN, ROOT, designFolder, launchBrowser, readStyle } from './design.mjs'
+import { DEFAULT_DESIGN, ROOT, designFolder, inlineDiagrams, launchBrowser, readStyle } from './design.mjs'
 
 const REPO_URL = 'https://github.com/chabrioche/agentic-ai-course/blob/main/'
 const USAGE = 'Usage: npm run export -- <topic-folder> [--only handout|slides] [--out <folder>] [--design <name>]\n' +
@@ -35,7 +35,7 @@ async function exportHandout(source, output, isPreview, design) {
     linkify: true,
     highlight: (code, lang) =>
       hljs.getLanguage(lang) ? hljs.highlight(code, { language: lang }).value : '',
-  }).use(githubAlerts)
+  }).use(githubAlerts).use(inlineDiagrams, { folder: dirname(source) })
   const body = md.render(readSource(source, isPreview))
   const css = readStyle(design, 'base.css') + readStyle(design, 'handout.css')
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -109,7 +109,7 @@ async function exportSlides(source, output, isPreview, design) {
   const run = (...options) =>
     execFileSync(process.execPath, [marp, source, '--no-stdin', '--engine', engine, ...options], {
       stdio: 'inherit',
-      env: { ...process.env, COURSE_DESIGN: design },
+      env: { ...process.env, COURSE_DESIGN: design, COURSE_FOLDER: dirname(source) },
     })
 
   const work = mkdtempSync(join(tmpdir(), 'slides-'))
@@ -148,12 +148,14 @@ if (positionals.length !== (values.example ? 0 : 1) || (values.only && !['handou
   fail(USAGE)
 }
 const course = values.example
-  ? join(ROOT, 'design', values.design, 'example')
+  ? join(ROOT, 'design/example')
   : join(ROOT, 'courses', topic)
 if (!existsSync(course)) fail(`No such topic: ${course}`)
 
-const isPreview = values.out !== undefined
-const outDir = isPreview ? resolve(values.out) : course
+const exampleDir = values.example ? join('design', values.design, 'example') : undefined
+const out = values.out ?? exampleDir
+const isPreview = out !== undefined
+const outDir = isPreview ? resolve(ROOT, out) : course
 mkdirSync(outDir, { recursive: true })
 
 try {

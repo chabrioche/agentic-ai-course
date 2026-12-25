@@ -81,12 +81,32 @@ It can be a word, a part of a word or a symbol.
 
 ---
 
-![bg left:42%](../images/bookshelf.png)
+<!-- _class: picture plant -->
 
-## A model has a fixed vocabulary
+## A model learns from examples
 
-- It is a list of known tokens
-- New words are built from smaller tokens
+- It reads a very large amount of text
+- It learns which token often comes next
+- It keeps patterns, not a copy of each page
+- After training, it does not learn from your chats by itself
+
+---
+
+<!-- _class: diagram-slide -->
+
+## A model writes one token at a time
+
+![The text becomes tokens, the model reads them and adds the next token, then starts again](../images/token-loop.svg)
+
+---
+
+<!-- _class: picture planet -->
+
+## The context window is its whole world
+
+- The model only sees the text you give it
+- Everything in the window is made of tokens
+- When the window is full, something must go out
 
 ---
 
@@ -157,6 +177,34 @@ What | is | a | token | ?
 
 5 tokens
 ```
+
+---
+
+<!-- _class: diagram-slide -->
+
+## An agent works in a loop
+
+![You give a goal. The model chooses an action, a tool returns a result, until the goal is reached](../images/agent-loop.svg)
+
+---
+
+<!-- _class: diagram-slide -->
+
+## A harness surrounds the agent
+
+![A harness contains an agent, and the agent contains a model](../images/harness-layers.svg)
+
+---
+
+<!-- _class: picture mountain -->
+
+## Tokens have a cost
+
+| What you send | Effect |
+| --- | --- |
+| A long document | More tokens to pay |
+| A long answer | More tokens, more time |
+| The same text again | Counted again |
 
 ---
 

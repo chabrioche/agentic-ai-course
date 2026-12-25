@@ -10,12 +10,13 @@ They support someone who is speaking. The full explanation stays in the lesson.
 
 ## Steps
 
-1. Read `design/dither/README.md`: it gives the layouts, colors and image style.
+1. Read `design/README.md` for the layouts, limits and diagrams, and `design/dither/README.md` for the
+   style.
 2. Read the topic's `README.md`. If it still contains `TODO`, write the lesson first with the
    `write-lesson` skill.
 3. If `slides.md` is missing, copy `templates/slides.md`.
 4. Plan one slide per idea, in the order of the lesson. Aim for 10 to 20 slides. Give each slide the
-   layout that fits its content, and follow "Rhythm" in the design rules.
+   layout that fits its content, and follow "Rhythm" in `design/README.md`.
 5. Write the slides, then put what the speaker says in an HTML comment at the end of each slide. Marp
    treats it as speaker notes.
 6. Export with the `export-pdf` skill, and look at every page.
@@ -24,11 +25,12 @@ They support someone who is speaking. The full explanation stays in the lesson.
 
 - The title is a full sentence that gives the message: "A model predicts the next token", not
   "Prediction".
-- The slides are shown in a lecture hall. The body is one example, one diagram, or at most 4 bullets of
-  8 words. Split a full slide in two, and keep the text size.
+- The slides are shown in a lecture hall. The body is one example, one diagram, or at most 6 bullets of
+  10 words. Split a full slide in two, and keep the text size.
 - Layouts and notes come from the design. Do not add `<style>` or colors in `slides.md`.
 - Put a blank line before each `---`. Without it, Markdown turns the text above into a title and joins
   the two slides.
+- Use a diagram for each process, loop or structure that the lesson explains.
 - Images come from `docs/images/NN-topic/`. From `slides.md` the path starts with
   `../../../docs/images/`.
 - Links are full `https://` addresses, because relative links break in the PDF.

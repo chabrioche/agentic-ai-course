@@ -139,6 +139,35 @@ function landscape(columns, rows, { seed, horizon = 0.5, detail = 4, steps = 0, 
   return { light: [...light], distance: [...distance] }
 }
 
+// A planet with bands, a ring and stars. The ring uses the second ramp.
+function planet(columns, rows) {
+  const light = new Float32Array(columns * rows)
+  const distance = new Float32Array(columns * rows).fill(-1)
+  const [centerX, centerY, radius, tilt] = [columns * 0.5, rows * 0.5, columns * 0.27, -0.38]
+  for (let i = 0; i < light.length; i++) {
+    const [x, y] = [((i % columns) - centerX) / radius, (Math.floor(i / columns) - centerY) / radius]
+    const along = x * Math.cos(tilt) + y * Math.sin(tilt)
+    const across = y * Math.cos(tilt) - x * Math.sin(tilt)
+    const ring = Math.hypot(along, across / 0.27)
+    const isRing = ring > 1.28 && ring < 1.8 && Math.abs(ring - 1.56) > 0.035
+    const isPlanet = Math.hypot(x, y) < 1
+    if (isRing && (across > 0 || !isPlanet)) {
+      light[i] = 0.72 + 0.25 * Math.sin(ring * 14) - (across < 0 ? 0.25 : 0)
+      distance[i] = 1
+    } else if (isPlanet) {
+      const z = Math.sqrt(1 - x * x - y * y)
+      const bands = 0.12 * Math.sin(across * 13 + Math.sin(along * 4) * 0.8)
+      const shadow = across > 0.02 && ring > 1 && ring < 1.28 ? 0.2 : 0
+      light[i] = Math.max(0, Math.min(1, -0.55 * x - 0.5 * y + 0.6 * z + bands - shadow))
+      distance[i] = 0
+    } else if (Math.abs(Math.sin(i * 127.1) * 43758.5453) % 1 > 0.994) {
+      light[i] = 0.9
+      distance[i] = 1
+    }
+  }
+  return { light: [...light], distance: [...distance] }
+}
+
 // A plain color that breaks into dots toward the bottom right corner.
 function edge(columns, rows, color, dark) {
   const light = Array.from({ length: columns * rows }, (_, i) => {
@@ -213,10 +242,25 @@ function backgrounds() {
     rows,
     cell: 8,
   })
+  const portrait = { columns: 92, rows: 144, cell: 8 }
   const file = (name) => join(designFolder('dither'), 'backgrounds', name)
   return [
     { output: file('statement.png'), ...edge(256, 144, '#d97757', '#8a3418') },
     { output: file('activity.png'), ...edge(256, 144, '#435230', '#788c5d') },
+    {
+      output: file('planet.png'),
+      ...planet(92, 144),
+      ...portrait,
+      sky: '#141413',
+      ramps: [RAMPS.clay, ['#141413', '#46637f', '#a9c6e2', '#faf9f5']],
+    },
+    {
+      output: file('plant.png'),
+      source: readSource(join(designFolder('dither'), 'sources/plant.svg')),
+      ...portrait,
+      ramps: [['#1d2417', '#435230', '#788c5d', '#c8d1b5', '#faf9f5']],
+    },
+    scene('mountain.png', 92, 144, DUSK, { seed: 7, horizon: 0.72, detail: 3, sun: { x: 0.68, y: 0.24, radius: 11 } }),
     scene('title.png', 256, 72, DAY, { seed: 7 }),
     scene('section-1.png', 256, 72, NIGHT, { seed: 2 }),
     scene('section-2.png', 256, 72, DUSK, { seed: 5, detail: 1, sun: { x: 0.78, y: 0.2, radius: 13 } }),
@@ -227,6 +271,11 @@ function backgrounds() {
   ]
 }
 
+function readSource(path) {
+  const type = TYPES[extname(path).toLowerCase()]
+  return `data:${type};base64,${readFileSync(path).toString('base64')}`
+}
+
 function imageJob([input, output], { color, cells }) {
   const type = TYPES[extname(input ?? '').toLowerCase()]
   const columns = Number(cells)
@@ -234,7 +283,7 @@ function imageJob([input, output], { color, cells }) {
   if (!isValid) throw new Error(USAGE)
   if (!existsSync(input)) throw new Error(`Missing image: ${input}`)
   return {
-    source: `data:${type};base64,${readFileSync(input).toString('base64')}`,
+    source: readSource(input),
     output: resolve(output),
     columns: Math.round(columns),
     ramps: [RAMPS[color]],

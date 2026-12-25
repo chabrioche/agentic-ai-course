@@ -1,0 +1,120 @@
+/* @theme agentic-ai-course */
+@import 'agentic-ai-base';
+@import 'agentic-ai-layouts';
+
+section {
+  font-variation-settings: 'opsz' 14;
+}
+
+section.title,
+section.section {
+  background: var(--page) url('backgrounds/title.svg') center / cover no-repeat;
+  padding-top: 72px;
+}
+
+section.title h1,
+section.title p {
+  max-width: 600px;
+}
+
+section.section h1 {
+  max-width: 780px;
+}
+
+/* The export gives the next scene to each new part. */
+section.section {
+  background-image: url('backgrounds/section-1.svg');
+}
+
+section.scene-2 {
+  background-image: url('backgrounds/section-2.svg');
+}
+
+section.scene-3 {
+  background-image: url('backgrounds/section-3.svg');
+}
+
+section.scene-4 {
+  background-image: url('backgrounds/section-4.svg');
+}
+
+section.statement {
+  background: #d97757;
+}
+
+section.activity {
+  background: #bcd1ca url('backgrounds/activity.svg') center / cover no-repeat;
+}
+
+section.activity li {
+  max-width: 760px;
+}
+
+section.recap {
+  background: var(--page) url('backgrounds/recap.svg') center / cover no-repeat;
+}
+
+section.recap li {
+  max-width: 700px;
+}
+
+section.planet {
+  background-image: url('backgrounds/planet.svg');
+}
+
+section.plant {
+  background-image: url('backgrounds/plant.svg');
+}
+
+section.mountain {
+  background-image: url('backgrounds/mountain.svg');
+}
+
+section.compare h3,
+section.steps li {
+  border-top-width: 3px;
+  border-top-color: var(--ink);
+}
+
+section.compare h3 ~ h3 {
+  border-top-color: var(--ink);
+}
+
+section.steps li::before,
+section.quiz li::before {
+  color: var(--ink);
+}
+
+section.quiz li {
+  background: var(--surface);
+  border-color: transparent;
+}
+
+section.quiz li:has(> strong) {
+  background: #bcd1ca;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+section.quiz li:has(> strong)::before {
+  color: var(--ink);
+}
+
+section.title footer,
+section.title::after,
+section.section footer,
+section.section::after,
+section.recap::after {
+  display: none;
+}
+
+section.statement footer,
+section.statement::after,
+section.activity footer,
+section.activity::after {
+  color: var(--ink);
+}
+
+section.activity li::marker {
+  color: var(--ink);
+}

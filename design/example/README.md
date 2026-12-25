@@ -24,6 +24,12 @@ print(len(encoding.encode("What is a token?")))  # 5
 > [!TIP]
 > Paste one of your own emails in the counter, and compare the number of words and tokens.
 
+## How does a model use tokens?
+
+It writes one token, adds it to the text, and starts again.
+
+![The text becomes tokens, the model reads them and adds the next token, then starts again](images/token-loop.svg)
+
 ## What changes the count?
 
 | Text | What to expect |
@@ -36,4 +42,4 @@ print(len(encoding.encode("What is a token?")))  # 5
 > A count from one model is only an estimate for another model.
 
 1. Choose the model.
-2. Count with its own tool, and see [the first topic](../../../courses/01-what-is-an-llm/README.md).
+2. Count with its own tool, and see [the first topic](../../courses/01-what-is-an-llm/README.md).

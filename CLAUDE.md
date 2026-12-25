@@ -13,7 +13,7 @@ Claude helps the author write lessons, slides, PDF handouts, code examples and l
   - `lab/`: hands-on work, with the instructions in `README.md`, the files to begin with in
     `starter/`, and the answer in `solution/`. Solutions are visible to students.
 - `templates/`: starting points for lessons, slides, labs and code instructions.
-- `design/`: one folder per visual style. `design/dither/` is the default.
+- `design/`: slide layouts, diagrams and one folder per visual style. `design/dither/` is the default.
 - `docs/images/NN-topic/`: images used by a topic's lesson and slides.
 - `.claude/skills/`: how to write a lesson, make slides, create a lab and export PDFs.
 
@@ -36,8 +36,9 @@ requests. In conversation, reply in the language the author uses.
 
 ## Design
 
-Before making slides, a handout, a diagram or an image, read `design/dither/README.md`. Take colors,
-fonts and layouts from it. Change a style in the design folder, never in one lesson or one deck.
+Before making slides, a handout, a diagram or an image, read `design/README.md` for the layouts and
+diagrams, then `design/dither/README.md` for the style. Pictures show mountains, planets or
+plants. Change a style in the design folder, never in one lesson or one deck.
 
 ## Accuracy
 
