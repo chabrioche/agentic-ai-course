@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="560" height="231" viewBox="-24 -24 1184 488" fill="#1f2328" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <style>
+    .diagram { fill: #f0f6fc; }
+    .diagram .back { fill: #0d1117; }
+    .diagram .box { fill: #212830; stroke: #9198a1; }
+    .diagram .box-main { fill: #5c4400; }
+    .diagram .box-you { fill: #0c3a78; }
+    .diagram .box-tool { fill: #14532d; }
+    .diagram .line { stroke: #f0f6fc; }
+  </style>
+  <rect class="back" x="-24" y="-24" width="1184" height="488" rx="16" fill="#ffffff"/>
+  <text x="242" y="34" text-anchor="start" font-weight="700">Example of task</text>
+  <text x="538" y="34" text-anchor="start" font-weight="700">Autonomy</text>
+  <text x="872" y="34" text-anchor="start" font-weight="700">Input price ($/Mtk)</text>
+  <rect class="box box-you" x="2" y="66" width="216" height="108" rx="20" fill="#ddf4ff" stroke="#1f2328" stroke-width="3"/>
+  <text x="110" y="132" font-size="36" font-weight="700">Low-tier</text>
+  <text x="242" y="113" text-anchor="start">Sort</text>
+  <text x="242" y="149" text-anchor="start">an email</text>
+  <circle class="box box-you" cx="554" cy="120" r="15" fill="#ddf4ff" stroke="#1f2328" stroke-width="3"/>
+  <text x="872" y="108" text-anchor="start" font-weight="700">0.10$</text>
+  <rect class="arrow" x="872" y="124" width="3" height="26"/>
+  <rect class="box box-main" x="2" y="192" width="216" height="108" rx="20" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
+  <text x="110" y="258" font-size="36" font-weight="700">Mid-tier</text>
+  <text x="242" y="239" text-anchor="start">Fix a bug</text>
+  <text x="242" y="275" text-anchor="start">in a program</text>
+  <path class="line" d="M554 246H734" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <circle class="box box-main" cx="554" cy="246" r="15" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-main" cx="614" cy="246" r="15" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-main" cx="674" cy="246" r="15" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-main" cx="734" cy="246" r="15" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
+  <text x="872" y="234" text-anchor="start" font-weight="700">2$</text>
+  <rect class="arrow" x="872" y="250" width="60" height="26"/>
+  <rect class="box box-tool" x="2" y="318" width="216" height="108" rx="20" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <text x="110" y="384" font-size="36" font-weight="700">Frontier</text>
+  <text x="242" y="365" text-anchor="start">Build a whole</text>
+  <text x="242" y="401" text-anchor="start">application</text>
+  <path class="line" d="M554 348H794" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <circle class="box box-tool" cx="554" cy="348" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-tool" cx="614" cy="348" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-tool" cx="674" cy="348" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-tool" cx="734" cy="348" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-tool" cx="794" cy="348" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <path class="line" d="M554 396H794" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <circle class="box box-tool" cx="554" cy="396" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-tool" cx="614" cy="396" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-tool" cx="674" cy="396" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-tool" cx="734" cy="396" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-tool" cx="794" cy="396" r="15" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <path class="line" d="M809 348Q834 348 834 372T809 396" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <text x="872" y="360" text-anchor="start" font-weight="700">8$</text>
+  <rect class="arrow" x="872" y="376" width="240" height="26"/>
+</svg>

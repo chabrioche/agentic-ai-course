@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="560" height="243" viewBox="-24 -24 1184 514" fill="#1f2328" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <style>
+    .diagram { fill: #f0f6fc; }
+    .diagram .back { fill: #0d1117; }
+    .diagram .box { fill: #212830; stroke: #9198a1; }
+    .diagram .box-main { fill: #5c4400; }
+    .diagram .box-you { fill: #0c3a78; }
+    .diagram .box-tool { fill: #14532d; }
+    .diagram .line { stroke: #f0f6fc; }
+  </style>
+  <rect class="back" x="-24" y="-24" width="1184" height="514" rx="16" fill="#ffffff"/>
+  <rect class="box box-you" x="2" y="2" width="310" height="462" rx="20" fill="#ddf4ff" stroke="#1f2328" stroke-width="3"/>
+  <text x="157" y="48" font-size="32" font-weight="700">Closed-weight</text>
+  <rect class="box" x="16" y="72" width="282" height="86" rx="12" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text x="157" y="108" font-weight="700">Anthropic</text>
+  <text x="157" y="142">Claude</text>
+  <rect class="box" x="16" y="168" width="282" height="86" rx="12" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text x="157" y="204" font-weight="700">Amazon</text>
+  <text x="157" y="238">Nova</text>
+  <rect class="box box-main" x="332" y="2" width="472" height="462" rx="20" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
+  <text x="568" y="48" font-size="32" font-weight="700">Both</text>
+  <text x="459.44" y="96">closed</text>
+  <text x="676.56" y="96">open</text>
+  <rect class="box" x="346" y="112" width="444" height="86" rx="12" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text x="568" y="148" font-weight="700">OpenAI</text>
+  <text x="459.44" y="182">GPT</text>
+  <text x="676.56" y="182">gpt-oss</text>
+  <rect class="box" x="346" y="208" width="444" height="86" rx="12" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text x="568" y="244" font-weight="700">Google</text>
+  <text x="459.44" y="278">Gemini</text>
+  <text x="676.56" y="278">Gemma</text>
+  <rect class="box" x="346" y="304" width="444" height="86" rx="12" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text x="568" y="340" font-weight="700">Alibaba</text>
+  <text x="459.44" y="374">Qwen4-Max</text>
+  <text x="676.56" y="374">Qwen3.8-27B</text>
+  <rect class="box box-tool" x="824" y="2" width="310" height="462" rx="20" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <text x="979" y="48" font-size="32" font-weight="700">Open-weight</text>
+  <rect class="box" x="838" y="72" width="282" height="86" rx="12" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text x="979" y="108" font-weight="700">Mistral AI</text>
+  <text x="979" y="142">Mistral Large 4</text>
+  <rect class="box" x="838" y="168" width="282" height="86" rx="12" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text x="979" y="204" font-weight="700">DeepSeek</text>
+  <text x="979" y="238">DeepSeek-V4-Pro</text>
+  <rect class="box" x="838" y="264" width="282" height="86" rx="12" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text x="979" y="300" font-weight="700">Moonshot AI</text>
+  <text x="979" y="334">Kimi K3.1 Pro</text>
+  <rect class="box" x="838" y="360" width="282" height="86" rx="12" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
+  <text x="979" y="396" font-weight="700">Z.ai</text>
+  <text x="979" y="430">GLM-5.3</text>
+</svg>
