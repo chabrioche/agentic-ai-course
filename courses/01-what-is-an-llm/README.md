@@ -49,8 +49,6 @@ the next one, with an example on the right.
 - **Deep learning**: machine learning with `neural networks` that have many layers.
 - **LLM**: a `deep network` trained on very `large amounts of text`.
 
-<!-- page break -->
-
 ### Inside a neural network
 
 A **neural network** is made of small calculation units, called **neurons**. The neurons are organized in layers, and 
@@ -78,8 +76,6 @@ model, and green for what the model or the application produces.
 > [!NOTE]
 > The diagram is simplified, and its values are invented. The real structure of an LLM is explained in
 > [How does the model compute the next token?](#how-does-the-model-compute-the-next-token)
-
-<!-- page break -->
 
 ### Why "Large" Language Models
 
@@ -121,8 +117,6 @@ The diagram shows the four steps for one word.
 > [!NOTE]
 > The tokens and their numbers are real, and come from the `o200k_base` vocabulary of OpenAI. The values of the vectors
 > are invented.
-
-<!-- page break -->
 
 ### Tokenization
 
@@ -182,8 +176,6 @@ Most LLMs use the same architecture, called the **Transformer**. Researchers at 
 
 The next parts explain attention, then softmax.
 
-<!-- page break -->
-
 ### Attention
 
 The meaning of a word often depends on the words before it. **Attention** computes, for each token, `how much` the model 
@@ -206,8 +198,6 @@ The model does not use the words after "it", because it must learn to predict th
 > [!NOTE]
 > The diagram is simplified. Each layer computes many sets of links at the same time, called **attention heads**. Llama 3
 > 8B has 32 of them per layer. Their role is often difficult to interpret.
-
-<!-- page break -->
 
 ### From scores to probabilities
 
@@ -234,8 +224,6 @@ tokens, with invented scores of 3, 2 and 1. The percentages are rounded.
 - A `low temperature` favors the most likely token, so the answers are more stable.
 - A `high temperature` gives more chances to the other tokens, so the answers are more varied.
 
-<!-- page break -->
-
 ### Generation
 
 The model writes its answer `one token at a time`. Each new token is added to the text, and the model reads this longer 
@@ -255,8 +243,6 @@ text to predict the next token. This process is called **autoregressive** genera
    to the text, and the loop starts again.
 
 The loop stops when the model produces a `special end token`, or when the text reaches a `maximum length`.
-
-<!-- page break -->
 
 ### What this changes in practice
 
@@ -321,8 +307,6 @@ amounts of text:
 The result is a **base model**. It continues a text, but it does not reliably follow an instruction.
 
 > For example, a base model that receives a question may continue with other questions, instead of an answer.
-
-<!-- page break -->
 
 ### Post-training
 
@@ -406,8 +390,6 @@ The best-known models are closed-weight, such as GPT from `OpenAI` and Claude fr
 well-known to the general public, but increasingly used in development and automation. Examples include DeepSeek and Qwen 
 (China), and Mistral (Europe).
 
-<!-- page break -->
-
 The diagram classifies examples of providers by their main language models, in December 2026. One provider can offer both 
 categories: OpenAI, for example, published the open-weight model gpt-oss 
 ([OpenAI, 2025](https://openai.com/index/introducing-gpt-oss/)).
@@ -428,8 +410,6 @@ categories: OpenAI, for example, published the open-weight model gpt-oss
 > ([Google](https://developers.google.com/edge/litert-lm/models/gemma-4)). DeepSeek-V4-Pro has 1.6 trillion parameters
 > ([DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro)), and needs very expensive hardware. However, models, CPUs
 > and GPUs are `increasingly optimized`, so running a model ourselves becomes easier.
-
-<!-- page break -->
 
 ### Low-tier, mid-tier and frontier models
 
@@ -466,8 +446,6 @@ These models are the `flagship` models of the providers.
 
 - They are the most capable and the most autonomous.
 - They are also the most expensive.
-
-<!-- page break -->
 
 #### Examples of models and prices
 

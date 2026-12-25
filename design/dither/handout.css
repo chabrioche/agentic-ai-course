@@ -154,6 +154,11 @@ li::marker {
   color: var(--tone);
 }
 
+h4 {
+  font-size: 11pt;
+  margin: 12pt 0 3pt;
+}
+
 p,
 ul,
 ol {
@@ -211,6 +216,10 @@ summary {
   padding: 14pt 16pt 8pt;
 }
 
+.sources {
+  font-size: 9.5pt;
+}
+
 .key-points li::marker {
   color: var(--ink);
 }
@@ -243,11 +252,10 @@ summary {
 }
 
 /* Page breaks */
-/* In a lesson, each numbered section and the key points start on a new page. */
-.lesson section:not(.before + section):has(> h2 > .number),
-.lesson .key-points {
-  break-before: page;
-  margin-top: 0;
+/* The sections of a lesson follow each other, with a line between them. The text fills the pages. */
+.lesson .cover ~ section:has(> h2 > .number):not(.cover + section) {
+  border-top: 1.5pt solid var(--line);
+  padding-top: 20pt;
 }
 
 /* The author adds a break with <!-- page break --> on its own line. */
@@ -261,6 +269,7 @@ summary {
 
 h2,
 h3,
+h4,
 summary,
 p:has(+ pre, + .formula, + table, + ul, + ol, + p > .diagram, + p > img, + div[align]) {
   break-after: avoid;

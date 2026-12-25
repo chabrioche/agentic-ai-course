@@ -66,8 +66,6 @@ The question of the user is only one part of what the model reads. The diagram s
 4. **Question**: the last message of the user.
 5. **Model**: it reads all of this text to compute each token of its answer.
 
-<!-- page break -->
-
 ### Long contexts
 
 In December 2026, the main models of [OpenAI](https://developers.openai.com/api/docs/models) and 
@@ -125,8 +123,6 @@ rates do not describe ordinary use.
 The parameters contain nothing about events that happened after the end of the training data. This date is called the 
 **knowledge cutoff**. More recent information must come from the `context window`, for example from a document or a web 
 search.
-
-<!-- page break -->
 
 ### Sycophancy
 

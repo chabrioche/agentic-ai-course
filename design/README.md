@@ -92,16 +92,16 @@ The export builds the booklet from the headings of [`templates/lesson.md`](../te
 | --- | --- |
 | `#` title, the bold question and the introduction | The cover |
 | `## What you will learn` | The goals, on the cover |
-| Your own `##` questions in a lesson | Numbered sections: 1, 2, 3. Each one starts on a new page |
-| `## Key points` | A yellow block, on a new page |
+| Your own `##` questions in a lesson | Numbered sections: 1, 2, 3. They follow each other, with a line between them |
+| `## Key points` | A yellow block, never cut between two pages |
 | `<!-- page break -->` on its own line, with an empty line before and after | A new page. GitHub does not show it |
 | `## Step 1: ...` in a lab | "Step 1" in green, then the name of the step |
 | `**Check:**` at the start of a paragraph in a lab | A box that students can tick |
 | An empty cell in a table | Room to write by hand |
 | `<details>` | Open, because a PDF cannot unfold it |
 
-Add a page break before a `###` part when it keeps a diagram and its explanation together. Do not leave a
-page with only a few lines.
+Let the text fill the pages. The export already keeps a title with its text, and a diagram with the sentence
+that introduces it. Add a page break only to correct a real problem, such as a diagram far from its explanation.
 
 Do not write the numbers of the sections yourself. On the cover, stay within a title of 2 lines, an
 introduction of 3 sentences and 5 goals. The export stops when a cover is too full.
