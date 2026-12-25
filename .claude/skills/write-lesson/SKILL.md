@@ -9,8 +9,8 @@ The lesson is `courses/NN-topic/README.md`. Slides and handout are made from it,
 
 ## Steps
 
-1. Find the topic, its number and its question in the "Topics" list of the root `README.md`.
-2. If the folder is missing, create `courses/NN-topic/`, and copy `templates/lesson.md` to its
+1. Find the topic's folder in `courses/`. Its `README.md` gives the question and a provisional plan.
+2. For a new topic, create `courses/NN-topic/`, and copy `templates/lesson.md` to its
    `README.md`.
 3. Read the lessons that come before it. Reuse their vocabulary, and link to them instead of
    explaining the same idea again.
@@ -21,7 +21,7 @@ The lesson is `courses/NN-topic/README.md`. Slides and handout are made from it,
 7. If the topic needs code, copy `templates/code-readme.md` to `code/README.md`, add the example, and
    run it. Paste its real output in the lesson.
 8. Practice goes in `lab/`: use the `create-lab` skill once the lesson is written.
-9. When the lesson is complete, remove its "In preparation" note and link it from the "Topics" list.
+9. When the lesson is complete, remove its "In preparation" note and every "Planned content" list.
 
 ## Format
 

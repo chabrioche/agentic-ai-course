@@ -5,7 +5,7 @@ Claude helps the author write lessons, slides, PDF handouts, code examples and l
 
 ## Structure
 
-- `courses/NN-topic/`: one folder per topic, numbered in the order of the README's "Topics" list.
+- `courses/NN-topic/`: one folder per topic, numbered in the order of the course.
   - `README.md`: the lesson. It is the source of truth for the other materials.
   - `slides/slides.md`: Marp source. `slides/slides.pdf` is generated from it.
   - `handout.pdf`: generated from the lesson's `README.md`.
@@ -18,7 +18,8 @@ Claude helps the author write lessons, slides, PDF handouts, code examples and l
 - `docs/images/NN-topic/`: images used by a topic's lesson and slides.
 - `.claude/skills/`: how to write a lesson, make slides, create a lab, write clearly and export PDFs.
 
-Create a topic's folder only when work on that topic starts.
+Every topic has a folder. A lesson with an "In preparation" note is only a provisional plan. Add its `slides/`,
+`code/` and `lab/` when work on that topic starts.
 
 ## Language
 
