@@ -2,44 +2,52 @@
 
 **What is a large language model, and how does it work?**
 
-A large language model (LLM) is a neural network trained to predict the next token of a text. This lesson explains how it represents text, how it computes a prediction, how it is trained, and which limits follow from this design.
+A large language model (LLM) is a neural network trained to predict the next token of a text. 
+This lesson explains how it represents text, how it computes a prediction, how it is trained, 
+and which limits follow from this design.
 
 ## What you will learn
 
-- Define an LLM and place it within AI
-- Describe the path from a text to the next token
-- Distinguish pre-training, post-training and use
-- Separate the model from the application around it
-- Relate the main limits of LLMs to their design
-
-## Before you start
-
-You need basic notions of probability and vectors. No earlier lesson is required.
-
+1. Define an LLM and place it within AI
+2. Describe the path from a text to the next token
+3. Distinguish pre-training, post-training and use
+4. Separate the model from the application around it
+5. Relate the main limits of LLMs to their design
+  
 ## What is an LLM?
 
-An LLM is a function. It takes a sequence of tokens and returns a probability for every token that could come next:
+An LLM is a function based on probabilities. It takes a sequence of tokens and returns a 
+probability for every token that could come next:
 
 ```text
-P(next token | previous tokens)
+P(next token | previous tokens) = p
 ```
 
-A **token** is a unit of text, such as a word or a part of a word. To write a full answer, the model applies this function again and again.
+A **token** is a unit of text, such as a word or a part of a word. To write a full answer, the 
+model applies this function again and again.
 
-LLMs are a part of deep learning, which is itself a part of machine learning. In the diagram, each box contains a more specific field, with an example on the right.
+LLMs are a part of `deep learning`, which is itself a part of `machine learning`. In the diagram, 
+each box contains a more specific field, with an example on the right.
 
 ![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../docs/images/01-what-is-an-llm/ai-family.svg)
 
-- **Artificial intelligence**: any program that performs a task associated with human intelligence. A chess program can use rules written by hand.
-- **Machine learning**: the program derives its behavior from data, not from rules written by hand. A spam filter learns from emails already marked as spam.
-- **Deep learning**: machine learning with neural networks that have many layers. It is used for face recognition, for example.
-- **LLM**: a deep network trained on very large amounts of text.
+- **Artificial intelligence**: any program that performs a task associated with `human intelligence`. A chess program can use rules written by hand.
+- **Machine learning**: the program derives its behavior from `data`, not from `rules written by hand`. A spam filter learns from emails already marked as spam.
+- **Deep learning**: machine learning with `neural networks` that have many layers. It is used for `face recognition`, for example.
+- **LLM**: a `deep network` trained on very `large amounts of text`.
 
 "Large" describes the number of parameters and the amount of training data. A **parameter** is a number that training adjusts. Llama 3 405B, published in 2024, has 405 billion parameters and was trained on 15.6 trillion tokens ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)). There is no official threshold.
 
+There are several categories of LLMs: there are so-called "frontier" models, which require very expensive hardware infrastructure (highly specialized data centers, expensive GPUs), and there are smaller LLMs, which can be used directly on a computer. Open-source LLMs are becoming increasingly optimized, as are CPUs, which makes running them more and more feasible.
+
+Some examples of open-source LLMs that can be run on a recent CPU:
+- 
+-
+-
+
 ## How is text represented?
 
-A neural network computes with numbers, so text must be converted. It is cut into tokens, and each token becomes a vector.
+A neural network computes with `numbers`, so text must be converted. It is cut into tokens, and each token becomes a `vector`.
 
 ![The word unbelievable is cut into three tokens: un, bel and ievable. Each token becomes a number, then a vector](../../docs/images/01-what-is-an-llm/tokens.svg)
 
