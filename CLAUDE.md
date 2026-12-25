@@ -27,13 +27,15 @@ requests. In conversation, reply in the language the author uses.
 
 ## Teaching rules
 
-- Write for a curious beginner. Use short sentences and common words.
+- Write for master's students. Be direct and precise, and go to the essential. Use short sentences and
+  common words, because many readers are not fluent in English.
+- Teach with text and diagrams. Do not use quizzes, games or playful comparisons.
 - Open each section with the question it answers, then answer it before giving details.
 - Define a technical term the first time it appears, in one sentence.
 - Show a concrete example, if possible from work, before the general rule.
 - Introduce one new idea per section and per slide.
 - State the limits of an idea next to the idea itself.
-- When an analogy helps, say where it stops being true.
+- Prefer a precise explanation to an analogy.
 
 ## Design
 

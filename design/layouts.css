@@ -1,23 +1,23 @@
 /* @theme agentic-ai-layouts */
 /* The slide layouts, shared by every design. Colors and pictures come from the design's own files. */
-/* Sizes are for a lecture hall: people in the last row must read every word. */
+/* Sizes leave room for full sentences: a slide must be clear without the speaker. */
 
 section {
   background: var(--page);
   color: var(--ink);
   display: block;
   font-family: var(--text-font);
-  font-size: 34px;
+  font-size: 24px;
   height: 720px;
-  line-height: 1.38;
+  line-height: 1.42;
   padding: 52px 72px 84px;
   width: 1280px;
 }
 
 h2 {
-  font-size: 52px;
-  margin: 0 0 32px;
-  max-width: 22em;
+  font-size: 40px;
+  margin: 0 0 24px;
+  max-width: 28em;
 }
 
 p,
@@ -26,7 +26,7 @@ ol,
 pre,
 table,
 .markdown-alert {
-  margin: 0 0 24px;
+  margin: 0 0 20px;
 }
 
 ul,
@@ -43,14 +43,14 @@ img {
 }
 
 pre {
-  font-size: 29px;
+  font-size: 22px;
 }
 
 footer,
 section::after {
   bottom: 28px;
   color: var(--muted);
-  font-size: 20px;
+  font-size: 18px;
   height: auto;
   line-height: 1;
   padding: 0;
@@ -74,11 +74,17 @@ section.section h1 {
 }
 
 section.section h1 {
-  font-size: 84px;
+  font-size: 72px;
 }
 
 section.title p {
-  font-size: 40px;
+  font-size: 34px;
+}
+
+section.section p {
+  color: var(--page);
+  font-size: 28px;
+  max-width: 38em;
 }
 
 /* Two blocks side by side, under the title */
@@ -95,7 +101,7 @@ section.split h2 {
 }
 
 section.split pre {
-  font-size: 26px;
+  font-size: 20px;
 }
 
 /* One sentence to remember */
@@ -121,17 +127,17 @@ section.definition {
 
 section.definition h2 {
   color: var(--accent);
-  font-size: 104px;
+  font-size: 72px;
   margin: 0 0 24px;
 }
 
 section.definition p {
-  font-size: 46px;
+  font-size: 32px;
 }
 
 section.definition p + p {
   color: var(--muted);
-  font-size: 36px;
+  font-size: 26px;
 }
 
 /* A number and what it means */
@@ -151,7 +157,7 @@ section.number h1 {
 }
 
 section.number p {
-  font-size: 46px;
+  font-size: 34px;
   margin: 0;
 }
 
@@ -168,8 +174,8 @@ section.compare h2 {
 }
 
 section.compare h3 {
-  border-top: 8px solid var(--accent);
-  font-size: 40px;
+  border-top: 6px solid var(--accent);
+  font-size: 28px;
   grid-column: 1;
   grid-row: 2;
   margin: 0 0 20px;
@@ -204,7 +210,7 @@ section.steps ol {
 section.steps li {
   border-top: 8px solid var(--accent);
   counter-increment: step;
-  font-size: 32px;
+  font-size: 24px;
   margin: 0;
   padding-top: 20px;
 }
@@ -214,7 +220,7 @@ section.steps li::before {
   content: counter(step);
   display: block;
   font-family: var(--title-font);
-  font-size: 88px;
+  font-size: 64px;
   font-weight: 700;
   line-height: 1;
   margin-bottom: 16px;
@@ -274,7 +280,7 @@ section.activity h3 {
 }
 
 section.activity li {
-  font-size: 38px;
+  font-size: 28px;
 }
 
 section.activity li::marker {
@@ -298,13 +304,13 @@ section.terminal pre {
   background: none;
   border: 0;
   color: var(--page);
-  font-size: 34px;
+  font-size: 26px;
   padding: 0;
 }
 
 /* The points to remember, at the end */
 section.recap li {
-  font-size: 38px;
+  font-size: 26px;
 }
 
 section.terminal footer,
@@ -322,7 +328,32 @@ section.picture footer {
   left: 520px;
 }
 
-/* A diagram that fills the slide */
-section.diagram-slide p {
-  margin: 0;
+/* A diagram, with the text that explains it below */
+section.diagram-slide p:has(> .diagram) {
+  margin: 0 0 20px;
+}
+
+section.diagram-slide p:has(> .diagram):has(+ :is(p, ul, ol)) .diagram {
+  height: 310px;
+  margin: 0 auto;
+  width: auto;
+}
+
+section.diagram-slide :is(ul, ol) {
+  column-gap: 48px;
+  columns: 2;
+  font-size: 22px;
+  line-height: 1.36;
+}
+
+section.diagram-slide li {
+  break-inside: avoid;
+}
+
+section.diagram-slide li + li {
+  margin-top: 8px;
+}
+
+section.diagram-slide li::marker {
+  font-weight: 700;
 }

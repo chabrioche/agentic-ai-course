@@ -32,7 +32,7 @@ This repository gathers learning materials to help you:
 
 ## Topics
 
-1. **LLMs**: what is an LLM, and how does it work?
+1. [**LLMs**](courses/01-what-is-an-llm/README.md): what is an LLM, and how does it work?
 2. **Prompts and context**: how do you ask clearly, and what information should you give the model?
 3. **Limits and reliability**: why do LLMs make things up, and how do you check their answers?
 4. **Closed-source and open-source models**: what is the difference, and who are the main players?
@@ -55,7 +55,7 @@ Each topic has its own folder in [`courses/`](courses), with the same content:
 - **`code/`**: ready-to-use code, when the topic needs it.
 - **`lab/`**: hands-on work, with instructions (also as a PDF), files to start from and a solution.
 
-The first courses are being prepared and will be added here.
+The first lesson is ready. Its lab and the other topics are being prepared.
 
 ## How the courses are made
 

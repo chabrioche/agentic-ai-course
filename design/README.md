@@ -41,6 +41,8 @@ Rules:
 - Draw it 1136 wide and at most 470 high. Text is at least 28, and names of boxes are 36.
 - Use at most 5 boxes, and 1 to 6 words in each. Label an arrow when its meaning is not obvious.
 - Do not use an `id`, because two diagrams on the same page would share it.
+- Number the parts with small circles, and explain each number in a list under the diagram. A reader must
+  understand the diagram without the speaker.
 - Describe the diagram in the alt text.
 
 ## Booklets
@@ -76,7 +78,7 @@ change the words. The result is in the `example/slides.pdf` file of each design.
 | Layout | Use it to | Content |
 | --- | --- | --- |
 | `title` | Open the presentation | `#` topic, then its question. 3 short lines at most |
-| `section` | Open a part | `#` title, on 2 lines at most |
+| `section` | Open a part | `#` title, on 2 lines at most, then 1 or 2 sentences that answer it |
 | `statement` | Say the one sentence to remember | `#` sentence, then a short line |
 | `definition` | Introduce a new term | `##` term, its meaning, then an optional detail |
 | No class | Explain one idea | `##` title, then bullets, a table, an image or code |
@@ -84,7 +86,7 @@ change the words. The result is in the `example/slides.pdf` file of each design.
 | `steps` | Show a process | `##` title, then a numbered list of 3 or 4 steps |
 | `split` | Comment on code or a diagram | `##` title, then exactly two blocks |
 | `picture peaks`, `picture valley` or `picture dunes` | Add a picture to a text or a table | `##` title, then up to 5 bullets or a small table |
-| `diagram-slide` | Show how parts work together | `##` title, then one diagram |
+| `diagram-slide` | Show how parts work together | `##` title, one diagram, then a list that explains each part, in 2 columns |
 | `number` | Make a number memorable | `#` number of 1 to 4 characters, then its meaning |
 | `quiz` | Ask the room | `##` question, then a numbered list of 2 to 4 answers |
 | `terminal` | Show a demo or a conversation | `##` title, then a `text` or code block |
@@ -97,7 +99,7 @@ question, then the same list with the right answer in `**bold**`.
 ### Rhythm
 
 - Do not use the same layout more than 3 times in a row.
-- Ask something of the room, with `quiz` or `activity`, about every 10 minutes.
+- Alternate text and diagrams. Use `quiz` and `activity` only when the author asks for them.
 - Use `statement` once or twice in a presentation. More often, it loses its effect.
 - Choose the layout for the content. Do not add a slide only for variety.
 
@@ -110,12 +112,13 @@ fourth. To choose one, write `<!-- _class: section scene-3 -->`.
 
 On a slide, stay within these limits. The export stops when a slide is too full.
 
-- a title of 40 characters, to stay on one line;
-- 6 bullets of 10 words, or 4 bullets and a note;
+- a title of 50 characters, to stay on one line;
+- 5 bullets of 1 to 3 lines, or a short paragraph, a table and 3 bullets;
+- 5 list items of 2 or 3 lines under a diagram;
 - 10 lines of code, with 36 characters a line in a `split` slide and 60 in a normal one.
 
-Slides are shown in a lecture hall. If the content does not fit, make two slides. Never make the text
-smaller.
+Write full sentences: students read the slides again after the session. If the content does not fit, make
+two slides. Never make the text smaller.
 
 ## Add a design
 
