@@ -14,10 +14,12 @@ npm run export -- 01-what-is-an-llm --only handout     # or: --only slides
 npm run export -- 01-what-is-an-llm --out /tmp/preview # write somewhere else
 ```
 
+The styles are in `design/dither/`. Another folder of `design/` works with `--design <name>`.
+
 | Source | Result | Style |
 | --- | --- | --- |
-| `README.md` | `handout.pdf` | `templates/handout.css` |
-| `slides/slides.md` | `slides/slides.pdf` | `templates/slides-theme.css` |
+| `README.md` | `handout.pdf` | `base.css` and `handout.css` |
+| `slides/slides.md` | `slides/slides.pdf` | `base.css` and `slides.css` |
 
 An export into the course folder stops if the source still contains `TODO`. Use `--out` to preview a
 draft.
@@ -26,9 +28,14 @@ draft.
 
 Turn the pages into images and look at them. Check for text that overflows a slide, missing images,
 code cut on the right, and headings alone at the bottom of a page. Fix the Markdown, or the style in
-`templates/` if every topic has the problem, then export again.
+`design/` if every topic has the problem, then export again.
 
 Commit the PDF together with its source.
+
+## Dithered images
+
+`npm run dither -- <image> <output.png>` gives an image the style of the course. The options and the
+rules for choosing an image are in `design/dither/README.md`.
 
 ## If it fails
 

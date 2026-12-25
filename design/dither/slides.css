@@ -1,0 +1,118 @@
+/* @theme agentic-ai-course */
+@import 'agentic-ai-base';
+
+section {
+  background: #fff;
+  color: var(--ink);
+  display: block;
+  font-family: var(--text-font);
+  font-size: 32px;
+  height: 720px;
+  line-height: 1.4;
+  padding: 64px 80px 88px;
+  width: 1280px;
+}
+
+h2 {
+  font-size: 46px;
+  margin: 0 0 40px;
+  max-width: 22em;
+}
+
+p,
+ul,
+ol,
+pre,
+table,
+.markdown-alert {
+  margin: 0 0 28px;
+}
+
+ul,
+ol {
+  padding-left: 1.1em;
+}
+
+li + li {
+  margin-top: 14px;
+}
+
+img {
+  max-width: 100%;
+}
+
+pre {
+  font-size: 25px;
+}
+
+footer,
+section::after {
+  bottom: 32px;
+  color: var(--muted);
+  font-size: 18px;
+  height: auto;
+  line-height: 1;
+  padding: 0;
+  position: absolute;
+  width: auto;
+}
+
+footer {
+  left: 80px;
+}
+
+section::after {
+  right: 80px;
+}
+
+/* First slide, and first slide of a part */
+section.title,
+section.section {
+  background: #fff url('backgrounds/title.png') bottom / 100% auto no-repeat;
+  image-rendering: pixelated;
+  padding-top: 88px;
+}
+
+section.section {
+  background-color: var(--violet);
+  background-image: url('backgrounds/section.png');
+}
+
+section.title h1,
+section.section h1 {
+  font-size: 92px;
+  margin: 0 0 24px;
+}
+
+section.section h1 {
+  color: #fff;
+  font-size: 72px;
+}
+
+section.title p {
+  font-size: 38px;
+}
+
+section.title footer,
+section.title::after,
+section.section footer,
+section.section::after {
+  display: none;
+}
+
+/* Two blocks side by side, under the title */
+section.split {
+  align-content: start;
+  align-items: start;
+  column-gap: 56px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+section.split h2 {
+  grid-column: 1 / -1;
+}
+
+section.split pre {
+  font-size: 22px;
+}

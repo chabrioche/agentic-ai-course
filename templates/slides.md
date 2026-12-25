@@ -2,6 +2,7 @@
 marp: true
 theme: agentic-ai-course
 paginate: true
+footer: Agentic AI Course
 title: Topic title
 ---
 

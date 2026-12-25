@@ -1,0 +1,97 @@
+@page {
+  margin: 22mm 25mm 24mm;
+  size: A4;
+
+  @bottom-left {
+    color: #645d7c;
+    content: 'Agentic AI Course';
+    font: 9pt 'Atkinson Next', Arial, sans-serif;
+  }
+
+  @bottom-right {
+    color: #645d7c;
+    content: counter(page) ' / ' counter(pages);
+    font: 9pt 'Atkinson Next', Arial, sans-serif;
+  }
+}
+
+body {
+  color: var(--ink);
+  font: 11.5pt/1.5 var(--text-font);
+  margin: 0;
+}
+
+body::before {
+  background: url('backgrounds/handout.png') center / 100% auto no-repeat;
+  content: '';
+  display: block;
+  height: 32mm;
+  image-rendering: pixelated;
+  margin-bottom: 10mm;
+}
+
+h1 {
+  font-size: 34pt;
+  margin: 0 0 14pt;
+}
+
+/* The question that the lesson answers */
+h1 + p {
+  font-size: 14pt;
+  margin-bottom: 18pt;
+}
+
+h1 + p strong {
+  font-weight: 400;
+}
+
+h2 {
+  font-size: 18pt;
+  margin: 26pt 0 8pt;
+}
+
+h3 {
+  font-size: 13pt;
+  margin: 18pt 0 6pt;
+}
+
+h1,
+h2,
+h3 {
+  break-after: avoid;
+}
+
+p,
+li {
+  orphans: 3;
+  widows: 3;
+}
+
+pre,
+table,
+details,
+.markdown-alert {
+  margin: 12pt 0;
+}
+
+pre {
+  font-size: 10pt;
+}
+
+img {
+  display: block;
+  margin: 14pt auto;
+  max-width: 100%;
+}
+
+pre,
+tr,
+img,
+.markdown-alert {
+  break-inside: avoid;
+}
+
+summary {
+  font-weight: 700;
+  list-style: none;
+}
