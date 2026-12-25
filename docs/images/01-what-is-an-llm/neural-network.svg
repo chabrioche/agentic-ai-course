@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="560" height="238" viewBox="-24 -24 1184 504" fill="#1f2328" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .diagram { fill: #f0f6fc; }
+      .diagram .back { fill: #0d1117; }
+      .diagram .box { fill: #212830; stroke: #9198a1; }
+      .diagram .box-main { fill: #5c4400; }
+      .diagram .box-you { fill: #0c3a78; }
+      .diagram .box-tool { fill: #14532d; }
+      .diagram .line { stroke: #f0f6fc; }
+    }
+  </style>
+  <rect class="back" x="-24" y="-24" width="1184" height="504" rx="16" fill="#ffffff"/>
+  <path class="line" d="M230 140L480 100M230 140L480 180M230 140L480 260M230 140L480 340M230 140L480 420M230 220L480 100M230 220L480 260M230 220L480 340M230 220L480 420M230 300L480 100M230 300L480 340M230 300L480 420M230 380L480 100M230 380L480 180M230 380L480 260M230 380L480 420M480 100L700 100M480 100L700 180M480 100L700 260M480 100L700 340M480 100L700 420M480 180L700 100M480 180L700 260M480 180L700 340M480 180L700 420M480 260L700 100M480 260L700 340M480 260L700 420M480 340L700 100M480 340L700 180M480 340L700 340M480 340L700 420M480 420L700 100M480 420L700 180M480 420L700 260M480 420L700 340M480 420L700 420M700 100L900 180M700 100L900 260M700 100L900 340M700 180L900 260M700 180L900 340M700 260L900 260M700 260L900 340M700 340L900 180M700 340L900 260M700 340L900 340M700 420L900 180M700 420L900 260M700 420L900 340" fill="none" stroke="#1f2328" stroke-width="2" opacity="0.25"/>
+  <path class="line" d="M230 220L480 180M230 300L480 180M230 300L480 260M230 380L480 340M480 180L700 180M480 260L700 180M480 260L700 260M480 340L700 260M700 180L900 180M700 260L900 180" fill="none" stroke="#1f2328" stroke-width="6"/>
+  <circle class="box" cx="230" cy="140" r="24" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-you" cx="230" cy="220" r="24" fill="#ddf4ff" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-you" cx="230" cy="300" r="24" fill="#ddf4ff" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-you" cx="230" cy="380" r="24" fill="#ddf4ff" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box" cx="480" cy="100" r="24" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-main" cx="480" cy="180" r="24" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-main" cx="480" cy="260" r="24" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-main" cx="480" cy="340" r="24" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box" cx="480" cy="420" r="24" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box" cx="700" cy="100" r="24" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-main" cx="700" cy="180" r="24" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-main" cx="700" cy="260" r="24" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box" cx="700" cy="340" r="24" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box" cx="700" cy="420" r="24" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box box-tool" cx="900" cy="180" r="24" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box" cx="900" cy="260" r="24" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <circle class="box" cx="900" cy="340" r="24" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text x="190" y="150" text-anchor="end">Please</text>
+  <text x="190" y="230" text-anchor="end">find</text>
+  <text x="190" y="310" text-anchor="end">attached</text>
+  <text x="190" y="390" text-anchor="end">the</text>
+  <text x="942" y="190" text-anchor="start" font-weight="700">report</text>
+  <text x="1134" y="190" text-anchor="end" font-weight="700">67%</text>
+  <text x="942" y="270" text-anchor="start">file</text>
+  <text x="1134" y="270" text-anchor="end">24%</text>
+  <text x="942" y="350" text-anchor="start">invoice</text>
+  <text x="1134" y="350" text-anchor="end">9%</text>
+  <text x="130" y="34" font-weight="700">Text</text>
+  <circle class="box" cx="65" cy="24" r="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text x="65" y="34">1</text>
+  <text x="355" y="34" font-weight="700">Connections</text>
+  <circle class="box" cx="235" cy="24" r="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text x="235" y="34">2</text>
+  <text x="590" y="34" font-weight="700">Neurons</text>
+  <circle class="box" cx="497" cy="24" r="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text x="497" y="34">3</text>
+  <text x="1040" y="34" font-weight="700">Next token</text>
+  <circle class="box" cx="931" cy="24" r="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
+  <text x="931" y="34">4</text>
+</svg>

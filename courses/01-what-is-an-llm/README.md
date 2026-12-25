@@ -42,6 +42,29 @@ LLMs are a part of `deep learning`, which is itself a part of `machine learning`
 "Large" describes the `number of parameters` and the `amount of training data`. 
 A **parameter** is a number that training adjusts. 
 
+A **neural network** is made of small calculation units, called **neurons**, organized in layers and linked by 
+`connections`. The diagram shows a very small network that predicts the token after "Please find attached the".
+
+<div align="center">
+
+![A small neural network. The words "Please find attached the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: report 67%, file 24%, invoice 9%. Thick lines show the strongest connections](../../docs/images/01-what-is-an-llm/neural-network.svg)
+
+</div>
+
+1. **Text**: the tokens enter the network as numbers.
+2. **Connections**: each line carries a number to the next layer, and multiplies it by a `weight`. Each weight is 
+   one parameter, so this small network has 60 of them.
+3. **Neurons**: each neuron adds the numbers that it receives, and sends a result to the next layer.
+4. **Next token**: the last layer gives a `probability` to each possible token. Here, "report" is the most likely.
+
+The thick lines show the paths that contribute the most to "report". However, the model does not choose one path: 
+it computes `all the connections`, and the weights learned during training make some of them count more than others.
+
+> [!NOTE]
+> The diagram is simplified, and its values are invented. In a real LLM, each token enters as a long list of numbers,
+> and the layers have a more specific structure, explained in
+> [How does the model compute the next token?](#how-does-the-model-compute-the-next-token)
+
 > For example, Llama 3 405B, published in 2024, has 405 billion parameters and
 > was trained on 15.6 trillion tokens ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
 > There is no official threshold.
