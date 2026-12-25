@@ -90,13 +90,13 @@ There are roughly `two categories` of models:
 
 The best-known models in the field are those from major players like `OpenAI` (GPT) or `Anthropic` (Claude). These 
 are closed-weight models, and their API is billed based on `token consumption`, with a higher price for the tokens 
-that the model writes than for those that it reads.
+that the model writes than for those that it reads. However, there are other players, less well-known to the general 
+public but increasingly used in development and automation. Examples include DeepSeek and Qwen (Chinese models), 
+as well as models from Mistral (Europe). 
 
-However, there are other players, less well-known to the general public but increasingly used in development and 
-automation. Examples include DeepSeek and Qwen (Chinese models), as well as models from Mistral (Europe). 
-
-One provider can also offer both categories: OpenAI, for example, published the open-weight model gpt-oss 
-([OpenAI, 2025](https://openai.com/index/introducing-gpt-oss/)).
+> [!NOTE]
+> One provider can also offer both categories: OpenAI, for example, published the open-weight model gpt-oss
+> ([OpenAI, 2025](https://openai.com/index/introducing-gpt-oss/)).
 
 The diagram classifies examples of providers by their main language models, in December 2026:
 
@@ -105,10 +105,6 @@ The diagram classifies examples of providers by their main language models, in D
 ![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../docs/images/01-what-is-an-llm/open-and-closed.svg)
 
 </div>
-
-1. **Closed-weight**: the parameters of these models are not published.
-2. **Both**: these providers often keep their most capable model `closed`, and publish smaller ones as `open-weight`.
-3. **Open-weight**: the main models of these providers can be downloaded, even the largest ones.
 
 > [!NOTE]
 > This classification can change with each new model. The `license` also changes from one open-weight model to another,
