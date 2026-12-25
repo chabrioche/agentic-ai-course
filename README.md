@@ -5,7 +5,12 @@
 **Learn to use LLMs at work, and understand how they work.**
 
 ![Topics: LLMs, agents and AI at work](https://img.shields.io/badge/topics-LLMs_%7C_Agents_%7C_AI_at_work-0969da?style=flat-square&labelColor=24292f)
-![Formats: slides, PDF and code](https://img.shields.io/badge/formats-Slides_%7C_PDF_%7C_Code-0969da?style=flat-square&labelColor=24292f)
+
+[![Learn with Claude Academy](https://img.shields.io/badge/learn_with-Claude_Academy-1a7f37?style=flat-square&labelColor=24292f)](https://academy.claude.com/)
+[![Learn with OpenAI Academy](https://img.shields.io/badge/learn_with-OpenAI_Academy-1a7f37?style=flat-square&labelColor=24292f)](https://academy.openai.com/pages/courses)
+[![Learn with Hugging Face Learn](https://img.shields.io/badge/learn_with-Hugging_Face_Learn-1a7f37?style=flat-square&labelColor=24292f)](https://huggingface.co/learn)
+[![Learn with Google Skills](https://img.shields.io/badge/learn_with-Google_Skills-1a7f37?style=flat-square&labelColor=24292f)](https://www.skills.google/)
+[![Learn with DeepLearning.AI](https://img.shields.io/badge/learn_with-DeepLearning.AI-1a7f37?style=flat-square&labelColor=24292f)](https://www.deeplearning.ai/courses/)
 
 </div>
 
