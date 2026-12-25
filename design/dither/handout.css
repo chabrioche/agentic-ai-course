@@ -5,13 +5,13 @@
   @bottom-left {
     color: #59636e;
     content: 'Agentic AI Course';
-    font: 9pt 'Atkinson Next', Arial, sans-serif;
+    font: 9pt 'Plex Sans', Arial, sans-serif;
   }
 
   @bottom-right {
     color: #59636e;
     content: counter(page) ' / ' counter(pages);
-    font: 9pt 'Atkinson Next', Arial, sans-serif;
+    font: 9pt 'Plex Sans', Arial, sans-serif;
   }
 }
 

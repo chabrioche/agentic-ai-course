@@ -50,9 +50,9 @@ Never use color alone to carry information: add a label.
 
 ## Type
 
-- **Atkinson Hyperlegible Next** for titles and text. The Braille Institute made it so that similar letters are
-  easy to tell apart.
-- **Atkinson Hyperlegible Mono** for code.
+- **IBM Plex Sans** for titles and text. Its letters stay easy to tell apart from far away, such as a
+  capital I and a small l.
+- **IBM Plex Mono** for code. It belongs to the same family.
 
 Both are free to share under the SIL Open Font License, included in `fonts/`. Titles are in sentence
 case and aligned left.
