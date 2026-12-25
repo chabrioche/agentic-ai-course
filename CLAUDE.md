@@ -1,0 +1,52 @@
+# Agentic AI Course
+
+Learning materials about LLMs and agents, for students and for people who use LLMs at work.
+Claude helps the author write lessons, slides, PDF handouts, code examples and labs.
+
+## Structure
+
+- `courses/NN-topic/`: one folder per topic, numbered in the order of the README's "Topics" list.
+  - `README.md`: the lesson. It is the source of truth for the other materials.
+  - `slides/slides.md`: Marp source. `slides/slides.pdf` is generated from it.
+  - `handout.pdf`: generated from the lesson's `README.md`.
+  - `code/`: runnable examples that the lesson explains, with their own `README.md`.
+  - `lab/`: hands-on work, with the instructions in `README.md`, the files to begin with in
+    `starter/`, and the answer in `solution/`. Solutions are visible to students.
+- `templates/`: starting points and styles. Copy them, and change the style only here.
+- `docs/images/NN-topic/`: images used by a topic's lesson and slides.
+- `.claude/skills/`: how to write a lesson, make slides, create a lab and export PDFs.
+
+Create a topic's folder only when work on that topic starts.
+
+## Language
+
+Everything in this repository is in English: lessons, slides, code, comments, commits and pull
+requests. In conversation, reply in the language the author uses.
+
+## Teaching rules
+
+- Write for a curious beginner. Use short sentences and common words.
+- Open each section with the question it answers, then answer it before giving details.
+- Define a technical term the first time it appears, in one sentence.
+- Show a concrete example, if possible from work, before the general rule.
+- Introduce one new idea per section and per slide.
+- State the limits of an idea next to the idea itself.
+- When an analogy helps, say where it stops being true.
+
+## Accuracy
+
+- LLM tools change quickly. Check prices, model names, limits, laws and product features on the web
+  before writing them, and prefer official sources.
+- Put the source link in the lesson's "Sources" section, with the date it was checked.
+- Separate facts from community opinion. Write "many developers find that..." for an opinion.
+- Compare vendors fairly, with the same criteria for each.
+
+## This repository will become public
+
+Never commit secrets, private data, student data or internal company documents. Code reads API keys
+from environment variables. Use only images that we made or have the right to share.
+
+## Exporting
+
+Run `npm install` once, then `npm run export -- 01-what-is-an-llm`. Never edit a PDF by hand: change
+its Markdown source and export again.

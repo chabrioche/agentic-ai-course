@@ -47,5 +47,19 @@ This repository gathers learning materials to help you:
 
 ## What you will find
 
-The materials will be slides, PDF documents and ready-to-use code. The first courses are being
-prepared and will be added here.
+Each topic has its own folder in [`courses/`](courses), with the same content:
+
+- **`README.md`**: the lesson, which you can read directly on GitHub.
+- **`slides/`**: the slides.
+- **`handout.pdf`**: the lesson as a PDF, to print or read offline.
+- **`code/`**: ready-to-use code, when the topic needs it.
+- **`lab/`**: hands-on work, with instructions, files to start from and a solution.
+
+The first courses are being prepared and will be added here.
+
+## How the courses are made
+
+The courses are written with the help of [Claude Code](https://claude.com/product/claude-code). Its
+instructions are in this repository too, as a real example of a small harness: the rules are in
+[`CLAUDE.md`](CLAUDE.md), the skills in [`.claude/skills/`](.claude/skills), and the models for
+lessons, slides and labs in [`templates/`](templates).

@@ -1,0 +1,19 @@
+{
+  "name": "agentic-ai-course",
+  "private": true,
+  "description": "Tools that turn the lessons into PDF slides and handouts",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "export": "node .claude/skills/export-pdf/scripts/export.mjs"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "^4.5.1",
+    "highlight.js": "^11.13.0",
+    "markdown-it": "^15.2.1",
+    "markdown-it-github-alerts": "^1.0.1",
+    "puppeteer-core": "^26.3.0"
+  }
+}
