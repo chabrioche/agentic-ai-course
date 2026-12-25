@@ -29,8 +29,7 @@ The lesson is `courses/NN-topic/README.md`. Slides and handout are made from it,
 - Diagrams are SVG or PNG files in `docs/images/NN-topic/`, with alt text. Mermaid blocks do not
   render in the PDF.
 - Notes use GitHub alerts, such as `> [!NOTE]`. They render on GitHub and in the PDF.
-- Each question in "Check your understanding" can be answered from the lesson, and matches a learning
-  goal. Its answer goes in the `<details>` block.
+- No quiz, game or exercise in the lesson. Practice goes in the lab.
 
 ## Check before finishing
 

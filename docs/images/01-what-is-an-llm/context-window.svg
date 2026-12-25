@@ -10,10 +10,10 @@
   <text x="686" y="222" text-anchor="end">sent again</text>
   <rect class="box box-you" x="32" y="264" width="680" height="80" rx="20" fill="#c3d6e8" stroke="#141413" stroke-width="3"/>
   <text x="58" y="316" font-size="36" font-weight="700" text-anchor="start">Documents</text>
-  <text x="686" y="314" text-anchor="end">from you or a tool</text>
+  <text x="686" y="314" text-anchor="end">from the user or a tool</text>
   <rect class="box box-you" x="32" y="356" width="680" height="80" rx="20" fill="#c3d6e8" stroke="#141413" stroke-width="3"/>
-  <text x="58" y="408" font-size="36" font-weight="700" text-anchor="start">Your question</text>
-  <text x="686" y="406" text-anchor="end">from you</text>
+  <text x="58" y="408" font-size="36" font-weight="700" text-anchor="start">Question</text>
+  <text x="686" y="406" text-anchor="end">from the user</text>
   <path class="line" d="M742 230H842" fill="none" stroke="#141413" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(860 230) rotate(0)"/>
   <rect class="box box-main" x="864" y="140" width="270" height="180" rx="20" fill="#efc4b0" stroke="#141413" stroke-width="3"/>

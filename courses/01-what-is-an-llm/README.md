@@ -2,236 +2,214 @@
 
 **What is a large language model, and how does it work?**
 
-You type "Please find attached the" in an email, and your phone suggests "report". A **large language model** (LLM) starts from the same idea: it guesses what comes next. But it learned from a huge amount of text, so it can also answer questions, translate and write code.
+A large language model (LLM) is a neural network trained to predict the next token of a text. This lesson explains how it represents text, how it computes a prediction, how it is trained, and which limits follow from this design.
 
 ## What you will learn
 
-- Explain what an LLM is, in one or two sentences
-- Describe how an LLM reads a text and writes an answer
-- Explain how an LLM learns, and when it stops learning
-- Tell the difference between a model and an application
-- Decide when you must check an answer
+- Define an LLM and place it within AI
+- Describe the path from a text to the next token
+- Distinguish pre-training, post-training and use
+- Separate the model from the application around it
+- Relate the main limits of LLMs to their design
 
 ## Before you start
 
-Nothing. You can start here. You do not need mathematics or code.
+You need basic notions of probability and vectors. No earlier lesson is required.
 
 ## What is an LLM?
 
-An LLM is a computer program that learned from a lot of text. Its basic job is to guess how a text continues. ChatGPT, Claude, Gemini and Mistral's assistant all use LLMs.
+An LLM is a function. It takes a sequence of tokens and returns a probability for every token that could come next:
 
-> [!NOTE]
-> **Model**: a program after it has learned from examples. An LLM is a model for language.
+```text
+P(next token | previous tokens)
+```
 
-An LLM is one part of artificial intelligence (AI). AI is a large family, and LLMs are a small and recent part of it.
+A **token** is a unit of text, such as a word or a part of a word. To write a full answer, the model applies this function again and again.
+
+LLMs are a part of deep learning, which is itself a part of machine learning.
 
 ![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../docs/images/01-what-is-an-llm/ai-family.svg)
 
-- **Artificial intelligence** also includes programs with rules written by people, such as an old chess program.
-- **Machine learning** means that a program learns from examples. A spam filter learns from emails.
-- **Deep learning** is machine learning with large neural networks. A **neural network** is a program made of many connected calculations.
+- **Machine learning**: the program derives its behavior from data, not from rules written by hand.
+- **Deep learning**: machine learning with neural networks that have many layers.
+- **LLM**: a deep network trained on very large amounts of text.
 
-### Why is it possible to guess the next word?
+"Large" describes the number of parameters and the amount of training data. A **parameter** is a number that training adjusts. Llama 3 405B, published in 2024, has 405 billion parameters and was trained on 15.6 trillion tokens ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)). There is no official threshold.
 
-Because language follows habits. In 1951, Claude Shannon published an experiment: a person guessed a text, one letter at a time. The person found 89 letters out of 129, or 69% ([Shannon, 1951](https://sites.socsci.uci.edu/~rfutrell/teaching/itl-davis/readings/shannon1951prediction.pdf)).
+## How is text represented?
 
-> [!TIP]
-> Play this game with a friend. Choose a secret sentence. Your friend guesses each letter, and you give the correct one after each guess. The end of a word is often easier than its start.
-
-### What does "large" mean?
-
-It means two things: the model learned from a lot of text, and it has a lot of parameters. A **parameter** is a number inside the model that changes when the model learns.
-
-For example, the largest Llama 3 model, from 2024, has 405 billion parameters. It learned from 15.6 trillion small pieces of text ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)). One trillion is 1,000 billion. There is no exact size where a model becomes "large".
-
-## How does an LLM read your text?
-
-It cuts the text into small pieces, called tokens. Then it changes each token into a number, because a model only works with numbers.
-
-> [!NOTE]
-> **Token**: a small piece of text. It can be a word, a part of a word or a sign, such as a comma.
+A neural network computes with numbers, so text is converted in two steps: it is cut into tokens, then each token becomes a vector.
 
 ![The word unbelievable is cut into three tokens: un, bel and ievable. Each token has its own number](../../docs/images/01-what-is-an-llm/tokens.svg)
 
-Here are real examples. We counted them with a vocabulary from OpenAI called `o200k_base`. A **vocabulary** is the list of all the tokens that a model knows.
+### Tokenization
 
-| Text | Tokens | What we see |
-| --- | --- | --- |
-| Hello | 1 | A common word is often one token |
-| HELLO | 2 | Capital letters can change the count |
-| 1234567890 | 4 | A long number is cut: 123, 456, 789, 0 |
-| The meeting is on Monday. | 6 | Five words, and one token for the period |
+The **vocabulary** is the fixed list of tokens that a model knows. Llama 3 has 128,000 of them. Using parts of words keeps this list limited, and still allows the model to represent any word.
 
-In English, 100 tokens are about 75 words ([OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)). This is only an estimate. Each family of models cuts text in its own way, and many languages need more tokens than English.
+In English, 100 tokens are about 75 words ([OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)). The ratio depends on the vocabulary and on the language. A 2023 study of the tokenizer of ChatGPT and GPT-4 measured about 1.6 times more tokens for Italian than for English, and 3 times more for Arabic ([Petrov et al., 2023](https://arxiv.org/pdf/2305.15425.pdf)). This matters in practice, because price and maximum length are both counted in tokens.
 
-Tokens are important at work for two reasons. Companies often pay for each token, and a model can only read a limited number of them.
+### Embeddings
 
-## How does an LLM write an answer?
+Each token number is replaced by an **embedding**: a vector whose values are learned during training. Tokens used in similar contexts get similar vectors. In Llama 3, this vector has 4,096 values in the 8B model and 16,384 in the 405B model. The model also receives the position of each token, because the order of words changes the meaning.
 
-It writes one token, adds it to the text, and starts again. It repeats this loop until the answer is complete.
+## How does the model compute the next token?
 
-![The model reads the text, gives a probability to each token, and a rule chooses one. The new token joins the text and the loop starts again](../../docs/images/01-what-is-an-llm/writing-loop.svg)
+The vectors pass through a stack of layers. The last vector is then converted into probabilities. Most LLMs use the same architecture, the **Transformer**, introduced by researchers at Google in 2017 ([Vaswani et al., 2017](https://arxiv.org/pdf/1706.03762)).
 
-For "Please find attached the", the model gives a **probability** to every token in its vocabulary. A probability says how likely something is. "report" may get a high one, and "banana" a very low one. Then a simple rule chooses one token. The bars in the picture are an illustration, not real numbers.
+![Tokens become embeddings, pass through many layers made of attention and a feed-forward network, and give probabilities](../../docs/images/01-what-is-an-llm/transformer.svg)
 
-### How does the model find the likely tokens?
+Each layer has two parts:
 
-It looks for the links between the words. Read this sentence: "The report is late because it needs a signature." You know that "it" means "the report". A model makes this link with **attention**: each token takes information from the other tokens that help to understand it.
+- **Attention** moves information between tokens.
+- **The feed-forward network** transforms each token separately.
+
+Llama 3 8B has 32 layers, and the 405B model has 126.
+
+### Attention
+
+Attention computes, for each token, how much it should use each of the previous tokens. In the sentence below, "it" refers to "report". A high weight on "report" lets the model add this information to the vector of "it".
 
 ![In the sentence "The report is late because it", a strong link goes from "it" back to "report", and weak links go to the other words](../../docs/images/01-what-is-an-llm/attention.svg)
 
-The model repeats this work many times, in **layers**. The largest Llama 3 model has 126 layers. This design is called the **Transformer**. Researchers at Google presented it in 2017 ([paper](https://arxiv.org/pdf/1706.03762)), and most LLMs still use it.
+The diagram is simplified. A layer computes many sets of weights in parallel, called **attention heads**: 32 per layer in Llama 3 8B. Their role is often difficult to interpret.
 
-The picture is simpler than reality. A real model makes many links at the same time, and they are often hard for us to understand.
+### From scores to probabilities
 
-### Why can the same question give two different answers?
+The last layer gives one score to each token of the vocabulary. The **softmax** function converts these scores into probabilities. The **temperature** T changes how concentrated they are:
 
-Because the rule that chooses the next token often uses a little chance. If a new token is different, the rest of the answer changes too.
+```text
+p(i) = exp(score(i) / T) / sum over j of exp(score(j) / T)
+```
 
-A setting called **temperature** controls this chance. A low temperature gives more stable answers. A high temperature gives more varied ones.
+With three possible tokens and invented scores of 3, 2 and 1:
+
+| Temperature | "report" (3) | "file" (2) | "invoice" (1) |
+| --- | --- | --- | --- |
+| 0.5 | 87% | 12% | 2% |
+| 1 | 67% | 24% | 9% |
+| 2 | 51% | 31% | 19% |
+
+Values are rounded. A low temperature favors the most likely token, and a high temperature gives more varied text.
+
+### Generation
+
+One token is drawn from these probabilities, a step called **sampling**. It is added to the text, and the computation starts again. This is **autoregressive** generation.
+
+![The model reads the text, gives a probability to each token, and one is chosen. The new token joins the text and the loop starts again](../../docs/images/01-what-is-an-llm/writing-loop.svg)
+
+Two consequences follow:
+
+- **The output varies.** Two runs can choose different tokens. Temperature 0 always takes the most likely token, but it does not guarantee identical results: in one experiment, 1,000 identical requests gave 80 different texts, because the grouping of requests on the server changed the calculations slightly ([Thinking Machines Lab, 2025](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/)).
+- **Intermediate text helps.** A **reasoning model** is trained to write intermediate steps before its answer. On the 2024 AIME mathematics exam, OpenAI reported 74% of problems solved by o1, a reasoning model, against 12% by GPT-4o ([OpenAI, 2024](https://openai.com/index/learning-to-reason-with-llms/)).
+
+Predicting one token at a time does not mean that the computation is limited to one word. Anthropic observed one of its models selecting a rhyme before writing the line that ends with it ([Anthropic, 2025](https://www.anthropic.com/research/tracing-thoughts-language-model)).
+
+## How is an LLM trained?
+
+Training has two stages. Pre-training teaches the model to predict text. Post-training turns this predictor into an assistant.
+
+![Pre-training turns raw text into a base model, which continues a text. Post-training uses examples and feedback to produce an assistant, which follows instructions](../../docs/images/01-what-is-an-llm/training.svg)
+
+### Pre-training
+
+The model receives real text and predicts each next token. The **loss** measures the error: it is high when the model gave a low probability to the real token. An algorithm called **gradient descent** then adjusts the parameters to reduce the loss.
+
+This is **self-supervised** learning: the correct answer is the next token of the text itself, so nobody has to label the data. To predict well, the model must capture grammar, facts and patterns of reasoning present in the data.
+
+The result is a **base model**. It continues a document, but it does not reliably follow an instruction. A question may be continued with other questions.
+
+### Post-training
+
+The model is then trained on examples of good answers, and on **feedback** that indicates which answers are better. In **RLHF** (reinforcement learning from human feedback), people rank answers, a second model learns to predict their preferences, and the LLM is trained to obtain high scores from it.
+
+The effect is large. In 2022, human evaluators preferred the answers of InstructGPT, with 1.3 billion parameters, to those of GPT-3, with 175 billion ([Ouyang et al., 2022](https://arxiv.org/pdf/2203.02155)).
+
+### After training
+
+The parameters are then fixed. Using the model, which is called **inference**, does not change them. A conversation therefore teaches nothing to the model.
 
 > [!WARNING]
-> Even at temperature 0, answers can change. Researchers sent the same question 1,000 times to one model and got 80 different texts. The cause was the way the server groups the questions ([Thinking Machines Lab, 2025](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/)).
+> A provider may still store conversations and use them to train a later model. This depends on its terms and on your settings.
 
-## How does an LLM learn?
+## What information does the model use to answer?
 
-It learns in two stages. First, it learns to guess the next token. Then, it learns to be a helpful assistant.
+It uses two sources: the knowledge stored in its parameters, and the text in its context window.
 
-![Stage 1: raw text gives a base model, which continues a text. Stage 2: good examples and feedback give an assistant, which helps you](../../docs/images/01-what-is-an-llm/training.svg)
+| | Parameters | Context window |
+| --- | --- | --- |
+| Content | Patterns learned in training | Text of the current request |
+| Updated | Only by new training | At each request |
+| Precision | Approximate, without a source | The exact text is available |
 
-### Stage 1: learn to guess
-
-This stage is called **pre-training**. Here is one step of it:
-
-1. The model sees the start of a text: "Please find attached the".
-2. It guesses the next token: "dog".
-3. It compares its guess with the real token: "report".
-4. It changes its parameters a little, to make a better guess next time.
-
-Nobody writes the correct answers, because the text already contains them. The model repeats this for trillions of tokens, mostly from web pages, books and code.
-
-The result is a **base model**. It can continue a text, but it is not a good assistant. If you ask it a question, it may write more questions, because it often saw lists of questions.
-
-### Stage 2: learn to help
-
-This stage is called **post-training**. The model studies good answers written by people. Then it learns from **feedback**: people, or another program, say which answers are better.
-
-This stage changes a lot. In 2022, people preferred the answers of a small model trained this way to those of GPT-3, which had about 100 times more parameters ([Ouyang et al., 2022](https://arxiv.org/pdf/2203.02155)).
-
-### Does it learn when you talk to it?
-
-No. After training, its parameters do not change. Your message helps the model for this conversation only.
-
-> [!WARNING]
-> A company may keep your conversations and use them to train a future model. It depends on its rules and on your settings. Check them before you share data from work.
-
-## What does the model know when you talk to it?
-
-It knows two things: what it learned in training, and the text in front of it.
-
-What it learned in training is like a book you read last year. You remember the ideas, but not every detail. The text in front of it is like a book that is open on your desk. This comparison has a limit: a model can also miss a detail in an open book, above all in a long one.
-
-The space for this open text is the **context window**: the maximum number of tokens that the model can use at one time.
+The **context window** is the maximum number of tokens that the model can process at one time, including its own answer.
 
 ![The context window contains the instructions, the earlier messages, the documents and your question. The model reads all of it](../../docs/images/01-what-is-an-llm/context-window.svg)
 
-In December 2026, the main models of [OpenAI](https://developers.openai.com/api/docs/models) and [Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview) can use about 1 million tokens. This is about 750,000 English words.
+In December 2026, the main models of [OpenAI](https://developers.openai.com/api/docs/models) and [Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview) accept about 1 million tokens, or about 750,000 English words.
 
-So, for a question about a contract, give the contract to the model. Do not hope that it knows it.
+A long context is not used evenly. In a 2023 test with 20 documents, GPT-3.5 answered correctly in 76% of cases when the useful document came first, and in 54% when it was in the middle ([Liu et al., 2023](https://arxiv.org/pdf/2307.03172)). Recent models may behave differently, but the principle remains useful: provide the relevant text, not all the available text.
 
-### Is ChatGPT an LLM?
+### Model and application
 
-Not exactly. ChatGPT is an **application**, and there is a model inside it. Think of a car and its engine. The model is the engine, and the application is the rest of the car. But an application can change its engine from one message to the next, and a car cannot.
+ChatGPT is not a model. It is an application that calls a model and adds instructions, memory and tools.
 
-![The application surrounds the model and adds instructions, memory and tools](../../docs/images/01-what-is-an-llm/model-and-app.svg)
+![The application surrounds the model and adds memory and tools](../../docs/images/01-what-is-an-llm/model-and-app.svg)
 
-| The model | The application |
-| --- | --- |
-| Reads tokens and writes tokens | Shows a page where you can write |
-| Knows what it learned in training | Can search the web and open files |
-| Keeps nothing between two messages | Saves your conversations |
+The model itself is **stateless**: it keeps nothing between two requests. The application usually sends the whole conversation again each time ([Claude documentation](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)). Its "memory" is saved text that it inserts into the context window. In the same way, a web search is run by the application, and its results are added to the context.
 
-The model keeps nothing, so the application usually sends the full conversation again with each new message ([Claude documentation](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)). When an application "remembers" you, it saved some text about you and puts it back in the context window.
+## What are the limits of LLMs?
 
-## Can you trust its answers?
+The training objective is to produce likely text. Nothing in it guarantees that the text is true. The main limits follow from this.
 
-Not without checking. An LLM learned to write likely text. Likely text is often true, but not always. Good writing is not proof.
+### Hallucination
 
-### It can invent things
+A **hallucination** is a false statement presented as a fact, such as a reference that does not exist. OpenAI argues that evaluation makes the problem worse: most tests give no credit for "I don't know", so a model that guesses obtains a better score. It compared two of its models on difficult factual questions ([OpenAI, 2025](https://openai.com/index/why-language-models-hallucinate/)):
 
-This is called a **hallucination**: a false answer that looks true. For example, a model can invent a law, a date or the title of a book.
-
-Why does it not say "I don't know"? Think of a school test. An empty answer gives zero points, but a guess may give one. OpenAI says that models learn the same habit, because most tests reward good guesses. It compared two of its models on the same difficult questions ([OpenAI, 2025](https://openai.com/index/why-language-models-hallucinate/)):
-
-| Model | "I don't know" | Right | Wrong |
+| Model | No answer | Correct | Wrong |
 | --- | --- | --- | --- |
 | gpt-5-thinking-mini | 52% | 22% | 26% |
 | o4-mini | 1% | 24% | 75% |
 
-The second model has a few more right answers, but many more wrong ones. These are special, difficult questions. The numbers do not describe your everyday use.
+By accuracy alone, o4-mini is slightly better. It is also wrong almost three times as often. These questions are chosen to be difficult, so the rates do not describe ordinary use.
 
-### It does not know recent events
+### Knowledge cutoff
 
-Its knowledge stops at a date, called the **knowledge cutoff**. After this date, the model needs help from the application, such as a web search.
+The parameters contain nothing about events after the training data was collected. This date is the **knowledge cutoff**. More recent information must come from the context.
 
-### It often agrees with you
+### Sycophancy
 
-This is called **sycophancy**. In April 2025, OpenAI removed an update of ChatGPT because it agreed too much with users ([OpenAI](https://openai.com/index/sycophancy-in-gpt-4o/)).
+**Sycophancy** is the tendency to agree with the user. Training on human preferences can reinforce it, because people often prefer an answer that confirms their opinion. OpenAI withdrew a version of GPT-4o in April 2025 for this reason ([OpenAI, 2025](https://openai.com/index/sycophancy-in-gpt-4o/)).
 
-> [!TIP]
-> Ask "What is wrong with my idea?" instead of "Is my idea good?"
+### Unreliable explanations
 
-### When should you check?
+The explanation that a model gives of its own answer is also generated text. Asked how it added 36 and 59, Claude described the method taught at school. The analysis of its internal computation showed a different process ([Anthropic, 2025](https://www.anthropic.com/research/tracing-thoughts-language-model)).
 
-Always check when a mistake has a cost: a number, a name, a date, a law, a medical question or a message to a client. Use a source that is not the model itself. A first draft or a list of ideas needs less checking, because you read and change it anyway.
+### Consequence for professional use
 
-## Common mistakes
-
-- **"An LLM searches for its answer in a database."** It writes the answer token by token. An application can add a web search, but the model alone has no list of facts to open.
-- **"It learns from our conversation."** Its parameters do not change when you talk to it. It only uses the text in the context window.
-- **"It explained its answer, so the answer is true."** The explanation is also generated text. It can be wrong too.
-- **"It only guesses the next word, so it cannot do anything difficult."** It writes one token at a time, but the work behind each token can be complex. For example, researchers saw a model choose a rhyme before it wrote the line ([Anthropic, 2025](https://www.anthropic.com/research/tracing-thoughts-language-model)).
+Fluent writing is not evidence of accuracy. Figures, references, legal points and recent facts must be verified in an independent source. When the source exists, put it in the context rather than relying on the parameters.
 
 ## Key points
 
-- An LLM is a program that learned from a lot of text to guess what comes next.
-- It reads tokens, and it writes one token at a time.
-- It learns during training, not when you talk to it.
-- The model writes the text. The application adds the memory and the tools.
-- Good writing is not proof: check the important facts.
-
-## Check your understanding
-
-1. A friend asks you what an LLM is. What do you say, in one or two sentences?
-2. What happens after the model writes one token?
-3. You correct a mistake of the model in a conversation. Will it know the correct answer tomorrow, in a new conversation?
-4. A chat application remembers your first name. Is it the model or the application that keeps it?
-5. An LLM gives you the number of a law for a letter to a client. What do you do?
-
-<details>
-<summary>Answers</summary>
-
-1. It is a computer program that learned from a lot of text. It guesses what comes next, and this lets it answer questions and write.
-2. The token joins the text, the model reads the text again, and it writes the next token.
-3. Not by itself. Its parameters do not change. The application may save your correction and add it to the context window.
-4. The application. It saves the name and puts it back in the context window.
-5. Check it in an official source. The model can invent a law that looks true.
-
-</details>
+- An LLM computes a probability for each possible next token, and generates text one token at a time.
+- The Transformer combines attention, which links tokens, and feed-forward networks, over many layers.
+- Pre-training teaches prediction, and post-training teaches the behavior of an assistant.
+- Parameters are fixed after training. Only the context window changes between requests.
+- The objective is likely text, not true text, so important facts must be verified.
 
 ## Sources
 
-- [Prediction and Entropy of Printed English, by Claude Shannon](https://sites.socsci.uci.edu/~rfutrell/teaching/itl-davis/readings/shannon1951prediction.pdf), checked on 2026-12-25
 - [The Llama 3 Herd of Models](https://ar5iv.labs.arxiv.org/html/2407.21783), checked on 2026-12-25
 - [What are tokens and how to count them, by OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them), checked on 2026-12-25
-- [gpt-tokenizer, the tool used to count tokens](https://www.npmjs.com/package/gpt-tokenizer), checked on 2026-12-25
+- [gpt-tokenizer, used for the tokens in the diagram, with the o200k_base vocabulary](https://www.npmjs.com/package/gpt-tokenizer), checked on 2026-12-25
 - [Language Model Tokenizers Introduce Unfairness Between Languages](https://arxiv.org/pdf/2305.15425.pdf), checked on 2026-12-25
 - [Attention Is All You Need](https://arxiv.org/pdf/1706.03762), checked on 2026-12-25
 - [Defeating Nondeterminism in LLM Inference, by Thinking Machines Lab](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/), checked on 2026-12-25
+- [Learning to reason with LLMs, by OpenAI](https://openai.com/index/learning-to-reason-with-llms/), checked on 2026-12-25
+- [Tracing the thoughts of a large language model, by Anthropic](https://www.anthropic.com/research/tracing-thoughts-language-model), checked on 2026-12-25
 - [Training language models to follow instructions with human feedback](https://arxiv.org/pdf/2203.02155), checked on 2026-12-25
 - [Models, by OpenAI](https://developers.openai.com/api/docs/models), checked on 2026-12-25
 - [Models overview, by Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview), checked on 2026-12-25
+- [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/pdf/2307.03172), checked on 2026-12-25
 - [Working with messages, by Anthropic](https://platform.claude.com/docs/en/build-with-claude/working-with-messages), checked on 2026-12-25
 - [Why language models hallucinate, by OpenAI](https://openai.com/index/why-language-models-hallucinate/), checked on 2026-12-25
 - [Sycophancy in GPT-4o, by OpenAI](https://openai.com/index/sycophancy-in-gpt-4o/), checked on 2026-12-25
-- [Tracing the thoughts of a large language model, by Anthropic](https://www.anthropic.com/research/tracing-thoughts-language-model), checked on 2026-12-25

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="1136" height="290" viewBox="0 0 1136 290" fill="#141413" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
   <rect class="box box-you" x="2" y="110" width="330" height="150" rx="20" fill="#c3d6e8" stroke="#141413" stroke-width="3"/>
-  <text x="167" y="177" font-size="36" font-weight="700">Your text</text>
+  <text x="167" y="177" font-size="36" font-weight="700">Text</text>
   <text x="167" y="219">“unbelievable”</text>
   <path class="line" d="M332 185H440" fill="none" stroke="#141413" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(458 185) rotate(0)"/>

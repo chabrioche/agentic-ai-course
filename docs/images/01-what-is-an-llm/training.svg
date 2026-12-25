@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="1136" height="440" viewBox="0 0 1136 440" fill="#141413" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <text x="2" y="38" font-size="36" font-weight="700" text-anchor="start">Stage 1: learn to guess</text>
+  <text x="2" y="38" font-size="36" font-weight="700" text-anchor="start">Stage 1: pre-training</text>
   <rect class="box box-you" x="2" y="62" width="300" height="130" rx="20" fill="#c3d6e8" stroke="#141413" stroke-width="3"/>
   <text x="152" y="119" font-size="36" font-weight="700">Raw text</text>
   <text x="152" y="161">web, books, code</text>
@@ -8,18 +8,18 @@
   <rect class="box" x="420" y="62" width="330" height="130" rx="20" fill="#ffffff" stroke="#141413" stroke-width="3"/>
   <text x="585" y="119" font-size="36" font-weight="700">Base model</text>
   <text x="585" y="161">continues a text</text>
-  <text x="2" y="282" font-size="36" font-weight="700" text-anchor="start">Stage 2: learn to help</text>
+  <text x="2" y="282" font-size="36" font-weight="700" text-anchor="start">Stage 2: post-training</text>
   <rect class="box box-you" x="2" y="306" width="300" height="130" rx="20" fill="#c3d6e8" stroke="#141413" stroke-width="3"/>
   <text x="152" y="363" font-size="36" font-weight="700">Feedback</text>
-  <text x="152" y="405">good answers</text>
+  <text x="152" y="405">examples, rankings</text>
   <path class="line" d="M302 371H398" fill="none" stroke="#141413" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(416 371) rotate(0)"/>
   <rect class="box box-main" x="420" y="306" width="330" height="130" rx="20" fill="#efc4b0" stroke="#141413" stroke-width="3"/>
   <text x="585" y="363" font-size="36" font-weight="700">Assistant</text>
-  <text x="585" y="405">helps you</text>
+  <text x="585" y="405">follows instructions</text>
   <path class="line" d="M585 192V286" fill="none" stroke="#141413" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(585 304) rotate(90)"/>
-  <text x="790" y="118" text-anchor="start">trillions of guesses</text>
-  <text x="790" y="362" text-anchor="start">then its parameters</text>
-  <text x="790" y="400" text-anchor="start">stop changing</text>
+  <text x="790" y="118" text-anchor="start">next-token prediction</text>
+  <text x="790" y="362" text-anchor="start">after training,</text>
+  <text x="790" y="400" text-anchor="start">parameters are fixed</text>
 </svg>

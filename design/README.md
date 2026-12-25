@@ -97,7 +97,7 @@ question, then the same list with the right answer in `**bold**`.
 ### Rhythm
 
 - Do not use the same layout more than 3 times in a row.
-- Ask something of the room, with `quiz` or `activity`, about every 10 minutes.
+- Alternate text and diagrams. Use `quiz` and `activity` only when the author asks for them.
 - Use `statement` once or twice in a presentation. More often, it loses its effect.
 - Choose the layout for the content. Do not add a slide only for variety.
 
