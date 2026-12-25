@@ -22,19 +22,14 @@ The session follows the path of a text through the model: representation, comput
 
 # What is an LLM?
 
-An LLM is a program that predicts the next piece of a text. It learned to do this from very large amounts of text.
-
 ---
 
-## An LLM predicts the next token of a text
+## Definition
 
-An LLM (large language model) is a function based on probabilities. It takes a sequence of tokens, and returns a probability for every token that could come next.
-
-```math
-P(\text{next token} \mid \text{previous tokens}) = p
-```
+An LLM (large language model) is a program that predicts the next piece of a text. It learned to do this from very large amounts of text.
 
 - A **token** is a unit of text, such as a word or a part of a word.
+- An LLM is a function based on **probabilities**: it takes a sequence of tokens, and returns a probability for every token that could come next.
 - For example, after “Please find attached the”, the token “report” gets a high probability, and the token “banana” gets a very low one.
 - To write a full answer, the model applies this function again and again.
 
@@ -46,7 +41,7 @@ The definition is short, but the rest of the session depends on it.
 
 <!-- _class: diagram-slide -->
 
-## LLMs are a part of deep learning
+## Where LLMs fit within AI
 
 ![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../../docs/images/01-what-is-an-llm/ai-family.svg)
 
@@ -63,7 +58,7 @@ Go from the outside to the inside. The example of each field is on the right.
 
 <!-- _class: diagram-slide -->
 
-## A neural network computes through its connections
+## Inside a neural network
 
 ![A small neural network. The words "Please find attached the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: report 67%, file 24%, invoice 9%. Thick lines show the strongest connections](../../../docs/images/01-what-is-an-llm/neural-network.svg)
 
@@ -78,19 +73,19 @@ The model does not choose one path. It computes all the connections, and some of
 
 ---
 
-## “Large” describes the parameters and the data
+## Why “Large” Language Models
 
 A **parameter** is a number that the model adjusts during training. The weights of the connections are parameters. The small network of the previous slide has 60 of them, and an LLM has billions.
 
-| Llama 3 405B, published in 2024 | |
-| --- | --- |
+“Large” describes this number of parameters, and also the amount of training data. There is no official threshold.
+
+| Example: Llama 3 405B, published in 2024 | |
+| :--- | :--- |
 | Parameters | 405 billion |
 | Training data | 15.6 trillion tokens |
 
-“Large” describes the number of parameters, and also the amount of training data. There is no official threshold. Source: Llama 3 paper.
-
 <!--
-One trillion is 1,000 billion.
+Source: Llama 3 paper. One trillion is 1,000 billion.
 -->
 
 ---
@@ -105,7 +100,7 @@ A neural network computes with numbers, so it cannot read text directly. The tex
 
 <!-- _class: diagram-slide -->
 
-## A text becomes a list of vectors
+## From text to numbers
 
 ![The word unbelievable is cut into three tokens: un, bel and ievable. Each token becomes a number, then a vector](../../../docs/images/01-what-is-an-llm/tokens.svg)
 
@@ -120,26 +115,31 @@ The tokens and numbers are real, from the o200k_base vocabulary of OpenAI. The v
 
 ---
 
-<!-- _class: compare -->
+## Tokenization
 
-## Tokens have a cost, and vectors have a meaning
+**Tokenization** is the step that cuts the text into tokens. The model uses a fixed list of tokens, called the **vocabulary**.
 
-### Tokenization
-
-- **Tokenization** cuts the text into tokens. It uses a fixed list of tokens, called the **vocabulary**.
-- The list also contains parts of words, so the model can represent any word.
-- In English, 100 tokens are about 75 words. A 2023 study measured about 1.6 times more tokens for Italian than for English, and 3 times more for Arabic.
-- Price and maximum length are counted in tokens.
-
-### Embeddings
-
-- An **embedding** is the vector that represents a token. The model learns its values during training.
-- Tokens used in similar contexts get similar vectors.
-- In Llama 3, this vector has 4,096 values in the 8B model, and 16,384 in the 405B model.
-- The model also receives the position of each token, because the order of the words changes the meaning.
+- This list contains whole words, but also parts of words. The model can therefore represent any word, even a word that it has never seen.
+- In English, 100 tokens are about 75 words. This ratio changes with the vocabulary and with the language.
+- For example, a 2023 study measured the tokens used by ChatGPT and GPT-4 for the same text. Italian needed about 1.6 times more tokens than English, and Arabic 3 times more.
+- The **price** and the **maximum length** of a request are both counted in tokens. The same text can therefore cost more in one language than in another.
 
 <!--
-Sources: OpenAI for the ratio, Petrov et al. 2023 for the languages, with the tokenizer of ChatGPT and GPT-4. Newer vocabularies can give other ratios.
+Sources: OpenAI for the ratio, Petrov et al., 2023 for the languages. Newer vocabularies can give other ratios.
+-->
+
+---
+
+## Embeddings
+
+The vector that represents a token is called an **embedding**. The model learns its values during training.
+
+- Tokens used in similar contexts get similar vectors.
+- For example, in Llama 3, this vector has 4,096 values in the 8B model, and 16,384 in the 405B model.
+- The model also receives the **position** of each token, because the order of the words changes the meaning of a sentence.
+
+<!--
+Source: Llama 3 paper.
 -->
 
 ---
@@ -154,7 +154,7 @@ The vectors pass through many layers, which combine the information of the text.
 
 <!-- _class: diagram-slide -->
 
-## The Transformer repeats the same layer
+## The Transformer architecture
 
 ![Tokens become vectors, pass through many layers made of attention and a feed-forward network, and give probabilities](../../../docs/images/01-what-is-an-llm/transformer.svg)
 
@@ -172,7 +172,7 @@ Introduced by researchers at Google in 2017. Each layer has the same structure, 
 
 <!-- _class: diagram-slide -->
 
-## Attention links a token to the previous ones
+## Attention
 
 ![In the sentence The report is late because it, a strong link goes from it back to report, and weak links go to the other words](../../../docs/images/01-what-is-an-llm/attention.svg)
 
@@ -188,7 +188,7 @@ Simplified: a layer computes many sets of links at the same time, called attenti
 
 ---
 
-## Softmax turns scores into probabilities
+## From scores to probabilities
 
 The last layer gives one score to each token of the vocabulary. The **softmax** function converts these scores into probabilities. The **temperature** (T) changes the difference between high and low probabilities.
 
@@ -212,7 +212,7 @@ A low temperature favors the most likely token. A high temperature gives more ch
 
 <!-- _class: diagram-slide -->
 
-## The model writes one token at a time
+## Generation
 
 ![The model reads the text, gives a probability to each token, and one is chosen. The new token joins the text and the loop starts again](../../../docs/images/01-what-is-an-llm/writing-loop.svg)
 
@@ -227,7 +227,7 @@ This is autoregressive generation: each output becomes a part of the next input.
 
 ---
 
-## This way of writing has consequences for the user
+## What this changes in practice
 
 - **The output varies.** The model draws each token, so the same question can receive different answers.
 - **A temperature of 0 does not guarantee identical answers.** In one experiment, 1,000 identical requests gave 80 different texts. The server grouped the requests in different ways, and this changed the calculations slightly (Thinking Machines Lab, 2025).
@@ -250,12 +250,12 @@ Training has two stages. Pre-training teaches the model to predict text, and pos
 
 <!-- _class: diagram-slide -->
 
-## Training has two stages
+## The two stages of training
 
 ![Pre-training turns raw text into a base model, which continues a text. Post-training uses examples and feedback to produce an assistant, which follows instructions](../../../docs/images/01-what-is-an-llm/training.svg)
 
 1. **Raw text**: web pages, books and code, in very large amounts.
-2. **Base model**: the result of pre-training. It continues a text, but it does not reliably follow an instruction.
+2. **Base model**: the result of pre-training. It can continue any text.
 3. **Feedback**: examples of good answers, and rankings of several answers to the same question.
 4. **Assistant**: the result of post-training. It can follow instructions.
 
@@ -265,26 +265,50 @@ A base model may continue a question with other questions.
 
 ---
 
-<!-- _class: compare -->
+## Pre-training
 
-## Each stage teaches something different
+The model reads real text and predicts each next token. Three steps are repeated on very large amounts of text:
 
-### Pre-training
+1. The model gives a probability to each possible token.
+2. The **loss** measures the error. It is high when the real token had a low probability.
+3. An algorithm called **gradient descent** adjusts the parameters to reduce the loss.
 
-- The model reads real text, and gives a probability to each possible token.
-- The **loss** measures the error. It is high when the real token had a low probability.
-- An algorithm called **gradient descent** adjusts the parameters to reduce the loss.
-- Nobody has to label the data, because the correct answer is already in the text. This is called **self-supervised** learning.
+Nobody has to label the data, because the correct answer is already in the text: it is the next token. This is called **self-supervised** learning.
 
-### Post-training
-
-- The model learns from examples of good answers, and from feedback.
-- In **RLHF** (reinforcement learning from human feedback), people rank several answers. A second model learns to predict these rankings. The LLM is trained to write answers that this second model ranks highly.
-- In 2022, people preferred the answers of InstructGPT, with 1.3 billion parameters, to those of GPT-3, with 175 billion.
+The result is a **base model**. It continues a text, but it does not reliably follow an instruction. For example, a base model that receives a question may continue with other questions, instead of an answer.
 
 <!--
-After training, the parameters are fixed. Using the model is called inference, and a conversation teaches nothing to the model. A provider may still store conversations to train a later model. This depends on its terms and on our settings.
+To predict well, the model must learn grammar, facts and patterns of reasoning.
 -->
+
+---
+
+## Post-training
+
+Post-training teaches the model to behave like an assistant. The model learns from examples of good answers, and from feedback that shows which answers are better.
+
+A well-known method is **RLHF** (reinforcement learning from human feedback):
+
+1. People rank several answers to the same question.
+2. A second model learns to predict these rankings.
+3. The LLM is trained to write answers that this second model ranks highly.
+
+For example, in 2022, people preferred the answers of InstructGPT, with 1.3 billion parameters, to those of GPT-3, with 175 billion. The smaller model was better because of its post-training.
+
+<!--
+Source: Ouyang et al., 2022.
+-->
+
+---
+
+<!-- _class: picture peaks -->
+
+## After training
+
+- After training, the parameters are **fixed**.
+- Using the model is called **inference**, and it does not change the parameters.
+- A conversation therefore teaches nothing to the model.
+- However, a provider may still store conversations, and use them to train a later model. This depends on its terms and on our settings.
 
 ---
 
@@ -298,17 +322,31 @@ A model only reads and writes tokens. An application calls the model, and adds t
 
 <!-- _class: diagram-slide -->
 
-## The application surrounds the model
+## The role of each part
 
 ![The application surrounds the model and adds memory and tools](../../../docs/images/01-what-is-an-llm/model-and-app.svg)
 
 1. **User**: writes a request in the application, not directly to the model.
-2. **Model**: receives tokens and produces tokens. It is **stateless**: it keeps nothing between two requests.
+2. **Model**: receives tokens and produces tokens. It does nothing else.
 3. **Memory**: text saved by the application, which adds it to the text sent to the model when it is useful.
 4. **Tools**: functions run by the application, such as a web search. The model asks for a tool, and the application adds the result to the text.
 
 <!--
-ChatGPT is not a model. It is an application that calls a model. An application can change its model without changing its interface. Because the model is stateless, the application usually sends the whole conversation again with each request.
+ChatGPT is not a model. It is an application that calls a model.
+-->
+
+---
+
+<!-- _class: picture dunes -->
+
+## A model without memory
+
+- The model is **stateless**: it keeps nothing between two requests.
+- This is why the application usually sends the whole conversation again each time.
+- An application can change its model without changing its interface. The user does not always know which model answers.
+
+<!--
+Source: Claude documentation.
 -->
 
 ---
@@ -323,7 +361,7 @@ We can compare models in two ways: by access to their parameters, and by their l
 
 <!-- _class: compare -->
 
-## Access to the parameters separates two categories
+## Closed- and open-weight models
 
 ### Closed-weight models
 
@@ -343,7 +381,7 @@ We can compare models in two ways: by access to their parameters, and by their l
 
 <!-- _class: diagram-slide -->
 
-## Some providers offer both categories
+## Closed- and open-weight models: examples of providers
 
 ![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../../docs/images/01-what-is-an-llm/open-and-closed.svg)
 
@@ -358,7 +396,7 @@ Examples of providers by their main language models, in December 2026. This clas
 
 <!-- _class: diagram-slide -->
 
-## Three tiers differ by autonomy and price
+## Low-tier, mid-tier and frontier models
 
 ![Comparison of three tiers. Low-tier: sorts an email, in one step, for 0.10$. Mid-tier: fixes a bug in a program, in several steps, for 2$. Frontier: builds a whole application, in many steps, for 8$](../../../docs/images/01-what-is-an-llm/model-tiers.svg)
 
@@ -373,7 +411,7 @@ Mid-tier models are not always at the top of benchmarks, which are standard test
 
 ---
 
-## A higher tier costs much more per token
+## Examples of models and prices
 
 API use is billed by the number of tokens. The tokens that the model writes (output) cost more than the tokens that it reads (input). Prices are in dollars per million tokens ($/Mtk).
 
