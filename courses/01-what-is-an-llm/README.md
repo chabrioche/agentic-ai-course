@@ -98,6 +98,22 @@ automation. Examples include DeepSeek and Qwen (Chinese models), as well as mode
 One provider can also offer both categories: OpenAI, for example, published the open-weight model gpt-oss 
 ([OpenAI, 2025](https://openai.com/index/introducing-gpt-oss/)).
 
+The diagram classifies examples of providers by their main language models, in December 2026:
+
+<div align="center">
+
+![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../docs/images/01-what-is-an-llm/open-and-closed.svg)
+
+</div>
+
+1. **Closed-weight**: the parameters of these models are not published.
+2. **Both**: these providers often keep their most capable model `closed`, and publish smaller ones as `open-weight`.
+3. **Open-weight**: the main models of these providers can be downloaded, even the largest ones.
+
+> [!NOTE]
+> This classification can change with each new model. The `license` also changes from one open-weight model to another,
+> and some licenses limit commercial use, so we must read it before we use a model in a company.
+
 ### Low-tier, mid-tier and frontier models
 
 We can broadly classify models into three categories. Here, `autonomy` means the ability to complete a task in many 
@@ -501,6 +517,13 @@ Fluent writing is `not evidence of accuracy`. When we use an LLM at work, two ha
 - [Gemma 4 on LiteRT-LM, by Google](https://developers.google.com/edge/litert-lm/models/gemma-4), checked on 2026-12-25
 - [Introducing gpt-oss, by OpenAI](https://openai.com/index/introducing-gpt-oss/), checked on 2026-12-25
 - [DeepSeek-V4-Pro model card](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro), checked on 2026-12-25
+- [Mistral Large 4 is now open weight, by Mistral AI](https://mistral.ai/news/mistral-large-4-oss/), checked on 2026-12-25
+- [Kimi K3.1 Pro model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro), checked on 2026-12-25
+- [GLM-5.3 model card](https://huggingface.co/zai-org/GLM-5.3), checked on 2026-12-25
+- [Gemma models overview, by Google](https://ai.google.dev/gemma/docs/core), checked on 2026-12-25
+- [Qwen models and their licenses, by innFactory](https://innfactory.ai/en/ai-models/qwen/), checked on 2026-12-25
+- [Amazon Nova model guide, by Beam](https://beam.ai/llm/amazon-nova/), checked on 2026-12-25
+- [What Anthropic publishes and what it holds back, by Sulat](https://news.sulat.com/2026/12/25/anthropic-open-research/), checked on 2026-12-25
 - [What are tokens and how to count them, by OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them), checked on 2026-12-25
 - [gpt-tokenizer, used for the tokens in the diagram, with the o200k_base vocabulary](https://www.npmjs.com/package/gpt-tokenizer), checked on 2026-12-25
 - [Language Model Tokenizers Introduce Unfairness Between Languages](https://arxiv.org/pdf/2305.15425.pdf), checked on 2026-12-25
