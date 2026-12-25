@@ -16,7 +16,7 @@ Claude helps the author write lessons, slides, PDF handouts, code examples and l
 - `templates/`: starting points for lessons, slides, labs and code instructions.
 - `design/`: slide layouts, diagrams and one folder per visual style. `design/dither/` is the default.
 - `docs/images/NN-topic/`: images used by a topic's lesson and slides.
-- `.claude/skills/`: how to write a lesson, make slides, create a lab and export PDFs.
+- `.claude/skills/`: how to write a lesson, make slides, create a lab, write clearly and export PDFs.
 
 Create a topic's folder only when work on that topic starts.
 

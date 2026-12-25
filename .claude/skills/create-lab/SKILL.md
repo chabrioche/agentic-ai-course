@@ -23,7 +23,7 @@ In a lab, students practise the lesson by doing. It lives in `courses/NN-topic/l
 4. Write and run `solution/` first.
 5. Make `starter/` from the solution: remove the parts students must write, and mark each one with
    `# YOUR TURN (step N): what to do`. The starter runs, or stops with a message that names the step.
-6. Write the instructions, with one check per step. Remove the "In preparation" note.
+6. Write the instructions with the `clear-writing` skill, with one check per step. Remove the "In preparation" note.
 7. Follow the instructions from a fresh copy of `starter/`, exactly as a student would. Correct every
    place where something was missing.
 8. Export `lab.pdf` with the `export-pdf` skill.
