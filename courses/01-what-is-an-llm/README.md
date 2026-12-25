@@ -42,6 +42,29 @@ LLMs are a part of `deep learning`, which is itself a part of `machine learning`
 "Large" describes the `number of parameters` and the `amount of training data`. 
 A **parameter** is a number that training adjusts. 
 
+A **neural network** is made of small calculation units, called **neurons**, organized in layers and linked by 
+`connections`. The diagram shows a very small network that predicts the token after "Please find attached the".
+
+<div align="center">
+
+![A small neural network. The words "Please find attached the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: report 67%, file 24%, invoice 9%. Thick lines show the strongest connections](../../docs/images/01-what-is-an-llm/neural-network.svg)
+
+</div>
+
+1. **Text**: the tokens enter the network as numbers.
+2. **Connections**: each line carries a number to the next layer, and multiplies it by a `weight`. Each weight is 
+   one parameter, so this small network has 60 of them.
+3. **Neurons**: each neuron adds the numbers that it receives, and sends a result to the next layer.
+4. **Next token**: the last layer gives a `probability` to each possible token. Here, "report" is the most likely.
+
+The thick lines show the paths that contribute the most to "report". However, the model does not choose one path: 
+it computes `all the connections`, and the weights learned during training make some of them count more than others.
+
+> [!NOTE]
+> The diagram is simplified, and its values are invented. In a real LLM, each token enters as a long list of numbers,
+> and the layers have a more specific structure, explained in
+> [How does the model compute the next token?](#how-does-the-model-compute-the-next-token)
+
 > For example, Llama 3 405B, published in 2024, has 405 billion parameters and
 > was trained on 15.6 trillion tokens ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
 > There is no official threshold.
@@ -74,6 +97,22 @@ automation. Examples include DeepSeek and Qwen (Chinese models), as well as mode
 
 One provider can also offer both categories: OpenAI, for example, published the open-weight model gpt-oss 
 ([OpenAI, 2025](https://openai.com/index/introducing-gpt-oss/)).
+
+The diagram classifies examples of providers by their main language models, in December 2026:
+
+<div align="center">
+
+![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../docs/images/01-what-is-an-llm/open-and-closed.svg)
+
+</div>
+
+1. **Closed-weight**: the parameters of these models are not published.
+2. **Both**: these providers often keep their most capable model `closed`, and publish smaller ones as `open-weight`.
+3. **Open-weight**: the main models of these providers can be downloaded, even the largest ones.
+
+> [!NOTE]
+> This classification can change with each new model. The `license` also changes from one open-weight model to another,
+> and some licenses limit commercial use, so we must read it before we use a model in a company.
 
 ### Low-tier, mid-tier and frontier models
 
@@ -478,6 +517,13 @@ Fluent writing is `not evidence of accuracy`. When we use an LLM at work, two ha
 - [Gemma 4 on LiteRT-LM, by Google](https://developers.google.com/edge/litert-lm/models/gemma-4), checked on 2026-12-25
 - [Introducing gpt-oss, by OpenAI](https://openai.com/index/introducing-gpt-oss/), checked on 2026-12-25
 - [DeepSeek-V4-Pro model card](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro), checked on 2026-12-25
+- [Mistral Large 4 is now open weight, by Mistral AI](https://mistral.ai/news/mistral-large-4-oss/), checked on 2026-12-25
+- [Kimi K3.1 Pro model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro), checked on 2026-12-25
+- [GLM-5.3 model card](https://huggingface.co/zai-org/GLM-5.3), checked on 2026-12-25
+- [Gemma models overview, by Google](https://ai.google.dev/gemma/docs/core), checked on 2026-12-25
+- [Qwen models and their licenses, by innFactory](https://innfactory.ai/en/ai-models/qwen/), checked on 2026-12-25
+- [Amazon Nova model guide, by Beam](https://beam.ai/llm/amazon-nova/), checked on 2026-12-25
+- [What Anthropic publishes and what it holds back, by Sulat](https://news.sulat.com/2026/12/25/anthropic-open-research/), checked on 2026-12-25
 - [What are tokens and how to count them, by OpenAI](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them), checked on 2026-12-25
 - [gpt-tokenizer, used for the tokens in the diagram, with the o200k_base vocabulary](https://www.npmjs.com/package/gpt-tokenizer), checked on 2026-12-25
 - [Language Model Tokenizers Introduce Unfairness Between Languages](https://arxiv.org/pdf/2305.15425.pdf), checked on 2026-12-25
