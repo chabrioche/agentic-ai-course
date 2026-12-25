@@ -201,7 +201,7 @@ p_i = \frac{\exp(\text{score}_i / T)}{\sum_j \exp(\text{score}_j / T)}
 | 1 | 67% | 24% | 9% |
 | 2: more varied text | 51% | 31% | 19% |
 
-Here, *i* is one token and the sum covers every token *j*. The scores are invented, and the percentages are rounded.
+Here, *i* is one token and the sum covers every token *j*. Scores are invented, percentages are rounded.
 
 <!--
 A low temperature concentrates the probability on the most likely token. A high temperature spreads it.
