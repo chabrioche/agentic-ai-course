@@ -21,10 +21,9 @@ It then presents the types of models and their limits.
 
 ## What is an LLM?
 
-An LLM is a program that predicts the next piece of a text. It learned to do this from very large amounts of text.
-
 ### Definition
 
+An LLM is a program that predicts the next piece of a text. It learned to do this from very large amounts of text.
 A **token** is a unit of text, such as a word or a part of a word. An LLM is a function based on `probabilities`: it 
 takes a sequence of tokens, and returns a probability for every token that could come next.
 
