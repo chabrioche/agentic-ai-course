@@ -115,6 +115,15 @@ The diagram classifies examples of providers by their main language models, in D
 We can broadly classify models into three categories. Here, `autonomy` means the ability to complete a task in many 
 steps without help.
 
+<div align="center">
+
+![Comparison of three tiers. Low-tier: sorts an email, in one step, for 0.10$. Mid-tier: fixes a bug in a program, in several steps, for 2$. Frontier: builds a whole application, in many steps, for 8$](../../docs/images/01-what-is-an-llm/model-tiers.svg)
+
+</div>
+
+Each dot is one step that the model completes without help. The number of dots is only an illustration. The 
+prices are for one million input tokens, and come from the table at the end of this section.
+
 #### Low-tier models
 
 These are lightweight models designed to be `fast`, `inexpensive`, and `effective` for tasks 

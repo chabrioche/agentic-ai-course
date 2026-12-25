@@ -12,9 +12,7 @@
   </style>
   <rect class="back" x="-24" y="-24" width="1184" height="514" rx="16" fill="#ffffff"/>
   <rect class="box box-you" x="2" y="2" width="310" height="462" rx="20" fill="#ddf4ff" stroke="#1f2328" stroke-width="3"/>
-  <text x="181" y="48" font-size="32" font-weight="700">Closed-weight</text>
-  <circle class="box" cx="38" cy="37" r="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
-  <text x="38" y="47">1</text>
+  <text x="157" y="48" font-size="32" font-weight="700">Closed-weight</text>
   <rect class="box" x="16" y="72" width="282" height="86" rx="12" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
   <text x="157" y="108" font-weight="700">Anthropic</text>
   <text x="157" y="142">Claude</text>
@@ -22,9 +20,7 @@
   <text x="157" y="204" font-weight="700">Amazon</text>
   <text x="157" y="238">Nova</text>
   <rect class="box box-main" x="332" y="2" width="472" height="462" rx="20" fill="#fff8c5" stroke="#1f2328" stroke-width="3"/>
-  <text x="592" y="48" font-size="32" font-weight="700">Both</text>
-  <circle class="box" cx="520" cy="37" r="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
-  <text x="520" y="47">2</text>
+  <text x="568" y="48" font-size="32" font-weight="700">Both</text>
   <text x="459.44" y="96">closed</text>
   <text x="676.56" y="96">open</text>
   <rect class="box" x="346" y="112" width="444" height="86" rx="12" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
@@ -40,9 +36,7 @@
   <text x="459.44" y="374">Qwen4-Max</text>
   <text x="676.56" y="374">Qwen3.8-27B</text>
   <rect class="box box-tool" x="824" y="2" width="310" height="462" rx="20" fill="#dafbe1" stroke="#1f2328" stroke-width="3"/>
-  <text x="1003" y="48" font-size="32" font-weight="700">Open-weight</text>
-  <circle class="box" cx="874" cy="37" r="20" fill="#ffffff" stroke="#1f2328" stroke-width="3"/>
-  <text x="874" y="47">3</text>
+  <text x="979" y="48" font-size="32" font-weight="700">Open-weight</text>
   <rect class="box" x="838" y="72" width="282" height="86" rx="12" fill="#ffffff" stroke="#1f2328" stroke-width="2"/>
   <text x="979" y="108" font-weight="700">Mistral AI</text>
   <text x="979" y="142">Mistral Large 4</text>
