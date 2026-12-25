@@ -313,7 +313,7 @@ section.terminal::after {
   color: var(--page);
 }
 
-/* A picture on the left third, chosen with a second class: peaks, valley or dunes */
+/* A picture on the left third, chosen with a second class: peaks, dunes or signal */
 section.picture {
   background: var(--page) left / auto 100% no-repeat;
   padding-left: 520px;

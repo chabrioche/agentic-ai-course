@@ -24,7 +24,7 @@ diagrams are the same for every design: see [`design/README.md`](../README.md).
 | Name | Value | Use |
 | --- | --- | --- |
 | Page | `#F7FAFC` | Background of slides. The handout stays white for printing |
-| Ink | `#0F1B2D` | Text, titles, code slides and the first opening |
+| Ink | `#0F1B2D` | Text, titles, code slides, the first and the fourth openings |
 | Blue | `#1D5585` | Links, bullets, code and "Note" |
 | Slate | `#24414A` | "Tip" and the `activity` layout |
 | Gold | `#5C4300` | "Warning" and numbers in code |
@@ -70,11 +70,19 @@ case and aligned left.
 
 ## Pictures
 
-- **Openings**: each part of a presentation opens on another landscape: night peaks, dunes, a valley, then
-  a canyon.
-- **Peaks, valley, dunes**: the pictures of the `picture` layout.
+- **Openings**: each part of a presentation opens on another landscape: night peaks, dunes, slate peaks,
+  then a signal.
+- **Peaks, dunes, signal**: the pictures of the `picture` layout. The signal is a set of lines that look
+  like both a mountain range and a recording.
 
-Their ridge lines look a little like a signal. Do not add other subjects, such as planets, plants or objects.
+Do not add other subjects, such as planets, plants or objects.
+
+What keeps them clean:
+
+- at most three mountain ranges, or seven lines;
+- one light color and one dark color for each range, never more;
+- a plain edge at the top of each range, with the dots below it;
+- an empty sky, where the title goes.
 
 `npm run dither -- --backgrounds` draws them again after a change in
 `.claude/skills/export-pdf/scripts/dither.mjs`.

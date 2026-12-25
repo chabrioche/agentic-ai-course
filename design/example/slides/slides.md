@@ -81,7 +81,7 @@ It can be a word, a part of a word or a symbol.
 
 ---
 
-<!-- _class: picture valley -->
+<!-- _class: picture signal -->
 
 ## A model learns from examples
 

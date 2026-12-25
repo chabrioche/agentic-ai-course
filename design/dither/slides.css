@@ -28,7 +28,7 @@ section.scene-3 {
 }
 
 section.scene-4 {
-  background-color: #2b4f73;
+  background-color: var(--ink);
   background-image: url('backgrounds/section-4.png');
 }
 
@@ -54,9 +54,9 @@ section.activity li::marker {
 }
 
 section.recap {
-  background: var(--page) url('backgrounds/recap.png') center 470px / 100% auto no-repeat;
+  background: var(--page) url('backgrounds/recap.png') bottom / 100% auto no-repeat;
   image-rendering: pixelated;
-  padding-bottom: 190px;
+  padding-bottom: 240px;
 }
 
 section.picture {
@@ -67,8 +67,8 @@ section.peaks {
   background-image: url('backgrounds/peaks.png');
 }
 
-section.valley {
-  background-image: url('backgrounds/valley.png');
+section.signal {
+  background-image: url('backgrounds/signal.png');
 }
 
 section.dunes {
