@@ -4,13 +4,18 @@
 
 **Learn to use LLMs at work, and understand how they work.**
 
-![Topics: LLMs, agents and AI at work](https://img.shields.io/badge/topics-LLMs_%7C_Agents_%7C_AI_at_work-0969da?style=flat-square&labelColor=24292f)
+<img alt="Topic: LLMs" src="docs/images/badges/topic-llms.svg">
+<img alt="Topic: Agents" src="docs/images/badges/topic-agents.svg">
+<img alt="Topic: AI at work" src="docs/images/badges/topic-ai-at-work.svg">
 
-[![Learn with Claude Academy](https://img.shields.io/badge/learn_with-Claude_Academy-1a7f37?style=flat-square&labelColor=24292f)](https://academy.claude.com/)
-[![Learn with OpenAI Academy](https://img.shields.io/badge/learn_with-OpenAI_Academy-1a7f37?style=flat-square&labelColor=24292f)](https://academy.openai.com/pages/courses)
-[![Learn with Hugging Face Learn](https://img.shields.io/badge/learn_with-Hugging_Face_Learn-1a7f37?style=flat-square&labelColor=24292f)](https://huggingface.co/learn)
-[![Learn with Google Skills](https://img.shields.io/badge/learn_with-Google_Skills-1a7f37?style=flat-square&labelColor=24292f)](https://www.skills.google/)
-[![Learn with DeepLearning.AI](https://img.shields.io/badge/learn_with-DeepLearning.AI-1a7f37?style=flat-square&labelColor=24292f)](https://www.deeplearning.ai/courses/)
+**Learn more with**
+
+<a href="https://academy.claude.com/"><img alt="Claude Academy" src="docs/images/badges/claude-academy.svg"></a>
+<a href="https://academy.openai.com/pages/courses"><img alt="OpenAI Academy" src="docs/images/badges/openai-academy.svg"></a>
+<a href="https://huggingface.co/learn"><img alt="Hugging Face Learn" src="docs/images/badges/hugging-face-learn.svg"></a><br>
+<a href="https://www.skills.google/"><img alt="Google Skills" src="docs/images/badges/google-skills.svg"></a>
+<a href="https://www.boot.dev/courses/learn-ai-coding"><img alt="AI Coding with OpenCode, by Boot.dev" src="docs/images/badges/opencode-course.svg"></a>
+<a href="https://www.deeplearning.ai/courses/"><img alt="DeepLearning.AI" src="docs/images/badges/deeplearning-ai.svg"></a>
 
 </div>
 
