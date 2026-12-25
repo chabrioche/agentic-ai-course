@@ -43,8 +43,8 @@ The definition is short, but the rest of the session depends on it.
 
 ![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../../docs/images/01-what-is-an-llm/ai-family.svg)
 
-- **Artificial intelligence**: any program that performs a task associated with human intelligence, even with rules written by hand.
-- **Machine learning**: the program derives its behavior from data, not from written rules.
+- **Artificial intelligence**: any program that performs a task associated with human intelligence.
+- **Machine learning**: the program derives its behavior from data, not from rules written by hand.
 - **Deep learning**: machine learning with neural networks that have many layers.
 - **LLM**: a deep network trained on very large amounts of text.
 
@@ -77,14 +77,15 @@ One trillion is 1,000 billion.
 
 ## Not every LLM needs a data center
 
-### Frontier models
+### Closed-weight models
 
-- “Frontier” is the usual name for the most advanced models of the moment.
+- Their parameters are not published.
 - They require very expensive infrastructure: highly specialized data centers and expensive GPUs.
 
-### Smaller models
+### Open-weight models
 
-- They can run directly on a computer. Open-source LLMs and CPUs are both improving, which makes this more and more feasible.
+- Their parameters can be downloaded, and the smaller models run directly on a computer.
+- They are increasingly optimized, as are CPUs and GPUs. Some examples for a recent CPU:
 - **Gemma 4 E2B** (Google): about 2 billion effective parameters, 30 tokens per second on the CPU of a recent Intel laptop.
 - **Qwen3.5 2B** (Alibaba): 2 billion parameters.
 - **Ministral 3 3B** (Mistral AI): 3 billion parameters.
