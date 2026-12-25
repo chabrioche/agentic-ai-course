@@ -1,5 +1,14 @@
 <div align="center">
 
+<p>
+  <img alt="" src="docs/images/banner-light.png#gh-light-mode-only" width="100%">
+  <img alt="" src="docs/images/banner-dark.png#gh-dark-mode-only" width="100%">
+</p>
+
+</div>
+
+<div align="center">
+
 # Agentic AI Course
 
 **Learn to use LLMs at work, and understand how they work.**
@@ -48,12 +57,3 @@ The courses are written with the help of [Claude Code](https://claude.com/produc
 instructions are in this repository too, as a real example of a small harness: the rules are in
 [`CLAUDE.md`](CLAUDE.md), the skills in [`.claude/skills/`](.claude/skills), the models for
 lessons, slides and labs in [`templates/`](templates), and the visual style in [`design/`](design).
-
-<div align="center">
-
-<p>
-  <img alt="" src="docs/images/banner-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="docs/images/banner-dark.png#gh-dark-mode-only" width="100%">
-</p>
-
-</div>
