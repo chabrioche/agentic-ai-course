@@ -169,6 +169,15 @@ li {
   margin-bottom: 3pt;
 }
 
+/* Both edges of the text are straight, like in a printed book. */
+section:not(.sources) :is(p, li) {
+  text-align: justify;
+}
+
+blockquote {
+  margin-right: 0;
+}
+
 pre,
 table,
 details,
