@@ -2,6 +2,7 @@
 //   npm run dither -- photo.jpg docs/images/NN-topic/photo.png [--color multi|blue|green|yellow] [--cells 200]
 //   npm run dither -- --backgrounds      draw design/dither/backgrounds/ again
 //   npm run dither -- --banner           draw the banner of the main README again
+//   npm run dither -- --sections         draw the banners between the sections of a lesson again
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, extname, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
@@ -10,7 +11,8 @@ import { designFolder, launchBrowser, ROOT } from './design.mjs'
 const USAGE =
   'Usage: npm run dither -- <image> <output.png> [--color multi|blue|green|yellow] [--cells <columns>]\n' +
   '       npm run dither -- --backgrounds\n' +
-  '       npm run dither -- --banner'
+  '       npm run dither -- --banner\n' +
+  '       npm run dither -- --sections'
 
 // Each ramp goes from dark to light. The bright middle tones only exist in dithered images.
 const RAMPS = {
@@ -263,6 +265,39 @@ function banners() {
   ]
 }
 
+// Thin strips that separate the sections of a lesson on GitHub. They have no text, so every lesson uses the
+// same files. The sky is transparent in both modes.
+function sectionBanners() {
+  const [columns, rows, height] = [320, 34, 110]
+  const strips = [
+    { seed: 3 },
+    { seed: 5, detail: 2 },
+    { seed: 9, detail: 3 },
+    { seed: 14 },
+    { seed: 21, detail: 3 },
+    { seed: 11 },
+    { seed: 4, detail: 2 },
+    { seed: 2 },
+  ]
+  return strips.flatMap((strip, i) => {
+    const view = landscape(columns, height, { horizon: 0.76, ...strip })
+    // Keep the strip that starts just above the highest mountain.
+    const top = Math.max(0, Math.floor(view.distance.findIndex((value) => value !== -1) / columns) - 1)
+    const crop = (list) => list.slice(top * columns, (top + rows) * columns)
+    const banner = (mode, palette) => ({
+      output: join(ROOT, 'docs', 'images', 'sections', `section-${i + 1}-${mode}.png`),
+      light: crop(view.light),
+      distance: crop(view.distance),
+      ...palette,
+      sky: 'transparent',
+      columns,
+      rows,
+      cell: 8,
+    })
+    return i % 2 ? [banner('light', MEADOW), banner('dark', NIGHT)] : [banner('light', DAY), banner('dark', CANYON)]
+  })
+}
+
 function readSource(path) {
   const type = TYPES[extname(path).toLowerCase()]
   return `data:${type};base64,${readFileSync(path).toString('base64')}`
@@ -291,9 +326,14 @@ try {
       banner: { type: 'boolean' },
       cells: { type: 'string', default: '200' },
       color: { type: 'string', default: 'multi' },
+      sections: { type: 'boolean' },
     },
   })
-  const drawings = [...(values.backgrounds ? backgrounds() : []), ...(values.banner ? banners() : [])]
+  const drawings = [
+    ...(values.backgrounds ? backgrounds() : []),
+    ...(values.banner ? banners() : []),
+    ...(values.sections ? sectionBanners() : []),
+  ]
   await writeImages(drawings.length ? drawings : [imageJob(positionals, values)])
 } catch (error) {
   console.error(error.message)

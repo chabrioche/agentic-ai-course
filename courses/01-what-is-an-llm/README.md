@@ -14,6 +14,11 @@ It then presents the types of models and their limits.
 4. Separate the model from the application around it
 5. Compare the types of models, and recognize their limits
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-1-dark.png">
+  <img alt="" src="../../docs/images/sections/section-1-light.png" width="100%">
+</picture>
+
 ## What is an LLM?
 
 An LLM is a program that predicts the next piece of a text. It learned to do this from very large amounts of text.
@@ -85,6 +90,11 @@ the small network above has 60 of them. An LLM has billions.
 > For example, Llama 3 405B, published in 2024, has 405 billion parameters. It was trained on 15.6 trillion tokens
 > ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-2-dark.png">
+  <img alt="" src="../../docs/images/sections/section-2-light.png" width="100%">
+</picture>
+
 ## How is text represented?
 
 A neural network computes with numbers, so it cannot read text directly. The text is cut into tokens, and each token 
@@ -138,6 +148,11 @@ result, tokens used in similar contexts get `similar vectors`.
 > ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
 
 The model also receives the `position` of each token, because the order of the words changes the meaning of a sentence.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-3-dark.png">
+  <img alt="" src="../../docs/images/sections/section-3-light.png" width="100%">
+</picture>
 
 ## How does the model compute the next token?
 
@@ -256,6 +271,11 @@ intermediate steps before its answer, and it can use these steps to find a bette
 > rhyme before it wrote the line that ends with this rhyme
 > ([Anthropic, 2025](https://www.anthropic.com/research/tracing-thoughts-language-model)).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-4-dark.png">
+  <img alt="" src="../../docs/images/sections/section-4-light.png" width="100%">
+</picture>
+
 ## How is an LLM trained?
 
 Training has two stages. Pre-training teaches the model to predict text, and post-training turns this model into an 
@@ -317,6 +337,11 @@ parameters. A conversation therefore teaches `nothing` to the model.
 > [!WARNING]
 > A provider may still store conversations, and use them to train a later model. This depends on its terms and on our
 > settings.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-5-dark.png">
+  <img alt="" src="../../docs/images/sections/section-5-light.png" width="100%">
+</picture>
 
 ## What information does the model use to answer?
 
@@ -388,6 +413,11 @@ The model is **stateless**: it keeps nothing between two requests. This is why t
 
 > [!NOTE]
 > An application can change its model without changing its interface. The user does not always know which model answers.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-6-dark.png">
+  <img alt="" src="../../docs/images/sections/section-6-light.png" width="100%">
+</picture>
 
 ## Which types of models exist?
 
@@ -484,6 +514,11 @@ reads (input). The table compares two providers in December 2026, and their pric
 > These tiers are not an official standard. Some models are between two tiers, and a frontier model of today can be a
 > mid-tier model next year.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-7-dark.png">
+  <img alt="" src="../../docs/images/sections/section-7-light.png" width="100%">
+</picture>
+
 ## What are the limits of LLMs?
 
 An LLM is trained to produce `likely text`. Nothing in this training guarantees that the text is true, and the main 
@@ -538,6 +573,11 @@ A well-written answer is `not always a correct answer`. When we use an LLM at wo
 
 - `Verify` the figures, the references, the legal points and the recent facts in an independent source.
 - `Provide the source` in the context window when it exists. Do not rely only on the parameters.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../docs/images/sections/section-8-dark.png">
+  <img alt="" src="../../docs/images/sections/section-8-light.png" width="100%">
+</picture>
 
 ## Key points
 
