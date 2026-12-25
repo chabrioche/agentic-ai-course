@@ -32,10 +32,18 @@ This repository gathers learning materials to help you:
 
 ## Topics
 
-- **LLMs**: what is an LLM, and how does it work?
-- **Closed-source and open-source models**: what is the difference, and who are the main players?
-- **Agentic harnesses**: what is a harness, and why use one?
-- **Agents and skills**: what is an agent, and what is a skill?
+1. **LLMs**: what is an LLM, and how does it work?
+2. **Prompts and context**: how do you ask clearly, and what information should you give the model?
+3. **Limits and reliability**: why do LLMs make things up, and how do you check their answers?
+4. **Closed-source and open-source models**: what is the difference, and who are the main players?
+5. **Costs and model choice**: what are tokens, what do they cost, and when is a small model enough?
+6. **RAG**: how can an LLM answer from your company's documents?
+7. **Tools and MCP**: how can a model act on files, APIs and other software?
+8. **Agents and skills**: what is an agent, and what is a skill?
+9. **Agentic harnesses**: what is a harness, and why use one?
+10. **Evaluation**: how do you know that an agent really works?
+11. **Security and privacy**: what data should you not share, what is prompt injection, and what do
+    the GDPR and the EU AI Act say?
 
 ## What you will find
 
