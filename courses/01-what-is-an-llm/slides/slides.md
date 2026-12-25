@@ -13,7 +13,7 @@ title: What is an LLM?
 What is a large language model, and how does it work?
 
 <!--
-The session follows the path of a text through the model: representation, computation, training, use. It ends with the types of models and their limits.
+The session follows the path of a text through the model: representation, computation, training. It then presents the application around the model, and the types of models.
 -->
 
 ---
@@ -290,60 +290,9 @@ After training, the parameters are fixed. Using the model is called inference, a
 
 <!-- _class: section -->
 
-# What information does the model use to answer?
+# What is the difference between a model and an application?
 
-It uses two sources: the knowledge stored in its parameters, and the text that it receives with the request.
-
----
-
-## Parameters and context window have different roles
-
-The **context window** is the text that the model can read at one time. Its size is limited, and counted in tokens. The answer of the model also takes space in it.
-
-| | Parameters | Context window |
-| --- | --- | --- |
-| Content | Patterns learned in training | Text of the current request |
-| Updated | Only by new training | At each request |
-| Precision | Approximate, without a source | The exact text is available |
-
-<!--
-The parameters hold general knowledge. The context window holds the text of the current request.
--->
-
----
-
-<!-- _class: diagram-slide -->
-
-## The context window contains the whole request
-
-![The context window contains the instructions, the earlier messages, the documents and the question. The model reads all of it](../../../docs/images/01-what-is-an-llm/context-window.svg)
-
-1. **Instructions**: text written by the developers of the application, often called the **system prompt**.
-2. **Earlier messages**: the conversation so far, sent again with each request.
-3. **Documents**: files added by the user, or results found by a tool.
-4. **Question**: the last message of the user.
-5. **Model**: it reads all of this text to compute each token of its answer.
-
-<!--
-The question of the user is only one part of what the model reads. The user usually does not see the instructions.
--->
-
----
-
-## The position of a document in a long text matters
-
-In December 2026, the main models of OpenAI and Anthropic accept about 1 million tokens, or about 750,000 English words. However, a model does not use all the parts of a long text equally well. A 2023 test gave 20 documents to GPT-3.5, and only one of them was useful.
-
-| Place of the useful document | Correct answers |
-| :--- | :---: |
-| First | 76% |
-| In the middle | 54% |
-
-Recent models may behave differently. However, one principle remains useful: **provide the relevant text, not all the available text**.
-
-<!--
-Source of the test: Liu et al., 2023.
--->
+A model only reads and writes tokens. An application calls the model, and adds the functions that we use every day.
 
 ---
 
@@ -355,11 +304,11 @@ Source of the test: Liu et al., 2023.
 
 1. **User**: writes a request in the application, not directly to the model.
 2. **Model**: receives tokens and produces tokens. It is **stateless**: it keeps nothing between two requests.
-3. **Memory**: text saved by the application, which adds it to the context window when it is useful.
-4. **Tools**: functions run by the application, such as a web search. The model asks for a tool, and the result is added to the context window.
+3. **Memory**: text saved by the application, which adds it to the text sent to the model when it is useful.
+4. **Tools**: functions run by the application, such as a web search. The model asks for a tool, and the application adds the result to the text.
 
 <!--
-ChatGPT is not a model. It is an application that calls a model. An application can change its model without changing its interface.
+ChatGPT is not a model. It is an application that calls a model. An application can change its model without changing its interface. Because the model is stateless, the application usually sends the whole conversation again with each request.
 -->
 
 ---
@@ -443,48 +392,6 @@ Sources: price pages of OpenAI and Anthropic, checked on 2026-12-25.
 
 ---
 
-<!-- _class: section -->
-
-# What are the limits of LLMs?
-
-An LLM is trained to produce likely text. Nothing in this training guarantees that the text is true.
-
----
-
-## Four limits come from the training of the model
-
-- **Hallucination**: a false statement presented as a fact, such as a reference that does not exist. It is difficult to notice, because the text is as fluent as a correct answer.
-- **Knowledge cutoff**: the date of the end of the training data. The parameters contain nothing about later events. More recent information must come from the context window.
-- **Sycophancy**: the tendency to agree with the user. Training on human feedback can reinforce it. OpenAI withdrew a version of GPT-4o in April 2025 for this reason.
-- **Unreliable explanations**: when a model explains its answer, this explanation is also generated text. Claude said that it added 36 and 59 with the method taught at school, but the analysis of its internal computation showed a different process (Anthropic, 2025).
-
----
-
-## A model that guesses gets a better score
-
-Most tests give no credit for “I don’t know”. The table compares two OpenAI models on difficult factual questions (OpenAI, 2025).
-
-| Model | No answer | Correct | Wrong |
-| :--- | :---: | :---: | :---: |
-| gpt-5-thinking-mini | 52% | 22% | 26% |
-| o4-mini | 1% | 24% | 75% |
-
-- The two models give almost the same number of correct answers. However, o4-mini is wrong almost three times as often, because it almost never says that it does not know.
-- These questions were chosen to be difficult, so these rates do not describe ordinary use.
-
----
-
-<!-- _class: picture valley -->
-
-## At work, two habits reduce the risk
-
-A well-written answer is not always a correct answer.
-
-- **Verify** the figures, the references, the legal points and the recent facts in an independent source.
-- **Provide the source** in the context window when it exists. Do not rely only on the parameters.
-
----
-
 <!-- _class: recap -->
 
 ## Key points
@@ -492,10 +399,9 @@ A well-written answer is not always a correct answer.
 - An LLM gives a probability to each possible next token, and writes one token at a time.
 - The layers of the Transformer combine the vectors of the text with attention.
 - Pre-training teaches the model to predict text. Post-training makes it an assistant.
-- After training, only the context window changes between two requests.
+- After training, the parameters are fixed. Memory and tools come from the application.
 - Open-weight models can be downloaded. A higher tier brings more autonomy at a higher price.
-- An LLM produces likely text, not verified text, so we must check the important facts.
 
 <!--
-Next lesson: how do you characterize an LLM?
+Next lesson: how do you characterize an LLM? It explains the context window and the limits of LLMs.
 -->
