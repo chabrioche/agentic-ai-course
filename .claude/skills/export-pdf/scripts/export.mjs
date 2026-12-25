@@ -12,6 +12,7 @@ import MarkdownIt from 'markdown-it'
 import githubAlerts from 'markdown-it-github-alerts'
 import { makeBooklet } from './booklet.mjs'
 import { DEFAULT_DESIGN, ROOT, designFolder, inlineDiagrams, keepLightImages, launchBrowser, readStyle } from './design.mjs'
+import { findDifferences } from './alignment.mjs'
 import { mathBlocks } from './math.mjs'
 
 const REPO_URL = 'https://github.com/chabrioche/agentic-ai-course/blob/main/'
@@ -104,13 +105,23 @@ async function findTallSlides(htmlFile) {
   }
 }
 
-async function exportSlides(source, output, isPreview, design) {
+async function exportSlides(source, output, isPreview, design, checksLesson) {
   const text = readSource(source, isPreview)
   const images = [...text.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)].map((m) => m[1])
   const missing = images.filter(
     (path) => !/^(https?|data):/.test(path) && !existsSync(resolve(dirname(source), path)),
   )
   if (missing.length) throw new Error(`Missing images:\n${missing.join('\n')}`)
+
+  const lesson = join(dirname(source), '../README.md')
+  if (checksLesson) {
+    const differences = findDifferences(readFileSync(lesson, 'utf8'), text)
+    if (differences.length) {
+      const message = `The slides do not follow the lesson:\n- ${differences.join('\n- ')}`
+      if (!isPreview) throw new Error(message)
+      console.warn(message)
+    }
+  }
 
   const require = createRequire(import.meta.url)
   const marpPackage = require.resolve('@marp-team/marp-cli/package.json')
@@ -180,7 +191,7 @@ try {
   }
   if (wants('slides')) {
     const output = join(outDir, isPreview ? 'slides.pdf' : 'slides/slides.pdf')
-    await exportSlides(join(course, 'slides/slides.md'), output, isPreview, values.design)
+    await exportSlides(join(course, 'slides/slides.md'), output, isPreview, values.design, !values.example)
     console.log(`Wrote ${output}`)
   }
   if (wants('lab')) {

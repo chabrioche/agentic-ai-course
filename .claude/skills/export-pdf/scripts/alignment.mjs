@@ -1,0 +1,60 @@
+// Compare the slides with their lesson: same titles in the same order, same diagrams, and no new number.
+// It cannot compare the meaning of the sentences.
+
+const IGNORED = ['What you will learn', 'Before you start', 'Sources']
+const plain = (text) => text.replace(/[“”]/g, '"').replace(/[‘’]/g, "'").trim()
+
+function withoutCode(text) {
+  return text.replace(/```[\s\S]*?```/g, '').replace(/<!--[\s\S]*?-->/g, '')
+}
+
+function headings(text) {
+  return [...withoutCode(text).matchAll(/^(#+) (.+)$/gm)].map(([, marks, title]) => ({
+    level: marks.length,
+    title: plain(title),
+  }))
+}
+
+function diagrams(text) {
+  const files = [...text.matchAll(/([\w-]+)\.svg/g)].map((match) => match[1])
+  return [...new Set(files)].filter((name) => !name.endsWith('-dark'))
+}
+
+function numbers(text) {
+  const visible = withoutCode(text)
+    .replace(/^---\n[\s\S]*?\n---\n/, '')
+    .replace(/<[^>]*>/g, '')
+    .replace(/\]\([^)]*\)/g, ']')
+  return new Set(visible.match(/\d+(?:[.,]\d+)*/g) ?? [])
+}
+
+export function findDifferences(lesson, slides) {
+  const differences = []
+  const lessonTitles = headings(lesson).filter(({ level, title }) => level > 1 && !IGNORED.includes(title))
+  // The first title of the slides is the name of the lesson.
+  const slideTitles = headings(slides).slice(1).filter(({ level }) => level < 3)
+
+  // "Title: detail" is a second slide about the same part of the lesson.
+  const find = (title) => lessonTitles.findIndex((heading) => heading.title === title)
+  const position = (title) => Math.max(find(title), find(title.split(': ')[0]))
+  let last = -1
+  for (const { title } of slideTitles) {
+    const index = position(title)
+    if (index < 0) differences.push(`This slide title is not in the lesson: ${title}`)
+    else if (index < last) differences.push(`This slide is not in the order of the lesson: ${title}`)
+    else last = index
+  }
+  for (const [index, { level, title }] of lessonTitles.entries()) {
+    const isShown = slideTitles.some((slide) => position(slide.title) === index)
+    if (level < 4 && !isShown) differences.push(`This part of the lesson has no slide: ${title}`)
+  }
+
+  const [expected, actual] = [diagrams(lesson), diagrams(slides)]
+  if (expected.join() !== actual.join()) {
+    differences.push(`The diagrams are not the same. Lesson: ${expected.join(', ')}. Slides: ${actual.join(', ')}`)
+  }
+  const known = numbers(lesson)
+  const added = [...numbers(slides)].filter((number) => !known.has(number))
+  if (added.length) differences.push(`These numbers are not in the lesson: ${added.join(', ')}`)
+  return differences
+}

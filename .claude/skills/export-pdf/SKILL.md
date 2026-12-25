@@ -47,4 +47,6 @@ rules for choosing an image are in `design/dither/README.md`.
 - **Chrome is not found**: install Chrome, or set `CHROME_PATH` to a Chrome or Chromium program.
 - **Too much content on slide N**: shorten the slide or split it in two.
 - **Too much text on the cover**: shorten the title, the introduction or the goals.
+- **The slides do not follow the lesson**: the export lists the differences. Correct `slides.md`, because the lesson
+  is the reference.
 - **An image is missing**: the export names the file. Paths are relative to the Markdown file.
