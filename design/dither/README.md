@@ -90,8 +90,9 @@ as planets, plants or objects.
 The main README uses neither dither nor mountains. It has the style of the other repositories of the course's
 author: big flat pixels, bright colors, a black bar and a large title. Its subject is a desk. In the banner, an agent
 works in the terminal of a laptop, while the city behind the window goes from day to night. At the end of the page,
-the laptop is closed. Each lesson of the table has one object of the desk, such as a book or a toolbox. A new picture
-of the README shows an object that belongs on a desk, and never a person or a robot.
+the laptop is closed. Each lesson of the table has a picture that shows its subject: a network of neurons for LLMs, a
+magnifier, a cat with a hard hat for agents, a tool for skills, the same cat with
+its instructions, commands, tools and checks around it for the harness, and a checklist.
 
 These pictures have their own background, so they look the same in the light and dark modes of GitHub, and the banner
 can carry the title. They move in steps, and they stay still for people who turned animations off.
