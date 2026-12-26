@@ -1,15 +1,6 @@
-<div align="center">
-
-<p>
-  <img alt="" src="docs/images/banner-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="docs/images/banner-dark.png#gh-dark-mode-only" width="100%">
-</p>
-
-</div>
+<h1><img alt="Agentic AI Course" src="docs/images/readme/banner.svg" width="100%"></h1>
 
 <div align="center">
-
-# Agentic AI Course
 
 **Learn to use LLMs at work, and understand how they work.**
 
@@ -39,6 +30,53 @@ This repository gathers learning materials to help you:
 > official reference. LLM tools change very quickly, so some content may be out of date when you
 > read it. Always check the official documentation of the tools you use.
 
+## The lessons
+
+<table>
+  <tr>
+    <th width="80">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+    <th align="left" width="300">Lesson</th>
+    <th align="left" width="520">The question it answers</th>
+    <th align="left" width="200">Status</th>
+  </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/readme/lesson-01.svg" width="80"></td>
+    <td><b><a href="courses/01-what-is-an-llm/README.md">What is an LLM?</a></b></td>
+    <td>What is a large language model, and how does it work?</td>
+    <td>Ready</td>
+  </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/readme/lesson-02.svg" width="80"></td>
+    <td><b><a href="courses/02-characteristics-of-an-llm/README.md">How do you characterize an LLM?</a></b></td>
+    <td>Which characteristics help us to understand and compare LLMs?</td>
+    <td>In preparation</td>
+  </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/readme/lesson-03.svg" width="80"></td>
+    <td><b><a href="courses/03-what-is-an-agent/README.md">What is an agent?</a></b></td>
+    <td>What is an agent, and how is it different from a chatbot?</td>
+    <td>In preparation</td>
+  </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/readme/lesson-04.svg" width="80"></td>
+    <td><b><a href="courses/04-what-is-a-skill/README.md">What is a skill?</a></b></td>
+    <td>What is a skill, and why do we need one?</td>
+    <td>In preparation</td>
+  </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/readme/lesson-05.svg" width="80"></td>
+    <td><b><a href="courses/05-what-is-a-harness/README.md">What is a harness?</a></b></td>
+    <td>What is a harness, and why is it important to set one up?</td>
+    <td>In preparation</td>
+  </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/readme/lesson-06.svg" width="80"></td>
+    <td><b><a href="courses/06-recommendations/README.md">Recommendations</a></b></td>
+    <td>Which habits help you to use LLMs and agents well at work?</td>
+    <td>In preparation</td>
+  </tr>
+</table>
+
 ## What you will find
 
 Each topic has its own folder in [`courses/`](courses), with the same content:
@@ -66,3 +104,5 @@ lessons, slides and labs in [`templates/`](templates), and the visual style in [
   `solution/` folders.
 - **Fonts, icons and logos made by others**: they keep their own license, listed in
   [`THIRD-PARTY.md`](THIRD-PARTY.md).
+
+<p><img alt="" src="docs/images/readme/end.svg" width="100%"></p>
