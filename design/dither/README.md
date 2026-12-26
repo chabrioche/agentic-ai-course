@@ -87,11 +87,14 @@ as planets, plants or objects.
 `npm run dither -- --backgrounds` draws them again after a change in
 `.claude/skills/export-pdf/scripts/dither.mjs`.
 
-The main README opens on an animated banner: a day passes over the same mountains, from the morning to a night
-with stars. It ends on a quiet night, and each lesson of its table has a small mountain. These pictures have big
-pixels, bright colors and their own sky, so they look the same in the light and dark modes of GitHub, and the banner
-can carry the title. The sky may have a sun, a moon, stars and clouds. Everything else is mountains. They move in
-steps, and they stay still for people who turned animations off.
+The main README uses neither dither nor mountains. It has the style of the other repositories of the course's
+author: big flat pixels, bright colors, a black bar and a large title. Its subject is a desk. In the banner, an agent
+works in the terminal of a laptop, while the city behind the window goes from day to night. At the end of the page,
+the laptop is closed. Each lesson of the table has one object of the desk, such as a book or a toolbox. A new picture
+of the README shows an object that belongs on a desk, and never a person or a robot.
+
+These pictures have their own background, so they look the same in the light and dark modes of GitHub, and the banner
+can carry the title. They move in steps, and they stay still for people who turned animations off.
 `npm run banner` draws them again in `docs/images/readme/`. The letters of the banner are shapes, in
 `design/dither/banner-words.json`, because GitHub does not load fonts in a picture.
 

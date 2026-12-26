@@ -22,6 +22,7 @@ with every design.
 ## Pictures
 
 Use only **mountains**. They come with the `picture` layout and with the openings of parts.
+The main README is the exception: it shows a desk, as `dither/README.md` explains.
 
 ## Diagrams
 
