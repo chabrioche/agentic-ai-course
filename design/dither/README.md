@@ -87,9 +87,13 @@ as planets, plants or objects.
 `npm run dither -- --backgrounds` draws them again after a change in
 `.claude/skills/export-pdf/scripts/dither.mjs`.
 
-The banner of the main README shows the same mountains by day and by night, for the light and dark modes
-of GitHub. The sky is transparent in both. Never put text in these pictures: when the browser is in dark mode
-and GitHub in light mode, white words would be on a white page. `npm run dither -- --banner` draws both files, `docs/images/banner-light.png` and `docs/images/banner-dark.png`.
+The main README opens on an animated banner: a day passes over the same mountains, from the morning to a night
+with stars. It ends on a quiet night, and each lesson of its table has a small mountain. These pictures have big
+pixels, bright colors and their own sky, so they look the same in the light and dark modes of GitHub, and the banner
+can carry the title. The sky may have a sun, a moon, stars and clouds. Everything else is mountains. They move in
+steps, and they stay still for people who turned animations off.
+`npm run banner` draws them again in `docs/images/readme/`. The letters of the banner are shapes, in
+`design/dither/banner-words.json`, because GitHub does not load fonts in a picture.
 
 A lesson has a thin strip of mountains above each numbered section and above the key points, to separate them
 on GitHub. The strips have no text, so all lessons share the same files, in order: `docs/images/sections/section-1-light.png`
