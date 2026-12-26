@@ -40,7 +40,7 @@ This repository gathers learning materials to help you:
     <th align="left" width="200">Status</th>
   </tr>
   <tr>
-    <td width="80"><img alt="" src="docs/images/readme/book.svg" width="80"></td>
+    <td width="80"><img alt="" src="docs/images/readme/network.svg" width="80"></td>
     <td><b><a href="courses/01-what-is-an-llm/README.md">What is an LLM?</a></b></td>
     <td>What is a large language model, and how does it work?</td>
     <td>Ready</td>
@@ -52,19 +52,19 @@ This repository gathers learning materials to help you:
     <td>In preparation</td>
   </tr>
   <tr>
-    <td width="80"><img alt="" src="docs/images/readme/laptop.svg" width="80"></td>
+    <td width="80"><img alt="" src="docs/images/readme/agent.svg" width="80"></td>
     <td><b><a href="courses/03-what-is-an-agent/README.md">What is an agent?</a></b></td>
     <td>What is an agent, and how is it different from a chatbot?</td>
     <td>In preparation</td>
   </tr>
   <tr>
-    <td width="80"><img alt="" src="docs/images/readme/binder.svg" width="80"></td>
+    <td width="80"><img alt="" src="docs/images/readme/wrench.svg" width="80"></td>
     <td><b><a href="courses/04-what-is-a-skill/README.md">What is a skill?</a></b></td>
     <td>What is a skill, and why do we need one?</td>
     <td>In preparation</td>
   </tr>
   <tr>
-    <td width="80"><img alt="" src="docs/images/readme/toolbox.svg" width="80"></td>
+    <td width="80"><img alt="" src="docs/images/readme/harness.svg" width="80"></td>
     <td><b><a href="courses/05-what-is-a-harness/README.md">What is a harness?</a></b></td>
     <td>What is a harness, and why is it important to set one up?</td>
     <td>In preparation</td>

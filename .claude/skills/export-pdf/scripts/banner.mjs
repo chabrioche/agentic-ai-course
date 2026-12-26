@@ -216,24 +216,24 @@ ${box(47, 27, 40, 1, '#8e9bb5')}${box(46, 28, 42, 2, '#5d6883')}${box(84, 28, 2,
   return svg(height, 'The desk at night: the laptop is closed, and the lights of the city go out one by one.', css, content)
 }
 
-// One object of the desk for each lesson, on 20 x 20 cells.
-const COLORS = { k: INK, K: '#3a3a4a', n: '#8e9bb5', w: '#ffffff', s: '#cce2ff', o: '#ff8204', f: '#fa500f', y: '#ffc533', g: '#78b900', d: '#5e9200', b: '#2f81f7', B: '#0550ae' }
+// One picture for each lesson, on 20 x 20 cells. The drawings of 16 rows have a margin of 2 cells.
+const COLORS = { k: INK, l: '#ff6b2c', K: '#3a3a4a', n: '#8e9bb5', w: '#ffffff', s: '#cce2ff', o: '#ff8204', f: '#fa500f', y: '#ffc533', g: '#78b900', d: '#5e9200', b: '#2f81f7', B: '#0550ae' }
 const OBJECTS = {
-  // What is an LLM? An open book.
-  book: ['', '', '.wwwwww..wwwwww.', '.wwwwwwwwwwwwww.', 'Bwnnnnwwswnnnnwb', 'Bwwwwwwwswwwwwwb', 'Bwnnnnwwswnnnnwb', 'Bwwwwwwwswwwwwwb', 'Bwnnnwwwswoooowb', 'Bwwwwwwwswwwwwwb', 'Bwnnnnwwswnnnwwb', 'Bwwwwwwwswwwwwwb', 'BBBBBBBBbbbbbbbb', '.BBBBBBBbbbbbbb.'],
+  // What is an LLM? A network of neurons, from its inputs to its outputs. It fills the 20 x 20 cells.
+  network: ['....................', '........bbbB........', '........bbbB........', '.ooof...bbbB........', '.ooofnnnBBBBnn.gggd.', '.ooof....n....ngggd.', '.ffffn..n...n..gggd.', '....n.n......n.dddd.', '.....n.nbbbB.nn.n...', '......n.bbbBn.nn....', '......n.bbbB...n....', '.....n..BBBBnnngggd.', '.ooof.nn.....nngggd.', '.ooofn.........gggd.', '.ooof...n...n..dddd.', '.ffffnn.bbbB.nn.....', '.......nbbbBn.......', '........bbbB........', '........BBBB........', '....................'],
   // How do you characterize an LLM? A magnifier.
   magnifier: ['', '....kkkkk.......', '..kkssssskk.....', '..kswwsssssk....', '.kswwsssssssk...', '.kswssssssssk...', '.kssssssssssk...', '.kssssssssssk...', '..kssssssssk....', '..kkssssskkk....', '....kkkkk.kof...', '...........oof..', '............oof.', '.............oof', '..............of', ''],
-  // What is an agent? A laptop at work.
-  laptop: ['', '', '.kkkkkkkkkkkkkk.', '.kKKKKKKKKKKKKk.', '.kKoKwwwwKwwKKk.', '.kKKKKKKKKKKKKk.', '.kKbKnnnnnnKKKk.', '.kKKKKKKKKKKKKk.', '.kKgKggggKKKKKk.', '.kKKKKKKKKKKKKk.', '.kKKKKKKKKKKKKk.', '.kkkkkkkkkkkkkk.', 'nnnnnnnnnnnnnnnn', 'KKKKKKKKKKKKKKKK'],
-  // What is a skill? A binder of instructions.
-  binder: ['', '..ggggggggggggd.', '.nnggggggggggggd', '..ggwwwwwwwwwggd', '..ggwnnnnnnnwggd', '.nngwwwwwwwwwggd', '..ggwnnnnnwwwggd', '..ggwwwwwwwwwggd', '.nnggggggggggggd', '..ggggggggggggyy', '..ggggggggggggyy', '.nnggggggggggggd', '..ggggggggggggff', '..ggggggggggggff', '..dddddddddddddd', ''],
-  // What is a harness? A box with the tools.
-  toolbox: ['', '...y.......nn...', '...y......n..n..', '...y......nn.n..', '...n...kk..nn...', '...n.kkkkkknn...', '...n.k....knn...', 'ffffffffffffffff', 'foooooooooooooof', 'fooooookkoooooof', 'ffffffkyykffffff', 'fooooookkoooooof', 'foooooooooooooof', 'foooooooooooooof', 'ffffffffffffffff', ''],
+  // What is an agent? The cat with a hard hat, as in the README of the harness: it does the work.
+  agent: ['..l.....l.......', '..llgggll.......', '..ggdggg........', '..ggdgggg.......', '.ddddddddd......', '.ooooooooo......', '.okoooooko..ff..', '.okoooooko....f.', '.loowkwool....f.', '.fowwwwwof...ff.', '..ooooooooo..f..', '.ooowwwooolo.ff.', '.oowwwwwoolooo..', '.oowwwwwoooloof.', '.oowwwwwooolooff', '.oowwwwwoooloof.'],
+  // What is a skill? One tool.
+  wrench: ['', '..........kkkk..', '.........knnk...', '........knnk...k', '........knnk..kk', '........knnnkknk', '........knnnnnnk', '.......kooonnnk.', '......kooookkk..', '.....kooook.....', '....kooook......', '...kooook.......', '..kooook........', '..kofok.........', '...kkk..........', ''],
+  // What is a harness? What surrounds the agent: instructions, commands, tools and checks.
+  harness: ['wwwws..........kkkkk', 'wnnww..........kgkkk', 'wwwwwnnnnnnnnnnkkgkk', 'wnnnw..........kgkwk', 'wwwww..........kkkkk', '..n...l.....l....n..', '..n...llgggll....n..', '..n...ggdggg.....n..', '..n...ggdgggg....n..', '..n..ddddddddd...n..', '..n..ooooooooo...n..', '..n..okoooooko...n..', '..n..okoooooko...n..', '..n..loowkwool...n..', '..n...owwwwwo....n..', 'yyyyy..........ggggg', 'ykyky..........ggggw', 'ykkkynnnnnnnnnnwggwg', 'yykyy..........gwwgg', 'yykyy..........ggggg'],
   // Recommendations: a checklist.
   checklist: ['', '.....kkkkkk.....', '..yyykKKKKkyyy..', '..ywwkkkkkkwwy..', '..ywwwwwwwwwwy..', '..ywggwnnnnnwy..', '..ywggwwwwwwwy..', '..ywwwwwwwwwwy..', '..ywggwnnnnwwy..', '..ywggwwwwwwwy..', '..ywwwwwwwwwwy..', '..ywsswnnnnnwy..', '..ywsswwwwwwwy..', '..ywwwwwwwwwwy..', '..yyyyyyyyyyyy..', ''],
 }
-const object = (rows) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" width="160" height="160" viewBox="0 0 200 200">${box(0, 0, 20, 20, DAY.wall)}${drawing(rows, COLORS, 2, 2)}</svg>\n`
+const object = (rows, margin = rows.length === 20 ? 0 : 2) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" width="160" height="160" viewBox="0 0 200 200">${box(0, 0, 20, 20, DAY.wall)}${drawing(rows, COLORS, margin, margin)}</svg>\n`
 
 mkdirSync(FOLDER, { recursive: true })
 const pictures = { 'desk.svg': hero(), 'desk-night.svg': footer() }
