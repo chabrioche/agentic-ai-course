@@ -42,7 +42,7 @@ requests. In conversation, reply in the language the author uses.
 
 Before making slides, a handout, a diagram or an image, read `design/README.md` for the layouts,
 booklets and diagrams, then `design/dither/README.md` for the style. Pictures show only
-mountains. Change a style in the design folder, never in one lesson or one deck.
+mountains, except in the main README, which shows a desk. Change a style in the design folder, never in one lesson or one deck.
 
 ## Accuracy
 

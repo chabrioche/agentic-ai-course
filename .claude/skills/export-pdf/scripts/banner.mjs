@@ -1,4 +1,4 @@
-// The animated pictures of the main README: mountains in big flat pixels, from one day to the next.
+// The animated pictures of the main README: a desk in big flat pixels, from the morning to the night.
 //   npm run banner
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -6,301 +6,238 @@ import { designFolder, ROOT } from './design.mjs'
 
 const FOLDER = join(ROOT, 'docs', 'images', 'readme')
 const WORDS = JSON.parse(readFileSync(join(designFolder('dither'), 'banner-words.json'), 'utf8'))
+const CELL = 10
 const WIDTH = 1280
 const BAR = 60
 const INK = '#18181b'
+const SECONDS = 32
+// The banner starts when the sun is already up.
+const START = '-4s'
 
-// The same mountains at four times of the day. Each kind of rock has a side in the light and a side in the shade.
+// What changes color during the day: the room, and the city behind the window.
 const DAY = {
-  sky: '#dfeeff',
-  far: ['#cce2ff', '#cce2ff'],
-  snow: ['#ffffff', '#cce2ff'],
-  blue: ['#2f81f7', '#0550ae'],
-  orange: ['#ff8204', '#fa500f'],
-  yellow: ['#ffc533', '#ff8204'],
-  green: ['#78b900', '#5e9200'],
-  meadow: ['#5e9200', '#4a7500'],
-  water: ['#80b8ff', '#ffffff'],
+  wall: '#dfeeff', shade: '#cce2ff', words: INK, frame: '#ffffff', sill: '#a9c6f5', sky: '#b8dcff',
+  far: '#8fc0fb', near: '#2f81f7', side: '#0550ae', glass: '#cce2ff', desk: '#ff8204', front: '#fa500f', edge: '#d63f06', arm: INK, cloud: '#ffffff',
 }
 const EVENING = {
-  sky: '#ffd3a8',
-  far: ['#ffbd85', '#ffbd85'],
-  snow: ['#fff0dc', '#ffb48a'],
-  blue: ['#6a5acd', '#3d3590'],
-  orange: ['#fa500f', '#c4320a'],
-  yellow: ['#ffa92e', '#e85d04'],
-  green: ['#7d9a10', '#5a7410'],
-  meadow: ['#5a7410', '#40560f'],
-  water: ['#ffb48a', '#fff0dc'],
+  wall: '#ffe0c2', shade: '#ffd0a3', words: INK, frame: '#fff4e6', sill: '#f0a870', sky: '#ffb057',
+  far: '#ff8a4c', near: '#d6420c', side: '#9c2c0a', glass: '#ffe08a', desk: '#f57a08', front: '#dd4409', edge: '#b83606', arm: INK, cloud: '#ffe0c2',
 }
 const NIGHT = {
-  sky: '#151a3a',
-  far: ['#1f2650', '#1f2650'],
-  snow: ['#cfd6ff', '#8e97d8'],
-  blue: ['#2b4a9e', '#1b2f70'],
-  orange: ['#6a4a92', '#473270'],
-  yellow: ['#7a80c8', '#4f559c'],
-  green: ['#1f6b4a', '#154c38'],
-  meadow: ['#154c38', '#0e3529'],
-  water: ['#2f6fd0', '#cfd6ff'],
+  wall: '#1b2145', shade: '#232a55', words: '#ffffff', frame: '#7f8ac6', sill: '#4f5a96', sky: '#0c1029',
+  far: '#1a2350', near: '#27356f', side: '#1c2756', glass: '#ffc533', desk: '#b4531a', front: '#8c3212', edge: '#6e260d', arm: '#7480a8', cloud: '#3a4378',
 }
 const MORNING = {
-  sky: '#ffe3d6',
-  far: ['#ffd0bc', '#ffd0bc'],
-  snow: ['#ffffff', '#ffd0bc'],
-  blue: ['#5b8fe0', '#3565b8'],
-  orange: ['#ff8a5c', '#fa500f'],
-  yellow: ['#ffc533', '#ff8a5c'],
-  green: ['#86bd55', '#5f9a48'],
-  meadow: ['#5f9a48', '#47793a'],
-  water: ['#a9c6f5', '#ffffff'],
+  wall: '#ffece3', shade: '#ffdccd', words: INK, frame: '#ffffff', sill: '#f2b9a2', sky: '#ffd0bc',
+  far: '#f7ab98', near: '#7f9fe0', side: '#5878c0', glass: '#ffe3d6', desk: '#ff8a24', front: '#fa5a1c', edge: '#d8480f', arm: INK, cloud: '#ffffff',
 }
+const TIMES = [[0, DAY], [34, DAY], [40, EVENING], [48, EVENING], [54, NIGHT], [84, NIGHT], [90, MORNING], [95, MORNING], [100, DAY]]
 
-// Which rock is in each cell. Mountains go from the back to the front, and their ridge is not a straight line.
-const RIDGE = [0, 0, 1, 1, 0, -1, -1, 0, 1, 2, 1, 0]
-function rockAt(peaks, x, y) {
-  let rock = null
-  for (const { x: center, top, rock: kind, snow = 0, flat = 0, slope = 0.8, straight = false } of peaks) {
-    const half = flat + Math.ceil((y - top + 1) * slope)
-    if (y < top || x < center - half || x >= center + half) continue
-    const ridge = straight ? 0 : RIDGE[(y - top) % RIDGE.length]
-    // The snow ends in a zigzag.
-    const isSnow = snow > 0 && y - top < snow + (x % 2 ? 1 : 0)
-    rock = [isSnow ? 'snow' : kind, x < center + ridge ? 0 : 1]
-  }
-  return rock
-}
-
-// One path for each color. Neighbors of the same color become one rectangle.
-function mountains(peaks, columns, rows, cell, fill) {
-  const paths = new Map()
-  const nameAt = (x, y) => (x < columns ? (rockAt(peaks, x, y)?.join('') ?? '') : null)
-  for (let y = 0; y < rows; y++) {
-    for (let x = 0; x < columns; ) {
-      const name = nameAt(x, y)
-      let end = x + 1
-      while (nameAt(end, y) === name) end++
-      if (name) paths.set(name, `${paths.get(name) ?? ''}M${x} ${y}h${end - x}v1h${x - end}z`)
-      x = end
-    }
-  }
-  const drawn = [...paths].map(([name, d]) => `<path ${fill(name.slice(0, -1), name.at(-1))} d="${d}"/>`)
-  return `<g transform="scale(${cell})">${drawn.join('')}</g>`
-}
-
-const box = (x, y, width, height, attributes) => `<path ${attributes} d="M${x} ${y}h${width}v${height}h${-width}z"/>`
-const move = (x, y) => `transform:translate(${x}px,${y}px)`
-
-// A round shape in pixels: the sun or the moon.
-function disc(radius, cell, attributes, bite = () => false) {
-  let d = ''
-  for (let y = -radius; y < radius; y++) {
-    for (let x = -radius; x < radius; x++) {
-      if (Math.hypot(x + 0.5, y + 0.5) <= radius && !bite(x, y)) d += `M${x * cell} ${y * cell}h${cell}v${cell}h${-cell}z`
-    }
-  }
-  return `<path ${attributes} d="${d}"/>`
-}
-
-const CLOUDS = [
-  ['....####......', '..########....', '.############.', '##############'],
-  ['...###....', '.#######..', '##########'],
-]
-const cloud = (rows, cell) =>
-  `<path fill="#fff" d="${rows.flatMap((row, y) => [...row.matchAll(/#+/g)].map((run) => `M${run.index * cell} ${y * cell}h${run[0].length * cell}v${cell}h${-run[0].length * cell}z`)).join('')}"/>`
-
+// A color starts with # or is the name of a color above.
+const paint = (color) => (color[0] === '#' ? `fill="${color}"` : `class="${color}"`)
+const cells = (x, y, width, height) => `M${x * CELL} ${y * CELL}h${width * CELL}v${height * CELL}h${-width * CELL}z`
+const box = (x, y, width, height, color, more = '') => `<path ${paint(color)} ${more} d="${cells(x, y, width, height)}"/>`
+const boxes = (color, list) => `<path ${paint(color)} d="${list.map((one) => cells(...one)).join('')}"/>`
+const move = (x, y) => `transform:translate(${x * CELL}px,${y * CELL}px)`
 const STILL = '@media (prefers-reduced-motion:reduce){*{animation:none!important}}'
+
+// A drawing made of letters: each letter is a cell, and the palette gives its color.
+function drawing(rows, palette, left = 0, top = 0) {
+  return Object.entries(palette)
+    .map(([letter, color]) => {
+      const runs = rows.flatMap((row, y) =>
+        [...row.matchAll(new RegExp(`${letter}+`, 'g'))].map((run) => [left + run.index, top + y, run[0].length, 1]),
+      )
+      return runs.length ? boxes(color, runs) : ''
+    })
+    .join('')
+}
+
+function round(x, y, radius, color) {
+  const rows = Array.from({ length: radius * 2 }, (_, i) => {
+    const half = Math.round(Math.sqrt(radius ** 2 - (i - radius + 0.5) ** 2))
+    return [x - half, y - radius + i, half * 2, 1]
+  })
+  return boxes(color, rows)
+}
 
 function svg(height, label, css, content) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${height}" role="img" aria-label="${label}"><style>${css}${STILL}</style>${content}</svg>\n`
 }
 
-// The first banner: a whole day in 32 seconds.
-function hero() {
-  const [height, cell, seconds] = [680, 20, 32]
-  const times = [
-    [0, DAY],
-    [34, DAY],
-    [40, EVENING],
-    [47, EVENING],
-    [53, NIGHT],
-    [84, NIGHT],
-    [90, MORNING],
-    [95, MORNING],
-    [100, DAY],
-  ]
-  // Colors change in a few visible steps, like the rest.
-  const cycle = (name, value) =>
-    `.${name}{fill:${value(DAY)};animation:${name} ${seconds}s steps(5) infinite}@keyframes ${name}{${times.map(([at, time]) => `${at}%{fill:${value(time)}}`).join('')}}`
-  const tones = Object.keys(DAY)
-    .filter((rock) => rock !== 'sky')
-    .flatMap((rock) => [0, 1].map((side) => cycle(`${rock}${side}`, (time) => time[rock][side])))
-  const words = cycle('w', (time) => (time === NIGHT ? '#ffffff' : INK))
-
-  // The sun and the moon rise and set behind the mountains, one step at a time.
-  const arc = (name, from, to, start) => {
-    const steps = 26
-    const at = (i) => {
-      const t = i / steps
-      return move(Math.round((200 + 860 * t) / cell) * cell, Math.round((620 - 330 * Math.sin(Math.PI * t) ** 0.8) / cell) * cell)
+// The city: [left, top, width, side in the shade]. Each building goes down to the bottom of the window.
+function city(buildings, bottom, color, shade) {
+  const walls = boxes(color, buildings.map(([x, y, width]) => [x, y, width, bottom - y]))
+  return shade ? walls + boxes(shade, buildings.map(([x, y, width]) => [x + width - 1, y, 1, bottom - y])) : walls
+}
+// Its windows, in groups that switch off at different moments.
+function lights(buildings, bottom, attributes) {
+  const groups = ['', '', '']
+  buildings.forEach(([x, y, width], building) => {
+    for (let row = y + 2; row < bottom - 1; row += 3) {
+      for (let column = x + 1; column < x + width - 2; column += 2) {
+        const chance = (building * 7 + row * 5 + column * 3) % 11
+        if (chance > 2) groups[chance % 3] += cells(column, row, 1, 1)
+      }
     }
-    const frames = Array.from({ length: steps + 1 }, (_, i) => `${(from + ((to - from) * i) / steps).toFixed(2)}%{${at(i)}}`)
-    return `#${name}{${start};animation:${name} ${seconds}s step-end infinite}@keyframes ${name}{0%{${move(250, 700)}}${frames.join('')}${(to + 0.5).toFixed(1)}%,100%{${move(1110, 700)}}}`
+  })
+  return groups.map((d, i) => `<path ${attributes} id="g${i}" d="${d}"/>`).join('')
+}
+
+const MUG = ['ggggggggggg...', 'gggggggggggdd.', 'glggggggggg.dd', 'glggggggggg..d', 'glggggggggg..d', 'glggggggggg.dd', 'gggggggggggdd.', 'ggggggggggg...', '.ddddddddd....']
+const MUG_COLORS = { g: '#78b900', d: '#5e9200', l: '#a5d63f' }
+const STEAM = [['..w..', '.w...', '.w...', '..w..', '..w..', '.w...'], ['.w...', '..w..', '..w..', '.w...', '.w...', '..w..']]
+const mug = (x, y) =>
+  `${STEAM.map((rows, i) => `<g class="steam" style="animation-delay:-${i}s">${drawing(rows, { w: '#ffffff' }, x + 2, y - 8)}${drawing(rows, { w: '#ffffff' }, x + 5, y - 7)}</g>`).join('')}${drawing(MUG, MUG_COLORS, x, y)}`
+const STEAM_CSS = '.steam{opacity:0;animation:steam 2s step-end infinite}@keyframes steam{0%{opacity:.75}50%,100%{opacity:0}}'
+
+const books = (x, y) =>
+  box(x + 1, y, 18, 3, '#ffffff') + box(x + 1, y + 1, 18, 1, '#cce2ff') + box(x + 1, y, 2, 3, '#fa500f') +
+  box(x + 3, y + 3, 17, 3, '#ffc533') + box(x + 6, y + 3, 1, 3, '#ff8204') + box(x + 16, y + 3, 1, 3, '#ff8204') +
+  box(x, y + 6, 21, 4, '#0550ae') + box(x + 3, y + 6, 1, 4, '#2f81f7') + box(x + 6, y + 7, 8, 1, '#80b8ff')
+
+// A lamp with an arm in two parts. Its light is a wide shape of steps.
+const lamp = (x, y, arm) =>
+  boxes(arm, [
+    [x, y + 30, 13, 2], [x + 5, y + 28, 3, 2],
+    ...Array.from({ length: 7 }, (_, i) => [x + 5 - Math.floor(i / 2), y + 26 - i * 2, 2, 2]),
+    ...Array.from({ length: 6 }, (_, i) => [x + 2 + i * 2, y + 12 - i * 2, 3, 2]),
+  ]) +
+  box(x + 1, y + 13, 3, 2, '#8e9bb5') +
+  boxes('#fa500f', [[x + 13, y, 5, 2], [x + 12, y + 2, 8, 2], [x + 11, y + 4, 11, 3]]) +
+  boxes('#ff8204', [[x + 13, y, 1, 2], [x + 12, y + 2, 2, 2], [x + 11, y + 4, 2, 3]])
+const glow = (x, y, height) =>
+  Array.from({ length: height / 3 }, (_, i) => box(x + 12 - i, y + 7 + i * 3, 9 + i * 2, 3, '#ffb84d', 'opacity=".34"')).join('') + box(x + 13, y + 7, 7, 1, '#fff4cf')
+
+// The first banner: a day of work in 32 seconds, while the agent works in the terminal.
+function hero() {
+  const height = 680
+  const cycle = (name) =>
+    `.${name}{fill:${DAY[name]};animation:${name} ${SECONDS}s steps(5) ${START} infinite}@keyframes ${name}{${TIMES.map(([at, time]) => `${at}%{fill:${time[name]}}`).join('')}}`
+  // Something that is there only from one moment of the day to another.
+  const during = (name, from, to, shown = 1) =>
+    `#${name}{opacity:0;animation:${name} ${SECONDS}s step-end ${START} infinite}@keyframes ${name}{0%{opacity:0}${from}%{opacity:${shown}}${to}%,100%{opacity:0}}`
+
+  const [left, top, wide, high] = [91, 11, 32, 34]
+  const bottom = top + high
+  // The sun and the moon go across the window, one cell at a time.
+  const cross = (name, from, to, still) => {
+    const steps = 24
+    const frames = Array.from({ length: steps + 1 }, (_, i) => {
+      const t = i / steps
+      return `${(from + (to - from) * t).toFixed(2)}%{${move(Math.round(left - 6 + (wide + 12) * t), Math.round(top + 20 - 14 * Math.sin(Math.PI * t)))}}`
+    })
+    return `#${name}{${still};animation:${name} ${SECONDS}s step-end ${START} infinite}@keyframes ${name}{0%{${move(left - 12, top)}}${frames.join('')}${to + 0.5}%,100%{${move(left - 12, top)}}}`
   }
-  // The day begins in the morning of the loop before, so the sun uses a delay.
-  const sun = arc('sun', 4, 62, move(720, 300)).replace(`${seconds}s step-end`, `${seconds}s step-end -${seconds * 0.16}s`)
-  const moon = arc('moon', 48, 92, move(250, 700))
-  // The first position is the one that people see when they turned animations off.
-  const drift = (name, still, duration, delay) =>
-    `#${name}{${move(still, 0)};animation:drift ${duration}s steps(79) ${-delay}s infinite}`
+
+  // The terminal: [moment in seconds, left, line, width, color]. The agent reads, changes a file, then runs the tests.
+  const WORK = 16
+  const lines = [
+    [0.6, 0, 0, 1, '#ff8204'], [1, 2, 0, 5, '#ffffff'], [1.3, 8, 0, 3, '#ffffff'], [1.6, 12, 0, 7, '#ffffff'], [1.9, 20, 0, 4, '#ffffff'],
+    [3, 0, 2, 1, '#2f81f7'], [3, 2, 2, 6, '#80b8ff'], [3, 9, 2, 12, '#6f7486'],
+    [4.2, 0, 3, 1, '#2f81f7'], [4.2, 2, 3, 6, '#80b8ff'], [4.2, 9, 3, 8, '#6f7486'],
+    [5.6, 0, 4, 1, '#ffc533'], [5.6, 2, 4, 5, '#ffe08a'], [5.6, 8, 4, 10, '#6f7486'],
+    [6.6, 2, 5, 14, '#fa500f'], [7.2, 2, 6, 17, '#78b900'], [7.8, 2, 7, 11, '#78b900'],
+    [9.4, 0, 8, 1, '#2f81f7'], [9.4, 2, 8, 4, '#80b8ff'], [9.8, 7, 8, 5, '#78b900'], [10.2, 13, 8, 5, '#78b900'], [10.6, 19, 8, 5, '#78b900'], [11, 25, 8, 5, '#78b900'],
+  ]
+  const moments = [...new Set(lines.map(([at]) => at))]
+  const [screenX, screenY] = [39, 29]
+  const terminal = moments.map((at, i) => `<g class="l" id="l${i}">${lines.filter(([moment]) => moment === at).map(([, x, line, width, color]) => box(screenX + x, screenY + line * 2, width, 1, color)).join('')}</g>`)
+  const typing = moments.map((at, i) => `#l${i}{animation:l${i} ${WORK}s step-end ${START} infinite}@keyframes l${i}{0%{opacity:0}${((at / WORK) * 100).toFixed(2)}%{opacity:1}97%,100%{opacity:0}}`)
+
   const css = [
-    cycle('sky', (time) => time.sky),
-    ...tones,
-    words,
-    sun,
-    moon,
-    `@keyframes drift{0%{${move(-300, 0)}}100%{${move(1280, 0)}}}`,
-    drift('c0', 1040, 64, 48),
-    drift('c1', 640, 88, 20),
-    drift('c2', 180, 76, 70),
-    `#clouds{animation:clouds ${seconds}s steps(4) infinite}@keyframes clouds{0%,40%{opacity:.95}50%,86%{opacity:.12}96%,100%{opacity:.95}}`,
-    `#stars{opacity:0;animation:stars ${seconds}s steps(4) infinite}@keyframes stars{0%,47%{opacity:0}54%,83%{opacity:1}89%,100%{opacity:0}}`,
-    `#fall{animation:fall 1.2s steps(4) infinite}@keyframes fall{0%{${move(0, -4 * cell)}}100%{${move(0, 0)}}}`,
-    '.s{animation:blink 3s step-end infinite}@keyframes blink{0%,100%{opacity:1}60%{opacity:.25}80%{opacity:1}}',
+    ...Object.keys(DAY).map(cycle),
+    cross('sun', 2, 47, move(left + 9, top + 7)),
+    cross('moon', 53, 88, move(left - 12, top)),
+    during('stars', 52, 87),
+    during('glow', 43, 91),
+    `#lights{opacity:0;animation:lights ${SECONDS}s steps(3) ${START} infinite}@keyframes lights{0%,38%{opacity:0}46%,84%{opacity:1}89%,100%{opacity:0}}`,
+    `#g1{animation:g1 ${SECONDS}s step-end ${START} infinite}@keyframes g1{0%{opacity:1}72%,100%{opacity:0}}`,
+    `#g2{animation:g2 ${SECONDS}s step-end ${START} infinite}@keyframes g2{0%{opacity:1}79%,100%{opacity:0}}`,
+    `#cloud{${move(left + 14, top + 5)};animation:cloud 40s steps(48) infinite}@keyframes cloud{0%{${move(left - 14, top + 5)}}100%{${move(left + wide + 2, top + 5)}}}`,
+    STEAM_CSS,
+    ...typing,
+    '#cursor{animation:cursor 1s step-end infinite}@keyframes cursor{0%{opacity:1}50%,100%{opacity:0}}',
   ].join('')
 
-  const peaks = [
-    { x: 23, top: 18, rock: 'far', slope: 1.2, straight: true },
-    { x: 38, top: 16, rock: 'far', slope: 1.1, straight: true },
-    { x: 61, top: 11, rock: 'far', slope: 1, straight: true },
-    { x: 50, top: 11, rock: 'blue', slope: 0.8, snow: 5 },
-    { x: 10, top: 14, rock: 'blue', slope: 0.8, snow: 4 },
-    { x: 61, top: 19, rock: 'yellow', slope: 0.9 },
-    { x: 25, top: 19, rock: 'orange', slope: 0.9, snow: 3 },
-    { x: 41, top: 22, rock: 'yellow', slope: 1 },
-    { x: 2, top: 23, rock: 'green', slope: 1.4 },
-    { x: 53, top: 26, rock: 'green', slope: 1.7 },
-    { x: 17, top: 26, rock: 'green', slope: 1.6 },
-    { x: 64, top: 29, rock: 'meadow', slope: 2 },
-    { x: 6, top: 30, rock: 'meadow', slope: 2.4 },
-    { x: 34, top: 31, rock: 'meadow', slope: 4 },
-  ]
-  // A stream comes down between two hills. Its light cells move down, and the pattern repeats every 4 rows.
-  const stream = [[33, 27, 2, 2], [32, 29, 3, 2], [32, 31, 5, 3]].map(([x, y, w, h]) => `M${x * cell} ${y * cell}h${w * cell}v${h * cell}h${-w * cell}z`).join('')
-  const foam = Array.from({ length: 16 }, (_, i) => `M${(32 + [1, 4, 2, 0][i % 4]) * cell} ${(22 + i) * cell}h${cell}v${cell}h${-cell}z`)
-  const stars = Array.from({ length: 34 }, (_, i) => {
-    const x = Math.floor((i * 0.618034 * 128) % 128) * 10
-    const y = 70 + Math.floor((i * 0.7548777 * 27) % 27) * 10
-    if (x < 60 + WORDS.title.width && y < 220) return '' // Not behind the title.
-    return box(x, y, i % 4 ? 5 : 10, i % 4 ? 5 : 10, `class="s" style="animation-delay:-${(i % 7) * 0.45}s" fill="${i % 5 ? '#fff' : '#ffc533'}"`)
-  })
+  const far = [[91, 27, 6], [98, 23, 6], [105, 29, 5], [110, 25, 6], [117, 21, 6]]
+  const near = [[91, 34, 8], [99, 29, 7], [106, 36, 6], [112, 31, 7], [119, 35, 6]]
+  const stars = [[93, 14], [97, 19], [102, 13], [108, 17], [113, 13], [116, 18], [120, 15], [105, 21]]
+  const view = `<clipPath id="pane"><path d="${cells(left, top, wide, high)}"/></clipPath>
+${box(left - 2, top - 2, wide + 4, high + 4, 'frame')}${box(left - 3, bottom + 2, wide + 6, 2, 'sill')}
+<g clip-path="url(#pane)">${box(left, top, wide, high, 'sky')}<g id="stars">${boxes('#ffffff', stars.map(([x, y]) => [x, y, 1, 1]))}</g>
+<g id="sun">${round(0, 0, 4, '#ffc533')}</g><g id="moon">${round(0, 0, 3, '#fff4cf')}</g>
+<g id="cloud">${boxes('cloud', [[3, 0, 5, 1], [1, 1, 10, 1], [0, 2, 13, 1]])}</g>
+${city(far, bottom, 'far')}${city(near, bottom, 'near', 'side')}<g id="lights">${lights(near, bottom, 'fill="#ffc533"')}</g></g>
+${box(left + wide / 2 - 0.5, top, 1, high, 'frame')}${box(left, top + 13, wide, 1, 'frame')}`
+
+  const laptop = `${box(35, 25, 38, 27, INK)}${box(36, 26, 36, 24, '#26262b')}${boxes('#fa500f', [[37, 27, 1, 1]])}${boxes('#ffc533', [[39, 27, 1, 1]])}${boxes('#78b900', [[41, 27, 1, 1]])}
+<g>${terminal.join('')}</g>${box(screenX, screenY + 19, 1, 1, '#ffffff', 'id="cursor"')}
+${box(31, 52, 46, 2, '#8e9bb5')}${box(48, 52, 12, 1, '#5d6883')}${box(31, 54, 46, 2, '#3a3a4a')}`
+
   const { title, name, note } = WORDS
   const nameEnd = 72 + name.width + 24
   const noteStart = WIDTH - 28 - note.width
-  const peak = ['....w....', '...www...', '..ooowo..', '..ooooo..', '.gogoooo.', '.gggogoo.', 'ggggggggg']
-  const icon = Object.entries({ w: '#fff', o: '#ff8204', g: '#78b900' }).map(
-    ([key, color]) => `<path fill="${color}" d="${peak.flatMap((row, y) => [...row].map((c, x) => (c === key ? `M${x} ${y}h1v1h-1z` : ''))).join('')}"/>`,
-  )
-  const content = `<g shape-rendering="crispEdges">${box(0, 0, WIDTH, height, 'class="sky"')}<g id="stars">${stars.join('')}</g>
-<g id="sun">${disc(4, cell, 'fill="#ffc533"')}</g><g id="moon" transform="translate(250 700)">${disc(3, cell, 'fill="#fff4cf"')}</g>
-<g id="clouds"><g transform="translate(0 240)"><g id="c0">${cloud(CLOUDS[0], cell)}</g></g><g transform="translate(0 340)"><g id="c1">${cloud(CLOUDS[1], cell)}</g></g><g transform="translate(0 220)"><g id="c2">${cloud(CLOUDS[1], cell)}</g></g></g>
-${mountains(peaks, WIDTH / cell, height / cell, cell, (rock, side) => `class="${rock}${side}"`)}
-<clipPath id="bed"><path d="${stream}"/></clipPath><path class="water0" d="${stream}"/><g clip-path="url(#bed)"><path id="fall" class="water1" d="${foam.join('')}"/></g></g>
-<path class="w" transform="translate(40 176)" d="${title.path}"/>
-${box(0, 0, WIDTH, BAR, `fill="${INK}"`)}${box(nameEnd, 0, 1, BAR, 'fill="#3a3a40"')}${box(noteStart - 28, 0, 1, BAR, 'fill="#3a3a40"')}
-<g shape-rendering="crispEdges" transform="translate(24 16) scale(4)">${icon.join('')}</g><path fill="#fff" transform="translate(72 38)" d="${name.path}"/><path fill="#fff" transform="translate(${noteStart} 37)" d="${note.path}"/>`
-  return svg(height, 'Agentic AI Course. A day passes over a mountain range: the sun crosses the sky, evening comes, then the moon and the stars.', css, content)
+  const icon = drawing(['oooooooo', 'okkkkkko', 'okgkkkko', 'okkwwkko', 'okkkkkko', 'oooooooo', '........', 'wwwwwwww'], { o: '#ff8204', k: '#26262b', g: '#78b900', w: '#ffffff' })
+  const content = `<g shape-rendering="crispEdges">${box(0, 0, 128, 68, 'wall')}${boxes('shade', [[0, 44, 128, 14]])}
+${view}<g id="glow">${glow(6, 26, 24)}</g>
+${box(0, 57, 128, 2, 'desk')}${box(0, 59, 128, 9, 'front')}${box(0, 59, 128, 1, 'edge')}
+${lamp(6, 26, 'arm')}${laptop}${mug(80, 48)}${books(101, 47)}
+<path fill="${INK}" d="M0 0h${WIDTH}v${BAR}H0zM0 0"/><path fill="#3a3a40" d="M${nameEnd} 0h1v${BAR}h-1zM${noteStart - 28} 0h1v${BAR}h-1z"/><g transform="translate(28 14) scale(.4)">${icon}</g></g>
+<path class="words" transform="translate(40 176)" d="${title.path}"/><path fill="#fff" transform="translate(72 38)" d="${name.path}"/><path fill="#fff" transform="translate(${noteStart} 37)" d="${note.path}"/>`
+  return svg(height, 'Agentic AI Course. An agent works in the terminal of a laptop, on a desk with a lamp, a mug and books. Behind the window, the city goes from day to night.', css, content)
 }
 
-// The last banner: a quiet night, with a shooting star from time to time.
+// The last banner: the work is done. The laptop is closed, and the city goes to sleep.
 function footer() {
-  const [height, cell] = [360, 20]
-  const peaks = [
-    { x: 30, top: 8, rock: 'far', slope: 1.3, straight: true },
-    { x: 60, top: 6, rock: 'far', slope: 1.2, straight: true },
-    { x: 14, top: 4, rock: 'blue', slope: 0.9, snow: 4 },
-    { x: 42, top: 6, rock: 'blue', slope: 0.9, snow: 3 },
-    { x: 25, top: 9, rock: 'orange', slope: 1 },
-    { x: 57, top: 9, rock: 'yellow', slope: 1, snow: 2 },
-    { x: 3, top: 11, rock: 'green', slope: 1.6 },
-    { x: 36, top: 13, rock: 'green', slope: 2 },
-    { x: 64, top: 13, rock: 'green', slope: 1.8 },
-    { x: 18, top: 15, rock: 'meadow', slope: 3.4 },
-    { x: 51, top: 15, rock: 'meadow', slope: 3 },
-  ]
+  const height = 400
+  const [left, top, wide, high] = [40, 3, 80, 20]
+  const bottom = top + high
+  const far = [[40, 13, 9], [52, 10, 8], [63, 14, 9], [75, 9, 8], [86, 13, 10], [99, 11, 8], [110, 14, 10]]
+  const near = [[40, 17, 8], [48, 14, 9], [58, 18, 9], [67, 15, 8], [77, 17, 10], [88, 13, 8], [97, 18, 9], [107, 15, 7], [114, 17, 6]]
+  const stars = [[43, 6], [49, 9], [55, 5], [61, 8], [68, 5], [73, 10], [84, 6], [91, 9], [96, 5], [113, 7], [117, 11]]
   const css = [
+    STEAM_CSS,
+    '#g0{animation:g0 24s step-end infinite}@keyframes g0{0%{opacity:1}30%{opacity:.15}55%,100%{opacity:1}}',
+    '#g1{animation:g1 24s step-end infinite}@keyframes g1{0%{opacity:.15}20%{opacity:1}70%,100%{opacity:.15}}',
+    '#g2{animation:g2 24s step-end infinite}@keyframes g2{0%{opacity:1}45%{opacity:.15}85%,100%{opacity:1}}',
     '.s{animation:blink 4s step-end infinite}@keyframes blink{0%,100%{opacity:1}55%{opacity:.2}75%{opacity:1}}',
-    `#shoot{opacity:0;animation:shoot 9s step-end infinite}@keyframes shoot{0%{opacity:0;${move(0, 0)}}${Array.from({ length: 9 }, (_, i) => `${60 + i}%{opacity:1;${move(-40 * i, 20 * i)}}`).join('')}69%,100%{opacity:0;${move(0, 0)}}}`,
-    `#fog{animation:fog 70s steps(79) -30s infinite}@keyframes fog{0%{${move(-300, 0)}}100%{${move(1280, 0)}}}`,
+    '#led{animation:led 3s step-end infinite}@keyframes led{0%{opacity:1}50%,100%{opacity:.2}}',
   ].join('')
-  const stars = Array.from({ length: 40 }, (_, i) => {
-    const x = Math.floor((i * 0.618034 * 128) % 128) * 10
-    const y = 10 + Math.floor((i * 0.7548777 * 20) % 20) * 10
-    return box(x, y, i % 4 ? 5 : 10, i % 4 ? 5 : 10, `class="s" style="animation-delay:-${(i % 7) * 0.6}s" fill="${i % 5 ? '#fff' : '#ffc533'}"`)
-  })
-  const trail = [0, 1, 2, 3].map((i) => box(i * 20, -i * 10, 20, 10, `fill="#fff" opacity="${1 - i * 0.25}"`)).join('')
-  const fill = (rock, side) => `fill="${NIGHT[rock][side]}"`
-  const content = `<g shape-rendering="crispEdges">${box(0, 0, WIDTH, height, `fill="${NIGHT.sky}"`)}${stars.join('')}
-<g transform="translate(1040 90)">${disc(3, cell, 'fill="#fff4cf"')}</g><g transform="translate(860 40)"><g id="shoot" opacity="0">${trail}</g></g>
-<g opacity=".12" transform="translate(0 110)"><g id="fog">${cloud(CLOUDS[0], cell)}</g></g>
-${mountains(peaks, WIDTH / cell, height / cell, cell, fill)}</g>`
-  return svg(height, 'Night over the mountains, with the moon and a shooting star.', css, content)
+  const color = (name) => NIGHT[name]
+  const content = `<g shape-rendering="crispEdges">${box(0, 0, 128, 40, color('wall'))}<g transform="translate(0 40)">
+${box(left - 2, top - 2, wide + 4, high + 4, color('frame'))}${box(left - 3, bottom + 2, wide + 6, 1, color('sill'))}${box(left, top, wide, high, color('sky'))}
+${stars.map(([x, y], i) => box(x, y, 1, 1, i % 4 ? '#ffffff' : '#ffc533', `class="s" style="animation-delay:-${(i % 5) * 0.8}s"`)).join('')}${round(105, 7, 3, '#fff4cf')}
+${city(far, bottom, color('far'))}${city(near, bottom, color('near'), color('side'))}${lights(near, bottom, 'fill="#ffc533"')}
+${boxes(color('frame'), [[66, top, 1, high], [93, top, 1, high]])}
+${box(0, 30, 128, 2, color('desk'))}${box(0, 32, 128, 4, color('front'))}${box(0, 32, 128, 1, color('edge'))}
+${glow(6, -2, 24)}${lamp(6, -2, color('arm'))}
+${box(47, 27, 40, 1, '#8e9bb5')}${box(46, 28, 42, 2, '#5d6883')}${box(84, 28, 2, 1, '#78b900', 'id="led"')}${mug(91, 21)}${books(106, 20)}</g></g>`
+  return svg(height, 'The desk at night: the laptop is closed, and the lights of the city go out one by one.', css, content)
 }
 
-// One small picture of a mountain for each lesson, on 20 x 20 cells. It is too small for dither, so the sides of
-// a mountain are flat: one in the light, one in the shade. Mountains go from the back to the front.
-const BLUE = ['#80b8ff', '#2f81f7']
-const DEEP = ['#2f81f7', '#0550ae']
-const GREEN = ['#78b900', '#5e9200']
-const ORANGE = ['#ff8204', '#fa500f']
-const YELLOW = ['#ffc533', '#ff8204']
-const DUSK = ['#7a80c8', '#454a92']
-const SNOW = ['#ffffff', '#cce2ff']
-const LESSONS = [
-  // One high peak.
-  { sky: DAY.sky, mountains: [{ x: 10, top: 3, sides: DEEP, snow: 4 }, { x: 2, top: 14, sides: GREEN }, { x: 18, top: 13, sides: GREEN }] },
-  // Three heights to compare.
-  { sky: MORNING.sky, mountains: [{ x: 15, top: 3, sides: ORANGE, snow: 3 }, { x: 9, top: 8, sides: YELLOW }, { x: 3, top: 13, sides: GREEN }] },
-  // The sun between two peaks.
-  { sky: DAY.sky, round: [10, 7, 3, '#ffc533'], mountains: [{ x: 3, top: 5, sides: GREEN }, { x: 17, top: 5, sides: GREEN }, { x: 10, top: 14, sides: DEEP }] },
-  // Flat mountains of a canyon, in the evening.
-  { sky: EVENING.sky, mountains: [{ x: 14, top: 5, flat: 3, slope: 0.5, sides: YELLOW }, { x: 5, top: 9, flat: 3, slope: 0.5, sides: ORANGE }] },
-  // A range that surrounds a lower peak.
-  { sky: DAY.sky, mountains: [{ x: 4, top: 4, sides: BLUE, snow: 3 }, { x: 16, top: 4, sides: BLUE, snow: 3 }, { x: 10, top: 9, sides: YELLOW }, { x: 0, top: 15, sides: GREEN }, { x: 20, top: 15, sides: GREEN }] },
-  // The night, once the walk is over.
-  { sky: NIGHT.sky, round: [15, 5, 3, '#fff4cf'], mountains: [{ x: 7, top: 6, sides: DUSK, snow: 3 }, { x: 16, top: 13, sides: ['#1b5a34', '#0d3326'] }] },
-]
-function lesson({ sky, round, mountains: peaks }) {
-  const size = 20
-  const colorOf = (x, y) => {
-    let color = sky
-    if (round && Math.hypot(x + 0.5 - round[0], y + 0.5 - round[1]) <= round[2]) color = round[3]
-    for (const { x: center, top, sides, snow = 0, flat = 0, slope = 0.8 } of peaks) {
-      const half = flat + Math.ceil((y - top + 1) * slope)
-      if (y < top || x < center - half || x >= center + half) continue
-      // The snow ends in a zigzag.
-      const isSnow = y - top < snow + (x % 2 ? 1 : 0)
-      color = (isSnow && snow ? SNOW : sides)[x < center ? 0 : 1]
-    }
-    return color
-  }
-  const paths = new Map()
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; ) {
-      const color = colorOf(x, y)
-      let end = x + 1
-      while (end < size && colorOf(end, y) === color) end++
-      if (color !== sky) paths.set(color, `${paths.get(color) ?? ''}M${x} ${y}h${end - x}v1h${x - end}z`)
-      x = end
-    }
-  }
-  const drawn = [...paths].map(([color, d]) => `<path fill="${color}" d="${d}"/>`).join('')
-  return `<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" width="160" height="160" viewBox="0 0 ${size} ${size}">${box(0, 0, size, size, `fill="${sky}"`)}${drawn}</svg>\n`
+// One object of the desk for each lesson, on 20 x 20 cells.
+const COLORS = { k: INK, K: '#3a3a4a', n: '#8e9bb5', w: '#ffffff', s: '#cce2ff', o: '#ff8204', f: '#fa500f', y: '#ffc533', g: '#78b900', d: '#5e9200', b: '#2f81f7', B: '#0550ae' }
+const OBJECTS = {
+  // What is an LLM? An open book.
+  book: ['', '', '.wwwwww..wwwwww.', '.wwwwwwwwwwwwww.', 'Bwnnnnwwswnnnnwb', 'Bwwwwwwwswwwwwwb', 'Bwnnnnwwswnnnnwb', 'Bwwwwwwwswwwwwwb', 'Bwnnnwwwswoooowb', 'Bwwwwwwwswwwwwwb', 'Bwnnnnwwswnnnwwb', 'Bwwwwwwwswwwwwwb', 'BBBBBBBBbbbbbbbb', '.BBBBBBBbbbbbbb.'],
+  // How do you characterize an LLM? A magnifier.
+  magnifier: ['', '....kkkkk.......', '..kkssssskk.....', '..kswwsssssk....', '.kswwsssssssk...', '.kswssssssssk...', '.kssssssssssk...', '.kssssssssssk...', '..kssssssssk....', '..kkssssskkk....', '....kkkkk.kof...', '...........oof..', '............oof.', '.............oof', '..............of', ''],
+  // What is an agent? A laptop at work.
+  laptop: ['', '', '.kkkkkkkkkkkkkk.', '.kKKKKKKKKKKKKk.', '.kKoKwwwwKwwKKk.', '.kKKKKKKKKKKKKk.', '.kKbKnnnnnnKKKk.', '.kKKKKKKKKKKKKk.', '.kKgKggggKKKKKk.', '.kKKKKKKKKKKKKk.', '.kKKKKKKKKKKKKk.', '.kkkkkkkkkkkkkk.', 'nnnnnnnnnnnnnnnn', 'KKKKKKKKKKKKKKKK'],
+  // What is a skill? A binder of instructions.
+  binder: ['', '..ggggggggggggd.', '.nnggggggggggggd', '..ggwwwwwwwwwggd', '..ggwnnnnnnnwggd', '.nngwwwwwwwwwggd', '..ggwnnnnnwwwggd', '..ggwwwwwwwwwggd', '.nnggggggggggggd', '..ggggggggggggyy', '..ggggggggggggyy', '.nnggggggggggggd', '..ggggggggggggff', '..ggggggggggggff', '..dddddddddddddd', ''],
+  // What is a harness? A box with the tools.
+  toolbox: ['', '...y.......nn...', '...y......n..n..', '...y......nn.n..', '...n...kk..nn...', '...n.kkkkkknn...', '...n.k....knn...', 'ffffffffffffffff', 'foooooooooooooof', 'fooooookkoooooof', 'ffffffkyykffffff', 'fooooookkoooooof', 'foooooooooooooof', 'foooooooooooooof', 'ffffffffffffffff', ''],
+  // Recommendations: a checklist.
+  checklist: ['', '.....kkkkkk.....', '..yyykKKKKkyyy..', '..ywwkkkkkkwwy..', '..ywwwwwwwwwwy..', '..ywggwnnnnnwy..', '..ywggwwwwwwwy..', '..ywwwwwwwwwwy..', '..ywggwnnnnwwy..', '..ywggwwwwwwwy..', '..ywwwwwwwwwwy..', '..ywsswnnnnnwy..', '..ywsswwwwwwwy..', '..ywwwwwwwwwwy..', '..yyyyyyyyyyyy..', ''],
 }
+const object = (rows) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" width="160" height="160" viewBox="0 0 200 200">${box(0, 0, 20, 20, DAY.wall)}${drawing(rows, COLORS, 2, 2)}</svg>\n`
 
 mkdirSync(FOLDER, { recursive: true })
-const pictures = { 'mountains.svg': hero(), 'night.svg': footer() }
-LESSONS.forEach((view, i) => (pictures[`lesson-0${i + 1}.svg`] = lesson(view)))
+const pictures = { 'desk.svg': hero(), 'desk-night.svg': footer() }
+for (const [name, rows] of Object.entries(OBJECTS)) pictures[`${name}.svg`] = object(rows)
 for (const [name, picture] of Object.entries(pictures)) {
   writeFileSync(join(FOLDER, name), picture)
   console.log(`Wrote docs/images/readme/${name}`)
