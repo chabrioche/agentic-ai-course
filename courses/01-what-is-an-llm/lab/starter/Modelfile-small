@@ -1,0 +1,6 @@
+# The same model with a small context window. Create it with: ollama create course-llm-small -f Modelfile-small
+
+FROM qwen2.5:1.5b
+
+# Only 2,048 tokens, to see what happens when a conversation does not fit.
+PARAMETER num_ctx 2048

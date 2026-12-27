@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="560" height="231" viewBox="-24 -24 1184 488" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <style>
+    .diagram { fill: #f0f6fc; }
+    .diagram .back { fill: #0d1117; }
+    .diagram .box { fill: #18243f; stroke: #8492b0; }
+    .diagram .box-main { fill: #1f5fbf; stroke: none; }
+    .diagram .box-you { fill: #7a5900; stroke: none; }
+    .diagram .box-tool { fill: #3b4660; stroke: none; }
+    .diagram .line { stroke: #f0f6fc; }
+  </style>
+  <!-- The animation runs on a screen only. Printed, or with animations off, the drawing is complete and still. -->
+  <style>
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .lab-window-1 { animation: lab-window-1 12s linear infinite; }
+      .lab-window-2 { animation: lab-window-2 12s linear infinite; }
+      .lab-window-3 { animation: lab-window-3 12s linear infinite; }
+      .lab-window-old { animation: lab-window-old 12s linear infinite; }
+      .lab-window-out { animation: lab-window-3 12s linear infinite; }
+      @keyframes lab-window-1 { 0% { opacity: 0; } 4%, 97% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes lab-window-2 { 0%, 18% { opacity: 0; } 22%, 97% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes lab-window-3 { 0%, 45% { opacity: 0; } 49%, 97% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes lab-window-old {
+        0%, 18% { opacity: 0; transform: translateX(602px); }
+        22%, 41% { opacity: 1; transform: translateX(602px); }
+        49%, 97% { opacity: 0.6; transform: translateX(0); }
+        100% { opacity: 0; transform: translateX(0); }
+      }
+      .lab-window-name { animation: lab-window-name 12s linear infinite; }
+      @keyframes lab-window-name {
+        0% { opacity: 0; transform: translateX(602px); }
+        4%, 41% { opacity: 1; transform: translateX(602px); }
+        49%, 97% { opacity: 0.6; transform: translateX(0); }
+        100% { opacity: 0; transform: translateX(0); }
+      }
+    }
+  </style>
+  <rect class="back" x="-24" y="-24" width="1184" height="488" fill="#ffffff"/>
+  <circle class="box" cx="22" cy="28" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/><text x="22" y="38">1</text>
+  <text x="58" y="40" font-size="36" font-weight="700" text-anchor="start">Large window: everything fits</text>
+  <rect class="box" x="2" y="66" width="1132" height="126" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <g class="lab-window-1"><rect class="box box-you" x="20" y="84" width="200" height="90" fill="#ffe08a"/><text x="120.0" y="139">“I am Lina”</text></g>
+  <g class="lab-window-2"><rect class="box box-you" x="230" y="84" width="300" height="90" fill="#ffe08a"/><text x="380.0" y="139">Report</text></g>
+  <g class="lab-window-3"><rect class="box box-you" x="540" y="84" width="300" height="90" fill="#ffe08a"/><text x="690.0" y="139">Report</text></g>
+  <text x="984" y="139">free space</text>
+  <circle class="box" cx="22" cy="246" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/><text x="22" y="256">2</text>
+  <text x="58" y="258" font-size="36" font-weight="700" text-anchor="start">Small window: the oldest messages are left out</text>
+  <rect class="box" x="586" y="284" width="548" height="126" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <g class="lab-window-name" opacity="0.6"><rect class="box box-you" x="2" y="302" width="200" height="90" fill="#ffe08a"/><text x="102.0" y="357">“I am Lina”</text></g>
+  <g class="lab-window-old" opacity="0.6"><rect class="box box-you" x="212" y="302" width="300" height="90" fill="#ffe08a"/><text x="362.0" y="357">Report</text></g>
+  <g class="lab-window-3"><rect class="box box-you" x="816" y="302" width="300" height="90" fill="#ffe08a"/><text x="966.0" y="357">Report</text></g>
+</svg>

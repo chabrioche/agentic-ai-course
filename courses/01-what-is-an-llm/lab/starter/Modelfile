@@ -1,0 +1,7 @@
+# The model of the lab. Create it with: ollama create course-llm -f Modelfile
+
+# An assistant with 1.5 billion parameters, small enough for a laptop without a graphics card.
+FROM qwen2.5:1.5b
+
+# The context window: the model can read and write 8,192 tokens at most in one conversation.
+PARAMETER num_ctx 8192

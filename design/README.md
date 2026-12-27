@@ -68,6 +68,11 @@ Rules:
 - Number the parts with small circles, and explain each number in a list under the diagram. A reader must
   understand the diagram without the speaker.
 - Describe the diagram in the alt text.
+- A diagram can move when the movement explains something, such as a message that arrives. Draw it complete and still
+  first. Then put the animation in a `<style>` inside `@media screen and (prefers-reduced-motion: no-preference)`, so
+  that the PDFs and the people who turned animations off see the still version. Start the names of classes and
+  animations with the name of the diagram, because a page can contain several. Example:
+  [`lab-conversation.svg`](../docs/images/01-what-is-an-llm/lab-conversation.svg).
 
 ## Formulas
 
