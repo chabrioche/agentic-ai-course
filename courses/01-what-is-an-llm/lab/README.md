@@ -185,13 +185,32 @@ opencode
 
 The line under the text field must show `Chat · course-llm:latest`. Then do two tests:
 
-1. Ask `What is a token? Answer in one sentence.` The number of tokens and the percentage of the window appear at the
-   bottom of the screen.
+1. Ask `What is a token in a language model? Answer in one sentence.` The number of tokens and the
+   percentage of the window appear at the bottom of the screen.
 2. Type `@quarterly`, and press Enter to attach the file `quarterly.txt`. It is a fictional report of about 650 words. In
    the same message, ask `Which ticket tool does the team prefer, and why?`
 
+The recording shows these two tests on our computer. The number of tokens is highlighted at the bottom.
+
+<div align="center">
+
+![A session in OpenCode. A short question uses 201 tokens, 2% of the window. With the report, the conversation uses 1,200 tokens, 15% of the window](../../../docs/images/01-what-is-an-llm/lab-opencode-tokens.svg#gh-light-mode-only)
+![A session in OpenCode. A short question uses 201 tokens, 2% of the window. With the report, the conversation uses 1,200 tokens, 15% of the window](../../../docs/images/01-what-is-an-llm/lab-opencode-tokens-dark.svg#gh-dark-mode-only)
+
+</div>
+
+> [!NOTE]
+> The recordings of this lab are real sessions, sped up. We changed the colors, so your screen looks different.
+
 Now compare with an agent. Type `/new` to start a new conversation, and press Shift+Tab until the line shows `Build`.
 Ask the first question again. The answer can take one minute, because the model must first read a long text.
+
+<div align="center">
+
+![The same short question with the agent Build. It uses 4,500 tokens, 55% of the window](../../../docs/images/01-what-is-an-llm/lab-opencode-build.svg#gh-light-mode-only)
+![The same short question with the agent Build. It uses 4,500 tokens, 55% of the window](../../../docs/images/01-what-is-an-llm/lab-opencode-build-dark.svg#gh-dark-mode-only)
+
+</div>
 
 | Test | Tokens | Window used |
 | --- | --- | --- |
@@ -222,6 +241,15 @@ My name is Lina.
 What is my name?
 ```
 
+Look at the percentage after each message. The recording shows our session.
+
+<div align="center">
+
+![A session with the small window. The percentage goes from 9% to 55%, then 101%. After the last question it falls to 51%, and the model does not find the name](../../../docs/images/01-what-is-an-llm/lab-opencode-small-window.svg#gh-light-mode-only)
+![A session with the small window. The percentage goes from 9% to 55%, then 101%. After the last question it falls to 51%, and the model does not find the name](../../../docs/images/01-what-is-an-llm/lab-opencode-small-window-dark.svg#gh-dark-mode-only)
+
+</div>
+
 Then do the same with `course-llm:latest`, in a new conversation. The diagram shows the difference.
 
 <div align="center">
@@ -234,7 +262,8 @@ Then do the same with `course-llm:latest`, in a new conversation. The diagram sh
 1. **Large window**: all the messages fit, so the model can read the name.
 2. **Small window**: the messages do not fit. Ollama leaves out the oldest ones, and does not show a warning.
 
-**Check:** the small version does not find the name. The large version does.
+**Check:** with the small version, the percentage falls after the last question, and the model does not find the name. The
+large version finds it.
 
 <details>
 <summary>Hint</summary>

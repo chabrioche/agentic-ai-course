@@ -49,25 +49,36 @@ to save time.
 
 | Test | Tokens | Window used |
 | --- | :---: | :---: |
-| Chat, short question | 191 | 2% |
-| Chat, with the report | 1,086 | 13% |
-| Build, short question | 4,544 | 55% |
+| Chat, short question | 201 | 2% |
+| Chat, with the report | about 1,200 | 15% |
+| Build, short question | about 4,500 | 55% |
 
 The question is the same in the first and the last test. The difference is the text that the application adds: the
 instructions of the agent and the description of its tools. This is why Ollama recommends a window of at least 64,000
 tokens for coding agents.
 
+In our recording, the answer about the ticket tool contradicts itself. It first says that the team prefers the shared
+mailbox, then that it prefers the first tool. Only the second sentence is correct. The report was in the window, but the
+model still made a mistake, so we must check its answers.
+
 ## Step 6: fill the context window
 
-| Version | Window | "What is my name?" | Window used at the end |
-| --- | :---: | --- | :---: |
-| `course-llm-small` | 2,048 tokens | "You are called the customer support team." | 59% |
-| `course-llm` | 8,192 tokens | "Your name is Lina." | 26% |
+With `course-llm-small`, the window of 2,048 tokens overflows:
+
+| Message | Window used |
+| --- | :---: |
+| My name is Lina. | 9% |
+| First question, with the report | 55% |
+| Second question, with the report | 101% |
+| What is my name? | 51% |
+
+The model answers that the text does not give the name. With `course-llm`, the same conversation uses 26% of the window,
+and the model answers "Your name is Lina."
 
 Each copy of the report uses about 900 tokens. In the small window, Ollama leaves out the oldest messages, so the name and
 the first report disappear. The model does not say that something is missing: it answers with the text that remains.
 
-The small window is not full at the end, because the oldest messages are removed whole.
+The percentage falls at the end, because Ollama removes whole messages, and not only the tokens that do not fit.
 
 ## What did you notice?
 
