@@ -57,7 +57,7 @@ The question is the same in the first and the last test. The difference is the t
 instructions of the agent and the description of its tools. This is why Ollama recommends a window of at least 64,000
 tokens for coding agents.
 
-In our recording, the answer about the ticket tool contradicts itself. It first says that the team prefers the shared
+In our session, the answer about the ticket tool contradicts itself. It first says that the team prefers the shared
 mailbox, then that it prefers the first tool. Only the second sentence is correct. The report was in the window, but the
 model still made a mistake, so we must check its answers.
 

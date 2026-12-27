@@ -64,18 +64,14 @@ Rules:
 - In slides, use only the light version, without the `#` part.
 - Draw boxes with square corners. A box with a color has no border. A white box has a border of 4, or 3 for a small box.
 - Use at most 5 boxes, and 1 to 6 words in each. Label an arrow when its meaning is not obvious.
-- To show a program in a terminal, use a recording of a real session, in the colors of the design, with a light and a dark
+- To show a program in a terminal, use a still image of a real session, in the colors of the design, with a light and a dark
   version. Example: [`lab-opencode-tokens.svg`](../docs/images/01-what-is-an-llm/lab-opencode-tokens.svg). Do not add
   `class="diagram"` to it.
 - Do not use an `id`, because two diagrams on the same page would share it.
 - Number the parts with small circles, and explain each number in a list under the diagram. A reader must
   understand the diagram without the speaker.
 - Describe the diagram in the alt text.
-- A diagram can move when the movement explains something, such as a message that arrives. Draw it complete and still
-  first. Then put the animation in a `<style>` inside `@media screen and (prefers-reduced-motion: no-preference)`, so
-  that the PDFs and the people who turned animations off see the still version. Start the names of classes and
-  animations with the name of the diagram, because a page can contain several. Example:
-  [`lab-conversation.svg`](../docs/images/01-what-is-an-llm/lab-conversation.svg).
+- Diagrams and images of terminals do not move, because moving pictures next to a text are hard to follow.
 
 ## Formulas
 

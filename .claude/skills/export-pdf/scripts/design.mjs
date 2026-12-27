@@ -60,8 +60,7 @@ export function launchBrowser() {
   const executablePath = process.env.CHROME_PATH
   return puppeteer.launch({
     ...(executablePath ? { executablePath } : { channel: 'chrome' }),
-    // A PDF does not move: animated pictures show their still version.
     // Chrome cannot use its sandbox when it runs as root, for example in a container.
-    args: ['--force-prefers-reduced-motion', ...(process.getuid?.() === 0 ? ['--no-sandbox'] : [])],
+    args: process.getuid?.() === 0 ? ['--no-sandbox'] : [],
   })
 }
