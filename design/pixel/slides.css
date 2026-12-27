@@ -89,16 +89,16 @@ section.picture {
   background-repeat: no-repeat;
 }
 
-section.peaks {
-  background-image: url('backgrounds/peaks.svg'), linear-gradient(var(--ink), var(--ink));
+section.night {
+  background-image: url('backgrounds/night.svg'), linear-gradient(var(--ink), var(--ink));
 }
 
-section.valley {
-  background-image: url('backgrounds/valley.svg'), linear-gradient(var(--ink), var(--ink));
+section.books {
+  background-image: url('backgrounds/books.svg'), linear-gradient(var(--ink), var(--ink));
 }
 
-section.dunes {
-  background-image: url('backgrounds/dunes.svg'), linear-gradient(var(--ink), var(--ink));
+section.question {
+  background-image: url('backgrounds/question.svg'), linear-gradient(var(--ink), var(--ink));
 }
 
 section.picture footer {

@@ -12,10 +12,10 @@ npm install                                            # first time only
 npm run export -- 01-what-is-an-llm                    # lesson, slides and lab
 npm run export -- 01-what-is-an-llm --only handout     # or: --only slides, --only lab
 npm run export -- 01-what-is-an-llm --out /tmp/preview # write somewhere else
-npm run export -- --example --design dither            # every layout, in one design
+npm run export -- --example --design pixel             # every layout, in one design
 ```
 
-The styles are in `design/dither/`. Another folder of `design/` works with `--design <name>`.
+The styles are in `design/pixel/`. Another folder of `design/` works with `--design <name>`.
 
 | Source | Result | Style |
 | --- | --- | --- |
@@ -37,10 +37,11 @@ code cut on the right, and headings alone at the bottom of a page. Fix the Markd
 
 Commit the PDF together with its source.
 
-## Dithered images
+## Pictures
 
-`npm run dither -- <image> <output.png>` gives an image the style of the course. The options and the
-rules for choosing an image are in `design/dither/README.md`.
+`npm run scenes` draws the scenes of the slides, the covers and the strips between sections. `npm run diagrams` writes
+the dark version of the diagrams, and `npm run banner` draws the pictures of the main README. Run one of them only after
+a change in its drawings. The rules are in `design/pixel/README.md`.
 
 ## If it fails
 

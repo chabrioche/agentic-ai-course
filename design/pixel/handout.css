@@ -77,7 +77,6 @@ body {
 .picture {
   background: url('backgrounds/cover-lesson.svg') bottom / 100% auto no-repeat;
   flex: 0 1 182mm;
-  image-rendering: pixelated;
   margin: auto -25mm 0;
   min-height: 80mm;
 }

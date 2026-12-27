@@ -301,7 +301,7 @@ Source: Ouyang et al., 2022.
 
 ---
 
-<!-- _class: picture peaks -->
+<!-- _class: picture night -->
 
 ## After training
 
@@ -337,7 +337,7 @@ ChatGPT is not a model. It is an application that calls a model.
 
 ---
 
-<!-- _class: picture dunes -->
+<!-- _class: picture question -->
 
 ## A model without memory
 

@@ -22,8 +22,7 @@ Read these lessons first:
 - [What is a skill?](../04-what-is-a-skill/README.md)
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-1-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-1-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-1.svg" width="100%">
 </p>
 
 ## What is a harness?
@@ -37,8 +36,7 @@ Planned content:
 - Examples of existing harnesses
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-2-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-2-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-2.svg" width="100%">
 </p>
 
 ## What does a harness contain?
@@ -52,8 +50,7 @@ Planned content:
 - Permissions, isolated environments and automatic checks
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-3-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-3-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-3.svg" width="100%">
 </p>
 
 ## Why is it important to set up a harness?
@@ -67,8 +64,7 @@ Planned content:
 - The limits: maintenance, complexity and cost
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-4-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-4-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-4.svg" width="100%">
 </p>
 
 ## How is the harness of this course made?
@@ -82,8 +78,7 @@ Planned content:
 - From a request to a finished lesson
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-5-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-5-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-5.svg" width="100%">
 </p>
 
 ## Key points

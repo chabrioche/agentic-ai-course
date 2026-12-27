@@ -217,14 +217,7 @@ blockquote {
 
 .diagram .box {
   fill: var(--box);
-  rx: 0;
   stroke: var(--box-line);
-  stroke-width: 5;
-}
-
-/* Numbers stay in circles, and a deck draws its boxes with square corners. */
-.diagram circle.box {
-  stroke-width: 3;
 }
 
 .diagram .box-main {

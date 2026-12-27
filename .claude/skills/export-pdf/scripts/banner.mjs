@@ -1,113 +1,27 @@
 // The animated pictures of the main README: a desk in big flat pixels, from the morning to the night.
 //   npm run banner
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { designFolder, ROOT } from './design.mjs'
+import { ROOT } from './design.mjs'
+import { books, box, boxes, CELL, cells, city, COLORS, DAY, drawing, EVENING, glow, INK, lamp, lights, MORNING, mug, NIGHT, OBJECTS, round, WORDS } from './pixels.mjs'
 
 const FOLDER = join(ROOT, 'docs', 'images', 'readme')
-const WORDS = JSON.parse(readFileSync(join(designFolder('dither'), 'banner-words.json'), 'utf8'))
-const CELL = 10
 const WIDTH = 1280
 const BAR = 60
-const INK = '#18181b'
 const SECONDS = 32
 // The banner starts when the sun is already up.
 const START = '-4s'
 
-// What changes color during the day: the room, and the city behind the window.
-const DAY = {
-  wall: '#dfeeff', shade: '#cce2ff', words: INK, frame: '#ffffff', sill: '#a9c6f5', sky: '#b8dcff',
-  far: '#8fc0fb', near: '#2f81f7', side: '#0550ae', glass: '#cce2ff', desk: '#ff8204', front: '#fa500f', edge: '#d63f06', arm: INK, cloud: '#ffffff',
-}
-const EVENING = {
-  wall: '#ffe0c2', shade: '#ffd0a3', words: INK, frame: '#fff4e6', sill: '#f0a870', sky: '#ffb057',
-  far: '#ff8a4c', near: '#d6420c', side: '#9c2c0a', glass: '#ffe08a', desk: '#f57a08', front: '#dd4409', edge: '#b83606', arm: INK, cloud: '#ffe0c2',
-}
-const NIGHT = {
-  wall: '#1b2145', shade: '#232a55', words: '#ffffff', frame: '#7f8ac6', sill: '#4f5a96', sky: '#0c1029',
-  far: '#1a2350', near: '#27356f', side: '#1c2756', glass: '#ffc533', desk: '#b4531a', front: '#8c3212', edge: '#6e260d', arm: '#7480a8', cloud: '#3a4378',
-}
-const MORNING = {
-  wall: '#ffece3', shade: '#ffdccd', words: INK, frame: '#ffffff', sill: '#f2b9a2', sky: '#ffd0bc',
-  far: '#f7ab98', near: '#7f9fe0', side: '#5878c0', glass: '#ffe3d6', desk: '#ff8a24', front: '#fa5a1c', edge: '#d8480f', arm: INK, cloud: '#ffffff',
-}
 const TIMES = [[0, DAY], [34, DAY], [40, EVENING], [48, EVENING], [54, NIGHT], [84, NIGHT], [90, MORNING], [95, MORNING], [100, DAY]]
 
-// A color starts with # or is the name of a color above.
-const paint = (color) => (color[0] === '#' ? `fill="${color}"` : `class="${color}"`)
-const cells = (x, y, width, height) => `M${x * CELL} ${y * CELL}h${width * CELL}v${height * CELL}h${-width * CELL}z`
-const box = (x, y, width, height, color, more = '') => `<path ${paint(color)} ${more} d="${cells(x, y, width, height)}"/>`
-const boxes = (color, list) => `<path ${paint(color)} d="${list.map((one) => cells(...one)).join('')}"/>`
 const move = (x, y) => `transform:translate(${x * CELL}px,${y * CELL}px)`
 const STILL = '@media (prefers-reduced-motion:reduce){*{animation:none!important}}'
-
-// A drawing made of letters: each letter is a cell, and the palette gives its color.
-function drawing(rows, palette, left = 0, top = 0) {
-  return Object.entries(palette)
-    .map(([letter, color]) => {
-      const runs = rows.flatMap((row, y) =>
-        [...row.matchAll(new RegExp(`${letter}+`, 'g'))].map((run) => [left + run.index, top + y, run[0].length, 1]),
-      )
-      return runs.length ? boxes(color, runs) : ''
-    })
-    .join('')
-}
-
-function round(x, y, radius, color) {
-  const rows = Array.from({ length: radius * 2 }, (_, i) => {
-    const half = Math.round(Math.sqrt(radius ** 2 - (i - radius + 0.5) ** 2))
-    return [x - half, y - radius + i, half * 2, 1]
-  })
-  return boxes(color, rows)
-}
 
 function svg(height, label, css, content) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${height}" role="img" aria-label="${label}"><style>${css}${STILL}</style>${content}</svg>\n`
 }
 
-// The city: [left, top, width, side in the shade]. Each building goes down to the bottom of the window.
-function city(buildings, bottom, color, shade) {
-  const walls = boxes(color, buildings.map(([x, y, width]) => [x, y, width, bottom - y]))
-  return shade ? walls + boxes(shade, buildings.map(([x, y, width]) => [x + width - 1, y, 1, bottom - y])) : walls
-}
-// Its windows, in groups that switch off at different moments.
-function lights(buildings, bottom, attributes) {
-  const groups = ['', '', '']
-  buildings.forEach(([x, y, width], building) => {
-    for (let row = y + 2; row < bottom - 1; row += 3) {
-      for (let column = x + 1; column < x + width - 2; column += 2) {
-        const chance = (building * 7 + row * 5 + column * 3) % 11
-        if (chance > 2) groups[chance % 3] += cells(column, row, 1, 1)
-      }
-    }
-  })
-  return groups.map((d, i) => `<path ${attributes} id="g${i}" d="${d}"/>`).join('')
-}
-
-const MUG = ['ggggggggggg...', 'gggggggggggdd.', 'glggggggggg.dd', 'glggggggggg..d', 'glggggggggg..d', 'glggggggggg.dd', 'gggggggggggdd.', 'ggggggggggg...', '.ddddddddd....']
-const MUG_COLORS = { g: '#78b900', d: '#5e9200', l: '#a5d63f' }
-const STEAM = [['..w..', '.w...', '.w...', '..w..', '..w..', '.w...'], ['.w...', '..w..', '..w..', '.w...', '.w...', '..w..']]
-const mug = (x, y) =>
-  `${STEAM.map((rows, i) => `<g class="steam" style="animation-delay:-${i}s">${drawing(rows, { w: '#ffffff' }, x + 2, y - 8)}${drawing(rows, { w: '#ffffff' }, x + 5, y - 7)}</g>`).join('')}${drawing(MUG, MUG_COLORS, x, y)}`
 const STEAM_CSS = '.steam{opacity:0;animation:steam 2s step-end infinite}@keyframes steam{0%{opacity:.75}50%,100%{opacity:0}}'
-
-const books = (x, y) =>
-  box(x + 1, y, 18, 3, '#ffffff') + box(x + 1, y + 1, 18, 1, '#cce2ff') + box(x + 1, y, 2, 3, '#fa500f') +
-  box(x + 3, y + 3, 17, 3, '#ffc533') + box(x + 6, y + 3, 1, 3, '#ff8204') + box(x + 16, y + 3, 1, 3, '#ff8204') +
-  box(x, y + 6, 21, 4, '#0550ae') + box(x + 3, y + 6, 1, 4, '#2f81f7') + box(x + 6, y + 7, 8, 1, '#80b8ff')
-
-// A lamp with an arm in two parts. Its light is a wide shape of steps.
-const lamp = (x, y, arm) =>
-  boxes(arm, [
-    [x, y + 30, 13, 2], [x + 5, y + 28, 3, 2],
-    ...Array.from({ length: 7 }, (_, i) => [x + 5 - Math.floor(i / 2), y + 26 - i * 2, 2, 2]),
-    ...Array.from({ length: 6 }, (_, i) => [x + 2 + i * 2, y + 12 - i * 2, 3, 2]),
-  ]) +
-  box(x + 1, y + 13, 3, 2, '#8e9bb5') +
-  boxes('#fa500f', [[x + 13, y, 5, 2], [x + 12, y + 2, 8, 2], [x + 11, y + 4, 11, 3]]) +
-  boxes('#ff8204', [[x + 13, y, 1, 2], [x + 12, y + 2, 2, 2], [x + 11, y + 4, 2, 3]])
-const glow = (x, y, height) =>
-  Array.from({ length: height / 3 }, (_, i) => box(x + 12 - i, y + 7 + i * 3, 9 + i * 2, 3, '#ffb84d', 'opacity=".34"')).join('') + box(x + 13, y + 7, 7, 1, '#fff4cf')
 
 // The first banner: a day of work in 32 seconds, while the agent works in the terminal.
 function hero() {
@@ -216,22 +130,6 @@ ${box(47, 27, 40, 1, '#8e9bb5')}${box(46, 28, 42, 2, '#5d6883')}${box(84, 28, 2,
   return svg(height, 'The desk at night: the laptop is closed, and the lights of the city go out one by one.', css, content)
 }
 
-// One picture for each lesson, on 20 x 20 cells. The drawings of 16 rows have a margin of 2 cells.
-const COLORS = { k: INK, l: '#ff6b2c', K: '#3a3a4a', n: '#8e9bb5', w: '#ffffff', s: '#cce2ff', o: '#ff8204', f: '#fa500f', y: '#ffc533', g: '#78b900', d: '#5e9200', b: '#2f81f7', B: '#0550ae' }
-const OBJECTS = {
-  // What is an LLM? A network of neurons, from its inputs to its outputs. It fills the 20 x 20 cells.
-  network: ['....................', '........bbbB........', '........bbbB........', '.ooof...bbbB........', '.ooofnnnBBBBnn.gggd.', '.ooof....n....ngggd.', '.ffffn..n...n..gggd.', '....n.n......n.dddd.', '.....n.nbbbB.nn.n...', '......n.bbbBn.nn....', '......n.bbbB...n....', '.....n..BBBBnnngggd.', '.ooof.nn.....nngggd.', '.ooofn.........gggd.', '.ooof...n...n..dddd.', '.ffffnn.bbbB.nn.....', '.......nbbbBn.......', '........bbbB........', '........BBBB........', '....................'],
-  // How do you characterize an LLM? A magnifier.
-  magnifier: ['', '....kkkkk.......', '..kkssssskk.....', '..kswwsssssk....', '.kswwsssssssk...', '.kswssssssssk...', '.kssssssssssk...', '.kssssssssssk...', '..kssssssssk....', '..kkssssskkk....', '....kkkkk.kof...', '...........oof..', '............oof.', '.............oof', '..............of', ''],
-  // What is an agent? The cat with a hard hat, as in the README of the harness: it does the work.
-  agent: ['..l.....l.......', '..llgggll.......', '..ggdggg........', '..ggdgggg.......', '.ddddddddd......', '.ooooooooo......', '.okoooooko..ff..', '.okoooooko....f.', '.loowkwool....f.', '.fowwwwwof...ff.', '..ooooooooo..f..', '.ooowwwooolo.ff.', '.oowwwwwoolooo..', '.oowwwwwoooloof.', '.oowwwwwooolooff', '.oowwwwwoooloof.'],
-  // What is a skill? One tool.
-  wrench: ['', '..........kkkk..', '.........knnk...', '........knnk...k', '........knnk..kk', '........knnnkknk', '........knnnnnnk', '.......kooonnnk.', '......kooookkk..', '.....kooook.....', '....kooook......', '...kooook.......', '..kooook........', '..kofok.........', '...kkk..........', ''],
-  // What is a harness? What surrounds the agent: instructions, commands, tools and checks.
-  harness: ['wwwws..........kkkkk', 'wnnww..........kgkkk', 'wwwwwnnnnnnnnnnkkgkk', 'wnnnw..........kgkwk', 'wwwww..........kkkkk', '..n...l.....l....n..', '..n...llgggll....n..', '..n...ggdggg.....n..', '..n...ggdgggg....n..', '..n..ddddddddd...n..', '..n..ooooooooo...n..', '..n..okoooooko...n..', '..n..okoooooko...n..', '..n..loowkwool...n..', '..n...owwwwwo....n..', 'yyyyy..........ggggg', 'ykyky..........ggggw', 'ykkkynnnnnnnnnnwggwg', 'yykyy..........gwwgg', 'yykyy..........ggggg'],
-  // Recommendations: a checklist.
-  checklist: ['', '.....kkkkkk.....', '..yyykKKKKkyyy..', '..ywwkkkkkkwwy..', '..ywwwwwwwwwwy..', '..ywggwnnnnnwy..', '..ywggwwwwwwwy..', '..ywwwwwwwwwwy..', '..ywggwnnnnwwy..', '..ywggwwwwwwwy..', '..ywwwwwwwwwwy..', '..ywsswnnnnnwy..', '..ywsswwwwwwwy..', '..ywwwwwwwwwwy..', '..yyyyyyyyyyyy..', ''],
-}
 const object = (rows, margin = rows.length === 20 ? 0 : 2) =>
   `<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" width="160" height="160" viewBox="0 0 200 200">${box(0, 0, 20, 20, DAY.wall)}${drawing(rows, COLORS, margin, margin)}</svg>\n`
 

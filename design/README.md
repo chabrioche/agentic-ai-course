@@ -5,7 +5,7 @@ their colors, fonts and pictures from it.
 
 | Design | Style |
 | --- | --- |
-| [`dither/`](dither) | Mountains drawn with dots, in blue, green and yellow. The default design |
+| [`pixel/`](pixel) | Cats and desk objects in big flat pixels, with a black bar. The default design |
 
 A design contains:
 
@@ -21,8 +21,8 @@ with every design.
 
 ## Pictures
 
-Use only **mountains**. They come with the `picture` layout and with the openings of parts.
-The main README is the exception: it shows a desk, as `dither/README.md` explains.
+Use only the pictures of the design. They come with the `picture` layout, the openings of parts, the covers and the
+strips between the sections of a lesson. The characters and objects are described in `pixel/README.md`.
 
 ## Diagrams
 
@@ -39,7 +39,7 @@ Rules:
   On GitHub, it uses the colors written in the file.
 - Keep the `back` rectangle at the top of the file. It gives the diagram its own background.
 - Write the light version only. `npm run diagrams` makes `name-dark.svg` from it, with the colors of
-  `design/dither/diagrams-dark.css`. Run it after each change in a diagram.
+  `design/pixel/diagrams-dark.css`. Run it after each change in a diagram.
 - Use the classes `box`, `line` and `arrow`. For color, add `box-main` for the model or the main part,
   `box-you` for people and inputs, and `box-tool` for tools and results.
   In a process, keep these meanings in every diagram: blue enters the model, yellow is the model, and green is
@@ -62,6 +62,7 @@ Rules:
   mode. Do not use `prefers-color-scheme` or `<picture>`: they can follow the computer instead of the theme
   chosen on GitHub ([discussion](https://github.com/orgs/community/discussions/210983)).
 - In slides, use only the light version, without the `#` part.
+- Draw boxes with square corners and a border of 5, or 3 for a small box inside another.
 - Use at most 5 boxes, and 1 to 6 words in each. Label an arrow when its meaning is not obvious.
 - Do not use an `id`, because two diagrams on the same page would share it.
 - Number the parts with small circles, and explain each number in a list under the diagram. A reader must
@@ -84,7 +85,7 @@ when the LaTeX has a mistake.
 ## Booklets
 
 A lesson becomes `handout.pdf` and a lab becomes `lab/lab.pdf`. Both are A4 booklets: a full cover, then
-one column of text. The lesson is blue with a white cover, and the lab is green with a dark cover.
+one column of text. The lesson has a pale blue cover, and the lab has a yellow one.
 
 The export builds the booklet from the headings of [`templates/lesson.md`](../templates/lesson.md) and
 [`templates/lab.md`](../templates/lab.md), so keep their exact words:
@@ -96,7 +97,7 @@ The export builds the booklet from the headings of [`templates/lesson.md`](../te
 | Your own `##` questions in a lesson | Numbered sections: 1, 2, 3. Each one starts on a new page |
 | `## Key points` | A yellow block, never cut between two pages |
 | `<!-- page break -->` on its own line, with an empty line before and after | A new page. GitHub does not show it |
-| `## Step 1: ...` in a lab | "Step 1" in green, then the name of the step |
+| `## Step 1: ...` in a lab | "Step 1" in dark orange, then the name of the step |
 | `**Check:**` at the start of a paragraph in a lab | A box that students can tick |
 | An empty cell in a table | Room to write by hand |
 | `<details>` | Open, because a PDF cannot unfold it |
@@ -125,7 +126,7 @@ change the words. The result is in the `example/slides.pdf` file of each design.
 | `compare` | Put two things side by side | `##` title, then twice: `###` name and one list or paragraph |
 | `steps` | Show a process | `##` title, then a numbered list of 3 or 4 steps |
 | `split` | Comment on code or a diagram | `##` title, then exactly two blocks |
-| `picture peaks`, `picture valley` or `picture dunes` | Add a picture to a text or a table | `##` title, then up to 5 bullets or a small table |
+| `picture night`, `picture books` or `picture question` | Add a picture to a text or a table | `##` title, then up to 5 bullets or a small table |
 | `diagram-slide` | Show how parts work together | `##` title, one diagram, then a list that explains each part, in 2 columns |
 | `number` | Make a number memorable | `#` number of 1 to 4 characters, then its meaning |
 | `quiz` | Ask the room | `##` question, then a numbered list of 2 to 4 answers |
