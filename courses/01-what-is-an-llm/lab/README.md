@@ -100,10 +100,26 @@ Suggest a name for a coffee shop. Answer with the name only.
 Repeat the last two lines three times, and write the answers in the table. Then type `/set parameter temperature 1.5`,
 and do the same.
 
-| Temperature | Answer 1 | Answer 2 | Answer 3 |
-| --- | --- | --- | --- |
-| 0 | | | |
-| 1.5 | | | |
+<table>
+  <tr>
+    <th align="left" width="190">Temperature</th>
+    <th align="left" width="270">Answer 1</th>
+    <th align="left" width="270">Answer 2</th>
+    <th align="left" width="270">Answer 3</th>
+  </tr>
+  <tr>
+    <td>0</td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>1.5</td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+</table>
 
 **Check:** the answers are the same, or almost, at temperature 0. They vary at temperature 1.5.
 
@@ -212,11 +228,28 @@ Ask the first question again. The answer can take one minute, because the model 
 
 </div>
 
-| Test | Tokens | Window used |
-| --- | --- | --- |
-| Chat, short question | | |
-| Chat, with the report | | |
-| Build, short question | | |
+<table>
+  <tr>
+    <th align="left" width="500">Test</th>
+    <th align="left" width="250">Tokens</th>
+    <th align="left" width="250">Window used</th>
+  </tr>
+  <tr>
+    <td>Chat, short question</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Chat, with the report</td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Build, short question</td>
+    <td></td>
+    <td></td>
+  </tr>
+</table>
 
 `Build` is the coding agent of OpenCode. With each request, it sends long instructions and the description of its tools.
 `Chat` is a simple agent that we made for this lab, without tools.

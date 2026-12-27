@@ -10,7 +10,7 @@
   </style>
   <rect class="back" x="-24" y="-24" width="1184" height="448" fill="#ffffff"/>
   <rect class="box" x="2" y="2" width="1132" height="396" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
-  <text x="32" y="54" font-size="36" font-weight="700" text-anchor="start">Your computer</text>
+  <text x="568" y="54" font-size="36" font-weight="700">Your computer</text>
   <path class="line" d="M300 170H394" fill="none" stroke="#101a33" stroke-width="4"/><path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(412 170) rotate(0)"/>
   <path class="line" d="M706 170H800" fill="none" stroke="#101a33" stroke-width="4"/><path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(818 170) rotate(0)"/>
   <path class="line" d="M818 250H724" fill="none" stroke="#101a33" stroke-width="4"/><path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(706 250) rotate(180)"/>
