@@ -1,0 +1,310 @@
+/* The lesson and the lab as A4 booklets: a full cover, then one calm column. */
+@page {
+  margin: 20mm 0 22mm;
+  size: A4;
+
+  @bottom-left {
+    color: #5d6883;
+    content: 'Agentic AI Course';
+    font: 9pt 'Plex Sans', Arial, sans-serif;
+    padding-left: 25mm;
+  }
+
+  @bottom-right {
+    color: #5d6883;
+    content: counter(page) ' / ' counter(pages);
+    font: 9pt 'Plex Sans', Arial, sans-serif;
+    padding-right: 25mm;
+  }
+}
+
+@page :first {
+  margin: 0;
+
+  @bottom-left {
+    content: none;
+  }
+
+  @bottom-right {
+    content: none;
+  }
+}
+
+/* The side margins are here and not in @page, so that the cover can reach the edges. */
+body {
+  --tone: var(--blue);
+  color: var(--ink);
+  font: 11pt/1.45 var(--text-font);
+  margin: 0;
+  padding: 0 25mm;
+  width: 160mm;
+}
+
+.lab {
+  --tone: #b03a08;
+}
+
+/* Cover */
+.cover {
+  box-sizing: border-box;
+  break-after: page;
+  display: flex;
+  flex-direction: column;
+  height: 297mm;
+  margin: 0 -25mm;
+  overflow: hidden;
+  background: #dfeeff;
+  padding: 28mm 25mm 0;
+  position: relative;
+}
+
+.lab .cover {
+  background: #ffc533;
+}
+
+/* The black bar of the banners */
+.cover::before {
+  background: url('backgrounds/bar.svg') center / 100% 100%;
+  content: '';
+  height: 9.84mm;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+/* The picture gives way when the text is long, down to its smallest height. */
+.picture {
+  background: url('backgrounds/cover-lesson.svg') bottom / 100% auto no-repeat;
+  flex: 0 1 182mm;
+  image-rendering: pixelated;
+  margin: auto -25mm 0;
+  min-height: 80mm;
+}
+
+.lab .picture {
+  background-image: url('backgrounds/cover-lab.svg');
+}
+
+.cover > :not(.picture) {
+  flex: none;
+}
+
+.label {
+  color: var(--tone);
+  font-size: 13pt;
+  font-weight: 700;
+  margin: 0 0 5mm;
+}
+
+h1 {
+  font-size: 46pt;
+  line-height: 1.05;
+  margin: 0 0 6mm;
+  text-wrap: balance;
+}
+
+/* The question that the lesson answers, or what the lab builds */
+h1 + p {
+  font-size: 17pt;
+  line-height: 1.4;
+  margin: 0 0 6mm;
+}
+
+h1 + p strong {
+  font-weight: 400;
+}
+
+.cover .goals {
+  margin: 2mm 0 0;
+}
+
+.cover .goals h2 {
+  font-size: 13pt;
+  margin-bottom: 4pt;
+}
+
+.lab .label,
+.lab h1,
+.cover th {
+  color: inherit;
+}
+
+.lab .cover :is(th, td) {
+  border-color: currentColor;
+}
+
+.lab .cover td {
+  border-bottom: 0;
+}
+
+.cover .markdown-alert {
+  color: var(--ink);
+}
+
+/* Sections */
+section {
+  margin-top: 30pt;
+}
+
+.cover + section {
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 20pt;
+  margin: 0 0 8pt;
+}
+
+h3 {
+  font-size: 13pt;
+  margin: 18pt 0 6pt;
+}
+
+.number,
+li::marker {
+  color: var(--tone);
+}
+
+h4 {
+  font-size: 11pt;
+  margin: 12pt 0 3pt;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 9pt;
+}
+
+ul,
+ol {
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 3pt;
+}
+
+/* Both edges of the text are straight, like in a printed book. */
+section:not(.sources) :is(p, li) {
+  text-align: justify;
+}
+
+blockquote {
+  margin-right: 0;
+}
+
+pre,
+table,
+details,
+.markdown-alert {
+  margin: 12pt 0;
+}
+
+pre {
+  font-size: 9.5pt;
+}
+
+img,
+.diagram {
+  display: block;
+  margin: 9pt auto;
+  max-width: 100%;
+}
+
+.diagram {
+  width: 80%;
+}
+
+summary {
+  font-weight: 700;
+  list-style: none;
+  margin-bottom: 4pt;
+}
+
+.key-points {
+  border-top: 5pt solid #ffc533;
+  background: var(--yellow-tint);
+  padding: 14pt 16pt 8pt;
+}
+
+.sources {
+  font-size: 9.5pt;
+}
+
+.key-points li::marker {
+  color: var(--ink);
+}
+
+/* A box to tick when a step of the lab works */
+.check {
+  border: 1.5pt solid var(--green);
+  margin: 12pt 0;
+  padding: 7pt 10pt 7pt 30pt;
+  position: relative;
+}
+
+.check::before {
+  border: 1.5pt solid var(--green);
+  content: '';
+  height: 8pt;
+  left: 10pt;
+  position: absolute;
+  top: 10.5pt;
+  width: 8pt;
+}
+
+.check > strong:first-child {
+  color: var(--green);
+}
+
+.blank {
+  border-left: 1px solid var(--line);
+  height: 9mm;
+}
+
+/* Page breaks */
+/* In a lesson, each numbered section starts on a new page. Inside a section, the text fills the pages. */
+.lesson section:not(.before + section):has(> h2 > .number) {
+  break-before: page;
+  margin-top: 0;
+}
+
+/* The author adds a break with <!-- page break --> on its own line. */
+.page-break {
+  break-after: page;
+}
+
+.page-break + * {
+  margin-top: 0;
+}
+
+h2,
+h3,
+h4,
+summary,
+p:has(+ pre, + .formula, + table, + ul, + ol, + p > .diagram, + p > img, + div[align]) {
+  break-after: avoid;
+}
+
+p:has(+ pre, + .formula, + table, + p > .diagram, + p > img, + div[align]),
+li,
+pre,
+table,
+tr,
+img,
+.diagram,
+.markdown-alert,
+.key-points,
+.mistakes ul,
+.check,
+.formula {
+  break-inside: avoid;
+}
+
+p,
+li {
+  orphans: 3;
+  widows: 3;
+}

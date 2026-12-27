@@ -1,0 +1,252 @@
+/* @theme agentic-ai-base */
+/* Shared by the slides and the handout. The rules behind it are in README.md. */
+
+@font-face {
+  font-family: 'Inter';
+  font-weight: 100 900;
+  src: url('fonts/inter.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plex Sans';
+  font-weight: 100 700;
+  src: url('fonts/ibm-plex-sans.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plex Sans';
+  font-style: italic;
+  font-weight: 100 700;
+  src: url('fonts/ibm-plex-sans-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plex Mono';
+  font-weight: 400;
+  src: url('fonts/ibm-plex-mono.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plex Mono';
+  font-weight: 700;
+  src: url('fonts/ibm-plex-mono-bold.woff2') format('woff2');
+}
+
+:root {
+  --page: #ffffff;
+  --blue: #0550ae;
+  --blue-tint: #dfeeff;
+  --green: #4a7300;
+  --green-tint: #e6f5c4;
+  --yellow: #8a5200;
+  --yellow-tint: #ffedbd;
+  --ink: #18181b;
+  --muted: #5d6883;
+  --line: #d5dbe5;
+  --surface: #eef4fc;
+  --accent: #fa500f;
+  --box: #ffffff;
+  --box-line: var(--ink);
+  --box-main: #ffc533;
+  --box-you: #cce2ff;
+  --box-tool: #c5e57e;
+  --label-font: 'Plex Sans', Arial, sans-serif;
+  --title-font: 'Inter', Arial, sans-serif;
+  --text-font: 'Plex Sans', Arial, sans-serif;
+  --code-font: 'Plex Mono', Menlo, Consolas, monospace;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  font-family: var(--title-font);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+h1 {
+  font-weight: 500;
+}
+
+h2,
+h3 {
+  font-weight: 600;
+}
+
+a {
+  color: var(--blue);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.15em;
+}
+
+ul {
+  list-style: square;
+}
+
+li::marker {
+  color: var(--accent);
+}
+
+code {
+  background: var(--surface);
+  border-radius: 0;
+  font-family: var(--code-font);
+  font-size: 0.92em;
+  padding: 0.05em 0.25em;
+}
+
+pre {
+  background: var(--surface);
+  border-left: 0.25em solid var(--ink);
+  padding: 0.9em 1.1em;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  white-space: pre-wrap;
+}
+
+.hljs-comment {
+  color: var(--muted);
+}
+
+.hljs-keyword,
+.hljs-built_in,
+.hljs-title {
+  color: var(--blue);
+}
+
+.hljs-string {
+  color: var(--green);
+}
+
+.hljs-number,
+.hljs-literal {
+  color: var(--yellow);
+}
+
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.45em 0.7em 0.45em 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  border-bottom: 2px solid var(--ink);
+}
+
+blockquote {
+  border-left: 0.25em solid var(--line);
+  margin-left: 0;
+  padding-left: 1em;
+}
+
+/* Blue explains, green shows, yellow warns. */
+.markdown-alert {
+  --tone: var(--blue);
+  background: var(--blue-tint);
+  padding: 0.8em 1.1em;
+}
+
+.markdown-alert-tip {
+  --tone: var(--green);
+  background: var(--green-tint);
+}
+
+.markdown-alert-warning,
+.markdown-alert-caution {
+  --tone: var(--yellow);
+  background: var(--yellow-tint);
+}
+
+.markdown-alert > * {
+  margin: 0;
+}
+
+.markdown-alert > * + * {
+  margin-top: 0.35em;
+}
+
+.markdown-alert-title {
+  align-items: center;
+  color: var(--tone);
+  display: flex;
+  font-weight: 700;
+  gap: 0.4em;
+}
+
+.markdown-alert-title svg {
+  fill: currentColor;
+  height: 1em;
+  width: 1em;
+}
+
+/* Formulas, from ```math blocks */
+.formula {
+  font-size: 0.9em;
+  margin: 0.8em 0;
+  text-align: center;
+}
+
+.formula svg {
+  display: inline-block;
+  max-width: 100%;
+}
+
+/* Diagrams: the same SVG file takes the colors of each design. */
+.diagram {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.diagram text {
+  fill: var(--ink);
+  font-family: var(--label-font);
+}
+
+.diagram .box {
+  fill: var(--box);
+  rx: 0;
+  stroke: var(--box-line);
+  stroke-width: 5;
+}
+
+/* Numbers stay in circles, and a deck draws its boxes with square corners. */
+.diagram circle.box {
+  stroke-width: 3;
+}
+
+.diagram .box-main {
+  fill: var(--box-main);
+}
+
+.diagram .box-you {
+  fill: var(--box-you);
+}
+
+.diagram .box-tool {
+  fill: var(--box-tool);
+}
+
+.diagram .line {
+  stroke: var(--ink);
+}
+
+.diagram .arrow {
+  fill: var(--ink);
+}
+
+.diagram .back {
+  fill: none;
+}
