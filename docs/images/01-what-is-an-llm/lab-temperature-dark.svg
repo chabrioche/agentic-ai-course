@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="560" height="221" viewBox="-24 -24 1184 468" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <style>
+    .diagram { fill: #f0f6fc; }
+    .diagram .back { fill: #0d1117; }
+    .diagram .box { fill: #18243f; stroke: #8492b0; }
+    .diagram .box-main { fill: #1f5fbf; stroke: none; }
+    .diagram .box-you { fill: #7a5900; stroke: none; }
+    .diagram .box-tool { fill: #3b4660; stroke: none; }
+    .diagram .line { stroke: #f0f6fc; }
+  </style>
+  <rect class="back" x="-24" y="-24" width="1184" height="468" fill="#ffffff"/>
+  <rect class="box" x="2" y="2" width="350" height="416" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/><text x="177" y="54" font-size="36" font-weight="700">Temperature 0.5</text><rect class="box box-main" x="29" y="134" width="92" height="226" fill="#8fb8f2"/><text x="75" y="122">87%</text><text x="75" y="396">report</text><rect class="box box-main" x="131" y="329" width="92" height="31" fill="#8fb8f2"/><text x="177" y="317">12%</text><text x="177" y="396">file</text><rect class="box box-main" x="233" y="355" width="92" height="5" fill="#8fb8f2"/><text x="279" y="343">2%</text><text x="279" y="396">invoice</text>
+  <rect class="box" x="393" y="2" width="350" height="416" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/><text x="568" y="54" font-size="36" font-weight="700">Temperature 1</text><rect class="box box-main" x="420" y="186" width="92" height="174" fill="#8fb8f2"/><text x="466" y="174">67%</text><text x="466" y="396">report</text><rect class="box box-main" x="522" y="298" width="92" height="62" fill="#8fb8f2"/><text x="568" y="286">24%</text><text x="568" y="396">file</text><rect class="box box-main" x="624" y="337" width="92" height="23" fill="#8fb8f2"/><text x="670" y="325">9%</text><text x="670" y="396">invoice</text>
+  <rect class="box" x="784" y="2" width="350" height="416" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/><text x="959" y="54" font-size="36" font-weight="700">Temperature 2</text><rect class="box box-main" x="811" y="227" width="92" height="133" fill="#8fb8f2"/><text x="857" y="215">51%</text><text x="857" y="396">report</text><rect class="box box-main" x="913" y="279" width="92" height="81" fill="#8fb8f2"/><text x="959" y="267">31%</text><text x="959" y="396">file</text><rect class="box box-main" x="1015" y="311" width="92" height="49" fill="#8fb8f2"/><text x="1061" y="299">19%</text><text x="1061" y="396">invoice</text>
+</svg>

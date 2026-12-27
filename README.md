@@ -87,7 +87,7 @@ Each topic has its own folder in [`courses/`](courses), with the same content:
 - **`code/`**: ready-to-use code, when the topic needs it.
 - **`lab/`**: hands-on work, with instructions (also as a PDF), files to start from and a solution.
 
-The first lesson is ready. Its lab and the other topics are being prepared.
+The first lesson and its [lab](courses/01-what-is-an-llm/lab/README.md) are ready. The other topics are being prepared.
 
 ## How the courses are made
 
