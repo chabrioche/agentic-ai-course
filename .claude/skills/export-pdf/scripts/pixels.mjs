@@ -131,3 +131,75 @@ export const CATS = {
   // The head of the cat, for the black bars.
   head: ['.l.....l.', '.ll...ll.', '.loofool.', 'loofofool', 'ookoookoo', 'ookoookoo', 'loowkwool', '.owwwwwo.'],
 }
+
+// The same cats, when they move. A cat is a pile of layers: [seconds of the loop, moments, frames].
+// A moment is [percentage of the loop, number of the frame], and a frame is [left, top, rows].
+// A layer that does not move has one frame. The first frames give the still cat.
+export const MOVING_CATS = {
+  helmet: [
+    [1.6, [[0, 0], [50, 1]], [
+      [11, 5, ['.ff', 'f.f', '..f', '..f', '.ff', '.f.', 'ff.']],
+      [11, 5, ['ff.', 'f.f', '..f', '.ff', '.f.', 'ff.', 'f..']],
+    ]],
+    [0, [], [
+      [0, 0, ['.l.....l.......', '.llgggll.......', '.ggdggg........', '.ggdgggg.......', 'ddddddddd......', 'ooooooooo......', 'ooooooooo......', 'loowkwool......', '.owwwwwo.......', '.ooooooooo.....', 'ooowwwooolo....', 'oowwwwwoolooo..', 'oowwwwwoooloof.', 'oowwwwwooolooff', 'oowwwwwoooloof.']],
+    ]],
+    [6, [[0, 0], [94, 1], [97, 0]], [
+      [1, 5, ['k...k', 'k...k']],
+      [2, 6, ['kk.kk']],
+    ]],
+  ],
+  kitten: [
+    [9, [[0, 0], [20, 1], [22, 0], [60, 2], [62, 3], [74, 2], [76, 0]], [
+      [0, 0, ['..l......l..', '..ll....ll..', '..oolffloo..', '..okooooko..', '..okokkoko..', '..lowwwwol..', 'oo..oooo..oo']],
+      [0, 0, ['..l......l..', '..ll....ll..', '..oolffloo..', '..oooooooo..', '..okokkoko..', '..lowwwwol..', 'oo..oooo..oo']],
+      [0, 2, ['..l......l..', '..ll....ll..', '..oolffloo..', '..okooooko..', '..okokkoko..', '..lowwwwol..', 'oo..oooo..oo']],
+      [0, 4, ['..l......l..', '..ll....ll..', '..oolffloo..', '..okooooko..', '..okokkoko..', '..lowwwwol..', 'oo..oooo..oo']],
+    ]],
+    [0, [], [
+      [0, 7, ['ggggggggggggg.....', 'gggggggggggggddd..', 'gggggggggggggddddd', 'ggkgggggggggg...dd', 'gggkggggggggg...dd', 'ggggkgggggggg...dd', 'gggkggggggggg...dd', 'ggkggkkkkgggg.ddd.', 'gggggggggggggddd..', 'ggggggggggggg.....', 'ddddddddddddd.....', '.ddddddddddd......']],
+    ]],
+  ],
+  dark: [
+    [2, [[0, 0], [50, 1]], [
+      [11, 4, ['.ee', 'e.e', '..e', '..e', '.ee', '.e.', 'ee.']],
+      [11, 4, ['ee.', 'e.e', '..e', '.ee', '.e.', 'ee.', 'e..']],
+    ]],
+    [0, [], [
+      [0, 0, ['.m.....m.......', '.mm...mm.......', '.mDDeDDm.......', 'mDDeDeDDm......', 'DDDDDDDDD......', 'DDDDDDDDD......', 'mDDwkwDDm......', '.DwwwwwD.......', '.DDDDDDDDD.....', 'DDDwwwDDDmD....', 'DDwwwwwDDmDDD..', 'DDwwwwwDDDmDDe.', 'DDwwwwwDDDmDDee', 'DDwwwwwDDDmDDe.']],
+    ]],
+    [7, [[0, 0], [94, 1], [97, 0]], [
+      [2, 4, ['y...y', 'y...y']],
+      [2, 5, ['yy.yy']],
+    ]],
+  ],
+  stretch: [
+    [1.6, [[0, 0], [50, 1]], [
+      [0, 0, ['...................ff.', '..................f..f', '.....................f', '.....................f', '....................ff', '..............oooooff.', '............ooolooof..', '...........oolooloooff', '..........ooloolooooof', '.l.....l.oolooloooooof', '.ll...llooolooloooooff', '.loofooloooloolooooof.', 'loofofoolloolooooooof.', 'ookoookoooolooooofoof.', 'ookoookooooooooo.ooof.', 'loowkwooloooo....oof..', '.owwwwwooooo.....oof..', '.gggggggoooo.....ooof.', 'wwoo...wwoo.....wwoo..']],
+      [0, 0, ['................ff....', '...............f..f...', '..................f...', '..................ff..', '...................ff.', '..............oooooff.', '............ooolooof..', '...........oolooloooff', '..........ooloolooooof', '.l.....l.oolooloooooof', '.ll...llooolooloooooff', '.loofooloooloolooooof.', 'loofofoolloolooooooof.', 'ookoookoooolooooofoof.', 'ookoookooooooooo.ooof.', 'loowkwooloooo....oof..', '.owwwwwooooo.....oof..', '.gggggggoooo.....ooof.', 'wwoo...wwoo.....wwoo..']],
+    ]],
+  ],
+  sleep: [
+    [4, [[0, 0], [12, 1], [28, 2], [72, 1], [88, 0]], [
+      [6, 1, ['......loooloool......', '....ooloooloooloo....', '...ooooooooooooooo...', '..oooooooooooffffoo..', '.ooooooooooofoooofof.', 'ooooooooooofoooooooff', 'oooooooooooooooooffff', 'oooooooffffffffffffff']],
+      [6, 0, ['......loooloool......', '....ooloooloooloo....', '...ooooooooooooooo...', '..ooooooooooooooooo..', '.ooooooooooooffffoof.', '.ooooooooooofoooofof.', 'ooooooooooofoooooooff', 'oooooooooooooooooffff', 'oooooooffffffffffffff']],
+      [6, -1, ['.......ooolooo.......', '.....olooolooolo.....', '....ooloooooooloo....', '...ooooooooooooooo...', '..ooooooooooooooooo..', '.ooooooooooooffffoof.', '.ooooooooooofoooofof.', 'ooooooooooofoooooooff', 'oooooooooooooooooffff', 'oooooooffffffffffffff']],
+    ]],
+    [8, [[0, 0], [56, 1], [58, 0], [60, 1], [62, 0]], [
+      [0, 0, ['.l.....l.', '.ll...ll.', '.loofool.', 'loofofool', 'ooooooooo', 'okkoookko', 'loowkwool', '.owwwwwo.']],
+      [0, 0, ['.l.......', '.ll...lll', '.loofool.', 'loofofool', 'ooooooooo', 'okkoookko', 'loowkwool', '.owwwwwo.']],
+    ]],
+    [0, [], [
+      [0, 5, ['.........g...', '.........g...', '.........g...', 'wwoooooo...ff']],
+    ]],
+  ],
+  nap: [
+    [12, [[0, 0], [70, 1], [76, 0], [78, 1], [86, 0]], [
+      [0, 0, ['..l......l..', '..ll....ll..', '..oolffloo..', '..oooooooo..', '..kkokkokk..', '..lowwwwol..', 'oo..oooo..oo', 'ww..oooo..ww']],
+      [0, 0, ['..l......l..', '..ll....ll..', '..oolffloo..', '..oooooooo..', '..okokkoko..', '..lowwwwol..', 'oo..oooo..oo', 'ww..oooo..ww']],
+    ]],
+    [0, [], [
+      [0, 7, ['ggggggggggggg.....', 'gggggggggggggddd..', 'gggggggggggggddddd', 'ggkgggggggggg...dd', 'gggkggggggggg...dd', 'ggggkgggggggg...dd', 'gggkggggggggg...dd', 'ggkggkkkkgggg.ddd.', 'gggggggggggggddd..', 'ggggggggggggg.....', 'ddddddddddddd.....', '.ddddddddddd......']],
+    ]],
+  ],
+}

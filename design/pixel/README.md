@@ -93,6 +93,8 @@ characters, and do not make the cats speak: a bubble contains only dots or a que
 - **Strips**: on GitHub, a thin scene separates the sections of a lesson. Lessons share the same files, in order:
   `docs/images/sections/section-1.svg` to `section-8.svg`. The booklet does not show them, because each section starts
   a new page. The strips have their own background, so one file works in the light and dark modes of GitHub.
+  They move on GitHub: the cats blink, breathe or move their tail. The movements are small, because the reader has text
+  next to them. The pictures stay still for people who turned animations off, and the pictures of the PDFs never move.
 
 `npm run scenes` draws all of them again after a change in `.claude/skills/export-pdf/scripts/scenes.mjs`. The cats, the
 objects and the colors of the day are in `pixels.mjs`, in the same folder, and the banner of the main README uses them too.
