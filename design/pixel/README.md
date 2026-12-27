@@ -93,8 +93,9 @@ numbers, a message, a key or an action. Do not add other subjects or characters,
 - **Strips**: on GitHub, a thin picture separates the sections of a lesson. Lessons share the same files, in order:
   `docs/images/sections/section-1.svg` to `section-8.svg`. The booklet does not show them, because each section starts
   a new page. The strips have their own background, so one file works in the light and dark modes of GitHub.
-  They move on GitHub: the cats blink, breathe or move their tail, and the dots light up along the wire. The movements
-  are small, because the reader has text next to them. The pictures stay still for people who turned animations off, and
+  They move on GitHub: a yellow signal runs along the wire in 4 seconds, and lights up the dots, the tiles and the
+  frames that it passes. The cats blink, breathe or move their tail. Only one signal moves at a time, because the reader
+  has text next to it. The pictures stay still for people who turned animations off, and
   the pictures of the PDFs never move.
 
 `npm run scenes` draws all of them again after a change in `.claude/skills/export-pdf/scripts/scenes.mjs`. In the same
@@ -102,15 +103,17 @@ folder, `pixels.mjs` contains the cats, and `drawings.mjs` contains the frame, t
 
 ## The main README
 
-The banner shows the tabby cat at work in its circuit, under the title. At the end of the page, both cats sleep. Each
-lesson of the table has a picture that shows its subject: a network of neurons for LLMs, a magnifier, the tabby cat for
-agents, a tool for skills, the same cat with its instructions, commands, tools and checks around it for the harness, and
-a checklist.
+The banner shows a desk under the title, without any other text: an agent works in the terminal of a laptop, the black
+cat looks out of its mug, and the tabby cat sits on the books. The day passes behind the window. At the end of the page,
+it is night and both cats sleep. Each lesson of the table has a picture that shows its subject: a network of neurons for
+LLMs, a magnifier, the tabby cat for agents, a tool for skills, the same cat with its instructions, commands, tools and
+checks around it for the harness, and a checklist.
 
 These pictures have their own background, so they look the same in the light and dark modes of GitHub, and the banner
-can carry the title. The banner and the last strip move, and they stay still for people who turned animations off.
-`npm run banner` draws them again in `docs/images/readme/`. The letters of the banner are shapes, in
-`design/pixel/banner-words.json`, because GitHub does not load fonts in a picture.
+can carry the title. The banner and the last strip move, and they stay still for people who turned animations off. They
+are drawings of their own, `banner.svg` and `footer.svg` in `docs/images/readme/`: change them there. `npm run banner`
+draws the pictures of the lessons again.
 
-The other repositories of the author use the same banner, strip and colors. Their badges are blue: `#0B4FA8` and
-`#2468CC`, with a label in `#101A33`.
+The other repositories of the author use the same colors and cats. Each header has its own scene, which shows the
+subject of the repository, and only its title as text. Their badges are blue: `#0B4FA8` and `#2468CC`, with a label in
+`#101A33`.

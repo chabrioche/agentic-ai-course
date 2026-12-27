@@ -1,5 +1,5 @@
 // The drawings of the design: the frame with its cat, the wires, the tiles and the strips.
-// The backgrounds of the slides, the strips of the lessons and the pictures of the main README use them.
+// The backgrounds of the slides, the strips of the lessons and the pictures of the lessons use them.
 import { CAT_COLORS, CATS, CELL, drawing, MOVING_CATS } from './pixels.mjs'
 
 export const NIGHT = '#101a33'
@@ -24,6 +24,10 @@ export const wire = (d) => `<path d="${d}" fill="none" stroke="${WIRE}" stroke-w
 export const dot = (x, y, more = '') => rect(x - 4, y - 4, 8, 8, SIGNAL, more)
 // A dot that lights up in its turn, as if something traveled along the wire
 const signalDot = (x, y, turn) => dot(x, y, ` style="animation:signal 4s step-end ${turn * 0.5 - 4}s infinite"`)
+
+// The light on what the signal of a strip passes, at `start` seconds. It is invisible without animations.
+export const glow = (x, y, width, height, start) =>
+  `<rect x="${x - width / 2}" y="${y - height / 2}" width="${width}" height="${height}" fill="none" stroke="${SIGNAL}" stroke-width="4" opacity="0" style="animation:glow 4s linear ${start - 4}s infinite"/>`
 
 // A cat at a position, with cells of `cell` pixels
 export const place = (x, y, cell, content) => `<g transform="translate(${x} ${y}) scale(${cell / CELL})">${content}</g>`
@@ -66,29 +70,39 @@ export function tile(sign, x, y, color, size = 56) {
     place(x - Math.round(width / 2), y - Math.round(height / 2), cell, drawing(rows, { x: '#ffffff' }))
 }
 
-// The cat in the middle of a circuit: two tiles on each side, `reach` pixels away from the frame. With a delay, it moves.
-export function circuit(name, x, y, size, reach, signs = ['code', 'document', 'numbers', 'message'], delay) {
-  const light = (left, top, turn) => (delay === undefined ? dot(left, top) : signalDot(left, top, turn))
+// The cat in the middle of a circuit: two tiles on each side, `reach` pixels away from the frame
+export function circuit(name, x, y, size, reach, signs = ['code', 'document', 'numbers', 'message']) {
   const side = (direction, pair, colors) => {
     const edge = x + (direction * size) / 2
     const [start, turn, end] = [14, reach / 2, reach].map((distance) => edge + direction * distance)
     const arm = (way) => wire(`M${start} ${y + way * 24}H${turn}V${y + way * 90}H${end}`)
     return arm(-1) + arm(1) + wire(`M${start} ${y}H${end + direction * 56}`) +
-      [-24, 0, 24].map((down) => light(start, y + down, direction < 0 ? 2 : 4)).join('') + light(turn + direction * 26, y, direction < 0 ? 1 : 5) +
+      [-24, 0, 24].map((down) => dot(start, y + down)).join('') + dot(turn + direction * 26, y) +
       pair.map((sign, i) => tile(sign, end + direction * 28, y + (i ? 90 : -90), colors[i])).join('')
   }
-  return side(-1, signs.slice(0, 2), [BLUES[3], BLUES[2]]) + side(1, signs.slice(2), [BLUES[4], BLUES[3]]) + frame(name, x, y, size, size, delay)
+  return side(-1, signs.slice(0, 2), [BLUES[3], BLUES[2]]) + side(1, signs.slice(2), [BLUES[4], BLUES[3]]) + frame(name, x, y, size)
 }
 
 export const ramp = (x, y, width, height) => [0, 1, 2, 3, 4].map((i) => rect(x + i * width, y, width, height, BLUES[i])).join('')
 
-// Strips and banners move on GitHub.
+// Strips move on GitHub.
 const HEIGHT = 150
 const MIDDLE = HEIGHT / 2
-export const signal = (...places) => places.map((x, i) => signalDot(x, MIDDLE, i)).join('')
-export const small = (sign, x, color) => tile(sign, x, MIDDLE, color)
-export const boxed = (name, x, delay = 0) => frame(name, x, MIDDLE, name === 'sleep' ? 200 : 124, 124, delay)
-export const strip = (content) => page(1280, HEIGHT, moves(content) + night(1280, HEIGHT) + wire(`M0 ${MIDDLE}H1280`) + content)
+const WIDTH = 1280
+const LINE = `M0 ${MIDDLE}H${WIDTH}`
+// The signal crosses a strip in 4 seconds, and lights up what it passes.
+const CROSSING = `<path d="${LINE}" pathLength="100" fill="none" stroke="${SIGNAL}" stroke-width="4" stroke-dasharray="2 200" opacity="0" style="animation:cross 4s linear infinite"/>`
+const passes = (x) => (x / WIDTH) * 4
+export const signal = (...places) => places.map((x) => signalDot(x, MIDDLE, passes(x) * 2)).join('')
+export const small = (sign, x, color) => tile(sign, x, MIDDLE, color) + glow(x, MIDDLE, 56, 56, passes(x))
+export const boxed = (name, x, delay = 0) => {
+  const width = name === 'sleep' ? 200 : 124
+  return frame(name, x, MIDDLE, width, 124, delay) + glow(x, MIDDLE, width, 124, passes(x))
+}
+export const strip = (content) => {
+  const all = wire(LINE) + CROSSING + content
+  return page(WIDTH, HEIGHT, moves(all) + night(WIDTH, HEIGHT) + all)
+}
 // The style of a strip has only the movements of what it shows.
 export function moves(content) {
   const css = Object.entries(MOVING_CATS).filter(([name]) => content.includes(`animation:${name}0`)).flatMap(([name, layers]) =>
@@ -96,26 +110,11 @@ export function moves(content) {
       seconds ? frames.map((_, i) => `@keyframes ${name}${layer}${i}{${moments.map(([at, shown]) => `${at}%{opacity:${shown === i ? 1 : 0}}`).join('')}}`) : [],
     ),
   )
-  css.push('@keyframes signal{0%{opacity:1}25%,100%{opacity:.35}}')
+  const signals = {
+    signal: '0%{opacity:1}25%,100%{opacity:.35}',
+    cross: '0%{opacity:1;stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:-100}',
+    glow: '0%{opacity:1}25%,100%{opacity:0}',
+  }
+  css.push(...Object.entries(signals).filter(([name]) => content.includes(`animation:${name} `)).map(([name, frames]) => `@keyframes ${name}{${frames}}`))
   return `<style>${css.join('')}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>`
 }
-
-// A picture with a description, for the READMEs
-export const described = (picture, label) => picture.replace('<svg ', `<svg role="img" aria-label="${label}" `)
-// The top of a README: the title and a note, drawn as shapes, then a cat at work in its circuit
-export function banner({ title, note }, { name, signs, label }) {
-  const [left, line] = [72, 112]
-  const top = title.length * line
-  const [height, middle] = [top + 480, top + 290]
-  const words = title.map(({ path }, i) => `<path transform="translate(${left} ${148 + i * line})" d="${path}"/>`).join('') +
-    `<path fill="${BLUES[0]}" transform="translate(${left + 4} ${top + 96})" d="${note.path}"/>`
-  const content = wire(`M0 ${middle}H284`) + wire(`M996 ${middle}H1280`) + signalDot(140, middle, 0) + signalDot(1140, middle, 6) +
-    circuit(name, 640, middle, 240, 180, signs, 0) + `<g fill="#ffffff" shape-rendering="auto">${words}</g>`
-  return described(page(1280, height, moves(content) + night(1280, height) + content), label)
-}
-// The bottom of a README: the work is done, and the cats sleep
-export const closing = () =>
-  described(
-    strip(signal(80, 160, 420, 520, 620, 1120, 1200) + boxed('nap', 290) + boxed('sleep', 880, 2)),
-    'The work is done: the black cat sleeps in its mug, and the tabby cat sleeps next to it.',
-  )
