@@ -103,16 +103,16 @@ folder, `pixels.mjs` contains the cats, and `drawings.mjs` contains the frame, t
 
 ## The main README
 
-The banner shows the tabby cat at work in its circuit, under the title. At the end of the page, both cats sleep. Each
-lesson of the table has a picture that shows its subject: a network of neurons for LLMs, a magnifier, the tabby cat for
-agents, a tool for skills, the same cat with its instructions, commands, tools and checks around it for the harness, and
-a checklist.
+The banner has the title and one scene, without any other text. The scene shows lesson 1: on a board, a model reads a
+row of tokens and predicts the next one. The tabby cat explains, and the black cat listens. At the end of the page, both
+cats sleep. Each lesson of the table has a picture that shows its subject: a network of neurons for LLMs, a magnifier,
+the tabby cat for agents, a tool for skills, the same cat with its instructions, commands, tools and checks around it
+for the harness, and a checklist.
 
 These pictures have their own background, so they look the same in the light and dark modes of GitHub, and the banner
-can carry the title. In the banner, the signals enter on the left, reach the cat, then leave on the right. The banner
-and the last strip move, and they stay still for people who turned animations off.
+can carry the title. The banner and the last strip move, and they stay still for people who turned animations off.
 `npm run banner` draws them again in `docs/images/readme/`. The letters of the banner are shapes, in
 `design/pixel/banner-words.json`, because GitHub does not load fonts in a picture.
 
-The other repositories of the author use the same banner, strip and colors. Their badges are blue: `#0B4FA8` and
-`#2468CC`, with a label in `#101A33`.
+The other repositories of the author use the same colors and strip. Each one has its own scene, which shows its subject:
+never use the same scene twice. Their badges are blue: `#0B4FA8` and `#2468CC`, with a label in `#101A33`.

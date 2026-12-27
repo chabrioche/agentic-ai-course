@@ -25,10 +25,7 @@ export const dot = (x, y, more = '') => rect(x - 4, y - 4, 8, 8, SIGNAL, more)
 // A dot that lights up in its turn, as if something traveled along the wire
 const signalDot = (x, y, turn) => dot(x, y, ` style="animation:signal 4s step-end ${turn * 0.5 - 4}s infinite"`)
 
-// A signal that runs along a wire, and the light on what it reaches. Both are invisible without animations.
-// Everything repeats every 4 seconds: `start` is the moment, in seconds, when the signal leaves or arrives.
-export const pulse = (d, movement, start) =>
-  `<path d="${d}" pathLength="100" fill="none" stroke="${SIGNAL}" stroke-width="4" stroke-dasharray="${movement === 'cross' ? 2 : 8} 200" opacity="0" style="animation:${movement} 4s linear ${start - 4}s infinite"/>`
+// The light on what the signal of a strip passes, at `start` seconds. It is invisible without animations.
 export const glow = (x, y, width, height, start) =>
   `<rect x="${x - width / 2}" y="${y - height / 2}" width="${width}" height="${height}" fill="none" stroke="${SIGNAL}" stroke-width="4" opacity="0" style="animation:glow 4s linear ${start - 4}s infinite"/>`
 
@@ -73,23 +70,17 @@ export function tile(sign, x, y, color, size = 56) {
     place(x - Math.round(width / 2), y - Math.round(height / 2), cell, drawing(rows, { x: '#ffffff' }))
 }
 
-// The cat in the middle of a circuit: two tiles on each side, `reach` pixels away from the frame. With a delay, it moves.
-export function circuit(name, x, y, size, reach, signs = ['code', 'document', 'numbers', 'message'], delay) {
-  const light = (left, top, turn) => (delay === undefined ? dot(left, top) : signalDot(left, top, turn))
+// The cat in the middle of a circuit: two tiles on each side, `reach` pixels away from the frame
+export function circuit(name, x, y, size, reach, signs = ['code', 'document', 'numbers', 'message']) {
   const side = (direction, pair, colors) => {
     const edge = x + (direction * size) / 2
     const [start, turn, end] = [14, reach / 2, reach].map((distance) => edge + direction * distance)
-    const wires = [-1, 1].map((way) => `M${start} ${y + way * 24}H${turn}V${y + way * 90}H${end}`).concat(`M${start} ${y}H${end + direction * 56}`)
-    // The signals enter on the left, reach the cat, then leave on the right.
-    const [movement, leaves, arrives] = direction < 0 ? ['enter', 0.25, 0.25] : ['leave', 2, 2.75]
-    const signals = delay === undefined ? '' : wires.map((d) => pulse(d, movement, leaves)).join('') +
-      [-90, 90].map((down) => glow(end + direction * 28, y + down, 56, 56, arrives)).join('')
-    return wires.map(wire).join('') +
-      [-24, 0, 24].map((down) => light(start, y + down, direction < 0 ? 2 : 4)).join('') + light(turn + direction * 26, y, direction < 0 ? 1 : 5) +
-      pair.map((sign, i) => tile(sign, end + direction * 28, y + (i ? 90 : -90), colors[i])).join('') + signals
+    const arm = (way) => wire(`M${start} ${y + way * 24}H${turn}V${y + way * 90}H${end}`)
+    return arm(-1) + arm(1) + wire(`M${start} ${y}H${end + direction * 56}`) +
+      [-24, 0, 24].map((down) => dot(start, y + down)).join('') + dot(turn + direction * 26, y) +
+      pair.map((sign, i) => tile(sign, end + direction * 28, y + (i ? 90 : -90), colors[i])).join('')
   }
-  return side(-1, signs.slice(0, 2), [BLUES[3], BLUES[2]]) + side(1, signs.slice(2), [BLUES[4], BLUES[3]]) + frame(name, x, y, size, size, delay) +
-    (delay === undefined ? '' : glow(x, y, size, size, 1))
+  return side(-1, signs.slice(0, 2), [BLUES[3], BLUES[2]]) + side(1, signs.slice(2), [BLUES[4], BLUES[3]]) + frame(name, x, y, size)
 }
 
 export const ramp = (x, y, width, height) => [0, 1, 2, 3, 4].map((i) => rect(x + i * width, y, width, height, BLUES[i])).join('')
@@ -100,6 +91,7 @@ const MIDDLE = HEIGHT / 2
 const WIDTH = 1280
 const LINE = `M0 ${MIDDLE}H${WIDTH}`
 // The signal crosses a strip in 4 seconds, and lights up what it passes.
+const CROSSING = `<path d="${LINE}" pathLength="100" fill="none" stroke="${SIGNAL}" stroke-width="4" stroke-dasharray="2 200" opacity="0" style="animation:cross 4s linear infinite"/>`
 const passes = (x) => (x / WIDTH) * 4
 export const signal = (...places) => places.map((x) => signalDot(x, MIDDLE, passes(x) * 2)).join('')
 export const small = (sign, x, color) => tile(sign, x, MIDDLE, color) + glow(x, MIDDLE, 56, 56, passes(x))
@@ -108,7 +100,7 @@ export const boxed = (name, x, delay = 0) => {
   return frame(name, x, MIDDLE, width, 124, delay) + glow(x, MIDDLE, width, 124, passes(x))
 }
 export const strip = (content) => {
-  const all = wire(LINE) + pulse(LINE, 'cross', 0) + content
+  const all = wire(LINE) + CROSSING + content
   return page(WIDTH, HEIGHT, moves(all) + night(WIDTH, HEIGHT) + all)
 }
 // The style of a strip has only the movements of what it shows.
@@ -120,8 +112,6 @@ export function moves(content) {
   )
   const signals = {
     signal: '0%{opacity:1}25%,100%{opacity:.35}',
-    enter: '0%{opacity:1;stroke-dashoffset:-100}18.75%{opacity:1;stroke-dashoffset:8}18.76%,100%{opacity:0;stroke-dashoffset:8}',
-    leave: '0%{opacity:1;stroke-dashoffset:8}18.75%{opacity:1;stroke-dashoffset:-100}18.76%,100%{opacity:0;stroke-dashoffset:-100}',
     cross: '0%{opacity:1;stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:-100}',
     glow: '0%{opacity:1}25%,100%{opacity:0}',
   }
@@ -131,17 +121,51 @@ export function moves(content) {
 
 // A picture with a description, for the READMEs
 export const described = (picture, label) => picture.replace('<svg ', `<svg role="img" aria-label="${label}" `)
-// The top of a README: the title and a note, drawn as shapes, then a cat at work in its circuit
-export function banner({ title, note }, { name, signs, label }) {
-  const [left, line] = [72, 112]
-  const top = title.length * line
-  const [height, middle] = [top + 480, top + 290]
-  const words = title.map(({ path }, i) => `<path transform="translate(${left} ${148 + i * line})" d="${path}"/>`).join('') +
-    `<path fill="${BLUES[0]}" transform="translate(${left + 4} ${top + 96})" d="${note.path}"/>`
-  const content = wire(`M0 ${middle}H284`) + wire(`M996 ${middle}H1280`) + signalDot(140, middle, 0) + signalDot(1140, middle, 6) +
-    pulse(`M0 ${middle}H284`, 'leave', -0.5) + pulse(`M996 ${middle}H1280`, 'leave', 2.75) +
-    circuit(name, 640, middle, 240, 180, signs, 0) + `<g fill="#ffffff" shape-rendering="auto">${words}</g>`
-  return described(page(1280, height, moves(content) + night(1280, height) + content), label)
+// The movements of a banner, in a loop of `seconds`. Without animations, the picture is the end of the loop.
+export function timeline(seconds) {
+  const rules = []
+  const at = (time) => `${Math.round((time / seconds) * 10000) / 100}%`
+  const animate = (frames, body, kind, more = '', rest = '') => {
+    rules.push(`@keyframes t${rules.length}{${frames}}`)
+    return `<g${more} style="${rest}animation:t${rules.length - 1} ${seconds}s ${kind} infinite">${body}</g>`
+  }
+  const still = (to) => (to < seconds ? ' opacity="0"' : '')
+  return {
+    // Visible from one moment to another
+    show: (from, to, body) =>
+      animate(`${from ? '0%{opacity:0}' : ''}${at(from)}{opacity:1}${to < seconds ? `${at(to)}{opacity:0}` : ''}100%{opacity:${to < seconds ? 0 : 1}}`, body, 'step-end', still(to)),
+    // A signal that runs along a wire
+    run: (from, to, d) =>
+      animate(
+        `0%,${at(from)}{opacity:0;stroke-dashoffset:8}${at(from + 0.01)}{opacity:1;stroke-dashoffset:8}${at(to)}{opacity:1;stroke-dashoffset:-100}${at(to + 0.01)},100%{opacity:0;stroke-dashoffset:-100}`,
+        `<path d="${d}" pathLength="100" fill="none" stroke="${SIGNAL}" stroke-width="4" stroke-dasharray="8 200"/>`, 'linear', ' opacity="0"',
+      ),
+    // A bar that grows from its left side. (x, y) is its corner.
+    grow: (from, to, x, y, width, height, color) =>
+      `<g transform="translate(${x} ${y})">${animate(`0%,${at(from)}{transform:scaleX(0)}${at(to)},100%{transform:scaleX(1)}`, rect(0, 0, width, height, color), 'linear')}</g>`,
+    // From place to place: [moment, x, y]
+    move: (places, body) => {
+      const to = ([, x, y]) => `transform:translate(${x}px,${y}px)`
+      return animate(places.map((place) => `${at(place[0])}{${to(place)}}`).join(''), body, 'step-end', '', `${to(places.at(-1))};`)
+    },
+    // The outline of what works at that moment
+    light: (from, to, x, y, width, height = width) =>
+      animate(`0%,${at(from)}{opacity:0}${at(from + 0.01)},${at(to - 0.3)}{opacity:1}${at(to)},100%{opacity:0}`,
+        `<rect x="${x - width / 2}" y="${y - height / 2}" width="${width}" height="${height}" fill="none" stroke="${SIGNAL}" stroke-width="4"/>`, 'linear', ' opacity="0"'),
+    css: () => rules.join(''),
+  }
+}
+// The top of a README: the title, drawn as shapes, then a scene that shows the subject of the repository.
+// The scene is drawn from 0 to 360 pixels down.
+export function banner({ title }, { scene, time, label }) {
+  const top = title.length * 112 + 88
+  const height = top + 412
+  const words = title.map(({ path }, i) => `<path transform="translate(72 ${148 + i * 112})" d="${path}"/>`).join('')
+  const style = moves(scene).replace('<style>', `<style>${time.css()}`)
+  return described(
+    page(1280, height, `${style}${night(1280, height)}<g transform="translate(0 ${top})">${scene}</g><g fill="#ffffff" shape-rendering="auto">${words}</g>`),
+    label,
+  )
 }
 // The bottom of a README: the work is done, and the cats sleep
 export const closing = () =>
