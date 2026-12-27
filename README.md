@@ -1,4 +1,4 @@
-<h1><img alt="Agentic AI Course" src="docs/images/readme/desk.svg" width="100%"></h1>
+<h1><img alt="Agentic AI Course" src="docs/images/readme/banner.svg" width="100%"></h1>
 
 <div align="center">
 
@@ -105,4 +105,4 @@ lessons, slides and labs in [`templates/`](templates), and the visual style in [
 - **Fonts, icons and logos made by others**: they keep their own license, listed in
   [`THIRD-PARTY.md`](THIRD-PARTY.md).
 
-<p><img alt="" src="docs/images/readme/desk-night.svg" width="100%"></p>
+<p><img alt="" src="docs/images/readme/footer.svg" width="100%"></p>

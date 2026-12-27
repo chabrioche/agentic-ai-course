@@ -97,17 +97,20 @@ numbers, a message, a key or an action. Do not add other subjects or characters,
   are small, because the reader has text next to them. The pictures stay still for people who turned animations off, and
   the pictures of the PDFs never move.
 
-`npm run scenes` draws all of them again after a change in `.claude/skills/export-pdf/scripts/scenes.mjs`. The cats are in
-`pixels.mjs`, in the same folder, with the objects of the banner of the main README.
+`npm run scenes` draws all of them again after a change in `.claude/skills/export-pdf/scripts/scenes.mjs`. In the same
+folder, `pixels.mjs` contains the cats, and `drawings.mjs` contains the frame, the wires and the tiles.
 
 ## The main README
 
-Its subject is a desk. In the banner, an agent works in the terminal of a laptop, while the city behind the window goes
-from day to night. At the end of the page, the laptop is closed. Each lesson of the table has a picture that shows its
-subject: a network of neurons for LLMs, a magnifier, a cat with a hard hat for agents, a tool for skills, the same cat
-with its instructions, commands, tools and checks around it for the harness, and a checklist.
+The banner shows the tabby cat at work in its circuit, under the title. At the end of the page, both cats sleep. Each
+lesson of the table has a picture that shows its subject: a network of neurons for LLMs, a magnifier, the tabby cat for
+agents, a tool for skills, the same cat with its instructions, commands, tools and checks around it for the harness, and
+a checklist.
 
 These pictures have their own background, so they look the same in the light and dark modes of GitHub, and the banner
-can carry the title. They move in steps, and they stay still for people who turned animations off.
+can carry the title. The banner and the last strip move, and they stay still for people who turned animations off.
 `npm run banner` draws them again in `docs/images/readme/`. The letters of the banner are shapes, in
 `design/pixel/banner-words.json`, because GitHub does not load fonts in a picture.
+
+The other repositories of the author use the same banner, strip and colors. Their badges are blue: `#0B4FA8` and
+`#2468CC`, with a label in `#101A33`.
