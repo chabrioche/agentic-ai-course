@@ -1,7 +1,7 @@
 .diagram { fill: #f0f6fc; }
 .diagram .back { fill: #0d1117; }
-.diagram .box { fill: #26262b; stroke: #aab5cb; }
-.diagram .box-main { fill: #8a5200; }
-.diagram .box-you { fill: #0550ae; }
-.diagram .box-tool { fill: #4a7300; }
+.diagram .box { fill: #18243f; stroke: #8492b0; }
+.diagram .box-main { fill: #1f5fbf; stroke: none; }
+.diagram .box-you { fill: #7a5900; stroke: none; }
+.diagram .box-tool { fill: #3b4660; stroke: none; }
 .diagram .line { stroke: #f0f6fc; }

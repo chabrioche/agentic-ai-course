@@ -34,22 +34,22 @@
 
 :root {
   --page: #ffffff;
-  --blue: #0550ae;
-  --blue-tint: #dfeeff;
-  --green: #4a7300;
-  --green-tint: #e6f5c4;
+  --blue: #0b4fa8;
+  --blue-tint: #eef4fc;
+  --green: #2f6b3c;
+  --green-tint: #e9f3ea;
   --yellow: #8a5200;
-  --yellow-tint: #ffedbd;
-  --ink: #18181b;
-  --muted: #5d6883;
+  --yellow-tint: #fff4d6;
+  --ink: #101a33;
+  --muted: #5a6680;
   --line: #d5dbe5;
-  --surface: #eef4fc;
-  --accent: #fa500f;
+  --surface: #f2f5fa;
+  --accent: #0b4fa8;
   --box: #ffffff;
-  --box-line: var(--ink);
-  --box-main: #ffc533;
-  --box-you: #cce2ff;
-  --box-tool: #c5e57e;
+  --box-line: #a9b5ca;
+  --box-main: #8fb8f2;
+  --box-you: #ffe08a;
+  --box-tool: #e3e8f1;
   --label-font: 'Plex Sans', Arial, sans-serif;
   --title-font: 'Inter', Arial, sans-serif;
   --text-font: 'Plex Sans', Arial, sans-serif;
@@ -61,7 +61,7 @@ h2,
 h3 {
   color: var(--ink);
   font-family: var(--title-font);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
   line-height: 1.15;
 }
 
@@ -71,7 +71,7 @@ h1 {
 
 h2,
 h3 {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 a {
@@ -98,7 +98,7 @@ code {
 
 pre {
   background: var(--surface);
-  border-left: 0.25em solid var(--ink);
+  border: 1px solid var(--line);
   padding: 0.9em 1.1em;
 }
 
@@ -142,7 +142,8 @@ td {
 }
 
 th {
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-weight: 600;
 }
 
 blockquote {
@@ -155,6 +156,7 @@ blockquote {
 .markdown-alert {
   --tone: var(--blue);
   background: var(--blue-tint);
+  border-left: 4px solid var(--accent);
   padding: 0.8em 1.1em;
 }
 
@@ -242,4 +244,12 @@ blockquote {
 
 .diagram .back {
   fill: none;
+}
+
+.diagram :is(.box-main, .box-you, .box-tool) {
+  stroke: none;
+}
+
+.diagram text {
+  font-weight: 500;
 }

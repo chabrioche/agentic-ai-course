@@ -104,30 +104,32 @@ export const OBJECTS = {
   // How do you characterize an LLM? A magnifier.
   magnifier: ['', '....kkkkk.......', '..kkssssskk.....', '..kswwsssssk....', '.kswwsssssssk...', '.kswssssssssk...', '.kssssssssssk...', '.kssssssssssk...', '..kssssssssk....', '..kkssssskkk....', '....kkkkk.kof...', '...........oof..', '............oof.', '.............oof', '..............of', ''],
   // What is an agent? The cat with a hard hat, as in the README of the harness: it does the work.
-  agent: ['..l.....l.......', '..llgggll.......', '..ggdggg........', '..ggdgggg.......', '.ddddddddd......', '.ooooooooo......', '.okoooooko..ff..', '.okoooooko....f.', '.loowkwool....f.', '.fowwwwwof...ff.', '..ooooooooo..f..', '.ooowwwooolo.ff.', '.oowwwwwoolooo..', '.oowwwwwoooloof.', '.oowwwwwooolooff', '.oowwwwwoooloof.'],
+  agent: ['..l.....l.......', '..olggglo.......', '..ggdggg........', '..ggdgggg.......', '.ddddddddd......', '.ooooooooo......', '.okoooooko..ff..', '.okoooooko....f.', '.loowkwool....f.', '.fowwwwwof...ff.', '..ooooooooo..f..', '.ooowwwooolo.ff.', '.oowwwwwoolooo..', '.oowwwwwoooloof.', '.oowwwwwooolooff', '.oowwwwwoooloof.'],
   // What is a skill? One tool.
   wrench: ['', '..........kkkk..', '.........knnk...', '........knnk...k', '........knnk..kk', '........knnnkknk', '........knnnnnnk', '.......kooonnnk.', '......kooookkk..', '.....kooook.....', '....kooook......', '...kooook.......', '..kooook........', '..kofok.........', '...kkk..........', ''],
   // What is a harness? What surrounds the agent: instructions, commands, tools and checks.
-  harness: ['wwwws..........kkkkk', 'wnnww..........kgkkk', 'wwwwwnnnnnnnnnnkkgkk', 'wnnnw..........kgkwk', 'wwwww..........kkkkk', '..n...l.....l....n..', '..n...llgggll....n..', '..n...ggdggg.....n..', '..n...ggdgggg....n..', '..n..ddddddddd...n..', '..n..ooooooooo...n..', '..n..okoooooko...n..', '..n..okoooooko...n..', '..n..loowkwool...n..', '..n...owwwwwo....n..', 'yyyyy..........ggggg', 'ykyky..........ggggw', 'ykkkynnnnnnnnnnwggwg', 'yykyy..........gwwgg', 'yykyy..........ggggg'],
+  harness: ['wwwws..........kkkkk', 'wnnww..........kgkkk', 'wwwwwnnnnnnnnnnkkgkk', 'wnnnw..........kgkwk', 'wwwww..........kkkkk', '..n...l.....l....n..', '..n...olggglo....n..', '..n...ggdggg.....n..', '..n...ggdgggg....n..', '..n..ddddddddd...n..', '..n..ooooooooo...n..', '..n..okoooooko...n..', '..n..okoooooko...n..', '..n..loowkwool...n..', '..n...owwwwwo....n..', 'yyyyy..........ggggg', 'ykyky..........ggggw', 'ykkkynnnnnnnnnnwggwg', 'yykyy..........gwwgg', 'yykyy..........ggggg'],
   // Recommendations: a checklist.
   checklist: ['', '.....kkkkkk.....', '..yyykKKKKkyyy..', '..ywwkkkkkkwwy..', '..ywwwwwwwwwwy..', '..ywggwnnnnnwy..', '..ywggwwwwwwwy..', '..ywwwwwwwwwwy..', '..ywggwnnnnwwy..', '..ywggwwwwwwwy..', '..ywwwwwwwwwwy..', '..ywsswnnnnnwy..', '..ywsswwwwwwwy..', '..ywwwwwwwwwwy..', '..yyyyyyyyyyyy..', ''],
 }
 
-// The cats of the author's repositories, one letter for each cell.
-export const CAT_COLORS = { ...COLORS, k: '#151524', D: '#3f4458', e: '#2b2f40', m: '#6b7288' }
+// The two cats of the author, one letter for each cell.
+// The tabby cat uses o, l and f, and the black cat uses D, e, m, c and p.
+export const TABBY = { ...COLORS, o: '#a48c70', l: '#54453a', f: '#75614e' }
+export const CAT_COLORS = { ...TABBY, k: '#151524', w: '#f3ebdf', D: '#22242d', e: '#22242d', m: '#4a4e5e', c: '#363945', p: '#c08a8f' }
 export const CATS = {
-  // The cat with a hard hat does the work.
-  helmet: ['.l.....l.......', '.llgggll.......', '.ggdggg........', '.ggdgggg.......', 'ddddddddd......', 'okoookooo...ff.', 'okoookooo..f.f.', 'loowkwool....f.', '.owwwwwo.....f.', '.ooooooooo..ff.', 'ooowwwooolo.f..', 'oowwwwwoolooo..', 'oowwwwwoooloof.', 'oowwwwwooolooff', 'oowwwwwoooloof.'],
-  // The kitten in its mug.
-  kitten: ['..l......l........', '..ll....ll........', '..oolffloo........', '..okooooko........', '..okokkoko........', '..lowwwwol........', 'oo..oooo..oo......', 'ggggggggggggg.....', 'gggggggggggggddd..', 'gggggggggggggddddd', 'ggkgggggggggg...dd', 'gggkggggggggg...dd', 'ggggkgggggggg...dd', 'gggkggggggggg...dd', 'ggkggkkkkgggg.ddd.', 'gggggggggggggddd..', 'ggggggggggggg.....', 'ddddddddddddd.....', '.ddddddddddd......'],
-  // The dark cat asks questions.
-  dark: ['.m.....m.......', '.mm...mm.......', '.mDDeDDm.......', 'mDDeDeDDm......', 'DDyDDDyDD...ee.', 'DDyDDDyDD..e.e.', 'mDDwkwDDm....e.', '.DwwwwwD.....e.', '.DDDDDDDDD..ee.', 'DDDwwwDDDmD.e..', 'DDwwwwwDDmDDD..', 'DDwwwwwDDDmDDe.', 'DDwwwwwDDDmDDee', 'DDwwwwwDDDmDDe.'],
-  // The big cat stretches.
+  // The tabby cat, with a hard hat, does the work.
+  helmet: ['.l.....l.......', '.olggglo.......', '.ggdggg........', '.ggdgggg.......', 'ddddddddd......', 'okoookooo...ff.', 'okoookooo..f.f.', 'loowkwool....l.', '.owwwwwo.....f.', '.olooloolo..ll.', 'loowwwoolol.f..', 'oowwwwwololol..', 'lowwwwwololoof.', 'oowwwwwololooff', 'lowwwwwololoof.'],
+  // The black cat in a mug.
+  kitten: ['..m......m........', '..mm....mm........', '..DDmDDmDD........', '..DyDDDDyD........', '..DyDppDyD........', '..mDccccDm........', 'DD..DDDD..DD......', 'ggggggggggggg.....', 'gggggggggggggddd..', 'gggggggggggggddddd', 'ggkgggggggggg...dd', 'gggkggggggggg...dd', 'ggggkgggggggg...dd', 'gggkggggggggg...dd', 'ggkggkkkkgggg.ddd.', 'gggggggggggggddd..', 'ggggggggggggg.....', 'ddddddddddddd.....', '.ddddddddddd......'],
+  // The black cat asks questions.
+  dark: ['.m.....m.......', '.mm...mm.......', '.mDDeDDm.......', 'mDDeDeDDm......', 'DDyDDDyDD...ee.', 'DDyDDDyDD..e.e.', 'mDDcpcDDm....e.', '.DcccccD.....e.', '.DDDDDDDDD..ee.', 'DDDcccDDDmD.e..', 'DDcccccDDmDDD..', 'DDcccccDDDmDDe.', 'DDcccccDDDmDDee', 'DDcccccDDDmDDe.'],
+  // The tabby cat stretches.
   stretch: ['...................ff.', '..................f..f', '.....................f', '.....................f', '....................ff', '..............oooooff.', '............ooolooof..', '...........oolooloooff', '..........ooloolooooof', '.l.....l.oolooloooooof', '.ll...llooolooloooooff', '.loofooloooloolooooof.', 'loofofoolloolooooooof.', 'ookoookoooolooooofoof.', 'ookoookooooooooo.ooof.', 'loowkwooloooo....oof..', '.owwwwwooooo.....oof..', '.gggggggoooo.....ooof.', 'wwoo...wwoo.....wwoo..'],
-  // The big cat sleeps.
+  // The tabby cat sleeps.
   sleep: ['.l.....l...................', '.ll...ll....loooloool......', '.loofool..ooloooloooloo....', 'loofofoolooooooooooooooo...', 'oooooooooooooooooooffffoo..', 'okkoookkogoooooooofoooofof.', 'loowkwoolgooooooofoooooooff', '.owwwwwoogoooooooooooooffff', 'wwoooooooooffffffffffffffff'],
-  // The kitten sleeps in its mug.
-  nap: ['..l......l........', '..ll....ll........', '..oolffloo........', '..oooooooo........', '..kkokkokk........', '..lowwwwol........', 'oo..oooo..oo......', 'ggggggggggggg.....', 'gggggggggggggddd..', 'gggggggggggggddddd', 'ggkgggggggggg...dd', 'gggkggggggggg...dd', 'ggggkgggggggg...dd', 'gggkggggggggg...dd', 'ggkggkkkkgggg.ddd.', 'gggggggggggggddd..', 'ggggggggggggg.....', 'ddddddddddddd.....', '.ddddddddddd......'],
+  // The black cat sleeps in its mug.
+  nap: ['..m......m........', '..mm....mm........', '..DDmDDmDD........', '..DDDDDDDD........', '..mmDppDmm........', '..mDccccDm........', 'DD..DDDD..DD......', 'ggggggggggggg.....', 'gggggggggggggddd..', 'gggggggggggggddddd', 'ggkgggggggggg...dd', 'gggkggggggggg...dd', 'ggggkgggggggg...dd', 'gggkggggggggg...dd', 'ggkggkkkkgggg.ddd.', 'gggggggggggggddd..', 'ggggggggggggg.....', 'ddddddddddddd.....', '.ddddddddddd......'],
   // The head of the cat, for the black bars.
   head: ['.l.....l.', '.ll...ll.', '.loofool.', 'loofofool', 'ookoookoo', 'ookoookoo', 'loowkwool', '.owwwwwo.'],
 }
@@ -138,11 +140,11 @@ export const CATS = {
 export const MOVING_CATS = {
   helmet: [
     [1.6, [[0, 0], [50, 1]], [
-      [11, 5, ['.ff', 'f.f', '..f', '..f', '.ff', '.f.', 'ff.']],
-      [11, 5, ['ff.', 'f.f', '..f', '.ff', '.f.', 'ff.', 'f..']],
+      [11, 5, ['.ff', 'f.f', '..l', '..f', '.ll', '.f.', 'ff.']],
+      [11, 5, ['ff.', 'f.f', '..l', '.ff', '.l.', 'ff.', 'f..']],
     ]],
     [0, [], [
-      [0, 0, ['.l.....l.......', '.llgggll.......', '.ggdggg........', '.ggdgggg.......', 'ddddddddd......', 'ooooooooo......', 'ooooooooo......', 'loowkwool......', '.owwwwwo.......', '.ooooooooo.....', 'ooowwwooolo....', 'oowwwwwoolooo..', 'oowwwwwoooloof.', 'oowwwwwooolooff', 'oowwwwwoooloof.']],
+      [0, 0, ['.l.....l.......', '.olggglo.......', '.ggdggg........', '.ggdgggg.......', 'ddddddddd......', 'ooooooooo......', 'ooooooooo......', 'loowkwool......', '.owwwwwo.......', '.olooloolo.....', 'loowwwoolol....', 'oowwwwwololol..', 'lowwwwwololoof.', 'oowwwwwololooff', 'lowwwwwololoof.']],
     ]],
     [6, [[0, 0], [94, 1], [97, 0]], [
       [1, 5, ['k...k', 'k...k']],
@@ -151,10 +153,10 @@ export const MOVING_CATS = {
   ],
   kitten: [
     [9, [[0, 0], [20, 1], [22, 0], [60, 2], [62, 3], [74, 2], [76, 0]], [
-      [0, 0, ['..l......l..', '..ll....ll..', '..oolffloo..', '..okooooko..', '..okokkoko..', '..lowwwwol..', 'oo..oooo..oo']],
-      [0, 0, ['..l......l..', '..ll....ll..', '..oolffloo..', '..oooooooo..', '..okokkoko..', '..lowwwwol..', 'oo..oooo..oo']],
-      [0, 2, ['..l......l..', '..ll....ll..', '..oolffloo..', '..okooooko..', '..okokkoko..', '..lowwwwol..', 'oo..oooo..oo']],
-      [0, 4, ['..l......l..', '..ll....ll..', '..oolffloo..', '..okooooko..', '..okokkoko..', '..lowwwwol..', 'oo..oooo..oo']],
+      [0, 0, ['..m......m..', '..mm....mm..', '..DDmDDmDD..', '..DyDDDDyD..', '..DyDppDyD..', '..mDccccDm..', 'DD..DDDD..DD']],
+      [0, 0, ['..m......m..', '..mm....mm..', '..DDmDDmDD..', '..DDDDDDDD..', '..DyDppDyD..', '..mDccccDm..', 'DD..DDDD..DD']],
+      [0, 2, ['..m......m..', '..mm....mm..', '..DDmDDmDD..', '..DyDDDDyD..', '..DyDppDyD..', '..mDccccDm..', 'DD..DDDD..DD']],
+      [0, 4, ['..m......m..', '..mm....mm..', '..DDmDDmDD..', '..DyDDDDyD..', '..DyDppDyD..', '..mDccccDm..', 'DD..DDDD..DD']],
     ]],
     [0, [], [
       [0, 7, ['ggggggggggggg.....', 'gggggggggggggddd..', 'gggggggggggggddddd', 'ggkgggggggggg...dd', 'gggkggggggggg...dd', 'ggggkgggggggg...dd', 'gggkggggggggg...dd', 'ggkggkkkkgggg.ddd.', 'gggggggggggggddd..', 'ggggggggggggg.....', 'ddddddddddddd.....', '.ddddddddddd......']],
@@ -166,11 +168,11 @@ export const MOVING_CATS = {
       [11, 4, ['ee.', 'e.e', '..e', '.ee', '.e.', 'ee.', 'e..']],
     ]],
     [0, [], [
-      [0, 0, ['.m.....m.......', '.mm...mm.......', '.mDDeDDm.......', 'mDDeDeDDm......', 'DDDDDDDDD......', 'DDDDDDDDD......', 'mDDwkwDDm......', '.DwwwwwD.......', '.DDDDDDDDD.....', 'DDDwwwDDDmD....', 'DDwwwwwDDmDDD..', 'DDwwwwwDDDmDDe.', 'DDwwwwwDDDmDDee', 'DDwwwwwDDDmDDe.']],
+      [0, 0, ['.m.....m.......', '.mm...mm.......', '.mDDeDDm.......', 'mDDeDeDDm......', 'DDDDDDDDD......', 'DDDDDDDDD......', 'mDDcpcDDm......', '.DcccccD.......', '.DDDDDDDDD.....', 'DDDcccDDDmD....', 'DDcccccDDmDDD..', 'DDcccccDDDmDDe.', 'DDcccccDDDmDDee', 'DDcccccDDDmDDe.']],
     ]],
     [7, [[0, 0], [94, 1], [97, 0]], [
       [2, 4, ['y...y', 'y...y']],
-      [2, 5, ['yy.yy']],
+      [2, 5, ['mm.mm']],
     ]],
   ],
   stretch: [
@@ -195,8 +197,8 @@ export const MOVING_CATS = {
   ],
   nap: [
     [12, [[0, 0], [70, 1], [76, 0], [78, 1], [86, 0]], [
-      [0, 0, ['..l......l..', '..ll....ll..', '..oolffloo..', '..oooooooo..', '..kkokkokk..', '..lowwwwol..', 'oo..oooo..oo', 'ww..oooo..ww']],
-      [0, 0, ['..l......l..', '..ll....ll..', '..oolffloo..', '..oooooooo..', '..okokkoko..', '..lowwwwol..', 'oo..oooo..oo', 'ww..oooo..ww']],
+      [0, 0, ['..m......m..', '..mm....mm..', '..DDmDDmDD..', '..DDDDDDDD..', '..mmDppDmm..', '..mDccccDm..', 'DD..DDDD..DD', 'cc..DDDD..cc']],
+      [0, 0, ['..m......m..', '..mm....mm..', '..DDmDDmDD..', '..DDDDDDDD..', '..DyDppDyD..', '..mDccccDm..', 'DD..DDDD..DD', 'cc..DDDD..cc']],
     ]],
     [0, [], [
       [0, 7, ['ggggggggggggg.....', 'gggggggggggggddd..', 'gggggggggggggddddd', 'ggkgggggggggg...dd', 'gggkggggggggg...dd', 'ggggkgggggggg...dd', 'gggkggggggggg...dd', 'ggkggkkkkgggg.ddd.', 'gggggggggggggddd..', 'ggggggggggggg.....', 'ddddddddddddd.....', '.ddddddddddd......']],

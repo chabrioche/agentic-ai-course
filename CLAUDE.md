@@ -42,7 +42,7 @@ requests. In conversation, reply in the language the author uses.
 
 Before making slides, a handout, a diagram or an image, read `design/README.md` for the layouts,
 booklets and diagrams, then `design/pixel/README.md` for the style. Pictures show only
-the pixel cats and their desk. Change a style in the design folder, never in one lesson or one deck.
+the pixel cats, in a frame. The style stays neutral: it must not look like the brand of an LLM vendor. Change a style in the design folder, never in one lesson or one deck.
 
 ## Accuracy
 

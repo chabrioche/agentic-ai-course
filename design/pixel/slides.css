@@ -2,47 +2,59 @@
 @import 'agentic-ai-base';
 @import 'agentic-ai-layouts';
 
-/* A black bar closes every slide, as it opens every banner. */
+/* A hairline frame holds every slide: two margins and one row for the footer. */
 section {
-  background: linear-gradient(var(--ink), var(--ink)) bottom / 100% 44px no-repeat var(--page);
+  background:
+    linear-gradient(var(--line), var(--line)) 40px 0 / 1px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) 1239px 0 / 1px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) 0 675px / 100% 1px no-repeat,
+    var(--page);
 }
 
 footer,
 section::after {
-  bottom: 14px;
-  color: #ffffff;
-  font-family: var(--title-font);
-  font-size: 16px;
-  font-weight: 500;
+  bottom: 15px;
+  color: var(--muted);
+  font-family: var(--code-font);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 footer {
-  background: url('backgrounds/icon.svg') left center / 28px no-repeat;
+  background: url('backgrounds/icon.svg') left center / 26px no-repeat;
   bottom: 8px;
-  left: 28px;
+  left: 56px;
   line-height: 28px;
-  padding-left: 40px;
+  padding-left: 38px;
 }
 
 section::after {
-  right: 28px;
+  right: 56px;
 }
 
 /* First slide, and first slide of a part */
-section.title,
-section.section {
+section.title {
   background: url('backgrounds/title.svg') center / 100% 100% no-repeat;
-  padding-bottom: 310px;
-  padding-top: 100px;
+  padding: 72px 72px 380px;
+}
+
+section.title :is(h1, p) {
+  color: #ffffff;
+}
+
+section.title h1 {
+  font-size: 96px;
 }
 
 section.section {
-  background-image: url('backgrounds/section-1.svg');
-  padding-top: 64px;
+  align-content: center;
+  background: url('backgrounds/section-1.svg') center / 100% 100% no-repeat;
+  padding: 72px 540px 72px 72px;
 }
 
-section.section p {
-  color: var(--ink);
+section.section :is(h1, p) {
+  color: #ffffff;
 }
 
 section.scene-2 {
@@ -51,10 +63,6 @@ section.scene-2 {
 
 section.scene-3 {
   background-image: url('backgrounds/section-3.svg');
-}
-
-section.scene-3 :is(h1, p) {
-  color: #ffffff;
 }
 
 section.scene-4 {
@@ -71,7 +79,7 @@ section.statement :is(h1, p) {
 
 section.activity {
   background: url('backgrounds/activity.svg') center / 100% 100% no-repeat;
-  padding-right: 320px;
+  padding-right: 380px;
 }
 
 section.activity li::marker {
@@ -80,29 +88,29 @@ section.activity li::marker {
 
 section.recap {
   background: url('backgrounds/recap.svg') center / 100% 100% no-repeat;
-  padding-bottom: 280px;
+  padding-bottom: 200px;
 }
 
 section.picture {
-  background-size: 448px 720px, 100% 44px;
-  background-position: left, bottom;
+  background-size: 420px 720px, 100% 1px;
+  background-position: left, 0 675px;
   background-repeat: no-repeat;
 }
 
 section.night {
-  background-image: url('backgrounds/night.svg'), linear-gradient(var(--ink), var(--ink));
+  background-image: url('backgrounds/night.svg'), linear-gradient(var(--line), var(--line));
 }
 
 section.books {
-  background-image: url('backgrounds/books.svg'), linear-gradient(var(--ink), var(--ink));
+  background-image: url('backgrounds/books.svg'), linear-gradient(var(--line), var(--line));
 }
 
 section.question {
-  background-image: url('backgrounds/question.svg'), linear-gradient(var(--ink), var(--ink));
+  background-image: url('backgrounds/question.svg'), linear-gradient(var(--line), var(--line));
 }
 
 section.picture footer {
-  left: 476px;
+  left: 520px;
 }
 
 /* The pictures have no bar, so nothing is written on them. */
@@ -116,11 +124,56 @@ section.quiz li {
 }
 
 section.terminal {
-  background: #26262b;
+  background: var(--ink);
 }
 
 section.terminal pre {
   --blue: #80b8ff;
   --green: #a5d63f;
-  --yellow: #ffc533;
+  --yellow: #cfe1fb;
+}
+
+section.compare h3 {
+  border-top-width: 4px;
+}
+
+section.compare h3 ~ h3 {
+  border-color: var(--ink);
+}
+
+section.quiz li {
+  border: 1px solid var(--ink);
+}
+
+/* Steps are tiles that go from pale yellow to orange. */
+section.steps ol {
+  gap: 0;
+}
+
+section.steps li {
+  background: #e6effc;
+  border: 0;
+  padding: 24px;
+}
+
+section.steps li:nth-child(2) {
+  background: #cfe1fb;
+}
+
+section.steps li:nth-child(3) {
+  background: #b0cdf6;
+}
+
+section.steps li:nth-child(4) {
+  background: #8fb8f2;
+}
+
+section.steps li::before {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+section.steps :is(code, li::marker) {
+  background: none;
+  color: var(--ink);
 }

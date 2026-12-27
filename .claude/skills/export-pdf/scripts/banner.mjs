@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT } from './design.mjs'
-import { books, box, boxes, CELL, cells, city, COLORS, DAY, drawing, EVENING, glow, INK, lamp, lights, MORNING, mug, NIGHT, OBJECTS, round, WORDS } from './pixels.mjs'
+import { books, box, boxes, CELL, cells, city, COLORS, DAY, drawing, EVENING, glow, INK, lamp, lights, MORNING, mug, NIGHT, OBJECTS, round, TABBY, WORDS } from './pixels.mjs'
 
 const FOLDER = join(ROOT, 'docs', 'images', 'readme')
 const WIDTH = 1280
@@ -130,12 +130,14 @@ ${box(47, 27, 40, 1, '#8e9bb5')}${box(46, 28, 42, 2, '#5d6883')}${box(84, 28, 2,
   return svg(height, 'The desk at night: the laptop is closed, and the lights of the city go out one by one.', css, content)
 }
 
-const object = (rows, margin = rows.length === 20 ? 0 : 2) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" width="160" height="160" viewBox="0 0 200 200">${box(0, 0, 20, 20, DAY.wall)}${drawing(rows, COLORS, margin, margin)}</svg>\n`
+const object = (rows, colors, margin = rows.length === 20 ? 0 : 2) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" width="160" height="160" viewBox="0 0 200 200">${box(0, 0, 20, 20, DAY.wall)}${drawing(rows, colors, margin, margin)}</svg>\n`
 
 mkdirSync(FOLDER, { recursive: true })
 const pictures = { 'desk.svg': hero(), 'desk-night.svg': footer() }
-for (const [name, rows] of Object.entries(OBJECTS)) pictures[`${name}.svg`] = object(rows)
+for (const [name, rows] of Object.entries(OBJECTS)) {
+  pictures[`${name}.svg`] = object(rows, name === 'agent' || name === 'harness' ? TABBY : COLORS)
+}
 for (const [name, picture] of Object.entries(pictures)) {
   writeFileSync(join(FOLDER, name), picture)
   console.log(`Wrote docs/images/readme/${name}`)

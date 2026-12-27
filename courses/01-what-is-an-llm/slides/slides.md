@@ -68,7 +68,7 @@ Go from the outside to the inside. The example of each field is on the right.
 4. **Next token**: the last layer gives a probability to each possible token. The thick lines contribute the most to “report”.
 
 <!--
-The model does not choose one path. It computes all the connections, and some of them count more than others. The diagram is simplified and its values are invented. In the diagrams of a process, blue enters the model, yellow is the model, and green is what the model or the application produces.
+The model does not choose one path. It computes all the connections, and some of them count more than others. The diagram is simplified and its values are invented. In the diagrams of a process, yellow enters the model, blue is the model, and gray is what the model or the application produces.
 -->
 
 ---
