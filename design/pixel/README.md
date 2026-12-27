@@ -93,8 +93,9 @@ numbers, a message, a key or an action. Do not add other subjects or characters,
 - **Strips**: on GitHub, a thin picture separates the sections of a lesson. Lessons share the same files, in order:
   `docs/images/sections/section-1.svg` to `section-8.svg`. The booklet does not show them, because each section starts
   a new page. The strips have their own background, so one file works in the light and dark modes of GitHub.
-  They move on GitHub: the cats blink, breathe or move their tail, and the dots light up along the wire. The movements
-  are small, because the reader has text next to them. The pictures stay still for people who turned animations off, and
+  They move on GitHub: a yellow signal runs along the wire in 4 seconds, and lights up the dots, the tiles and the
+  frames that it passes. The cats blink, breathe or move their tail. Only one signal moves at a time, because the reader
+  has text next to it. The pictures stay still for people who turned animations off, and
   the pictures of the PDFs never move.
 
 `npm run scenes` draws all of them again after a change in `.claude/skills/export-pdf/scripts/scenes.mjs`. In the same
@@ -108,7 +109,8 @@ agents, a tool for skills, the same cat with its instructions, commands, tools a
 a checklist.
 
 These pictures have their own background, so they look the same in the light and dark modes of GitHub, and the banner
-can carry the title. The banner and the last strip move, and they stay still for people who turned animations off.
+can carry the title. In the banner, the signals enter on the left, reach the cat, then leave on the right. The banner
+and the last strip move, and they stay still for people who turned animations off.
 `npm run banner` draws them again in `docs/images/readme/`. The letters of the banner are shapes, in
 `design/pixel/banner-words.json`, because GitHub does not load fonts in a picture.
 

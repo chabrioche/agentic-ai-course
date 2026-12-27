@@ -25,6 +25,13 @@ export const dot = (x, y, more = '') => rect(x - 4, y - 4, 8, 8, SIGNAL, more)
 // A dot that lights up in its turn, as if something traveled along the wire
 const signalDot = (x, y, turn) => dot(x, y, ` style="animation:signal 4s step-end ${turn * 0.5 - 4}s infinite"`)
 
+// A signal that runs along a wire, and the light on what it reaches. Both are invisible without animations.
+// Everything repeats every 4 seconds: `start` is the moment, in seconds, when the signal leaves or arrives.
+export const pulse = (d, movement, start) =>
+  `<path d="${d}" pathLength="100" fill="none" stroke="${SIGNAL}" stroke-width="4" stroke-dasharray="${movement === 'cross' ? 2 : 8} 200" opacity="0" style="animation:${movement} 4s linear ${start - 4}s infinite"/>`
+export const glow = (x, y, width, height, start) =>
+  `<rect x="${x - width / 2}" y="${y - height / 2}" width="${width}" height="${height}" fill="none" stroke="${SIGNAL}" stroke-width="4" opacity="0" style="animation:glow 4s linear ${start - 4}s infinite"/>`
+
 // A cat at a position, with cells of `cell` pixels
 export const place = (x, y, cell, content) => `<g transform="translate(${x} ${y}) scale(${cell / CELL})">${content}</g>`
 export const still = (name) => drawing(CATS[name], CAT_COLORS)
@@ -72,12 +79,17 @@ export function circuit(name, x, y, size, reach, signs = ['code', 'document', 'n
   const side = (direction, pair, colors) => {
     const edge = x + (direction * size) / 2
     const [start, turn, end] = [14, reach / 2, reach].map((distance) => edge + direction * distance)
-    const arm = (way) => wire(`M${start} ${y + way * 24}H${turn}V${y + way * 90}H${end}`)
-    return arm(-1) + arm(1) + wire(`M${start} ${y}H${end + direction * 56}`) +
+    const wires = [-1, 1].map((way) => `M${start} ${y + way * 24}H${turn}V${y + way * 90}H${end}`).concat(`M${start} ${y}H${end + direction * 56}`)
+    // The signals enter on the left, reach the cat, then leave on the right.
+    const [movement, leaves, arrives] = direction < 0 ? ['enter', 0.25, 0.25] : ['leave', 2, 2.75]
+    const signals = delay === undefined ? '' : wires.map((d) => pulse(d, movement, leaves)).join('') +
+      [-90, 90].map((down) => glow(end + direction * 28, y + down, 56, 56, arrives)).join('')
+    return wires.map(wire).join('') +
       [-24, 0, 24].map((down) => light(start, y + down, direction < 0 ? 2 : 4)).join('') + light(turn + direction * 26, y, direction < 0 ? 1 : 5) +
-      pair.map((sign, i) => tile(sign, end + direction * 28, y + (i ? 90 : -90), colors[i])).join('')
+      pair.map((sign, i) => tile(sign, end + direction * 28, y + (i ? 90 : -90), colors[i])).join('') + signals
   }
-  return side(-1, signs.slice(0, 2), [BLUES[3], BLUES[2]]) + side(1, signs.slice(2), [BLUES[4], BLUES[3]]) + frame(name, x, y, size, size, delay)
+  return side(-1, signs.slice(0, 2), [BLUES[3], BLUES[2]]) + side(1, signs.slice(2), [BLUES[4], BLUES[3]]) + frame(name, x, y, size, size, delay) +
+    (delay === undefined ? '' : glow(x, y, size, size, 1))
 }
 
 export const ramp = (x, y, width, height) => [0, 1, 2, 3, 4].map((i) => rect(x + i * width, y, width, height, BLUES[i])).join('')
@@ -85,10 +97,20 @@ export const ramp = (x, y, width, height) => [0, 1, 2, 3, 4].map((i) => rect(x +
 // Strips and banners move on GitHub.
 const HEIGHT = 150
 const MIDDLE = HEIGHT / 2
-export const signal = (...places) => places.map((x, i) => signalDot(x, MIDDLE, i)).join('')
-export const small = (sign, x, color) => tile(sign, x, MIDDLE, color)
-export const boxed = (name, x, delay = 0) => frame(name, x, MIDDLE, name === 'sleep' ? 200 : 124, 124, delay)
-export const strip = (content) => page(1280, HEIGHT, moves(content) + night(1280, HEIGHT) + wire(`M0 ${MIDDLE}H1280`) + content)
+const WIDTH = 1280
+const LINE = `M0 ${MIDDLE}H${WIDTH}`
+// The signal crosses a strip in 4 seconds, and lights up what it passes.
+const passes = (x) => (x / WIDTH) * 4
+export const signal = (...places) => places.map((x) => signalDot(x, MIDDLE, passes(x) * 2)).join('')
+export const small = (sign, x, color) => tile(sign, x, MIDDLE, color) + glow(x, MIDDLE, 56, 56, passes(x))
+export const boxed = (name, x, delay = 0) => {
+  const width = name === 'sleep' ? 200 : 124
+  return frame(name, x, MIDDLE, width, 124, delay) + glow(x, MIDDLE, width, 124, passes(x))
+}
+export const strip = (content) => {
+  const all = wire(LINE) + pulse(LINE, 'cross', 0) + content
+  return page(WIDTH, HEIGHT, moves(all) + night(WIDTH, HEIGHT) + all)
+}
 // The style of a strip has only the movements of what it shows.
 export function moves(content) {
   const css = Object.entries(MOVING_CATS).filter(([name]) => content.includes(`animation:${name}0`)).flatMap(([name, layers]) =>
@@ -96,7 +118,14 @@ export function moves(content) {
       seconds ? frames.map((_, i) => `@keyframes ${name}${layer}${i}{${moments.map(([at, shown]) => `${at}%{opacity:${shown === i ? 1 : 0}}`).join('')}}`) : [],
     ),
   )
-  css.push('@keyframes signal{0%{opacity:1}25%,100%{opacity:.35}}')
+  const signals = {
+    signal: '0%{opacity:1}25%,100%{opacity:.35}',
+    enter: '0%{opacity:1;stroke-dashoffset:-100}18.75%{opacity:1;stroke-dashoffset:8}18.76%,100%{opacity:0;stroke-dashoffset:8}',
+    leave: '0%{opacity:1;stroke-dashoffset:8}18.75%{opacity:1;stroke-dashoffset:-100}18.76%,100%{opacity:0;stroke-dashoffset:-100}',
+    cross: '0%{opacity:1;stroke-dashoffset:0}100%{opacity:1;stroke-dashoffset:-100}',
+    glow: '0%{opacity:1}25%,100%{opacity:0}',
+  }
+  css.push(...Object.entries(signals).filter(([name]) => content.includes(`animation:${name} `)).map(([name, frames]) => `@keyframes ${name}{${frames}}`))
   return `<style>${css.join('')}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>`
 }
 
@@ -110,6 +139,7 @@ export function banner({ title, note }, { name, signs, label }) {
   const words = title.map(({ path }, i) => `<path transform="translate(${left} ${148 + i * line})" d="${path}"/>`).join('') +
     `<path fill="${BLUES[0]}" transform="translate(${left + 4} ${top + 96})" d="${note.path}"/>`
   const content = wire(`M0 ${middle}H284`) + wire(`M996 ${middle}H1280`) + signalDot(140, middle, 0) + signalDot(1140, middle, 6) +
+    pulse(`M0 ${middle}H284`, 'leave', -0.5) + pulse(`M996 ${middle}H1280`, 'leave', 2.75) +
     circuit(name, 640, middle, 240, 180, signs, 0) + `<g fill="#ffffff" shape-rendering="auto">${words}</g>`
   return described(page(1280, height, moves(content) + night(1280, height) + content), label)
 }
