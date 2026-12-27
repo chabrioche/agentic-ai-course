@@ -4,7 +4,8 @@ These files are not ours. They keep their own license, and the licenses of this 
 
 | Content | Where | License |
 | --- | --- | --- |
-| IBM Plex Sans and IBM Plex Mono, by IBM | `design/dither/fonts/`, and inside the PDFs | [SIL Open Font License 1.1](design/dither/fonts/OFL-ibm-plex-sans.txt) |
+| IBM Plex Sans and IBM Plex Mono, by IBM | `design/pixel/fonts/`, and inside the PDFs | [SIL Open Font License 1.1](design/pixel/fonts/OFL-ibm-plex-sans.txt) |
+| [Inter](https://github.com/rsms/inter), by The Inter Project Authors | `design/pixel/fonts/`, inside the PDFs, and as shapes in the banners | [SIL Open Font License 1.1](design/pixel/fonts/OFL-inter.txt) |
 | [Octicons](https://github.com/primer/octicons), by GitHub | Icons of the `topic-*` and `deeplearning-ai` badges in `docs/images/badges/` | MIT, copied below |
 | Logos of Claude, Google, Hugging Face, OpenAI and OpenCode | Other badges in `docs/images/badges/` | Trademarks of their owners |
 

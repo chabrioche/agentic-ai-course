@@ -22,8 +22,7 @@ Read this lesson first:
 - [What is an LLM?](../01-what-is-an-llm/README.md)
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-1-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-1-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-1.svg" width="100%">
 </p>
 
 ## What is a context window?
@@ -79,8 +78,7 @@ Recent models may behave differently. However, one principle remains useful: pro
 available text.
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-2-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-2-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-2.svg" width="100%">
 </p>
 
 ## What happens in the context when you talk to an agent, and why can an LLM hallucinate?
@@ -149,8 +147,7 @@ A well-written answer is `not always a correct answer`. When we use an LLM at wo
 - `Provide the source` in the context window when it exists. Do not rely only on the parameters.
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-3-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-3-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-3.svg" width="100%">
 </p>
 
 ## What is multimodality?
@@ -164,8 +161,7 @@ Planned content:
 - Example: reading a scanned invoice, and the possible errors
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-4-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-4-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-4.svg" width="100%">
 </p>
 
 ## What are the cognitive capabilities of an LLM?
@@ -179,8 +175,7 @@ Planned content:
 - Benchmarks: what they measure, and their limits
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-5-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-5-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-5.svg" width="100%">
 </p>
 
 ## Key points

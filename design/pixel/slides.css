@@ -1,0 +1,126 @@
+/* @theme agentic-ai-course */
+@import 'agentic-ai-base';
+@import 'agentic-ai-layouts';
+
+/* A black bar closes every slide, as it opens every banner. */
+section {
+  background: linear-gradient(var(--ink), var(--ink)) bottom / 100% 44px no-repeat var(--page);
+}
+
+footer,
+section::after {
+  bottom: 14px;
+  color: #ffffff;
+  font-family: var(--title-font);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+footer {
+  background: url('backgrounds/icon.svg') left center / 28px no-repeat;
+  bottom: 8px;
+  left: 28px;
+  line-height: 28px;
+  padding-left: 40px;
+}
+
+section::after {
+  right: 28px;
+}
+
+/* First slide, and first slide of a part */
+section.title,
+section.section {
+  background: url('backgrounds/title.svg') center / 100% 100% no-repeat;
+  padding-bottom: 310px;
+  padding-top: 100px;
+}
+
+section.section {
+  background-image: url('backgrounds/section-1.svg');
+  padding-top: 64px;
+}
+
+section.section p {
+  color: var(--ink);
+}
+
+section.scene-2 {
+  background-image: url('backgrounds/section-2.svg');
+}
+
+section.scene-3 {
+  background-image: url('backgrounds/section-3.svg');
+}
+
+section.scene-3 :is(h1, p) {
+  color: #ffffff;
+}
+
+section.scene-4 {
+  background-image: url('backgrounds/section-4.svg');
+}
+
+section.statement {
+  background: url('backgrounds/statement.svg') center / 100% 100% no-repeat;
+}
+
+section.statement :is(h1, p) {
+  color: #ffffff;
+}
+
+section.activity {
+  background: url('backgrounds/activity.svg') center / 100% 100% no-repeat;
+  padding-right: 320px;
+}
+
+section.activity li::marker {
+  color: var(--ink);
+}
+
+section.recap {
+  background: url('backgrounds/recap.svg') center / 100% 100% no-repeat;
+  padding-bottom: 280px;
+}
+
+section.picture {
+  background-size: 448px 720px, 100% 44px;
+  background-position: left, bottom;
+  background-repeat: no-repeat;
+}
+
+section.night {
+  background-image: url('backgrounds/night.svg'), linear-gradient(var(--ink), var(--ink));
+}
+
+section.books {
+  background-image: url('backgrounds/books.svg'), linear-gradient(var(--ink), var(--ink));
+}
+
+section.question {
+  background-image: url('backgrounds/question.svg'), linear-gradient(var(--ink), var(--ink));
+}
+
+section.picture footer {
+  left: 476px;
+}
+
+/* The pictures have no bar, so nothing is written on them. */
+section:is(.title, .section, .statement, .activity, .recap) footer,
+section:is(.title, .section, .statement, .activity, .recap)::after {
+  display: none;
+}
+
+section.quiz li {
+  border-radius: 0;
+}
+
+section.terminal {
+  background: #26262b;
+}
+
+section.terminal pre {
+  --blue: #80b8ff;
+  --green: #a5d63f;
+  --yellow: #ffc533;
+}

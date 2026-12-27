@@ -20,8 +20,7 @@ Read this lesson first:
 - [What is an agent?](../03-what-is-an-agent/README.md)
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-1-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-1-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-1.svg" width="100%">
 </p>
 
 ## What is a skill?
@@ -35,8 +34,7 @@ Planned content:
 - Example: a skill of this repository
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-2-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-2-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-2.svg" width="100%">
 </p>
 
 ## Why do we need skills?
@@ -50,8 +48,7 @@ Planned content:
 - A smaller context: the agent loads a skill only when it is needed
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-3-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-3-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-3.svg" width="100%">
 </p>
 
 ## How does an agent use a skill?
@@ -65,8 +62,7 @@ Planned content:
 - Skill, prompt and tool: the differences
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-4-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-4-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-4.svg" width="100%">
 </p>
 
 ## How do you write a good skill?
@@ -80,8 +76,7 @@ Planned content:
 - The limits: old instructions, and skills from an unknown source
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-5-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-5-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-5.svg" width="100%">
 </p>
 
 ## Key points

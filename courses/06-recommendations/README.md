@@ -24,8 +24,7 @@ Read these lessons first:
 - [What is a harness?](../05-what-is-a-harness/README.md)
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-1-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-1-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-1.svg" width="100%">
 </p>
 
 ## How do you write a clear request?
@@ -39,8 +38,7 @@ Planned content:
 - Improving a request step by step
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-2-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-2-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-2.svg" width="100%">
 </p>
 
 ## How do you check the result?
@@ -54,8 +52,7 @@ Planned content:
 - Who is responsible for the result
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-3-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-3-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-3.svg" width="100%">
 </p>
 
 ## How do you protect your data?
@@ -69,8 +66,7 @@ Planned content:
 - Limited access, and human approval for important actions
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-4-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-4-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-4.svg" width="100%">
 </p>
 
 ## How do you control the costs?
@@ -84,8 +80,7 @@ Planned content:
 - Closed-weight or open-weight models for a company
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-5-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-5-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-5.svg" width="100%">
 </p>
 
 ## Key points

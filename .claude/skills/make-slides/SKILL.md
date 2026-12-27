@@ -10,7 +10,7 @@ They support someone who is speaking. The full explanation stays in the lesson.
 
 ## Steps
 
-1. Read `design/README.md` for the layouts, limits and diagrams, and `design/dither/README.md` for the
+1. Read `design/README.md` for the layouts, limits and diagrams, and `design/pixel/README.md` for the
    style.
 2. Read the topic's `README.md`. If it still contains `TODO`, write the lesson first with the
    `write-lesson` skill.

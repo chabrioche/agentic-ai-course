@@ -15,8 +15,7 @@ It then presents the role of the application and the types of models.
 5. Compare the types of models
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-1-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-1-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-1.svg" width="100%">
 </p>
 
 ## What is an LLM?
@@ -88,8 +87,7 @@ the small network above has 60 of them. An LLM has billions.
 > ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-2-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-2-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-2.svg" width="100%">
 </p>
 
 ## How is text represented?
@@ -146,8 +144,7 @@ result, tokens used in similar contexts get `similar vectors`.
 The model also receives the `position` of each token, because the order of the words changes the meaning of a sentence.
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-3-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-3-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-3.svg" width="100%">
 </p>
 
 ## How does the model compute the next token?
@@ -267,8 +264,7 @@ intermediate steps before its answer, and it can use these steps to find a bette
 > ([Anthropic, 2025](https://www.anthropic.com/research/tracing-thoughts-language-model)).
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-4-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-4-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-4.svg" width="100%">
 </p>
 
 ## How is an LLM trained?
@@ -333,8 +329,7 @@ parameters. A conversation therefore teaches `nothing` to the model.
 > settings.
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-5-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-5-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-5.svg" width="100%">
 </p>
 
 ## What is the difference between a model and an application?
@@ -369,8 +364,7 @@ The model is **stateless**: it keeps nothing between two requests. This is why t
 > An application can change its model without changing its interface. The user does not always know which model answers.
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-6-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-6-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-6.svg" width="100%">
 </p>
 
 ## Which types of models exist?
@@ -469,8 +463,7 @@ reads (input). The table compares two providers in December 2026, and their pric
 > mid-tier model next year.
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-7-light.png#gh-light-mode-only" width="100%">
-  <img alt="" src="../../docs/images/sections/section-7-dark.png#gh-dark-mode-only" width="100%">
+  <img alt="" src="../../docs/images/sections/section-7.svg" width="100%">
 </p>
 
 ## Key points

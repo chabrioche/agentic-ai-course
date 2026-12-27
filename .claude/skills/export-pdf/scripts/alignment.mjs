@@ -16,7 +16,8 @@ function headings(text) {
 }
 
 function diagrams(text) {
-  const files = [...text.matchAll(/([\w-]+)\.svg/g)].map((match) => match[1])
+  // The strips between the sections of a lesson are not diagrams.
+  const files = [...text.replace(/images\/sections\/[\w-]+\.svg/g, '').matchAll(/([\w-]+)\.svg/g)].map((match) => match[1])
   return [...new Set(files)].filter((name) => !name.endsWith('-dark'))
 }
 

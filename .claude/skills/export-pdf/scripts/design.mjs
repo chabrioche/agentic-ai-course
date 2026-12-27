@@ -1,11 +1,11 @@
-// What the slides, the handout and the dithered images share.
+// What the slides, the handout and the pictures share.
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import puppeteer from 'puppeteer-core'
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..')
-export const DEFAULT_DESIGN = 'dither'
+export const DEFAULT_DESIGN = 'pixel'
 
 const TYPES = { '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml' }
 

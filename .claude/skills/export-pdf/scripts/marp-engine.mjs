@@ -5,7 +5,7 @@ import { mathBlocks } from './math.mjs'
 
 const SCENES = 4
 
-// Each new part gets the next landscape: section scene-1, section scene-2...
+// Each new part gets the next scene: section scene-1, section scene-2...
 function changeScenery(md) {
   md.core.ruler.push('change_scenery', (state) => {
     let count = 0
