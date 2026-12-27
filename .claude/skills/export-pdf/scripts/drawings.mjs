@@ -1,5 +1,5 @@
 // The drawings of the design: the frame with its cat, the wires, the tiles and the strips.
-// The backgrounds of the slides, the strips of the lessons and the pictures of the main README use them.
+// The backgrounds of the slides, the strips of the lessons and the pictures of the lessons use them.
 import { CAT_COLORS, CATS, CELL, drawing, MOVING_CATS } from './pixels.mjs'
 
 export const NIGHT = '#101a33'
@@ -85,7 +85,7 @@ export function circuit(name, x, y, size, reach, signs = ['code', 'document', 'n
 
 export const ramp = (x, y, width, height) => [0, 1, 2, 3, 4].map((i) => rect(x + i * width, y, width, height, BLUES[i])).join('')
 
-// Strips and banners move on GitHub.
+// Strips move on GitHub.
 const HEIGHT = 150
 const MIDDLE = HEIGHT / 2
 const WIDTH = 1280
@@ -118,58 +118,3 @@ export function moves(content) {
   css.push(...Object.entries(signals).filter(([name]) => content.includes(`animation:${name} `)).map(([name, frames]) => `@keyframes ${name}{${frames}}`))
   return `<style>${css.join('')}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>`
 }
-
-// A picture with a description, for the READMEs
-export const described = (picture, label) => picture.replace('<svg ', `<svg role="img" aria-label="${label}" `)
-// The movements of a banner, in a loop of `seconds`. Without animations, the picture is the end of the loop.
-export function timeline(seconds) {
-  const rules = []
-  const at = (time) => `${Math.round((time / seconds) * 10000) / 100}%`
-  const animate = (frames, body, kind, more = '', rest = '') => {
-    rules.push(`@keyframes t${rules.length}{${frames}}`)
-    return `<g${more} style="${rest}animation:t${rules.length - 1} ${seconds}s ${kind} infinite">${body}</g>`
-  }
-  const still = (to) => (to < seconds ? ' opacity="0"' : '')
-  return {
-    // Visible from one moment to another
-    show: (from, to, body) =>
-      animate(`${from ? '0%{opacity:0}' : ''}${at(from)}{opacity:1}${to < seconds ? `${at(to)}{opacity:0}` : ''}100%{opacity:${to < seconds ? 0 : 1}}`, body, 'step-end', still(to)),
-    // A signal that runs along a wire
-    run: (from, to, d) =>
-      animate(
-        `0%,${at(from)}{opacity:0;stroke-dashoffset:8}${at(from + 0.01)}{opacity:1;stroke-dashoffset:8}${at(to)}{opacity:1;stroke-dashoffset:-100}${at(to + 0.01)},100%{opacity:0;stroke-dashoffset:-100}`,
-        `<path d="${d}" pathLength="100" fill="none" stroke="${SIGNAL}" stroke-width="4" stroke-dasharray="8 200"/>`, 'linear', ' opacity="0"',
-      ),
-    // A bar that grows from its left side. (x, y) is its corner.
-    grow: (from, to, x, y, width, height, color) =>
-      `<g transform="translate(${x} ${y})">${animate(`0%,${at(from)}{transform:scaleX(0)}${at(to)},100%{transform:scaleX(1)}`, rect(0, 0, width, height, color), 'linear')}</g>`,
-    // From place to place: [moment, x, y]
-    move: (places, body) => {
-      const to = ([, x, y]) => `transform:translate(${x}px,${y}px)`
-      return animate(places.map((place) => `${at(place[0])}{${to(place)}}`).join(''), body, 'step-end', '', `${to(places.at(-1))};`)
-    },
-    // The outline of what works at that moment
-    light: (from, to, x, y, width, height = width) =>
-      animate(`0%,${at(from)}{opacity:0}${at(from + 0.01)},${at(to - 0.3)}{opacity:1}${at(to)},100%{opacity:0}`,
-        `<rect x="${x - width / 2}" y="${y - height / 2}" width="${width}" height="${height}" fill="none" stroke="${SIGNAL}" stroke-width="4"/>`, 'linear', ' opacity="0"'),
-    css: () => rules.join(''),
-  }
-}
-// The top of a README: the title, drawn as shapes, then a scene that shows the subject of the repository.
-// The scene is drawn from 0 to 360 pixels down.
-export function banner({ title }, { scene, time, label }) {
-  const top = title.length * 112 + 88
-  const height = top + 412
-  const words = title.map(({ path }, i) => `<path transform="translate(72 ${148 + i * 112})" d="${path}"/>`).join('')
-  const style = moves(scene).replace('<style>', `<style>${time.css()}`)
-  return described(
-    page(1280, height, `${style}${night(1280, height)}<g transform="translate(0 ${top})">${scene}</g><g fill="#ffffff" shape-rendering="auto">${words}</g>`),
-    label,
-  )
-}
-// The bottom of a README: the work is done, and the cats sleep
-export const closing = () =>
-  described(
-    strip(signal(80, 160, 420, 520, 620, 1120, 1200) + boxed('nap', 290) + boxed('sleep', 880, 2)),
-    'The work is done: the black cat sleeps in its mug, and the tabby cat sleeps next to it.',
-  )
