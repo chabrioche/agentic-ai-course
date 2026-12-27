@@ -69,8 +69,8 @@ A **neural network** is made of small calculation units, called **neurons**. The
 The thick lines show the paths that contribute the most to "report". However, the model does not choose one path. It 
 computes `all the connections`, and some of them count more than others.
 
-The diagrams that show a process use the same colors in the whole lesson: blue for what enters the model, yellow for the 
-model, and green for what the model or the application produces.
+The diagrams that show a process use the same colors in the whole lesson: yellow for what enters the model, blue for the 
+model, and gray for what the model or the application produces.
 
 > [!NOTE]
 > The diagram is simplified, and its values are invented. The real structure of an LLM is explained in

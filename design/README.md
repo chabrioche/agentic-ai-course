@@ -5,7 +5,7 @@ their colors, fonts and pictures from it.
 
 | Design | Style |
 | --- | --- |
-| [`pixel/`](pixel) | Cats and desk objects in big flat pixels, with a black bar. The default design |
+| [`pixel/`](pixel) | A pixel cat in a small frame, thin lines, dark blue and white. The default design |
 
 A design contains:
 
@@ -42,7 +42,7 @@ Rules:
   `design/pixel/diagrams-dark.css`. Run it after each change in a diagram.
 - Use the classes `box`, `line` and `arrow`. For color, add `box-main` for the model or the main part,
   `box-you` for people and inputs, and `box-tool` for tools and results.
-  In a process, keep these meanings in every diagram: blue enters the model, yellow is the model, and green is
+  In a process, keep these meanings in every diagram: yellow enters the model, blue is the model, and gray is
   what the model or the application produces.
 - Draw it 1136 wide and at most 470 high, plus a margin of 24 on each side. Text is at least 28, and
   names of boxes are 36. Then set the `width` of the file to 560 and its `height` to match, so that it
@@ -62,7 +62,7 @@ Rules:
   mode. Do not use `prefers-color-scheme` or `<picture>`: they can follow the computer instead of the theme
   chosen on GitHub ([discussion](https://github.com/orgs/community/discussions/210983)).
 - In slides, use only the light version, without the `#` part.
-- Draw boxes with square corners and a border of 5, or 3 for a small box inside another.
+- Draw boxes with square corners. A box with a color has no border. A white box has a border of 4, or 3 for a small box.
 - Use at most 5 boxes, and 1 to 6 words in each. Label an arrow when its meaning is not obvious.
 - Do not use an `id`, because two diagrams on the same page would share it.
 - Number the parts with small circles, and explain each number in a list under the diagram. A reader must
@@ -85,7 +85,7 @@ when the LaTeX has a mistake.
 ## Booklets
 
 A lesson becomes `handout.pdf` and a lab becomes `lab/lab.pdf`. Both are A4 booklets: a full cover, then
-one column of text. The lesson has a pale blue cover, and the lab has a yellow one.
+one column of text. Both covers are dark blue, and the cover of a lab has a band of blues at the bottom.
 
 The export builds the booklet from the headings of [`templates/lesson.md`](../templates/lesson.md) and
 [`templates/lab.md`](../templates/lab.md), so keep their exact words:
@@ -95,9 +95,9 @@ The export builds the booklet from the headings of [`templates/lesson.md`](../te
 | `#` title, the bold question and the introduction | The cover |
 | `## What you will learn` | The goals, on the cover |
 | Your own `##` questions in a lesson | Numbered sections: 1, 2, 3. Each one starts on a new page |
-| `## Key points` | A yellow block, never cut between two pages |
+| `## Key points` | A pale blue block, never cut between two pages |
 | `<!-- page break -->` on its own line, with an empty line before and after | A new page. GitHub does not show it |
-| `## Step 1: ...` in a lab | "Step 1" in dark orange, then the name of the step |
+| `## Step 1: ...` in a lab | "Step 1" in blue, then the name of the step |
 | `**Check:**` at the start of a paragraph in a lab | A box that students can tick |
 | An empty cell in a table | Room to write by hand |
 | `<details>` | Open, because a PDF cannot unfold it |
