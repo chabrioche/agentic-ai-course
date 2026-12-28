@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="251" viewBox="-48 -48 1232 430" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <style>
+    .diagram { fill: #f0f6fc; }
+    .diagram .back { fill: #0d1117; stroke: #56637f; }
+    .diagram .box { fill: #18243f; stroke: #8492b0; }
+    .diagram .box-main { fill: #1f5fbf; stroke: none; }
+    .diagram .box-you { fill: #7a5900; stroke: none; }
+    .diagram .box-tool { fill: #3b4660; stroke: none; }
+    .diagram .line { stroke: #f0f6fc; }
+  </style>
+  <rect class="back" x="-46" y="-46" width="1228" height="426" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <rect class="box box-you" x="2" y="2" width="220" height="170" fill="#ffe08a"/>
+  <text x="112" y="96" font-size="36" font-weight="700">Examples</text>
+  <text x="112" y="138">real cases</text>
+  <circle class="box" cx="32" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="32" y="42">1</text>
+  <rect class="box box-main" x="298" y="2" width="220" height="170" fill="#8fb8f2"/>
+  <text x="408" y="96" font-size="36" font-weight="700">Model</text>
+  <text x="408" y="138">low tier first</text>
+  <circle class="box" cx="328" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="328" y="42">2</text>
+  <rect class="box" x="594" y="2" width="240" height="170" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <text x="714" y="96" font-size="36" font-weight="700">Test</text>
+  <text x="714" y="138">good enough?</text>
+  <circle class="box" cx="624" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="624" y="42">3</text>
+  <rect class="box box-tool" x="914" y="2" width="220" height="170" fill="#e3e8f1"/>
+  <text x="1024" y="96" font-size="36" font-weight="700">Use</text>
+  <text x="1024" y="138">this model</text>
+  <circle class="box" cx="944" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="944" y="42">4</text>
+  <path class="line" d="M222 87H278" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(296 87) rotate(0)"/>
+  <path class="line" d="M518 87H574" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(592 87) rotate(0)"/>
+  <path class="line" d="M834 87H894" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(912 87) rotate(0)"/>
+  <text x="872" y="66">yes</text>
+  <path class="line" d="M714 172V294H408V194" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(408 174) rotate(-90)"/>
+  <text x="736" y="214" text-anchor="start">no</text>
+  <rect class="box" x="451" y="260" width="220" height="72" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <text x="561" y="306" font-weight="700">next tier</text>
+  <circle class="box" cx="451" cy="296" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="451" y="306">5</text>
+</svg>
