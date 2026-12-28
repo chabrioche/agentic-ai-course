@@ -90,7 +90,7 @@ numbers, a message, a key or an action. Do not add other subjects or characters,
 - **Openings**: each part of a presentation opens on another picture. The export chooses them in order.
 - **Covers**: the cat is in the middle of a circuit, on the title slide and on the booklets.
 - **Night, books, question**: the pictures of the `picture` layout.
-- **Strips**: on GitHub, a thin picture separates the sections of a lesson. Lessons share the same files, in order:
+- **Strips**: on GitHub, a thin picture separates the sections of a lesson or a lab. Lessons share the same files, in order:
   `docs/images/sections/section-1.svg` to `section-8.svg`. The booklet does not show them, because each section starts
   a new page. The strips have their own background, so one file works in the light and dark modes of GitHub.
   They move on GitHub: a yellow signal runs along the wire in 4 seconds, and lights up the dots, the tiles and the
