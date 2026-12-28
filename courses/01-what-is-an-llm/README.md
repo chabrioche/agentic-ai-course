@@ -4,7 +4,7 @@
 
 A large language model (LLM) is a `neural network` trained to `predict` the `next token` of a text. 
 This lesson explains how an LLM reads a text, computes its answer and learns. 
-It then presents the role of the application and the types of models.
+It then presents the role of the application, the computing power that a model needs, and the types of models.
 
 ## What you will learn
 
@@ -12,7 +12,8 @@ It then presents the role of the application and the types of models.
 2. Describe the path from a text to the next token
 3. Distinguish the training of a model from its use
 4. Separate the model from the application around it
-5. Compare the types of models
+5. Explain why an LLM needs a GPU and a lot of memory
+6. Compare the types of models
 
 > [!WARNING]
 > Although these mechanisms have existed for a "long time", now (28/12/26) they are evolving
@@ -569,6 +570,170 @@ two requests of the same conversation.
   <img alt="" src="../../docs/images/sections/section-6.svg" width="100%">
 </p>
 
+## Why does an LLM need so much computing power?
+
+An LLM does billions of calculations for each token, with billions of parameters. It therefore needs a processor that does many
+calculations at the same time, and a memory that is large and fast. This is why everyone talks about GPUs.
+
+### CPU and GPU
+
+A computer calculates with processors. A processor contains **cores**, which are units that calculate at the same time. There
+are two main types of processors:
+
+- The **CPU** (central processing unit) is the main processor of every computer. It runs the system and the applications, so
+  it must do many `different tasks`, one after another, very fast.
+- The **GPU** (graphics processing unit) was first made to draw images. The color of each pixel is a small calculation, and
+  the GPU does a very large number of them `at the same time`. It is often on a separate **graphics card**.
+
+<div align="center">
+
+![A CPU and a GPU side by side. The CPU has a few large squares: a few powerful cores, for different tasks, very fast. The GPU has many small squares: thousands of small cores, for the same calculation, many times](../../docs/images/01-what-is-an-llm/cpu-and-gpu.svg#gh-light-mode-only)
+![A CPU and a GPU side by side. The CPU has a few large squares: a few powerful cores, for different tasks, very fast. The GPU has many small squares: thousands of small cores, for the same calculation, many times](../../docs/images/01-what-is-an-llm/cpu-and-gpu-dark.svg#gh-dark-mode-only)
+
+</div>
+
+> For example, the Intel Core Ultra 7 270K Plus, a CPU for desktop computers, has 24 cores
+> ([Intel](https://newsroom.intel.com/client-computing/intel-announces-new-intel-core-ultra-200s-plus-series-desktop-processors)).
+> The GeForce RTX 5090, a graphics card for the general public, has 21,760
+> ([NVIDIA](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/)).
+
+However, we cannot compare these two numbers directly, because a core of a GPU is much simpler than a core of a CPU. A GPU
+also does not replace the CPU: the CPU runs the program, and gives the large calculations to the GPU.
+
+### Why LLMs use GPUs
+
+A neural network repeats the same small calculation: `multiply` a number by a weight, then `add` the results. In one layer,
+most of these calculations do not depend on each other, so a GPU can do thousands of them at the same time.
+
+This is useful twice:
+
+- **For training**, the model reads trillions of tokens, and adjusts its parameters many times. One GPU is not enough.
+- **For inference**, the model must answer quickly, and a provider answers many users at the same time.
+
+> For example, Meta trained Llama 3 405B with up to 16,000 GPUs
+> ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
+
+> [!NOTE]
+> GPUs are not the only solution. Some companies design chips only for AI, such as the TPU (tensor processing unit) of
+> Google. The principle is the same: many calculations at the same time, and a fast memory.
+
+### The calculations behind one answer
+
+For each new token, the model does about `two operations per parameter`: one multiplication and one addition
+([How to Scale Your Model](https://jax-ml.github.io/scaling-book/inference)).
+
+> For example, a model with 8 billion parameters needs about 16 billion operations for one token. An answer of 500 tokens
+> needs about 8,000 billion operations, and the model must also read the question.
+
+### The memory that a model needs
+
+Before the first token, all the parameters must be loaded in memory. The size depends on the number of parameters, and on the
+precision of each one:
+
+```math
+\text{memory} = \text{number of parameters} \times \text{size of one parameter}
+```
+
+A parameter often takes 16 bits, which is 2 bytes. We can also store it with fewer bits, for example 4 bits, or 0.5 byte. This
+is called **quantization**. The model becomes `smaller and faster`, but it can lose some quality.
+
+The table gives the memory for the parameters of four models
+([Hugging Face](https://huggingface.co/blog/llama31), [Ollama](https://ollama.com/library/qwen2.5/tags)). A gigabyte (GB) is
+one billion bytes.
+
+<table>
+  <tr>
+    <th align="left" width="260">Model</th>
+    <th align="center" width="170">Parameters</th>
+    <th align="center" width="150">In 16 bits</th>
+    <th align="center" width="150">In 4 bits</th>
+    <th align="left" width="270">On a PC with 16 GB of memory</th>
+  </tr>
+  <tr>
+    <td>Qwen2.5 1.5B</td>
+    <td align="center">1.5 billion</td>
+    <td align="center">3 GB</td>
+    <td align="center">1 GB</td>
+    <td>Yes</td>
+  </tr>
+  <tr>
+    <td>Llama 3.1 8B</td>
+    <td align="center">8 billion</td>
+    <td align="center">16 GB</td>
+    <td align="center">4 GB</td>
+    <td>Only in 4 bits</td>
+  </tr>
+  <tr>
+    <td>Llama 3.1 70B</td>
+    <td align="center">70 billion</td>
+    <td align="center">140 GB</td>
+    <td align="center">35 GB</td>
+    <td>No</td>
+  </tr>
+  <tr>
+    <td>Llama 3.1 405B</td>
+    <td align="center">405 billion</td>
+    <td align="center">810 GB</td>
+    <td align="center">203 GB</td>
+    <td>No</td>
+  </tr>
+</table>
+
+The real need is higher, because the model also stores calculations about the text of the conversation. The system and the other
+applications of the PC use memory too.
+
+### Why it is difficult on a PC
+
+The first limit is the `size` of the memory, as the table shows. The second limit is its `speed`. For each token, the processor
+must read the parameters from the memory. On a PC, the processor often waits for the memory, and not the opposite. The
+diagram compares a PC with the RTX 5090, which has its own memory of 32 GB.
+
+<div align="center">
+
+![The path of the parameters for each token. On a PC, a thin arrow goes from the memory to the CPU, at 50 to 90 GB per second. On a graphics card, a thick arrow goes from the memory to the GPU, at 1,792 GB per second](../../docs/images/01-what-is-an-llm/memory-speed.svg#gh-light-mode-only)
+![The path of the parameters for each token. On a PC, a thin arrow goes from the memory to the CPU, at 50 to 90 GB per second. On a graphics card, a thick arrow goes from the memory to the GPU, at 1,792 GB per second](../../docs/images/01-what-is-an-llm/memory-speed-dark.svg#gh-dark-mode-only)
+
+</div>
+
+1. **Memory**: it contains all the parameters of the model.
+2. **Transfer**: the parameters go to the processor again for each token. The speed is in gigabytes per second (GB/s)
+   ([Corsair](https://www.corsair.com/explorer/diy-builder/how-tos/cpu-vs-gpu-for-local-ai-what-actually-makes-it-faster/),
+   [Vast.ai](https://vast.ai/article/nvidia-geforce-rtx-5090-specs-everything-you-need-to-know)).
+3. **Processor**: it calculates the next token with these parameters.
+
+We can estimate the maximum speed of an answer when we divide the speed of the memory by the size of the model.
+
+> For example, Llama 3.1 8B in 4 bits takes 4 GB. The PC writes at most 12 to 22 tokens per second, and the graphics card at
+> most 448. With the 70B version, which takes 35 GB, a PC with enough memory writes at most 1 to 3 tokens per second. This
+> version is also too large for the 32 GB of the graphics card.
+
+The largest models therefore run on servers with several GPUs.
+
+> For example, the files of DeepSeek-V4-Pro take 865 GB
+> ([DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro)). One DGX B300 server from NVIDIA has 8 GPUs and 2,300 GB
+> of GPU memory, and uses up to 14.5 kW of electricity
+> ([NVIDIA](https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html)).
+
+> [!NOTE]
+> These calculations are simplified. Some models, called **mixture of experts**, use only a part of their parameters for each
+> token. DeepSeek-V4-Pro uses 49 billion of its 1.6 trillion parameters. The model is then faster, but all the parameters must
+> still be in memory.
+
+A small model can run on a PC, without a graphics card. In the [lab](lab/README.md), we run Qwen2.5 1.5B, the first model of the
+table. It is much less capable than the models of ChatGPT or Claude, but it works in the same way.
+
+> [!TIP]
+> **Go further**
+>
+> - [Parallelization, by John Hewitt, Columbia University](https://www.cs.columbia.edu/~johnhew/coms4705/lecs-html/lec_5_parallelization.html): lecture notes on
+>   GPUs and neural networks, for students who know matrices.
+> - [Mastering LLM Techniques: Inference Optimization, by NVIDIA](https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization): why memory limits the
+>   speed of an LLM, and how to reduce this limit. This article is technical.
+
+<p>
+  <img alt="" src="../../docs/images/sections/section-7.svg" width="100%">
+</p>
+
 ## Which types of models exist?
 
 We can compare models in two ways: by access to their parameters, and by their level of capability.
@@ -782,7 +947,7 @@ closed-weight model with the `closest score`:
 >   system must give.
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-7.svg" width="100%">
+  <img alt="" src="../../docs/images/sections/section-8.svg" width="100%">
 </p>
 
 ## Key points
@@ -791,6 +956,8 @@ closed-weight model with the `closest score`:
 - The text becomes tokens, then vectors. The layers of the Transformer combine these vectors with attention.
 - Pre-training teaches the model to predict text. Post-training teaches it to behave like an assistant.
 - After training, the parameters are fixed. Memory and tools come from the application, not from the model.
+- An LLM repeats billions of simple calculations for each token. A GPU does many of them at the same time, and needs a large 
+  and fast memory.
 - Open-weight models can be downloaded, and closed-weight models cannot. A higher tier brings more autonomy, but needs 
   more computing power.
 
@@ -804,7 +971,7 @@ The links of the "Go further" notes were checked on 2026-12-28.
 - [The Llama 3 Herd of Models](https://ar5iv.labs.arxiv.org/html/2407.21783), checked on 2026-12-25
 - [Gemma 4 on LiteRT-LM, by Google](https://developers.google.com/edge/litert-lm/models/gemma-4), checked on 2026-12-25
 - [Introducing gpt-oss, by OpenAI](https://openai.com/index/introducing-gpt-oss/), checked on 2026-12-25
-- [DeepSeek-V4-Pro model card](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro), checked on 2026-12-25
+- [DeepSeek-V4-Pro model card and files](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro), checked on 2026-12-28
 - [Mistral Large 4 is now open weight, by Mistral AI](https://mistral.ai/news/mistral-large-4-oss/), checked on 2026-12-25
 - [Kimi K3.1 Pro model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro), checked on 2026-12-25
 - [GLM-5.3 model card](https://huggingface.co/zai-org/GLM-5.3), checked on 2026-12-25
@@ -833,3 +1000,13 @@ The links of the "Go further" notes were checked on 2026-12-28.
 - [Capability update, fourth quarter of 2026, by METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/), checked on 2026-12-28
 - [Canceled agentic AI projects by 2027, by Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027), checked on 2026-12-28
 - [New computing power with Google and Broadcom, by Anthropic](https://www.anthropic.com/news/google-broadcom-partnership-compute), checked on 2026-12-28
+- [Intel Core Ultra 200S Plus processors, by Intel](https://newsroom.intel.com/client-computing/intel-announces-new-intel-core-ultra-200s-plus-series-desktop-processors), checked on 2026-12-28
+- [GeForce RTX 5090, by NVIDIA](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/), checked on 2026-12-28
+- [Memory speed of the RTX 5090, by Vast.ai](https://vast.ai/article/nvidia-geforce-rtx-5090-specs-everything-you-need-to-know), checked on 2026-12-28
+- [The difference between a CPU and a GPU, by NVIDIA](https://blogs.nvidia.com/blog/2009/12/16/whats-the-difference-between-a-cpu-and-a-gpu), checked on 2026-12-28
+- [The difference between GPUs and CPUs, by AWS](https://aws.amazon.com/compare/the-difference-between-gpus-and-cpus/), checked on 2026-12-28
+- [CPU and GPU for local AI, by Corsair](https://www.corsair.com/explorer/diy-builder/how-tos/cpu-vs-gpu-for-local-ai-what-actually-makes-it-faster/), checked on 2026-12-28
+- [How to Scale Your Model, chapter on inference](https://jax-ml.github.io/scaling-book/inference), checked on 2026-12-28
+- [Memory for Llama 3.1, by Hugging Face](https://huggingface.co/blog/llama31), checked on 2026-12-28
+- [Sizes of Qwen2.5, by Ollama](https://ollama.com/library/qwen2.5/tags), checked on 2026-12-28
+- [DGX B300 user guide, by NVIDIA](https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html), checked on 2026-12-28
