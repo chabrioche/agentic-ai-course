@@ -1,11 +1,11 @@
 ---
 name: meeting-minutes
-# YOUR TURN (step 2): say what the skill does, and when to use it
-description: Helps with work.
+description: Writes the minutes of a meeting in the format of our team. Use when the user gives notes of a meeting, or asks for minutes or a summary of a meeting.
 ---
 
 # Meeting minutes
 
 1. Read all the notes before you write.
-
-<!-- YOUR TURN (step 2): replace this line with the other instructions -->
+2. Write only these parts, in this order: Decisions, Actions, Questions.
+3. For each action, give the task, the person and the date.
+   If the person or the date is not in the notes, write "to confirm". Do not guess.
