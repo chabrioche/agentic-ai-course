@@ -16,7 +16,7 @@ What is an agent, and how is it different from a chatbot?
 Pierre Chabriel
 
 <!--
-The session compares an agent with a chatbot, then explains the loop and the tools of an agent. It ends with the tasks for which an agent is useful, and its limits. The examples come from a small agent in Python, in the code folder of the lesson.
+The session compares an agent with a chatbot, then explains the loop and the tools of an agent. It ends with the tasks for which an agent is useful, and its limits. The images come from real sessions of OpenCode, an application for the terminal, with Qwen3.5 2B, a small open-weight model that runs on our own computer.
 -->
 
 ---
@@ -60,15 +60,29 @@ The definition has three parts. The goal is the result that the user wants. The 
 
 <!-- _class: diagram-slide -->
 
-## The same request, two results
+## The same request, two results: the chatbot
 
-![Two paths for the same request. Chatbot: the request goes to the model, which gives an answer without access to the files. Agent: the request goes to the model, which exchanges with its tools, the files, and gives a result, the file reminders.txt](../../../docs/images/03-what-is-an-agent/chatbot-and-agent.svg)
+![Without tools, the model answers that it cannot read or modify the files. It offers to write a script. The conversation uses 258 tokens](../../../docs/images/03-what-is-an-agent/opencode-chatbot.svg)
 
-- The **chatbot** cannot read the files.
-- The **agent** finds the files and writes the reminders.
+Without tools, the user must do the work.
 
 <!--
-The request: "Find the unpaid invoices that are more than 30 days late, and write one short reminder for each customer in reminders.txt." Same model for both: Qwen3.5 4B, a small open-weight model on our own computer. The request does not name the files. The agent also reads a note: Norda Textiles disputes invoice F-103, do not send a reminder. It leaves this customer out. The user did not mention this note in the request.
+A real session in OpenCode, without tools. The model says that it cannot read or modify the files, and offers to write a script. The request: "Read payments.txt, then update the status of the paid invoices in invoices.txt."
+-->
+
+---
+
+<!-- _class: diagram-slide -->
+
+## The same request, two results
+
+![Two paths for the same request. Chatbot: the request goes to the model, which gives an answer without access to the files. Agent: the request goes to the model, which exchanges with its tools, the files, and gives a result, the updated file](../../../docs/images/03-what-is-an-agent/chatbot-and-agent.svg)
+
+- The **chatbot** cannot read the files.
+- The **agent** reads the files and updates the list.
+
+<!--
+The request: "Read payments.txt, then update the status of the paid invoices in invoices.txt." The model is the same for both. The folder contains a list of invoices, and the payments received this week.
 -->
 
 ---
@@ -116,20 +130,46 @@ A model only reads and writes tokens, so the application runs the loop. The cont
 
 ---
 
+<!-- _class: diagram-slide -->
+
+## A real run, step by step: read, then edit
+
+![The agent reads payments.txt and invoices.txt, then changes the status of invoice F-101 from late to paid](../../../docs/images/03-what-is-an-agent/opencode-run-start.svg)
+
+The line with `-` is removed, and the line with `+` is added.
+
+<!--
+The request does not say which invoices are paid. The agent reads the payments, then the list of invoices, and changes the line of F-101.
+-->
+
+---
+
+<!-- _class: diagram-slide -->
+
+## A real run, step by step: edit, then answer
+
+![The agent changes the status of invoice F-103 from late to paid, then answers that both invoices are updated. The context has 1.8K tokens](../../../docs/images/03-what-is-an-agent/opencode-run-end.svg)
+
+The agent changes the second paid invoice, then answers. The loop stops.
+
+<!--
+The number at the bottom is the size of the context at the end, about 1,800 tokens. The window of this model is set to 4,096 tokens here.
+-->
+
+---
+
 ## A real run, step by step
 
 | Step | Action chosen by the model | Result added to the context |
 | :--- | :--- | :--- |
-| 1 | List the files | Two names |
-| 2 | Read `invoices.csv` | The five invoices |
-| 3 | No action: it answers | No file: the program asks again |
-| 4 | Write `reminders.txt` | Refused: read `notes.txt` first |
-| 5 | Read `notes.txt` | The note about the dispute |
-| 6 | Write `reminders.txt` | Written, after approval |
-| 7 | No action: it answers | The loop stops |
+| 1 | Read `payments.txt` | The two payments |
+| 2 | Read `invoices.txt` | The three invoices |
+| 3 | Edit the line of F-101 | Changed, after approval |
+| 4 | Edit the line of F-103 | Changed, after approval |
+| 5 | No action: it answers | The loop stops |
 
 <!--
-Each step is one request to the model. The plan is not written in the program: the model chooses each action. Two of its choices were wrong: it stopped at step 3 without a file, and it tried to write at step 4 without the notes. The program noticed these errors, and the model corrected them.
+Each step is one request to the model. The model finds the paid invoices in the first file, and chooses the lines to change in the second one.
 -->
 
 ---
@@ -138,9 +178,9 @@ Each step is one request to the model. The plan is not written in the program: t
 
 ## The context grows at each step
 
-![Tokens that the model reads at each step. Step 1, list the files: 464. Step 2, read invoices.csv: 496. Step 3, answer without a file: 647. Step 4, write, refused: 795. Step 5, read notes.txt: 911. Step 6, write reminders.txt: 977. Step 7, answer: 1,144. The first 464 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../../docs/images/03-what-is-an-agent/context-growth.svg)
+![Tokens that the model reads at each step. Step 1, read payments.txt: 1,272. Step 2, read invoices.txt: 1,376. Step 3, edit F-101: 1,516. Step 4, edit F-103: 1,631. Step 5, answer: 1,748. The first 1,272 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../../docs/images/03-what-is-an-agent/context-growth.svg)
 
-The application sends everything again at each step. This run read 5,434 tokens in total.
+The application sends everything again at each step. This run read 7,543 tokens in total.
 
 <!--
 The model keeps nothing between two requests. Two consequences: cost, because the same text is read several times, and quality, because a long context can fill the context window and the model can use some parts of it less well. See the lesson on the characteristics of an LLM. Compaction replaces the oldest steps with a summary.
@@ -157,22 +197,21 @@ The model keeps nothing between two requests. Two consequences: cost, because th
 - **A person is needed**: a question or an approval.
 
 <!--
-Our agent stops after 10 steps. "The model considers that the goal is reached" does not mean that the goal is reached. We must check the result itself, and not only the last message.
+The limit is set by the developer. An approval is needed before an important action.
 -->
 
 ---
 
-## The same loop, with and without checks
+<!-- _class: diagram-slide -->
 
-The program can check the work of the agent: every file was read, and the result exists.
+## Check the result
 
-| Program | Correct runs | Runs that read the notes |
-| :--- | :---: | :---: |
-| With the two checks | 4 of 5 | 5 of 5 |
-| Without the checks | 0 of 5 | 2 of 5 |
+![The agent updates F-101 only. After a second request, it reads the two files, then answers that the three invoices are paid](../../../docs/images/03-what-is-an-agent/opencode-false-answer.svg)
+
+The last message is false: F-103 was still `late` in the file.
 
 <!--
-Without the checks, the agent opened the notes in two runs only, and made another error in each of them. In two other runs, it stopped without writing the file. In one run, it wrote the name of the wrong customer, which our checks do not detect. With the checks, one run reached the limit of 10 steps, so it was not finished. The model and the loop are the same in the two tests, so the quality of an agent also depends on the program around it. Lesson 5 explains this part. Five runs of one task are not a benchmark. A larger model can succeed without these checks, but its result must be checked too.
+The agent updated only one of the two paid invoices. We told it that one was missing. It read the files again, changed nothing, and answered that everything was correct. We must check the file, not only the last message. We sent the first request five times: the agent updated the two invoices once, only one invoice twice, and none twice. Five runs with a very small model are not a benchmark. A larger model makes fewer mistakes, but its result must be checked too.
 -->
 
 ---
@@ -197,52 +236,23 @@ The model asks for a tool, and the application runs it.
 4. **Result**: added to the context.
 
 <!--
-A tool is a function that the application offers to the model. A tool call is a text with a fixed format, for example read_file with notes.txt. The application stays in control: it can refuse a call, change it, or ask the user first. An error is also useful, because the model can read it and try another action.
+A tool is a function that the application offers to the model. A tool call is a text with a fixed format, for example read with payments.txt. The application stays in control: it can refuse a call, change it, or ask the user first. An error is also useful, because the model can read it and try another action.
 -->
 
 ---
 
 ## The description of a tool
 
-```json
-{
-  "name": "read_file",
-  "description": "Read a text file of the folder.",
-  "parameters": {
-    "type": "object",
-    "properties": {"name": {"type": "string"}},
-    "required": ["name"]
-  }
-}
-```
+| Part | Role | Example: the edit tool |
+| :--- | :--- | :--- |
+| Name | The model writes it in its call | `edit` |
+| Description | The model chooses a tool from it | Replace a text in a file |
+| Parameters | The values that the model must give | The file, the old text, the new text |
 
-The model never sees the code of the tool. It chooses a tool from its **description**.
+The model only sees this **description**, not how the tool is made.
 
 <!--
-The name is what the model writes in its call. The description says what the tool does, and when to use it. The parameters are the arguments, with their type. A vague description leads to wrong choices. Each description uses tokens at each step.
--->
-
----
-
-## The loop in code
-
-```python
-for step in range(MAX_STEPS):
-    message = call_model(messages, DESCRIPTIONS)
-    messages.append(message)
-    if not message.get("tool_calls"):
-        return message["content"]
-    for call in message["tool_calls"]:
-        result = run_tool(call)
-        messages.append({"role": "tool",
-            "tool_name": call["function"]["name"],
-            "content": result})
-```
-
-The variable `messages` is the context.
-
-<!--
-Each turn of the loop adds the message of the model, then the result of each tool. The full program is in the code folder of the lesson: about 130 lines, with three tools.
+This is the tool that changed the invoices, in a shorter form. In the images of the run, the old text is the line with a minus sign, and the new text is the line with a plus sign. A vague description leads to wrong choices. Each description uses tokens at each step.
 -->
 
 ---
@@ -275,6 +285,20 @@ An agent gets only the access that its task needs: this is **least privilege**.
 
 <!--
 Examples that cannot be undone: send an email, pay an invoice, delete data. The limit must be in the application, not only in the instructions, because a model can ignore an instruction.
+-->
+
+---
+
+<!-- _class: diagram-slide -->
+
+## Read access and write access: permission
+
+![OpenCode asks for permission to edit invoices.txt. The status of F-103 goes from late to paid. The choices are Allow once, Always allow and Reject](../../../docs/images/03-what-is-an-agent/opencode-permission.svg)
+
+We read the proposal, then we accept or reject the change.
+
+<!--
+In our sessions, the agent reads files freely, but OpenCode asks for our permission before each change. If we reject it, the file does not change.
 -->
 
 ---
@@ -337,7 +361,7 @@ Anthropic, OpenAI and Hugging Face give the same advice: start with the simplest
 | Find why a test fails, and correct the program | Agent |
 
 <!--
-A script needs no LLM when the rule is exact. We can also combine them: a script finds the late invoices, and an agent reads the notes and writes the reminders.
+A script needs no LLM when the rule is exact. We can also combine them: a script finds the late invoices, and an LLM writes a reminder for each customer.
 -->
 
 ---
@@ -348,11 +372,11 @@ A script needs no LLM when the rule is exact. We can also combine them: a script
 
 ### Chatbot
 
-135 tokens in total. The user still has to do the work.
+258 tokens in total. The user still has to do the work.
 
 ### Agent
 
-5,958 tokens in total, about 44 times more. The work is finished.
+7,832 tokens in total, about 30 times more. The work is finished.
 
 <!--
 The same request, with the same model. An agent calls the model several times, with a context that grows. Anthropic measured on its own products about 4 times more tokens for an agent than for a chat, and about 15 times more for a system with several agents (2025).

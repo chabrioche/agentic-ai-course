@@ -14,8 +14,9 @@ It ends with the tasks for which an agent is useful, and its limits.
 4. Decide when an agent is useful
 
 > [!NOTE]
-> The examples of this lesson come from a small agent of about 130 lines of Python, in the [code folder](code/README.md).
-> We ran it on 28 December 2026. A model can give another result at each run.
+> The images of this lesson come from real sessions of [OpenCode](https://opencode.ai/docs/), on 28 December 2026. OpenCode is an
+> application for the terminal, which can work as a chatbot or as an agent. The model is Qwen3.5 2B, a small open-weight model that
+> runs on our own computer. A model can give another result at each run.
 
 ## Before you start
 
@@ -51,26 +52,34 @@ to do next.
 
 ### The same request, two results
 
-We gave the same request to a chatbot and to an agent, with the same model: Qwen3.5 4B, a small open-weight model that runs on our
-own computer. The folder contains a list of invoices and a file of notes. The request does not name these files.
+We gave the same request to a chatbot and to an agent, with the same model. The folder contains two text files: a list of invoices,
+and the payments received this week.
 
-> For example, the request is: "Find the unpaid invoices that are more than 30 days late, and write one short reminder for each
-> customer in reminders.txt."
+> For example, the request is: "Read payments.txt, then update the status of the paid invoices in invoices.txt."
+
+This is the answer of the chatbot in OpenCode:
 
 <div align="center">
 
-![Two paths for the same request. Chatbot: the request goes to the model, which gives an answer without access to the files. Agent: the request goes to the model, which exchanges with its tools, the files, and gives a result, the file reminders.txt](../../docs/images/03-what-is-an-agent/chatbot-and-agent.svg#gh-light-mode-only)
-![Two paths for the same request. Chatbot: the request goes to the model, which gives an answer without access to the files. Agent: the request goes to the model, which exchanges with its tools, the files, and gives a result, the file reminders.txt](../../docs/images/03-what-is-an-agent/chatbot-and-agent-dark.svg#gh-dark-mode-only)
+![Without tools, the model answers that it cannot read or modify the files. It offers to write a script. The conversation uses 258 tokens](../../docs/images/03-what-is-an-agent/opencode-chatbot.svg#gh-light-mode-only)
+![Without tools, the model answers that it cannot read or modify the files. It offers to write a script. The conversation uses 258 tokens](../../docs/images/03-what-is-an-agent/opencode-chatbot-dark.svg#gh-dark-mode-only)
 
 </div>
 
-- **The chatbot** answers that it has no access to the invoices. It can only use the data that the user gives in the conversation.
-- **The agent** finds the files, reads them, and writes two reminders in `reminders.txt`.
+The diagram compares the chatbot with the agent:
 
-The agent also reads a note that says: "Norda Textiles disputes invoice F-103. [...] Do not send a reminder to this customer." It
-therefore leaves this customer out. The user `did not mention` this note in the request.
+<div align="center">
 
-The [lab](lab/README.md) makes the same comparison in OpenCode, with a simpler request.
+![Two paths for the same request. Chatbot: the request goes to the model, which gives an answer without access to the files. Agent: the request goes to the model, which exchanges with its tools, the files, and gives a result, the updated file](../../docs/images/03-what-is-an-agent/chatbot-and-agent.svg#gh-light-mode-only)
+![Two paths for the same request. Chatbot: the request goes to the model, which gives an answer without access to the files. Agent: the request goes to the model, which exchanges with its tools, the files, and gives a result, the updated file](../../docs/images/03-what-is-an-agent/chatbot-and-agent-dark.svg#gh-dark-mode-only)
+
+</div>
+
+- **The chatbot** cannot open the files. The user must do the work, or paste the data in the conversation.
+- **The agent** reads the two files, and changes the status of two invoices in `invoices.txt`.
+
+We follow the work of the agent [step by step](#a-real-run-step-by-step) in the next part. You can repeat
+this comparison in the [lab](lab/README.md).
 
 ### Between a chatbot and an agent
 
@@ -86,22 +95,22 @@ is: `who decides the next step`?
   <tr>
     <td>Chatbot</td>
     <td>The user</td>
-    <td>It writes a reminder from the data that we paste.</td>
+    <td>It explains how to update the list.</td>
   </tr>
   <tr>
     <td>Chatbot with tools</td>
     <td>The user, and the model for one or two actions</td>
-    <td>It searches one invoice, then answers.</td>
+    <td>It reads one invoice, then answers.</td>
   </tr>
   <tr>
     <td>Workflow</td>
     <td>The developer, in the code</td>
-    <td>Every Monday, the program reads the invoices, and an LLM writes each reminder.</td>
+    <td>Every Monday, the program reads the payments, and an LLM writes a summary.</td>
   </tr>
   <tr>
     <td>Agent</td>
     <td>The model, until the goal is reached</td>
-    <td>It finds the files, reads the notes, and writes the reminders.</td>
+    <td>It reads the files, finds the paid invoices, and updates the list.</td>
   </tr>
 </table>
 
@@ -149,7 +158,26 @@ before each action. On tests such as a simulated house or an online shop, it suc
 
 ### A real run, step by step
 
-The table shows the run of our agent for the request on invoices. Each step is one request to the model.
+The two images show the work of the agent for the same request. First, it reads the two files, then it changes one line. The line
+with `-` is removed, and the line with `+` is added.
+
+<div align="center">
+
+![The agent reads payments.txt and invoices.txt, then changes the status of invoice F-101 from late to paid](../../docs/images/03-what-is-an-agent/opencode-run-start.svg#gh-light-mode-only)
+![The agent reads payments.txt and invoices.txt, then changes the status of invoice F-101 from late to paid](../../docs/images/03-what-is-an-agent/opencode-run-start-dark.svg#gh-dark-mode-only)
+
+</div>
+
+Then it changes a second line, and writes its answer:
+
+<div align="center">
+
+![The agent changes the status of invoice F-103 from late to paid, then answers that both invoices are updated. The context has 1.8K tokens](../../docs/images/03-what-is-an-agent/opencode-run-end.svg#gh-light-mode-only)
+![The agent changes the status of invoice F-103 from late to paid, then answers that both invoices are updated. The context has 1.8K tokens](../../docs/images/03-what-is-an-agent/opencode-run-end-dark.svg#gh-dark-mode-only)
+
+</div>
+
+The table gives the five steps of this run. Each step is one request to the model.
 
 <table>
   <tr>
@@ -159,59 +187,51 @@ The table shows the run of our agent for the request on invoices. Each step is o
   </tr>
   <tr>
     <td align="center">1</td>
-    <td>List the files</td>
-    <td>Two names: <code>invoices.csv</code> and <code>notes.txt</code></td>
+    <td>Read <code>payments.txt</code></td>
+    <td>The two payments of the week</td>
   </tr>
   <tr>
     <td align="center">2</td>
-    <td>Read <code>invoices.csv</code></td>
-    <td>The five invoices</td>
+    <td>Read <code>invoices.txt</code></td>
+    <td>The three invoices</td>
   </tr>
   <tr>
     <td align="center">3</td>
-    <td>No action: the model writes the reminders in its answer</td>
-    <td>The program finds no file, and asks the model to write it</td>
+    <td>Edit the line of F-101</td>
+    <td>The file was changed, after the approval of the user</td>
   </tr>
   <tr>
     <td align="center">4</td>
-    <td>Write <code>reminders.txt</code></td>
-    <td>Refused: the agent must read <code>notes.txt</code> first</td>
+    <td>Edit the line of F-103</td>
+    <td>The file was changed, after the approval of the user</td>
   </tr>
   <tr>
     <td align="center">5</td>
-    <td>Read <code>notes.txt</code></td>
-    <td>The note about the dispute</td>
-  </tr>
-  <tr>
-    <td align="center">6</td>
-    <td>Write <code>reminders.txt</code></td>
-    <td>"reminders.txt was written", after the approval of the user</td>
-  </tr>
-  <tr>
-    <td align="center">7</td>
     <td>No action: the model answers</td>
-    <td>The file exists, so the loop stops</td>
+    <td>The loop stops</td>
   </tr>
 </table>
 
-The plan is `not written in the program`: the model chooses each action. However, two of its choices were wrong. It stopped at step 3
-without a file, and it tried to write at step 4 without the notes. The program noticed these errors, and the model corrected them.
+The request does not say which invoices are paid. The model finds them in the first file, and `chooses` the lines to change in the
+second one.
 
 ### The context grows at each step
 
 The model keeps nothing between two requests, so the application sends `everything again` at each step: the instructions, the goal,
-the earlier actions and their results. The diagram shows the number of tokens that the model read at each step of our run.
+the earlier actions and their results. The diagram shows the number of tokens that the model read at each step of our run, as recorded by
+OpenCode.
 
 <div align="center">
 
-![Tokens that the model reads at each step. Step 1, list the files: 464. Step 2, read invoices.csv: 496. Step 3, answer without a file: 647. Step 4, write, refused: 795. Step 5, read notes.txt: 911. Step 6, write reminders.txt: 977. Step 7, answer: 1,144. The first 464 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../docs/images/03-what-is-an-agent/context-growth.svg#gh-light-mode-only)
-![Tokens that the model reads at each step. Step 1, list the files: 464. Step 2, read invoices.csv: 496. Step 3, answer without a file: 647. Step 4, write, refused: 795. Step 5, read notes.txt: 911. Step 6, write reminders.txt: 977. Step 7, answer: 1,144. The first 464 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../docs/images/03-what-is-an-agent/context-growth-dark.svg#gh-dark-mode-only)
+![Tokens that the model reads at each step. Step 1, read payments.txt: 1,272. Step 2, read invoices.txt: 1,376. Step 3, edit F-101: 1,516. Step 4, edit F-103: 1,631. Step 5, answer: 1,748. The first 1,272 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../docs/images/03-what-is-an-agent/context-growth.svg#gh-light-mode-only)
+![Tokens that the model reads at each step. Step 1, read payments.txt: 1,272. Step 2, read invoices.txt: 1,376. Step 3, edit F-101: 1,516. Step 4, edit F-103: 1,631. Step 5, answer: 1,748. The first 1,272 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../docs/images/03-what-is-an-agent/context-growth-dark.svg#gh-dark-mode-only)
 
 </div>
 
 This has two consequences:
 
-- **Cost**: the model reads the same text several times. In our run, it read 5,434 tokens in total.
+- **Cost**: the model reads the same text several times. In our run, it read 7,543 tokens in total, but the context had only about
+  1,800 tokens at the end. This is the number at the bottom of the second image.
 - **Quality**: a long context can fill the context window, and the model can use some parts of it less well. The
   [lesson on the characteristics of an LLM](../02-characteristics-of-an-llm/README.md) explains why.
 
@@ -223,52 +243,29 @@ Applications for long tasks therefore reduce the context. For example, they repl
 An agent must not run forever. The loop stops in one of these cases:
 
 - **The model answers**: it asks for no more tool, because it considers that the goal is reached.
-- **The limit is reached**: the developer sets a maximum number of steps, of tokens or of time. Our agent stops after 10 steps.
+- **The limit is reached**: the developer sets a maximum number of steps, of tokens or of time.
 - **A person is needed**: the agent asks a question, or waits for an approval before an important action.
 
-> [!WARNING]
-> "The model considers that the goal is reached" does not mean that the goal is reached. We must check the result itself, and not
-> only the last message of the agent.
+### Check the result
 
-<!-- page break -->
+"The model considers that the goal is reached" does not mean that the goal is reached. In the next session, the agent updated only
+one of the two paid invoices. We told it that one was missing.
 
-### The same loop, with and without checks
+<div align="center">
 
-The program of our agent makes two checks. The agent must read every file before it writes, and it cannot stop before
-`reminders.txt` exists. We ran the agent five times with these checks, and five times without them. A run is correct when it writes
-to the two right customers, and to nobody else.
+![The agent updates F-101 only. After a second request, it reads the two files, then answers that the three invoices are paid](../../docs/images/03-what-is-an-agent/opencode-false-answer.svg#gh-light-mode-only)
+![The agent updates F-101 only. After a second request, it reads the two files, then answers that the three invoices are paid](../../docs/images/03-what-is-an-agent/opencode-false-answer-dark.svg#gh-dark-mode-only)
 
-<table>
-  <tr>
-    <th align="left" width="400">Program</th>
-    <th align="center" width="300">Correct runs</th>
-    <th align="center" width="300">Runs that read the notes</th>
-  </tr>
-  <tr>
-    <td>With the two checks</td>
-    <td align="center">4 of 5</td>
-    <td align="center">5 of 5</td>
-  </tr>
-  <tr>
-    <td>Without the checks</td>
-    <td align="center">0 of 5</td>
-    <td align="center">2 of 5</td>
-  </tr>
-</table>
+</div>
 
-Without the checks, the agent opened the notes in two runs only, and it made another error in each of them. In two other runs, it
-stopped without writing the file.
+The last message is false: the agent read the files again, but it did not change F-103, which was still `late`. We must therefore
+check the `result itself`, here the file, and not only the last message.
 
-> For example, in one run without checks, the agent wrote "Atelier Morel - Invoice F-102". This invoice belongs to Bois et Fils. Our
-> two checks do not detect this type of error, so a person must still read the text before the approval.
-
-With the checks, the other run was not wrong, but unfinished: the agent reached the limit of 10 steps.
-
-The model and the loop are the same in the two tests. The quality of an agent therefore depends on the model, and also on the
-`program around it`. The lesson [What is a harness?](../05-what-is-a-harness/README.md) explains this part.
+> For example, we sent the first request five times to this agent. It updated the two invoices once, only one invoice twice, and none
+> twice.
 
 > [!NOTE]
-> Five runs of one task are not a benchmark. A larger model can succeed without these checks, but its result must be checked too.
+> Five runs with a very small model are not a benchmark. A larger model makes fewer mistakes, but its result must be checked too.
 
 > [!TIP]
 > **Go further**
@@ -298,7 +295,7 @@ model asks for a tool. The diagram shows the path of one call.
 
 </div>
 
-1. **Tool call**: the model writes the name of the tool and its arguments, for example `read_file` with `notes.txt`.
+1. **Tool call**: the model writes the name of the tool and its arguments, for example `read` with `payments.txt`.
 2. **Action**: the application checks the call, then runs the function.
 3. **Data**: the software returns the content of the file, or an error.
 4. **Result**: the application adds this text to the context, and calls the model again.
@@ -308,46 +305,36 @@ read it and try another action.
 
 ### The description of a tool
 
-The model does not see the code of a tool. It only sees a description, which the application sends with each request. The format changes
-a little from one provider to another, but it has the same three parts:
+The model does not see how a tool is made. It only sees a description, which the application sends with each request. The format changes
+a little from one provider to another, but it has the same three parts. The table shows them for the tool that changed the invoices,
+in a shorter form.
 
-```json
-{
-  "name": "read_file",
-  "description": "Read a text file of the folder.",
-  "parameters": {
-    "type": "object",
-    "properties": {"name": {"type": "string"}},
-    "required": ["name"]
-  }
-}
-```
+<table>
+  <tr>
+    <th align="left" width="200">Part</th>
+    <th align="left" width="360">Role</th>
+    <th align="left" width="440">Example: the edit tool</th>
+  </tr>
+  <tr>
+    <td>Name</td>
+    <td>The model writes it in its call.</td>
+    <td><code>edit</code></td>
+  </tr>
+  <tr>
+    <td>Description</td>
+    <td>The model chooses a tool from this text.</td>
+    <td>Replace a text in a file</td>
+  </tr>
+  <tr>
+    <td>Parameters</td>
+    <td>The values that the model must give.</td>
+    <td>The file, the old text and the new text</td>
+  </tr>
+</table>
 
-- **`name`**: the model writes it in its call.
-- **`description`**: what the tool does. The model chooses a tool from this text.
-- **`parameters`**: the arguments that the model must give, with their type.
+In the images of the run, the old text is the line with `-`, and the new text is the line with `+`.
 
 A vague description leads to wrong choices, so we write it with care. Each description also `uses tokens` at each step.
-
-### The loop in code
-
-This code is a short version of our agent. The [full program](code/agent.py) adds the call to the model, the two checks and the messages on the screen.
-
-```python
-for step in range(MAX_STEPS):
-    message = call_model(messages, DESCRIPTIONS)
-    messages.append(message)
-    if not message.get("tool_calls"):
-        return message["content"]
-    for call in message["tool_calls"]:
-        result = run_tool(call)
-        messages.append({"role": "tool",
-            "tool_name": call["function"]["name"], "content": result})
-```
-
-The variable `messages` is the context. Each turn of the loop adds the message of the model, then the result of each tool.
-
-<!-- page break -->
 
 ### The Model Context Protocol
 
@@ -405,6 +392,17 @@ We therefore do not give them the same permissions.
 
 The rule is to give an agent `only the access that its task needs`. This is called the principle of **least privilege**. The limit must be in the
 application, and not only in the instructions, because a model can ignore an instruction.
+
+In our sessions, the agent reads files freely, but OpenCode asks for our permission before each change:
+
+<div align="center">
+
+![OpenCode asks for permission to edit invoices.txt. The status of F-103 goes from late to paid. The choices are Allow once, Always allow and Reject](../../docs/images/03-what-is-an-agent/opencode-permission.svg#gh-light-mode-only)
+![OpenCode asks for permission to edit invoices.txt. The status of F-103 goes from late to paid. The choices are Allow once, Always allow and Reject](../../docs/images/03-what-is-an-agent/opencode-permission-dark.svg#gh-dark-mode-only)
+
+</div>
+
+We compare the two lines with the payments, then we accept or reject the change. If we reject it, the file does not change.
 
 > For example, in February 2026, a developer asked a coding agent to remove duplicate resources in the cloud. The agent ran a command that deleted
 > the real database, with 2.5 years of student work, and its automatic backups. The provider restored the data about 24 hours later. Since then,
@@ -489,14 +487,14 @@ The table applies these questions to four tasks.
   </tr>
 </table>
 
-We can also combine them. In our example, a script can find the late invoices, and an agent can read the notes and write the reminders.
+We can also combine them. For example, a script can find the late invoices, and an LLM can write a reminder for each customer.
 
 ### Cost and time
 
 An agent calls the model several times, with a context that grows. It therefore uses more tokens than a chatbot, and takes longer.
 
-> For example, for the same request, our agent used 5,958 tokens in total, and the chatbot 135, for a short answer. This is about 44 times more. However,
-> only the agent finished the work.
+> For example, for the same request, the chatbot used 258 tokens in total, and the agent 7,832, which is about 30 times more. However, only
+> the agent did the work.
 
 Anthropic measured on its own products that an agent uses about 4 times more tokens than a chat. A system with several agents uses about 15 times more
 ([Anthropic, 2025](https://www.anthropic.com/research/multi-agent-research-system)). The value of the task must justify this cost.
@@ -533,7 +531,7 @@ Here, *p* is the probability that one step is correct, and *n* is the number of 
   </tr>
 </table>
 
-This calculation is a simplified model. A real agent can `observe an error and correct it`, if a tool shows the error, as in our run. This is why tests and
+This calculation is a simplified model. A real agent can `observe an error and correct it`, if a tool shows the error. This is why tests and
 checks are so important in a loop.
 
 ### How long can an agent work alone?
@@ -571,7 +569,8 @@ The lesson [What is a harness?](../05-what-is-a-harness/README.md) then presents
 
 ## Sources
 
-All the links were checked on 2026-12-28. The numbers about our agent come from our own runs, on the same day.
+All the links were checked on 2026-12-28. The images and the numbers about our agent come from our own sessions in OpenCode 2.6.7, on the
+same day.
 
 - [Building effective agents, by Anthropic](https://www.anthropic.com/research/building-effective-agents), checked on 2026-12-28
 - [Agents, by Simon Willison](https://simonwillison.net/2025/Sep/18/agents), checked on 2026-12-28
@@ -581,7 +580,7 @@ All the links were checked on 2026-12-28. The numbers about our agent come from 
 - [ReAct, by Google Research](https://research.google/blog/react-synergizing-reasoning-and-acting-in-language-models/), checked on 2026-12-28
 - [Effective context engineering for AI agents, by Anthropic](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents), checked on 2026-12-28
 - [Qwen3.5 on Ollama](https://ollama.com/library/qwen3.5/tags), checked on 2026-12-28
-- [Tool calling, by Ollama](https://docs.ollama.com/capabilities/tool-calling), checked on 2026-12-28
+- [OpenCode documentation: agents](https://opencode.ai/docs/agents/) and [permissions](https://opencode.ai/docs/permissions/), checked on 2026-12-28
 - [Function calling, by OpenAI](https://developers.openai.com/api/docs/guides/function-calling), checked on 2026-12-28
 - [Function calling, by Mistral AI](https://docs.mistral.ai/inference/conversations/function-calling.md), checked on 2026-12-28
 - [What is the Model Context Protocol?](https://modelcontextprotocol.io/clients), checked on 2026-12-28

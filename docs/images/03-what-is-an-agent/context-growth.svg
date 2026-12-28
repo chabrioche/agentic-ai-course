@@ -1,43 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="423" viewBox="-48 -48 1232 724" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <rect class="back" x="-46" y="-46" width="1228" height="720" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="339" viewBox="-48 -48 1232 580" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="576" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
   <text x="130" y="34" text-anchor="start" font-weight="700">Tokens that the model reads</text>
   <text x="1134" y="34" text-anchor="end" font-weight="700">Action chosen</text>
   <text x="2" y="105" text-anchor="start" font-weight="700">Step 1</text>
-  <rect class="box box-you" x="130" y="70" width="227" height="50" fill="#ffe08a"/>
-  <text x="373" y="105" text-anchor="start" font-weight="700">464</text>
-  <text x="1134" y="105" text-anchor="end">list the files</text>
+  <rect class="box box-you" x="130" y="70" width="408" height="50" fill="#ffe08a"/>
+  <text x="554" y="105" text-anchor="start" font-weight="700">1,272</text>
+  <text x="1134" y="105" text-anchor="end">read payments.txt</text>
   <text x="2" y="177" text-anchor="start" font-weight="700">Step 2</text>
-  <rect class="box box-you" x="130" y="142" width="227" height="50" fill="#ffe08a"/>
-  <rect class="box box-tool" x="357" y="142" width="16" height="50" fill="#e3e8f1"/>
-  <text x="389" y="177" text-anchor="start" font-weight="700">496</text>
-  <text x="1134" y="177" text-anchor="end">read invoices.csv</text>
+  <rect class="box box-you" x="130" y="142" width="408" height="50" fill="#ffe08a"/>
+  <rect class="box box-tool" x="538" y="142" width="33" height="50" fill="#e3e8f1"/>
+  <text x="587" y="177" text-anchor="start" font-weight="700">1,376</text>
+  <text x="1134" y="177" text-anchor="end">read invoices.txt</text>
   <text x="2" y="249" text-anchor="start" font-weight="700">Step 3</text>
-  <rect class="box box-you" x="130" y="214" width="227" height="50" fill="#ffe08a"/>
-  <rect class="box box-tool" x="357" y="214" width="90" height="50" fill="#e3e8f1"/>
-  <text x="463" y="249" text-anchor="start" font-weight="700">647</text>
-  <text x="1134" y="249" text-anchor="end">answer, no file</text>
+  <rect class="box box-you" x="130" y="214" width="408" height="50" fill="#ffe08a"/>
+  <rect class="box box-tool" x="538" y="214" width="78" height="50" fill="#e3e8f1"/>
+  <text x="632" y="249" text-anchor="start" font-weight="700">1,516</text>
+  <text x="1134" y="249" text-anchor="end">edit F-101</text>
   <text x="2" y="321" text-anchor="start" font-weight="700">Step 4</text>
-  <rect class="box box-you" x="130" y="286" width="227" height="50" fill="#ffe08a"/>
-  <rect class="box box-tool" x="357" y="286" width="162" height="50" fill="#e3e8f1"/>
-  <text x="535" y="321" text-anchor="start" font-weight="700">795</text>
-  <text x="1134" y="321" text-anchor="end">write: refused</text>
+  <rect class="box box-you" x="130" y="286" width="408" height="50" fill="#ffe08a"/>
+  <rect class="box box-tool" x="538" y="286" width="115" height="50" fill="#e3e8f1"/>
+  <text x="669" y="321" text-anchor="start" font-weight="700">1,631</text>
+  <text x="1134" y="321" text-anchor="end">edit F-103</text>
   <text x="2" y="393" text-anchor="start" font-weight="700">Step 5</text>
-  <rect class="box box-you" x="130" y="358" width="227" height="50" fill="#ffe08a"/>
-  <rect class="box box-tool" x="357" y="358" width="219" height="50" fill="#e3e8f1"/>
-  <text x="592" y="393" text-anchor="start" font-weight="700">911</text>
-  <text x="1134" y="393" text-anchor="end">read notes.txt</text>
-  <text x="2" y="465" text-anchor="start" font-weight="700">Step 6</text>
-  <rect class="box box-you" x="130" y="430" width="227" height="50" fill="#ffe08a"/>
-  <rect class="box box-tool" x="357" y="430" width="251" height="50" fill="#e3e8f1"/>
-  <text x="624" y="465" text-anchor="start" font-weight="700">977</text>
-  <text x="1134" y="465" text-anchor="end">write reminders.txt</text>
-  <text x="2" y="537" text-anchor="start" font-weight="700">Step 7</text>
-  <rect class="box box-you" x="130" y="502" width="227" height="50" fill="#ffe08a"/>
-  <rect class="box box-tool" x="357" y="502" width="333" height="50" fill="#e3e8f1"/>
-  <text x="706" y="537" text-anchor="start" font-weight="700">1,144</text>
-  <text x="1134" y="537" text-anchor="end">answer</text>
-  <rect class="box box-you" x="130" y="596" width="30" height="30" fill="#ffe08a"/>
-  <text x="174" y="621" text-anchor="start">instructions, goal and tools</text>
-  <rect class="box box-tool" x="620" y="596" width="30" height="30" fill="#e3e8f1"/>
-  <text x="664" y="621" text-anchor="start">added by the steps</text>
+  <rect class="box box-you" x="130" y="358" width="408" height="50" fill="#ffe08a"/>
+  <rect class="box box-tool" x="538" y="358" width="152" height="50" fill="#e3e8f1"/>
+  <text x="706" y="393" text-anchor="start" font-weight="700">1,748</text>
+  <text x="1134" y="393" text-anchor="end">answer</text>
+  <rect class="box box-you" x="130" y="452" width="30" height="30" fill="#ffe08a"/>
+  <text x="174" y="477" text-anchor="start">instructions, goal and tools</text>
+  <rect class="box box-tool" x="620" y="452" width="30" height="30" fill="#e3e8f1"/>
+  <text x="664" y="477" text-anchor="start">added by the steps</text>
 </svg>

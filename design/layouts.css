@@ -385,6 +385,20 @@ section.diagram-slide p:has(> .diagram):has(+ :is(p, ul, ol)) .diagram {
   margin: 0 auto;
 }
 
+/* An image of a terminal: as large as the slide allows, above its caption. */
+section.diagram-slide p:has(> img:only-child) {
+  flex: 1 1 0;
+  margin: 0 0 16px;
+  min-height: 300px;
+}
+
+section.diagram-slide p > img:only-child {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
 section.diagram-slide p {
   font-size: 28px;
   margin-bottom: 14px;
