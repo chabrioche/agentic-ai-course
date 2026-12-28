@@ -60,6 +60,8 @@ The answer takes about one minute without a graphics card.
 **Check:** look at the titles in the answer. The model chose them alone. We obtained a long text, with parts such as
 "Agenda", "Action Items" and "Next Steps".
 
+<!-- page break -->
+
 <p>
   <img alt="" src="../../../docs/images/sections/section-3.svg" width="100%">
 </p>
@@ -86,6 +88,8 @@ model loads the skill twice.
 > [!NOTE]
 > The skill gives the format, but this small model still makes errors. In the image, it gives the legal task to Aisha. In
 > `notes.txt`, nobody was chosen.
+
+<!-- page break -->
 
 <p>
   <img alt="" src="../../../docs/images/sections/section-4.svg" width="100%">
