@@ -17,7 +17,7 @@ It then presents the role of the application and the types of models.
 > [!WARNING]
 > Although these mechanisms have existed for a "long time", now (28/12/26) they are evolving
 > **extremely rapidly**. In this chapter, we will cover the **key concepts**; however, to
-> explore further, `notes` will be added that point to additional articles.
+> explore further, the "Go further" `notes` at the end of each section point to additional articles.
 
 <p>
   <img alt="" src="../../docs/images/sections/section-1.svg" width="100%">
@@ -175,6 +175,14 @@ Nobody knows exactly what 2027 will bring. The table gives five expectations, fr
 > This part was written in December 2026. A trend or a forecast can be wrong: only the law gives a fixed date, and it was 
 > already moved once.
 
+> [!TIP]
+> **Go further**
+>
+> - [Large Language Models explained briefly, by 3Blue1Brown](https://www.3blue1brown.com/lessons/mini-llm/): a short lesson with animations, which gives an
+>   overview of this whole course.
+> - [Introduction to Large Language Models, by Google](https://developers.google.com/machine-learning/resources/intro-llms): a 45-minute module on tokens,
+>   Transformers and fine-tuning.
+
 <p>
   <img alt="" src="../../docs/images/sections/section-2.svg" width="100%">
 </p>
@@ -246,6 +254,13 @@ We can see each vector as a point on a map. The diagram shows nine words on this
 > ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
 
 The model also receives the `position` of each token, because the order of the words changes the meaning of a sentence.
+
+> [!TIP]
+> **Go further**
+>
+> - [Tokenizers, by Hugging Face](https://huggingface.co/learn/llm-course/en/chapter2/4): the three ways to cut a text into tokens, with code in Python.
+> - [The Illustrated Word2vec, by Jay Alammar](https://jalammar.github.io/illustrated-word2vec/): how a model learns the vectors of words, explained
+>   with drawings.
 
 <p>
   <img alt="" src="../../docs/images/sections/section-3.svg" width="100%">
@@ -367,6 +382,14 @@ intermediate steps before its answer, and it can use these steps to find a bette
 > rhyme before it wrote the line that ends with this rhyme
 > ([Anthropic, 2025](https://www.anthropic.com/research/tracing-thoughts-language-model)).
 
+> [!TIP]
+> **Go further**
+>
+> - [Transformer Explainer, by Georgia Tech](https://poloclub.github.io/transformer-explainer/): a small model that runs in the browser. We can type
+>   a text, change the temperature, and see the probabilities change.
+> - [The Illustrated Transformer, by Jay Alammar](https://jalammar.github.io/illustrated-transformer/): every step of the architecture, with drawings.
+>   It describes the first Transformer, made for translation.
+
 <p>
   <img alt="" src="../../docs/images/sections/section-4.svg" width="100%">
 </p>
@@ -440,6 +463,14 @@ parameters. A conversation therefore teaches `nothing` to the model.
 > A provider may still store conversations, and use them to train a later model. This depends on its terms and on our
 > settings.
 
+> [!TIP]
+> **Go further**
+>
+> - [Deep Dive into LLMs like ChatGPT, by Andrej Karpathy](https://www.youtube.com/watch?v=7xTGNNLPyMI): a video of more than three hours on
+>   the whole training, for a general audience.
+> - [Illustrating RLHF, by Hugging Face](https://huggingface.co/blog/rlhf): the three steps of RLHF, with diagrams. The article is from 2022, and newer
+>   methods exist.
+
 <p>
   <img alt="" src="../../docs/images/sections/section-5.svg" width="100%">
 </p>
@@ -487,6 +518,14 @@ two requests of the same conversation.
 
 > [!NOTE]
 > An application can change its model without changing its interface. The user does not always know which model answers.
+
+> [!TIP]
+> **Go further**
+>
+> - [Building A Generative AI Platform, by Chip Huyen](https://huyenchip.com/2024/07/25/genai-platform.html): the parts that a company adds around
+>   a model, one after another: data, security, choice of the model, and actions.
+> - [Building effective agents, by Anthropic](https://www.anthropic.com/research/building-effective-agents): how to give tools and memory to a model.
+>   This article prepares the lesson on agents.
 
 <p>
   <img alt="" src="../../docs/images/sections/section-6.svg" width="100%">
@@ -598,6 +637,14 @@ closed-weight models of two providers in December 2026. Their prices are the sam
 > These tiers are not an official standard. Some models are between two tiers, and a frontier model of today can be a
 > mid-tier model next year.
 
+> [!TIP]
+> **Go further**
+>
+> - [Open-weight models are not enough, by Stanford HAI](https://hai.stanford.edu/news/open-weight-models-arent-enough-we-need-truly-open-source-ai-models-for-science-and-society): the difference between
+>   a model that we can download and a model that is really open source. It defends one point of view.
+> - [The Open Source AI Definition, by the Open Source Initiative](https://opensource.org/ai): the four freedoms that an open source AI
+>   system must give.
+
 <p>
   <img alt="" src="../../docs/images/sections/section-7.svg" width="100%">
 </p>
@@ -615,6 +662,8 @@ The next lesson, [How do you characterize an LLM?](../02-characteristics-of-an-l
 window and the limits of LLMs.
 
 ## Sources
+
+The links of the "Go further" notes were checked on 2026-12-28.
 
 - [The Llama 3 Herd of Models](https://ar5iv.labs.arxiv.org/html/2407.21783), checked on 2026-12-25
 - [Gemma 4 on LiteRT-LM, by Google](https://developers.google.com/edge/litert-lm/models/gemma-4), checked on 2026-12-25

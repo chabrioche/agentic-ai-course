@@ -72,7 +72,7 @@ case and aligned left.
 | Markdown | Color | Use it for |
 | --- | --- | --- |
 | `> [!NOTE]` | Blue | A definition or useful context |
-| `> [!TIP]` | Green | An example or something to try |
+| `> [!TIP]` | Green | An example, something to try, or the "Go further" references at the end of a section |
 | `> [!WARNING]` | Yellow | A limit or a risk |
 
 ## Pictures
