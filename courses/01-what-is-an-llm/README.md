@@ -513,8 +513,8 @@ two requests of the same conversation.
 
 1. **First request**: the model receives the first message, and answers.
 2. **Between the requests**: the model keeps nothing, not even its own answer.
-3. **Second request**: the application sends the old messages again, with the new question in bold. The model finds the 
-   answer in this text.
+3. **Second request**: the application sends the old messages again, with the new question at the end. The model finds 
+   the answer in this text.
 
 > [!NOTE]
 > An application can change its model without changing its interface. The user does not always know which model answers.
