@@ -3,7 +3,7 @@
 **What is loop engineering, and when is it useful?**
 
 Loop engineering is the design of a system that starts an agent, checks its result, and decides if the agent must continue.
-This lesson explains the parts of such a loop. It then measures, on a real example, what makes a loop succeed.
+This lesson explains the parts of such a loop. It then shows, in real sessions of OpenCode, why the check decides the result.
 
 ## What you will learn
 
@@ -14,7 +14,7 @@ This lesson explains the parts of such a loop. It then measures, on a real examp
 5. Recognize the costs and the risks of a loop
 
 > [!NOTE]
-> The numbers of the third part come from a [small program](code/README.md) that we ran with a local model on 28 December 2026.
+> The images of OpenCode come from real sessions of 28 December 2026. The model is Qwen3.5 2B, a small model that runs on our own computer.
 
 ## Before you start
 
@@ -259,114 +259,66 @@ correct.
 
 ## Why does the check decide the result?
 
-A loop improves a result only if something recognizes a correct one. We tested it: with the same model and the same task, the loop
-helped only when a program checked the text.
+A loop improves a result only if something recognizes a correct one. We first do one round by hand in OpenCode, to see what the check adds.
 
-### The task and its check
+### The request and its check
 
-We ask a small model to write a payment reminder with exact rules. The rules are easy to read, but small models often fail them.
+The file `reminder.txt` contains a payment reminder of 122 words. We ask the agent to rewrite it in 30 words or less. We then count the words
+with `wc -w`, a command that exists on Linux and macOS.
 
-```text
-- The whole text has between 70 and 80 words.
-- No sentence has more than 12 words.
-- The text contains "F-102", "850 EUR" and "2 November 2026".
-- The text does not contain the words "urgent", "please" or
-  "unfortunately".
-```
+<div align="center">
 
-A short function in Python checks these rules. It counts the words and searches for the expressions. It uses `no model`, so its answer is
-always the same for the same text.
+![A real session of OpenCode. We ask for 30 words or less. The agent says that it rewrote the file in one sentence. The command wc then counts 38 words](../../docs/images/07-loop-engineering/opencode-check.svg#gh-light-mode-only)
+![A real session of OpenCode. We ask for 30 words or less. The agent says that it rewrote the file in one sentence. The command wc then counts 38 words](../../docs/images/07-loop-engineering/opencode-check-dark.svg#gh-dark-mode-only)
 
-This is one small task, chosen to show the effect of the check. The numbers will be different for another task or another model.
+</div>
 
-### One run, round by round
+The agent presents its work as finished, but the file has `38 words`. Its message does not say that the limit is exceeded. Only the command shows it.
 
-Here is a run with Gemma 3 4B, an open-weight model that runs on our own computer with Ollama. Each round receives the goal, the last
-text and its errors. We shortened the list of errors.
+The command uses no model. For the same file, it always gives the same number.
 
-```text
-Round 1: 4 error(s), 275 tokens in total
-  - This sentence has 15 words. Cut it in two, because the
-    maximum is 12: "Dear Karim Haddad of Bois et Fils, [...]"
-  [...]
-Round 2: 2 error(s), 838 tokens in total
-  - This sentence has 13 words. [...]
-  - The word "please" is forbidden.
-Round 3: 0 error(s), 1279 tokens in total
+### The error goes back to the agent
 
-Result: passed
-```
+We send the error to the agent, and we run the same command again.
 
-The first text has four errors, and the second one has two. The loop stops at round 3, because the check passes.
+<div align="center">
 
-### The same task, four ways to work
+![The same session of OpenCode. We send the error to the agent. It rewrites the file again, and the command wc counts 23 words](../../docs/images/07-loop-engineering/opencode-correction.svg#gh-light-mode-only)
+![The same session of OpenCode. We send the error to the agent. It rewrites the file again, and the command wc counts 23 words](../../docs/images/07-loop-engineering/opencode-correction-dark.svg#gh-dark-mode-only)
 
-We compared four ways to work, with 10 runs for each one. The same function gives the final score. The loops stop after 6 rounds at most.
+</div>
 
-<table>
-  <tr>
-    <th align="left" width="460">Way to work</th>
-    <th align="center" width="180">Correct texts</th>
-    <th align="center" width="180">Average rounds</th>
-    <th align="center" width="180">Average tokens</th>
-  </tr>
-  <tr>
-    <td>One request, no loop</td>
-    <td align="center">0 of 10</td>
-    <td align="center">1.0</td>
-    <td align="center">269</td>
-  </tr>
-  <tr>
-    <td>Loop, the model checks its own text</td>
-    <td align="center">0 of 10</td>
-    <td align="center">6.0</td>
-    <td align="center">2,644</td>
-  </tr>
-  <tr>
-    <td>Loop, a program checks, vague message</td>
-    <td align="center">4 of 10</td>
-    <td align="center">4.9</td>
-    <td align="center">1,800</td>
-  </tr>
-  <tr>
-    <td>Loop, a program checks, precise message</td>
-    <td align="center">4 of 10</td>
-    <td align="center">4.5</td>
-    <td align="center">1,823</td>
-  </tr>
-</table>
+The file now has `23 words`, and the check passes. This is one round of a loop. Here, a person starts the command and carries the error. Loop engineering gives
+these two actions to a system. In another session with the same messages, the second text still had 34 words.
 
-- **The loop alone changes nothing**: when the model checks its own text, it uses about 10 times more tokens, and no text is correct.
-- **The check makes the difference**: the program recognizes a correct text, and stops at the right moment.
-- **A precise message did not help here**: the vague message is only "The text does not follow all the rules." It gave the same score. With
-  10 runs, we cannot see a small difference.
-- **A loop can still fail**: more than half of the loops stopped without a correct text.
+### Who checks the result?
+
+We could ask the model if its own text is correct. This check is weak, because the model that made the error also looks for it. A study of 2023 tested this on reasoning problems. Without external information, the models had difficulty correcting their answers, and the results were sometimes
+worse after the correction ([Huang et al., 2023](https://arxiv.org/abs/2310.01798)).
+
+The check must therefore bring `new information`: a test result or the opinion of a person.
 
 ### Correct the text, or try again?
 
-A round can help in two ways. The model can use the message to `correct` its text. It can also only `try again`, until the check
-accepts one of its texts. In our test, the equal scores suggest that the second effect is important.
+A round can help in two ways. The model can use the message to `correct` its work. It can also only `try again`, until the check
+accepts one of its results. A study of 2026 compared the two on programming problems ([Banayeeanzade et al., 2026](https://arxiv.org/abs/2612.02313)):
 
-A study of 2026 on difficult programming problems found something similar. With the same number of requests, several independent attempts gave better
-results than a loop that corrects one attempt ([Banayeeanzade et al., 2026](https://arxiv.org/abs/2612.02313)).
+- **Medium problems**: with precise hints, based on the correct answer, the success rate went from 53% to 93%.
+- **Difficult problems**: several independent attempts gave better results than a loop that corrects one attempt, for the same cost.
 
-If a loop does not progress, we can therefore start again from zero, instead of correcting the same result.
-
-### A larger model or a loop?
-
-We also gave the task to Gemma 3 12B, a model of the same family that is about three times larger. With one request, it wrote `0 of 10` correct texts. For this task, a
-larger model was not enough.
-
-It is not always the case. Before we build a loop, we try a `single request` with a more capable model, and we compare the results and the total cost.
-
-<!-- page break -->
+If a loop does not progress, we can therefore start again from zero.
 
 ### What the check does not see
 
-The run above passed the check. However, the request asked for a reminder to Karim Haddad, and this name is no longer in the final text.
+Here is the final file of our session, which passed the check:
 
-The name was in the first text, in a sentence of 15 words. The model removed it to make the sentence shorter. No rule of our check looks at the
-name, so the loop `did not see the problem`.
+```text
+Dear Ms Martin, Invoice F-102: 850 EUR due Nov 2, 2026.
+Please confirm payment for this bill before the end of next week.
+```
+
+The first reminder asked for a payment before the end of `this week`. The model changed the date, and it also removed the name of the sender. The command
+only counts words, so it `did not see the problem`.
 
 > [!WARNING]
 > A loop optimizes what the check measures, and nothing else. A result that passes is a result that follows the tested rules. A person still
@@ -375,8 +327,6 @@ name, so the loop `did not see the problem`.
 > [!TIP]
 > **Go further**
 >
-> - [Large Language Models Cannot Self-Correct Reasoning Yet](https://arxiv.org/abs/2310.01798): a study of 2023.
->   Without external feedback, a model corrects itself badly.
 > - [Building effective agents, by Anthropic](https://www.anthropic.com/research/building-effective-agents): the "evaluator-optimizer" workflow, where one model
 >   writes and another one evaluates.
 
@@ -395,7 +345,7 @@ A task is adapted to a loop when we can answer yes to these four questions:
 - **Does it come back often**, or does it need many attempts?
 - **Can we check the result** without reading everything?
 - **Can we undo an error**, or stop it before it has an effect?
-- **Is one request not enough**, even with a good model?
+- **Is one request not enough**, even with a more capable model?
 
 > For example, "all the tests pass after the update of a library" is a good goal for a loop. "Make the website more beautiful" is not, because
 > no check can say when it is finished.
@@ -422,33 +372,28 @@ The guides of OpenAI and Anthropic recommend almost the same elements
 ([OpenAI](https://learn.chatgpt.com/cookbook/examples/codex/using_goals_in_codex),
 [Anthropic](https://code.claude.com/docs/en/goal)).
 
-### The loop in code
+### The loop in one request
 
-This code is a short version of our program. The [full program](code/loop.py) adds the call to the local model and the comparison.
+The simplest loop is a request that contains the task, the check and the limit. We start again from the reminder of 122 words, in a new session. This time, the agent can
+run `wc` itself.
 
-```python
-prompt, previous, spent = GOAL, "", 0
-for round_number in range(1, MAX_ROUNDS + 1):
-    text, tokens = ask(prompt)
-    spent += tokens
-    errors = check(text)
-    if not errors:
-        return "passed", text
-    if spent >= MAX_TOKENS:
-        return "stopped: token limit", text
-    if text == previous:
-        return "stopped: no progress", text
-    previous = text
-    prompt = new_prompt(GOAL, text, errors)
-return "stopped: round limit", text
-```
+<div align="center">
 
-The model appears in only `one line`, with `ask`. The rest is ordinary code: the check, the limits and the next request. This is the part
-that loop engineering designs.
+![A real session of OpenCode. One request gives the task, the check and a limit of 5 attempts. The agent counts 32 words, rewrites the file, then counts 19 words and stops](../../docs/images/07-loop-engineering/opencode-loop.svg#gh-light-mode-only)
+![A real session of OpenCode. One request gives the task, the check and a limit of 5 attempts. The agent counts 32 words, rewrites the file, then counts 19 words and stops](../../docs/images/07-loop-engineering/opencode-loop-dark.svg#gh-dark-mode-only)
+
+</div>
+
+The agent finds 32 words, rewrites the file, then finds 19 words and stops. Nobody carried the error.
+
+However, the model still decides when to run the check and when to stop. In another session, with a similar request for a new file, it tried to edit the file `15 times`
+without running the check, and we stopped it. The request also contained the limit of 5 attempts.
+
+A limit in a request is an instruction, and the model can ignore it. A reliable loop puts the check and the limit `outside the model`.
 
 ### Use the loop of a product
 
-We do not always need to write this code. Several coding agents contain ready-made loops. The table describes two of them, from
+We do not always need to build this outer loop. Several coding agents contain ready-made loops. The table describes two of them, from
 their documentation in December 2026.
 
 <table>
@@ -624,7 +569,7 @@ limit stay useful in every loop.
 
 ## Sources
 
-The numbers about our loop come from our own runs, on 28 December 2026.
+The images and the texts of OpenCode come from our own sessions with Qwen3.5 2B, on 28 December 2026.
 
 - [What is loop engineering?, by IBM](https://www.ibm.com/think/topics/loop-engineering), checked on 2026-12-28
 - [Loop Engineering, by Addy Osmani](https://addyosmani.com/blog/loop-engineering/), checked on 2026-12-28
@@ -640,4 +585,4 @@ The numbers about our loop come from our own runs, on 28 December 2026.
 - [ImpossibleBench, by Zhong, Raghunathan and Carlini](https://arxiv.org/html/2510.20270v1), checked on 2026-12-28
 - [Is Three the Magic Number?, by Kiecker et al.](https://arxiv.org/pdf/2607.05197), checked on 2026-12-28
 - [When Does Feedback Help?, by Banayeeanzade et al.](https://arxiv.org/abs/2612.02313), checked on 2026-12-28
-- [Gemma 3, on Ollama](https://ollama.com/library/gemma3), checked on 2026-12-28
+- [Qwen3.5, on Ollama](https://ollama.com/library/qwen3.5), checked on 2026-12-28

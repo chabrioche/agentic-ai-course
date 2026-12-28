@@ -1,0 +1,23 @@
+<svg shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 384" width="846" height="384" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" style="white-space:pre">
+<!-- A real session of OpenCode, in the colors of the design. Empty lines and the text field are removed. -->
+<title>We send the error to the agent. It rewrites the file, and wc counts 23 words. The check passes</title>
+<path fill="#8492b0" d="M0 0h846v384h-846z"/><path fill="#0d1117" d="M2 2h842v380h-842z"/><path fill="#101a33" d="M2 2h842v38h-842z"/>
+<g shape-rendering="crispEdges" transform="translate(16 10.0) scale(2.5)"><path fill="#A48C70" d="M2 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1z"/><path fill="#75614E" d="M4 2h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1z"/><path fill="#54453A" d="M1 0h1v1h-1zM7 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 6h1v1h-1zM8 6h1v1h-1z"/><path fill="#FFFFFF" d="M3 6h1v1h-1zM5 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z"/><path fill="#151524" d="M2 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM4 6h1v1h-1z"/></g>
+<g font-family="Helvetica, Arial, sans-serif" font-size="15"><text x="50" y="26" fill="#ffffff" font-weight="700">OpenCode: the correction, then the same check</text><text x="826" y="26" fill="#b8c2d6" text-anchor="end">Real session</text></g>
+<path fill="#18243f" d="M39.2 52h768v20h-768z"/><path fill="#6ea8ff" d="M43.04 52h1.92v20h-1.92z"/>
+<path fill="#18243f" d="M39.2 72h768v20h-768z"/><path fill="#6ea8ff" d="M43.04 72h1.92v20h-1.92z"/><text x="68" y="87" fill="#f0f6fc" textLength="710.4">The check failed: more than 30 words. Rewrite reminder.txt again, shorter.</text>
+<path fill="#18243f" d="M39.2 92h768v20h-768z"/><path fill="#6ea8ff" d="M43.04 92h1.92v20h-1.92z"/>
+
+<text x="68" y="147" fill="#9aa7bf" textLength="153.6">+ 1 edit, 1 read</text>
+
+<text x="68" y="187" fill="#f0f6fc" textLength="739.2">I rewrote reminder.txt in one sentence to be under 30 words while keeping the</text>
+<text x="68" y="207" fill="#f0f6fc" textLength="662.4">invoice number (F-102), amount (850 EUR), and due date (Nov 2, 2026).</text>
+
+<text x="68" y="247" fill="#6ea8ff" textLength="57.6">Office</text><text x="135.2" y="247" fill="#9aa7bf" textLength="316.8">· qwen3.5:2b · 16.1s · 82.9 tok/s</text>
+
+<path fill="#18243f" d="M39.2 272h768v20h-768z"/><path fill="#0d1117" d="M43.04 272h1.92v20h-1.92z"/>
+<path fill="#18243f" d="M39.2 292h768v20h-768z"/><path fill="#0d1117" d="M43.04 292h1.92v20h-1.92z"/><text x="68" y="307" fill="#f0f6fc" textLength="192">$ wc -w reminder.txt</text>
+<path fill="#18243f" d="M39.2 312h768v20h-768z"/><path fill="#0d1117" d="M43.04 312h1.92v20h-1.92z"/>
+<path fill="#18243f" d="M39.2 332h768v20h-768z"/><path fill="#0d1117" d="M43.04 332h1.92v20h-1.92z"/><text x="68" y="347" fill="#9aa7bf" textLength="144">23 reminder.txt</text>
+<path fill="#18243f" d="M39.2 352h768v20h-768z"/><path fill="#0d1117" d="M43.04 352h1.92v20h-1.92z"/>
+</svg>
