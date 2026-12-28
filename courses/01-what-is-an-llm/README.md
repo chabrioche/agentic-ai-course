@@ -685,8 +685,7 @@ applications of the PC use memory too.
 ### Why it is difficult on a PC
 
 The first limit is the `size` of the memory, as the table shows. The second limit is its `speed`. For each token, the processor
-must read the parameters from the memory. On a PC, the processor often waits for the memory, and not the opposite. The
-diagram compares a PC with the RTX 5090, which has its own memory of 32 GB.
+must read the parameters from the memory. On a PC, the processor often waits for the memory. The diagram compares a PC with the RTX 5090, which has its own memory of 32 GB.
 
 <div align="center">
 
@@ -701,18 +700,15 @@ diagram compares a PC with the RTX 5090, which has its own memory of 32 GB.
    [Vast.ai](https://vast.ai/article/nvidia-geforce-rtx-5090-specs-everything-you-need-to-know)).
 3. **Processor**: it calculates the next token with these parameters.
 
-We can estimate the maximum speed of an answer when we divide the speed of the memory by the size of the model.
+The maximum speed of an answer is the speed of the memory, divided by the size of the model.
 
 > For example, Llama 3.1 8B in 4 bits takes 4 GB. The PC writes at most 12 to 22 tokens per second, and the graphics card at
-> most 448. With the 70B version, which takes 35 GB, a PC with enough memory writes at most 1 to 3 tokens per second. This
-> version is also too large for the 32 GB of the graphics card.
+> most 448. The 70B version takes 35 GB, so it is too large for this graphics card. A PC with enough memory writes at most 1
+> to 3 tokens per second.
 
-The largest models therefore run on servers with several GPUs.
-
-> For example, the files of DeepSeek-V4-Pro take 865 GB
-> ([DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro)). One DGX B300 server from NVIDIA has 8 GPUs and 2,300 GB
-> of GPU memory, and uses up to 14.5 kW of electricity
-> ([NVIDIA](https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html)).
+The largest models therefore run on servers with several GPUs. For example, the files of DeepSeek-V4-Pro take 865 GB
+([DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro)). One DGX B300 server from NVIDIA has 8 GPUs and 2,300 GB
+of GPU memory ([NVIDIA](https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html)).
 
 > [!NOTE]
 > These calculations are simplified. Some models, called **mixture of experts**, use only a part of their parameters for each
@@ -728,7 +724,7 @@ table. It is much less capable than the models of ChatGPT or Claude, but it work
 > - [Parallelization, by John Hewitt, Columbia University](https://www.cs.columbia.edu/~johnhew/coms4705/lecs-html/lec_5_parallelization.html): lecture notes on
 >   GPUs and neural networks, for students who know matrices.
 > - [Mastering LLM Techniques: Inference Optimization, by NVIDIA](https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization): why memory limits the
->   speed of an LLM, and how to reduce this limit. This article is technical.
+>   speed of an LLM. This article is technical.
 
 <p>
   <img alt="" src="../../docs/images/sections/section-7.svg" width="100%">

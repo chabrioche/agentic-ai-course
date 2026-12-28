@@ -16,7 +16,7 @@ What is a large language model, and how does it work?
 Pierre Chabriel
 
 <!--
-The session follows the path of a text through the model: representation, computation, training. It then presents the application around the model, and the types of models.
+The session follows the path of a text through the model: representation, computation, training. It then presents the application around the model, the computing power that a model needs, and the types of models.
 -->
 
 ---
@@ -29,7 +29,8 @@ The session follows the path of a text through the model: representation, comput
 2. Describe the path from a text to the next token
 3. Distinguish the training of a model from its use
 4. Separate the model from the application around it
-5. Compare the types of models
+5. Explain why an LLM needs a GPU and a lot of memory
+6. Compare the types of models
 
 ---
 
@@ -442,6 +443,90 @@ The model is **stateless**: it keeps nothing between two requests. The applicati
 
 <!-- _class: section -->
 
+# Why does an LLM need so much computing power?
+
+It does billions of calculations for each token, with billions of parameters.
+
+---
+
+<!-- _class: diagram-slide -->
+
+## CPU and GPU
+
+![A CPU and a GPU side by side. The CPU has a few large squares: a few powerful cores, for different tasks, very fast. The GPU has many small squares: thousands of small cores, for the same calculation, many times](../../../docs/images/01-what-is-an-llm/cpu-and-gpu.svg)
+
+The **CPU** runs the system and the applications. The **GPU** was first made to draw images.
+
+<!--
+CPU: central processing unit. GPU: graphics processing unit. A core is a unit that calculates at the same time as the others. The color of each pixel is a small calculation, and the GPU does a very large number of them at the same time. For example, the Intel Core Ultra 7 270K Plus has 24 cores, and the GeForce RTX 5090 has 21,760. We cannot compare these numbers directly, because a core of a GPU is much simpler. A GPU does not replace the CPU: the CPU runs the program, and gives the large calculations to the GPU.
+-->
+
+---
+
+## Why LLMs use GPUs
+
+A neural network repeats the same calculation: **multiply** by a weight, then **add**.
+
+- A GPU does thousands of these calculations at the same time.
+- **For training**, one GPU is not enough: Llama 3 405B used up to 16,000.
+- **For inference**, the model must answer many users quickly.
+
+<!--
+In one layer, most of these calculations do not depend on each other. This is why everyone talks about GPUs. GPUs are not the only solution: some companies design chips only for AI, such as the TPU of Google. The principle is the same. Source: Llama 3 paper.
+-->
+
+---
+
+## The calculations behind one answer
+
+For each new token, the model does about **two operations per parameter**.
+
+- A model with 8 billion parameters: 16 billion operations for one token.
+- An answer of 500 tokens: about 8,000 billion operations.
+
+<!--
+The two operations are one multiplication and one addition. The model must also read the question. Source: How to Scale Your Model.
+-->
+
+---
+
+## The memory that a model needs
+
+| Model | Parameters | In 16 bits | In 4 bits | On a PC with 16 GB |
+| :--- | :---: | :---: | :---: | :--- |
+| Qwen2.5 1.5B | 1.5 billion | 3 GB | 1 GB | Yes |
+| Llama 3.1 8B | 8 billion | 16 GB | 4 GB | Only in 4 bits |
+| Llama 3.1 70B | 70 billion | 140 GB | 35 GB | No |
+| Llama 3.1 405B | 405 billion | 810 GB | 203 GB | No |
+
+**Quantization** stores each parameter with fewer bits. The model is smaller, but it can lose some quality.
+
+<!--
+Before the first token, all the parameters must be loaded in memory. Memory = number of parameters × size of one parameter. 16 bits are 2 bytes, and 4 bits are 0.5 byte. The real need is higher, because the model also stores calculations about the text of the conversation, and the system uses memory too. Sources: Hugging Face and Ollama.
+-->
+
+---
+
+<!-- _class: diagram-slide -->
+
+## Why it is difficult on a PC
+
+![The path of the parameters for each token. On a PC, a thin arrow goes from the memory to the CPU, at 50 to 90 GB per second. On a graphics card, a thick arrow goes from the memory to the GPU, at 1,792 GB per second](../../../docs/images/01-what-is-an-llm/memory-speed.svg)
+
+1. **Memory**: contains all the parameters.
+2. **Transfer**: happens again for each token.
+3. **Processor**: calculates the next token.
+
+<!--
+Two limits: the size of the memory, and its speed. On a PC, the processor often waits for the memory. The graphics card is the RTX 5090, with 32 GB of memory. Maximum speed = speed of the memory divided by the size of the model. Llama 3.1 8B in 4 bits takes 4 GB: at most 12 to 22 tokens per second on the PC, and 448 on the graphics card. These are calculated maximums, not measurements.
+The largest models run on servers with several GPUs. The files of DeepSeek-V4-Pro take 865 GB. A DGX B300 server has 8 GPUs and 2,300 GB of GPU memory. Some models, called mixture of experts, use only a part of their parameters for each token, but all the parameters must be in memory.
+In the lab, we run Qwen2.5 1.5B on a PC, without a graphics card.
+-->
+
+---
+
+<!-- _class: section -->
+
 # Which types of models exist?
 
 We can compare them by access to their parameters, and by their level of capability.
@@ -564,6 +649,7 @@ Sources: price pages of the four providers, checked on 2026-12-28.
 - Attention combines the information of the text.
 - Pre-training predicts text. Post-training makes an assistant.
 - Memory and tools come from the application.
+- A GPU does many calculations at the same time, with a fast memory.
 - A higher tier brings more autonomy, but needs more computing power.
 
 <!--
