@@ -219,8 +219,8 @@ changes with the vocabulary and with the `language`.
 > times more tokens than English, and Arabic 3 times more ([Petrov et al., 2023](https://arxiv.org/pdf/2305.15425.pdf)).
 
 > [!IMPORTANT]
-> The `price` and the `maximum length` of a request are both counted in tokens. The same text can therefore cost more in
-> one language than in another.
+> The `maximum length` of a request is counted in tokens, and so is its `price` through an API. The same text can therefore
+> cost more in one language than in another.
 
 ### Embeddings
 
@@ -458,7 +458,7 @@ The model is **stateless**: it keeps nothing between two requests. This is why t
 
 ## Which types of models exist?
 
-We can compare models in two ways: by access to their parameters, and by their level of capability and price.
+We can compare models in two ways: by access to their parameters, and by their level of capability.
 
 ### Closed- and open-weight models
 
@@ -496,23 +496,34 @@ categories: OpenAI, for example, published the open-weight model gpt-oss
 
 ### Low-tier, mid-tier and frontier models
 
-We can also classify models into three levels, called tiers. The main differences are the price and the **autonomy**, 
-which is the ability to complete a task in many steps without help.
+We can also classify models into three levels, called tiers. The main differences are the **autonomy**, which is 
+the ability to complete a task in many steps without help, and the `computing power` that the model needs.
 
 <div align="center">
 
-![Comparison of three tiers. Low-tier: sorts an email, in one step, for 0.10$. Mid-tier: fixes a bug in a program, in several steps, for 2$. Frontier: builds a whole application, in many steps, for 8$](../../docs/images/01-what-is-an-llm/model-tiers.svg#gh-light-mode-only)
-![Comparison of three tiers. Low-tier: sorts an email, in one step, for 0.10$. Mid-tier: fixes a bug in a program, in several steps, for 2$. Frontier: builds a whole application, in many steps, for 8$](../../docs/images/01-what-is-an-llm/model-tiers-dark.svg#gh-dark-mode-only)
+![Comparison of three tiers. Low-tier: sorts an email, in one step, with low computing power. Mid-tier: fixes a bug in a program, in several steps, with medium computing power. Frontier: builds a whole application, in many steps, with high computing power](../../docs/images/01-what-is-an-llm/model-tiers.svg#gh-light-mode-only)
+![Comparison of three tiers. Low-tier: sorts an email, in one step, with low computing power. Mid-tier: fixes a bug in a program, in several steps, with medium computing power. Frontier: builds a whole application, in many steps, with high computing power](../../docs/images/01-what-is-an-llm/model-tiers-dark.svg#gh-dark-mode-only)
 
 </div>
 
-Each dot is one step that the model completes without help. The number of dots is only an illustration. The prices are 
-in dollars per million input tokens ($/Mtk).
+Each dot is one step that the model completes without help. The number of dots and the length of the bars are only an 
+illustration.
+
+#### How we pay for computing power
+
+The way we pay depends on where the model runs:
+
+- **Through an API**: the provider runs the model, and we pay a `price per token`. Closed-weight models always 
+  run on the hardware of a provider.
+- **On our own servers**: we run an open-weight model, so there is no price per token. We pay for the `hardware`, the 
+  electricity and the people who maintain it, even when nobody uses the model.
+
+An open-weight model can also be used through the API of a provider. We then pay a price per token.
 
 #### Low-tier models
 
-These models are `fast` and `inexpensive`. They are effective for simple tasks that do not require much autonomy. Many 
-open-weight ones can run on small-scale hardware.
+These models are `fast`, and need little computing power. They are effective for simple tasks that do 
+not require much autonomy. Many open-weight ones can run on small-scale hardware.
 
 #### Mid-tier models
 
@@ -520,20 +531,20 @@ These models offer `greater autonomy`, but they are not always at the top of ben
 compare models.
 
 - They are useful for the daily tasks of a developer.
-- They cost much more than low-tier models, but remain affordable.
-- We can run the open-weight ones on our own hardware, but this hardware is very expensive.
+- Through an API, they cost much more than low-tier models, but remain affordable.
+- On our own servers, the open-weight ones need very expensive hardware.
 
 #### Frontier models
 
 These models are the `flagship` models of the providers.
 
 - They are the most capable and the most autonomous.
-- They are also the most expensive.
+- They also need the most computing power, so they are the most expensive, through an API or on our own servers.
 
-#### Examples of models and prices
+#### Examples of prices through an API
 
-API use is billed by the number of tokens. The tokens that the model writes (output) cost more than the tokens that it 
-reads (input). The table compares two providers in December 2026, and their prices are the same 
+The tokens that the model writes (output) cost more than the tokens that it reads (input). The table compares the 
+closed-weight models of two providers in December 2026. Their prices are the same, in dollars per million tokens ($/Mtk) 
 ([OpenAI](https://developers.openai.com/api/docs/models), 
 [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)).
 
@@ -561,8 +572,8 @@ reads (input). The table compares two providers in December 2026, and their pric
 - The text becomes tokens, then vectors. The layers of the Transformer combine these vectors with attention.
 - Pre-training teaches the model to predict text. Post-training teaches it to behave like an assistant.
 - After training, the parameters are fixed. Memory and tools come from the application, not from the model.
-- Open-weight models can be downloaded, and closed-weight models cannot. A higher tier brings more autonomy at a higher 
-  price.
+- Open-weight models can be downloaded, and closed-weight models cannot. A higher tier brings more autonomy, but needs 
+  more computing power.
 
 The next lesson, [How do you characterize an LLM?](../02-characteristics-of-an-llm/README.md), explains the context 
 window and the limits of LLMs.
