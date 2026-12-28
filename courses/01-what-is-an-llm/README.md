@@ -159,17 +159,38 @@ The timeline shows the main steps. The years between 1997 and 2013 are cut, and 
 
 Nobody knows exactly what 2027 will bring. The table gives five expectations, from the least certain to the most certain.
 
-<div align="center">
-
-| Expected in 2027 | Certainty | Source |
-| :--- | :--- | :--- |
-| Models complete `longer tasks` alone. If the trend continues, in July 2027 they succeed half of the time on tasks that take a skilled person 200 hours. | Trend, very uncertain | [METR, 2026](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) |
-| Organizations use `small models`, made for one task, at least three times more than general-purpose LLMs. | Forecast | [Gartner, 2025](https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models) |
-| More than 40% of the projects with AI `agents`, where a model uses tools to reach a goal, are canceled by the end of 2027, because of their cost, unclear value or poor control of risks. | Forecast | [Gartner, 2025](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) |
-| New `data centers` start to run, to train and run the models. For example, Anthropic expects several gigawatts of new computing power from 2027. | Announced by a company | [Anthropic, 2026](https://www.anthropic.com/news/google-broadcom-partnership-compute) |
-| In the European Union, the rules for `high-risk` uses of AI, such as employment or education, apply from 2 December 2027. | Law | [European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) |
-
-</div>
+<table>
+  <tr>
+    <th align="left" width="640">Expected in 2027</th>
+    <th align="left" width="160">Certainty</th>
+    <th align="left" width="200">Source</th>
+  </tr>
+  <tr>
+    <td>Models complete <code>longer tasks</code> alone. If the trend continues, in July 2027 they succeed half of the time on tasks that take a skilled person 200 hours.</td>
+    <td>Trend, very uncertain</td>
+    <td><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR, 2026</a></td>
+  </tr>
+  <tr>
+    <td>Organizations use <code>small models</code>, made for one task, at least three times more than general-purpose LLMs.</td>
+    <td>Forecast</td>
+    <td><a href="https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models">Gartner, 2025</a></td>
+  </tr>
+  <tr>
+    <td>More than 40% of the projects with AI <code>agents</code>, where a model uses tools to reach a goal, are canceled by the end of 2027, because of their cost, unclear value or poor control of risks.</td>
+    <td>Forecast</td>
+    <td><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner, 2025</a></td>
+  </tr>
+  <tr>
+    <td>New <code>data centers</code> start to run, to train and run the models. For example, Anthropic expects several gigawatts of new computing power from 2027.</td>
+    <td>Announced by a company</td>
+    <td><a href="https://www.anthropic.com/news/google-broadcom-partnership-compute">Anthropic, 2026</a></td>
+  </tr>
+  <tr>
+    <td>In the European Union, the rules for <code>high-risk</code> uses of AI, such as employment or education, apply from 2 December 2027.</td>
+    <td>Law</td>
+    <td><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">European Commission</a></td>
+  </tr>
+</table>
 
 > [!NOTE]
 > This part was written in December 2026. A trend or a forecast can be wrong: only the law gives a fixed date, and it was 
@@ -327,15 +348,32 @@ p_i = \frac{\exp(\text{score}_i / T)}{\sum_j \exp(\text{score}_j / T)}
 Here, *i* is one token, and the sum covers every token *j* of the vocabulary. The table shows the result for three 
 tokens, with invented scores of 3, 2 and 1. The percentages are rounded.
 
-<div align="center">
-
-| Temperature | "report" (3) | "file" (2) | "invoice" (1) |
-| :--- | :---: | :---: | :---: |
-| 0.5 | 87% | 12% | 2% |
-| 1 | 67% | 24% | 9% |
-| 2 | 51% | 31% | 19% |
-
-</div>
+<table>
+  <tr>
+    <th align="left" width="340">Temperature</th>
+    <th align="center" width="220">“report” (3)</th>
+    <th align="center" width="220">“file” (2)</th>
+    <th align="center" width="220">“invoice” (1)</th>
+  </tr>
+  <tr>
+    <td>0.5</td>
+    <td align="center">87%</td>
+    <td align="center">12%</td>
+    <td align="center">2%</td>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td align="center">67%</td>
+    <td align="center">24%</td>
+    <td align="center">9%</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td align="center">51%</td>
+    <td align="center">31%</td>
+    <td align="center">19%</td>
+  </tr>
+</table>
 
 - A `low temperature` favors the most likely token, so the answers are more stable.
 - A `high temperature` gives more chances to the other tokens, so the answers are more varied.
@@ -631,33 +669,93 @@ In the same tier, prices can be different from one provider to another. Some mod
 > [!NOTE]
 > These prices are only an indication, and they change often. They are here to give an idea of how much AI costs.
 
-<div align="center">
-
-| Tier | OpenAI | Input / output ($/Mtk) | Anthropic | Input / output ($/Mtk) |
-| :--- | :--- | :---: | :--- | :---: |
-| Low | GPT-6 Luna | 0.10$ / 0.50$ | Claude Haiku 5.5 | 0.10$ / 0.50$ |
-| Mid | GPT-6.1 Terra | 1$ / 5$ | Claude Sonnet 5.6 | 2$ / 10$ |
-| Frontier | GPT-6.2 Sol | 2$ / 10$ | Claude Opus 5.6 | 4$ / 20$ |
-| Frontier+ | GPT-6.3 Astra | 8$ / 40$ | Claude Fable 5.2 | 8$ / 40$ |
-
-</div>
+<table>
+  <tr>
+    <th align="left" width="120">Tier</th>
+    <th align="left" width="180">OpenAI</th>
+    <th align="center" width="240">Input / output ($/Mtk)</th>
+    <th align="left" width="220">Anthropic</th>
+    <th align="center" width="240">Input / output ($/Mtk)</th>
+  </tr>
+  <tr>
+    <td>Low</td>
+    <td>GPT-6 Luna</td>
+    <td align="center">0.10$ / 0.50$</td>
+    <td>Claude Haiku 5.5</td>
+    <td align="center">0.10$ / 0.50$</td>
+  </tr>
+  <tr>
+    <td>Mid</td>
+    <td>GPT-6.1 Terra</td>
+    <td align="center">1$ / 5$</td>
+    <td>Claude Sonnet 5.6</td>
+    <td align="center">2$ / 10$</td>
+  </tr>
+  <tr>
+    <td>Frontier</td>
+    <td>GPT-6.2 Sol</td>
+    <td align="center">2$ / 10$</td>
+    <td>Claude Opus 5.6</td>
+    <td align="center">4$ / 20$</td>
+  </tr>
+  <tr>
+    <td>Frontier+</td>
+    <td>GPT-6.3 Astra</td>
+    <td align="center">8$ / 40$</td>
+    <td>Claude Fable 5.2</td>
+    <td align="center">8$ / 40$</td>
+  </tr>
+</table>
 
 Many open-weight models are also available through an API. This table gives the tier of four of them, and their price on the 
 API of the provider that created each model ([Mistral AI](https://docs.mistral.ai/inference/pricing), 
 [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing), [Z.ai](https://docs.z.ai/guides/overview/pricing), 
 [Moonshot AI](https://platform.kimi.ai/)).
 
-<div align="center">
-
-| Tier | Open-weight model | Provider | Input ($/Mtk) | Output ($/Mtk) |
-| :--- | :--- | :--- | :---: | :---: |
-| Low | Mistral 5 Flash | Mistral AI (France) | 0.21$ | 0.60$ |
-| Low | DeepSeek-V4.1-Flash | DeepSeek (China) | 0.30$ | 1.20$ |
-| Low | GLM-5.4 | Z.ai (China) | 1.40$ | 4.40$ |
-| Mid | Kimi K3.1 Pro | Moonshot AI (China) | 2$ | 10$ |
-| Frontier | None in December 2026 | – | – | – |
-
-</div>
+<table>
+  <tr>
+    <th align="left" width="140">Tier</th>
+    <th align="left" width="260">Open-weight model</th>
+    <th align="left" width="240">Provider</th>
+    <th align="center" width="180">Input ($/Mtk)</th>
+    <th align="center" width="180">Output ($/Mtk)</th>
+  </tr>
+  <tr>
+    <td>Low</td>
+    <td>Mistral 5 Flash</td>
+    <td>Mistral AI (France)</td>
+    <td align="center">0.21$</td>
+    <td align="center">0.60$</td>
+  </tr>
+  <tr>
+    <td>Low</td>
+    <td>DeepSeek-V4.1-Flash</td>
+    <td>DeepSeek (China)</td>
+    <td align="center">0.30$</td>
+    <td align="center">1.20$</td>
+  </tr>
+  <tr>
+    <td>Low</td>
+    <td>GLM-5.4</td>
+    <td>Z.ai (China)</td>
+    <td align="center">1.40$</td>
+    <td align="center">4.40$</td>
+  </tr>
+  <tr>
+    <td>Mid</td>
+    <td>Kimi K3.1 Pro</td>
+    <td>Moonshot AI (China)</td>
+    <td align="center">2$</td>
+    <td align="center">10$</td>
+  </tr>
+  <tr>
+    <td>Frontier</td>
+    <td>None in December 2026</td>
+    <td>–</td>
+    <td align="center">–</td>
+    <td align="center">–</td>
+  </tr>
+</table>
 
 Another company can also run these models, at a different price. DeepSeek costs half as much outside peak hours. On our own 
 servers, there is no price per token.

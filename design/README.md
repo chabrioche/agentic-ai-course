@@ -76,10 +76,12 @@ Rules:
 - Describe the diagram in the alt text.
 - Diagrams and images of terminals do not move, because moving pictures next to a text are hard to follow.
 
-## Tables in a lab
+## Tables in a lesson or a lab
 
-On GitHub, a small Markdown table does not fill the page. In a lab, write it in HTML, with a `width` on each `<th>` and
-a total of 1000. Example: [the lab of lesson 1](../courses/01-what-is-an-llm/lab/README.md).
+On GitHub, a small Markdown table does not fill the page. In a lesson or a lab, write it in HTML, with a `width` on each
+`<th>` and a total of 1000. Use `align="left"` for text and `align="center"` for numbers, on each `<th>`, and on each `<td>` that
+is centered. Inside a cell, write `<code>` and `<a>`, because Markdown does not work there. Slides keep Markdown tables.
+Example: [lesson 1](../courses/01-what-is-an-llm/README.md).
 
 ## Formulas
 

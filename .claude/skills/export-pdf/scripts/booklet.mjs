@@ -89,6 +89,15 @@ export function makeBooklet({ kind, label, author, link }) {
     for (const code of document.querySelectorAll('section :not(pre) > code')) {
       if (/^[\p{L}\p{N}][\p{L}\p{N} +-]*$/u.test(code.textContent)) code.className = 'term'
     }
+    // These widths fill the page on GitHub. In a booklet, the text of each column gives a better width.
+    for (const cell of document.querySelectorAll('th[width]')) cell.removeAttribute('width')
+    // Chrome keeps a block with the list that follows it, but not a table alone.
+    for (const table of document.querySelectorAll('section > table')) {
+      const block = document.createElement('div')
+      block.align = 'center'
+      table.replaceWith(block)
+      block.append(table)
+    }
   }
   // "Go further" is clearer than "Tip": a note that starts with a title in bold uses it as its own title.
   for (const name of document.querySelectorAll('.markdown-alert-title')) {
@@ -102,6 +111,8 @@ export function makeBooklet({ kind, label, author, link }) {
   for (const p of document.querySelectorAll('p')) {
     if (p.firstElementChild?.textContent === 'Check:') p.className = 'check'
   }
+  // The style of the booklet is stronger than the `align` of a cell written in HTML.
+  for (const cell of document.querySelectorAll(':is(th, td)[align]')) cell.style.textAlign = cell.align
   // Empty cells are there for the student to write in.
   for (const cell of document.querySelectorAll('td')) {
     if (!cell.childNodes.length) cell.className = 'blank'
