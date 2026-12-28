@@ -1,0 +1,13 @@
+# The main model of the lab. Create it with: ollama create work-llm -f Modelfile
+
+# An assistant with 1.5 billion parameters, small enough for a laptop without a graphics card.
+FROM qwen2.5:1.5b
+
+# The context window, in tokens.
+PARAMETER num_ctx 8192
+
+# Always take the most likely token, so that two tests are easier to compare.
+PARAMETER temperature 0
+
+# Stop after 600 tokens, because a small model can repeat itself without end.
+PARAMETER num_predict 600
