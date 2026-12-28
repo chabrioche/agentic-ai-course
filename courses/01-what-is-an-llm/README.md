@@ -6,58 +6,9 @@ A large language model (LLM) is a `neural network` trained to `predict` the `nex
 This lesson explains how an LLM reads a text, computes its answer and learns. 
 It then presents the role of the application and the types of models.
 
-Large language models (LLM) in the modern sense have existed mainly since `2017-2018` with the **Transformer** 
-**architecture** and the first large-scale pre-trained models (GPT-1, BERT), even if their roots in language 
-processing go back to the `1950s`-`1960s`.
-
-The timeline shows the main steps. The years between 1997 and 2013 are cut, and the dashed box is still to come.
-
-<div align="center">
-
-![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-what-is-an-llm/history.svg#gh-light-mode-only)
-![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-what-is-an-llm/history-dark.svg#gh-dark-mode-only)
-
-</div>
-
-- **1950 to 1997, foundations**: first attempts at automatic translation (1954), chatbot with `ELIZA` rules (1960s), 
-  then statistical models and recurrent networks (`LSTM` in 1997).
-- **2013, vector representation**: `Word2Vec` shows that we can encode the meaning of words in vectors.
-- **2017, technical breakthrough**: publication of the article Attention Is All You Need and appearance of 
-  `Transformers`, which allow large volumes of text to be processed in parallel.
-- **2018 to 2020, first LLMs**: `GPT-1` and `BERT` (2018), then the ramp-up with `GPT-3` (2020, 175 billion parameters).
-- **End of 2022, general public**: `ChatGPT` democratizes the conversational use of LLMs thanks to `alignment` (SFT, RLHF).
-- **2024 to 2026, generalization**: `multimodal models`, integrated `reasoning`, `open`/`open-weight` models and various 
-  actors (including European models such as those of Mistral AI).
-- **2027, expected**: models that work alone on `longer tasks`, and more `small models` made for one task.
-
-The table gives what is expected in 2027, from the least certain to the most certain.
-
-<div align="center">
-
-| Expected in 2027 | Certainty | Source |
-| :--- | :--- | :--- |
-| Models complete `longer tasks` alone. If the trend continues, in July 2027 they succeed half of the time on tasks that take a skilled person 200 hours. | Trend, very uncertain | [METR, 2026](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) |
-| Organizations use `small models`, made for one task, at least three times more than general-purpose LLMs. | Forecast | [Gartner, 2025](https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models) |
-| More than 40% of the projects with AI `agents`, where a model uses tools to reach a goal, are canceled by the end of 2027, because of their cost, unclear value or poor control of risks. | Forecast | [Gartner, 2025](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) |
-| New `data centers` start to run, to train and run the models. For example, Anthropic expects several gigawatts of new computing power from 2027. | Announced by a company | [Anthropic, 2026](https://www.anthropic.com/news/google-broadcom-partnership-compute) |
-| In the European Union, the rules for `high-risk` uses of AI, such as employment or education, apply from 2 December 2027. | Law | [European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) |
-
-</div>
-
-> [!NOTE]
-> This part was written in December 2026. A trend or a forecast can be wrong: only the law gives a fixed date, and it was 
-> already moved once.
-
-A real turning point has been the introduction of "generative AI." While AI is the overarching field, 
-generative AI is a branch specialized in content creation, and LLMs are a type of generative AI dedicated 
-to text.
-
-In engineering professions, AI is now capable of generating **technical content** based on its 
-knowledge base, and can also use various tools to verify its own work and obtain **feedbacks**.
-
 ## What you will learn
 
-1. Define an LLM and place it within AI
+1. Define an LLM, and place it within AI and its history
 2. Describe the path from a text to the next token
 3. Distinguish the training of a model from its use
 4. Separate the model from the application around it
@@ -74,16 +25,32 @@ knowledge base, and can also use various tools to verify its own work and obtain
 
 ## What is an LLM?
 
+An LLM is a program that writes text by predicting what comes next. This section defines it, shows its place within AI, 
+looks inside it, then gives its history.
+
 ### Definition
 
-An LLM is a program that predicts the next piece of a text. It learned to do this from very large amounts of text.
-A **token** is a unit of text, such as a word or a part of a word. An LLM is a function based on `probabilities`: it 
-takes a sequence of tokens, and returns a probability for every token that could come next.
+An LLM (large language model) is a program that predicts the next piece of a text. It learned to do this from very 
+large amounts of text.
+
+This piece of text is called a **token**. A token is a word or a part of a word.
+
+An LLM is a function based on `probabilities`. It takes a sequence of tokens, and returns a probability for every token 
+that could come next.
 
 > For example, after "Please find attached the", the token "report" gets a high probability, and the token "banana" 
 > gets a very low one.
 
-To write a full answer, the model applies this function again and again.
+### From one token to a full answer
+
+An LLM predicts only one token at a time. To write a full answer, it repeats the same three steps:
+
+1. It reads all the text written so far.
+2. It chooses the next token from the probabilities.
+3. It adds this token to the text, and starts again.
+
+> For example, "Please find attached the" becomes "Please find attached the report". The model then reads this longer 
+> text to predict the token after "report".
 
 ### Where LLMs fit within AI
 
@@ -102,11 +69,20 @@ the next one, with an example on the right.
 - **Deep learning**: machine learning with `neural networks` that have many layers.
 - **LLM**: a `deep network` trained on very `large amounts of text`.
 
+### LLMs and generative AI
+
+**Generative AI** is the part of AI that creates content, such as text, images, sound or video. LLMs are the type of 
+generative AI dedicated to `text`.
+
+> For example, a program that detects spam sorts emails, but it creates nothing: it is not generative AI. An LLM that 
+> writes the answer to an email is generative AI.
+
 ### Inside a neural network
 
-A **neural network** is made of small calculation units, called **neurons**. The neurons are organized in layers, and 
-`connections` link each layer to the next one. The diagram shows a very small network that predicts the token after 
-"Please find attached the".
+An LLM is a neural network. A **neural network** is made of small calculation units, called **neurons**. The neurons are 
+organized in layers, and `connections` link each layer to the next one. 
+
+The diagram shows a very small network that predicts the token after "Please find attached the".
 
 <div align="center">
 
@@ -123,22 +99,81 @@ A **neural network** is made of small calculation units, called **neurons**. The
 The thick lines show the paths that contribute the most to "report". However, the model does not choose one path. It 
 computes `all the connections`, and some of them count more than others.
 
-The diagrams that show a process use the same colors in the whole lesson: yellow for what enters the model, blue for the 
-model, and gray for what the model or the application produces.
-
 > [!NOTE]
 > The diagram is simplified, and its values are invented. The real structure of an LLM is explained in
 > [How does the model compute the next token?](#how-does-the-model-compute-the-next-token)
+>
+> The diagrams that show a process use the same colors in the whole lesson: yellow for what enters the model, blue for 
+> the model, and gray for what the model or the application produces.
 
 ### Why "Large" Language Models
 
-A **parameter** is a number that the model adjusts during training. The weights of the connections are parameters, so 
-the small network above has 60 of them. An LLM has billions.
+"Large" describes two things: the `number of parameters` and the `amount of training data`.
 
-"Large" describes this `number of parameters`, and also the `amount of training data`. There is no official threshold.
+A **parameter** is a number that the model adjusts during training. The weights of the connections are parameters, so 
+the small network above has 60 of them. An LLM has billions. However, there is no official threshold.
 
 > For example, Llama 3 405B, published in 2024, has 405 billion parameters. It was trained on 15.6 trillion tokens
 > ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
+
+### What LLMs do at work
+
+In engineering professions, an LLM can write `technical content` from what it learned during training. With the right 
+application, it can also use `tools` to check its own work and correct it.
+
+> For example, an LLM writes a small program and its tests. The application runs the tests and sends the errors back to 
+> the model, which corrects the program.
+
+The role of the application is explained in 
+[What is the difference between a model and an application?](#what-is-the-difference-between-a-model-and-an-application)
+
+### A short history of LLMs
+
+LLMs in the modern sense have existed since `2017-2018`, with the **Transformer** architecture and the first large 
+pre-trained models. However, their roots in language processing go back to the `1950s`.
+
+The timeline shows the main steps. The years between 1997 and 2013 are cut, and the dashed box is still to come.
+
+<div align="center">
+
+![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-what-is-an-llm/history.svg#gh-light-mode-only)
+![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-what-is-an-llm/history-dark.svg#gh-dark-mode-only)
+
+</div>
+
+- **1950 to 1997, foundations**: first attempts at automatic translation (1954), and `ELIZA`, a chatbot that follows 
+  written rules (1960s). Then come statistical models and `LSTM` (1997), a network that reads a text word after word.
+- **2013, words as vectors**: `Word2Vec` shows that a list of numbers, called a vector, can represent the meaning of a 
+  word.
+- **2017, new architecture**: the article "Attention Is All You Need" presents the `Transformer`, which processes all the 
+  words of a text in parallel. It can therefore learn from much more text.
+- **2018 to 2020, first LLMs**: `GPT-1` and `BERT` (2018), then `GPT-3` (2020), with 175 billion parameters.
+- **End of 2022, general public**: `ChatGPT` makes LLMs easy to use in a conversation, thanks to `alignment`. This 
+  training teaches the model to answer like an assistant (see [How is an LLM trained?](#how-is-an-llm-trained)).
+- **2024 to 2026, generalization**: `multimodal models` also read images or sound, and `reasoning` models write 
+  intermediate steps before they answer. `Open-weight` models, which anyone can download, come from many companies, 
+  including Mistral AI in Europe.
+- **2027, expected**: models that work alone on `longer tasks`, and more `small models` made for one task.
+
+### What is expected in 2027
+
+Nobody knows exactly what 2027 will bring. The table gives five expectations, from the least certain to the most certain.
+
+<div align="center">
+
+| Expected in 2027 | Certainty | Source |
+| :--- | :--- | :--- |
+| Models complete `longer tasks` alone. If the trend continues, in July 2027 they succeed half of the time on tasks that take a skilled person 200 hours. | Trend, very uncertain | [METR, 2026](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) |
+| Organizations use `small models`, made for one task, at least three times more than general-purpose LLMs. | Forecast | [Gartner, 2025](https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models) |
+| More than 40% of the projects with AI `agents`, where a model uses tools to reach a goal, are canceled by the end of 2027, because of their cost, unclear value or poor control of risks. | Forecast | [Gartner, 2025](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) |
+| New `data centers` start to run, to train and run the models. For example, Anthropic expects several gigawatts of new computing power from 2027. | Announced by a company | [Anthropic, 2026](https://www.anthropic.com/news/google-broadcom-partnership-compute) |
+| In the European Union, the rules for `high-risk` uses of AI, such as employment or education, apply from 2 December 2027. | Law | [European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) |
+
+</div>
+
+> [!NOTE]
+> This part was written in December 2026. A trend or a forecast can be wrong: only the law gives a fixed date, and it was 
+> already moved once.
 
 <p>
   <img alt="" src="../../docs/images/sections/section-2.svg" width="100%">
