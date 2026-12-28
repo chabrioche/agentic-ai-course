@@ -640,6 +640,29 @@ Frontier line, so its cell is empty. Some models cost more for very long request
 
 </div>
 
+Many open-weight models are also available through an API. This table gives the prices of four of them, on the API of 
+the provider that created each model ([Mistral AI](https://docs.mistral.ai/inference/pricing), 
+[DeepSeek](https://api-docs.deepseek.com/quick_start/pricing), [Z.ai](https://docs.z.ai/guides/overview/pricing), 
+[Moonshot AI](https://platform.kimi.ai/)).
+
+<div align="center">
+
+| Open-weight model | Provider | Input ($/Mtk) | Output ($/Mtk) |
+| :--- | :--- | :---: | :---: |
+| Mistral 5 Flash | Mistral AI (France) | 0.21$ | 0.60$ |
+| DeepSeek-V4.1-Flash | DeepSeek (China) | 0.30$ | 1.20$ |
+| GLM-5.4 | Z.ai (China) | 1.40$ | 4.40$ |
+| Kimi K3.1 Pro | Moonshot AI (China) | 2$ | 10$ |
+
+</div>
+
+Another company can also run these models, at a different price. DeepSeek costs half as much outside peak hours. On our own 
+servers, there is no price per token.
+
+These four models are `between the low and mid tiers`. In an independent index of December 2026, they score from 37 to 43. The 
+low-tier models of the first table score 24 and 34, and the mid-tier ones 54 and 59 
+([Artificial Analysis](https://artificialanalysis.ai/leaderboards/models)).
+
 > [!NOTE]
 > These tiers are not an official standard, and they depend on the point of view. For example, we can place Claude Opus and
 > Claude Fable in the same frontier tier, or in two different tiers, as in this table. A frontier model of today can
@@ -694,6 +717,11 @@ The links of the "Go further" notes were checked on 2026-12-28.
 - [Training language models to follow instructions with human feedback](https://arxiv.org/pdf/2203.02155), checked on 2026-12-25
 - [Models, by OpenAI](https://developers.openai.com/api/docs/models), checked on 2026-12-28
 - [Pricing, by Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), checked on 2026-12-28
+- [Pricing, by Mistral AI](https://docs.mistral.ai/inference/pricing), checked on 2026-12-28
+- [Models and pricing, by DeepSeek](https://api-docs.deepseek.com/quick_start/pricing), checked on 2026-12-28
+- [Pricing, by Z.ai](https://docs.z.ai/guides/overview/pricing), checked on 2026-12-28
+- [Kimi API platform, by Moonshot AI](https://platform.kimi.ai/), checked on 2026-12-28
+- [Model leaderboard, by Artificial Analysis](https://artificialanalysis.ai/leaderboards/models), checked on 2026-12-28
 - [Working with messages, by Anthropic](https://platform.claude.com/docs/en/build-with-claude/working-with-messages), checked on 2026-12-25
 - [Small, task-specific AI models by 2027, by Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models), checked on 2026-12-28
 - [AI Act, by the European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai), checked on 2026-12-28

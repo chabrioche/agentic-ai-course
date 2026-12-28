@@ -305,17 +305,13 @@ summary {
   padding: 14pt 16pt 8pt;
 }
 
-.key-points + .sources {
-  margin-top: 22pt;
-}
-
 .sources {
-  font-size: 8.5pt;
-  line-height: 1.4;
+  font-size: 9.5pt;
+  line-height: 1.45;
 }
 
 .sources li {
-  margin-bottom: 1pt;
+  margin-bottom: 3pt;
 }
 
 .key-points li::marker {
@@ -356,7 +352,7 @@ summary {
   margin-top: 0;
 }
 
-.lesson section:not(.mistakes) + .key-points {
+.lesson .sources {
   break-before: page;
   margin-top: 0;
 }

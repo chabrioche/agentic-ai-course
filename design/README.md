@@ -112,7 +112,7 @@ The export builds the booklet from the headings of [`templates/lesson.md`](../te
 | An alert before the first part | A note under the contents |
 | A key word in `` `code` `` | A word in medium weight. Real code, with a sign such as `_` or `.`, keeps its font |
 | A `[!TIP]` alert that starts with a title in bold | A block with this title |
-| `## Key points` | A pale blue block on a new page, followed by the sources |
+| `## Key points` | A pale blue block, never cut between two pages. The sources come on a new page |
 | `<!-- page break -->` on its own line, with an empty line before and after | A new page. GitHub does not show it |
 | `## Step 1: ...` in a lab | "Step 1" in blue, then the name of the step |
 | `**Check:**` at the start of a paragraph in a lab | A box that students can tick |

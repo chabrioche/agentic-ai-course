@@ -143,11 +143,13 @@ export function makeBooklet({ kind, label, author, link }) {
 
   // Each page shows the lesson and the current part.
   function addPageHeaders() {
+    let page
     const css = [...document.querySelectorAll('section:not(.contents, .goals, .before)')].map((section, index) => {
       const name = section.classList.length ? '' : section.querySelector('h2')?.textContent.trim()
-      // Key points and sources share their pages, so they also share their header.
-      const page = name ? `part-${index}` : 'end'
-      section.style.page = page
+      // The key points follow the last part on its page. The sources have their own page.
+      if (name) page = `part-${index}`
+      else if (section.className === 'sources') page = 'sources'
+      if (page) section.style.page = page
       return name ? `@page ${page} { @top-right { content: ${JSON.stringify(name)} } }` : ''
     })
     const style = document.createElement('style')

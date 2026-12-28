@@ -537,6 +537,24 @@ Sources: price pages of OpenAI and Anthropic, checked on 2026-12-28.
 
 ---
 
+## Examples of prices through an API: open-weight models
+
+| Open-weight model | Provider | Input ($/Mtk) | Output ($/Mtk) |
+| :--- | :--- | :---: | :---: |
+| Mistral 5 Flash | Mistral AI (France) | 0.21$ | 0.60$ |
+| DeepSeek-V4.1-Flash | DeepSeek (China) | 0.30$ | 1.20$ |
+| GLM-5.4 | Z.ai (China) | 1.40$ | 4.40$ |
+| Kimi K3.1 Pro | Moonshot AI (China) | 2$ | 10$ |
+
+Their level is **between the low and mid tiers**. On our own servers, there is no price per token.
+
+<!--
+Each price is for the API of the provider that created the model. Another company can run the same model at a different price. DeepSeek costs half as much outside peak hours. The level comes from the independent index of Artificial Analysis, in December 2026: these models score from 37 to 43, the low-tier models of the previous slide 24 and 34, and the mid-tier ones 54 and 59.
+Sources: price pages of the four providers, checked on 2026-12-28.
+-->
+
+---
+
 <!-- _class: recap -->
 
 ## Key points
