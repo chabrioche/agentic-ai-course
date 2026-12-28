@@ -33,8 +33,7 @@ The lesson is `courses/NN-topic/README.md`. Slides and handout are made from it,
   render in the PDF.
 - Put a banner above each numbered section and above "Key points", as in `templates/lesson.md`. Number the
   banners in order again after you add, move or remove a section. The title stays a Markdown title.
-- Center each table with `<div align="center">`, as for the diagrams. Set the alignment of each column: `:---` for
-  text, `:---:` for numbers.
+- Write each table in HTML, so that it fills the page on GitHub: see "Tables in a lesson or a lab" in `design/README.md`.
 - Notes use GitHub alerts, such as `> [!NOTE]`. They render on GitHub and in the PDF.
 - Put examples in a quote that starts with "For example", and limits or practical remarks in a note.
 - No quiz, game or exercise in the lesson. Practice goes in the lab.
