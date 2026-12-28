@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="291" viewBox="-48 -48 1232 498" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="494" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <circle class="box" cx="24" cy="24" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="24" y="34">1</text>
+  <text x="58" y="36" font-size="36" font-weight="700" text-anchor="start">Low effort</text>
+  <text x="1134" y="36" text-anchor="end">fast, fewer tokens</text>
+  <rect class="box box-you" x="2" y="62" width="190" height="110" fill="#ffe08a"/>
+  <text x="97" y="127">Question</text>
+  <path class="line" d="M192 117H230" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(248 117) rotate(0)"/>
+  <rect class="box box-main" x="252" y="62" width="170" height="110" fill="#8fb8f2"/>
+  <text x="337" y="129" font-size="36" font-weight="700">Model</text>
+  <path class="line" d="M422 117H460" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(478 117) rotate(0)"/>
+  <rect class="box" x="482" y="62" width="88" height="110" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="526" y="127">step</text>
+  <rect class="box box-tool" x="580" y="62" width="150" height="110" fill="#e3e8f1"/>
+  <text x="655" y="129" font-weight="700">Answer</text>
+  <circle class="box" cx="24" cy="252" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="24" y="262">2</text>
+  <text x="58" y="264" font-size="36" font-weight="700" text-anchor="start">High effort</text>
+  <text x="1134" y="264" text-anchor="end">slower, more tokens</text>
+  <rect class="box box-you" x="2" y="290" width="190" height="110" fill="#ffe08a"/>
+  <text x="97" y="355">Question</text>
+  <path class="line" d="M192 345H230" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(248 345) rotate(0)"/>
+  <rect class="box box-main" x="252" y="290" width="170" height="110" fill="#8fb8f2"/>
+  <text x="337" y="357" font-size="36" font-weight="700">Model</text>
+  <path class="line" d="M422 345H460" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(478 345) rotate(0)"/>
+  <rect class="box" x="482" y="290" width="88" height="110" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="526" y="355">step</text>
+  <rect class="box" x="580" y="290" width="88" height="110" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="624" y="355">step</text>
+  <rect class="box" x="678" y="290" width="88" height="110" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="722" y="355">step</text>
+  <rect class="box" x="776" y="290" width="88" height="110" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="820" y="355">step</text>
+  <rect class="box" x="874" y="290" width="88" height="110" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="918" y="355">step</text>
+  <rect class="box box-tool" x="972" y="290" width="150" height="110" fill="#e3e8f1"/>
+  <text x="1047" y="357" font-weight="700">Answer</text>
+</svg>
