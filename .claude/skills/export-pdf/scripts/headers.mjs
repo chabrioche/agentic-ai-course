@@ -93,6 +93,44 @@ const SCENES = {
         sit('kitten', 40, 11, 1, 520) + sit('helmet', 1040, 14, 0)
     },
   },
+  // The model alone is a box. The frame around it holds the parts of the harness: rules, tools, permissions and checks.
+  '05-what-is-a-harness/header': {
+    title: 'What is a harness?',
+    label: 'A blue machine stands inside a metal frame. The frame holds a sheet of rules, a box of tools, a padlock and a check mark, linked to the machine by wires. A black cat and a tabby cat with a hard hat stand on each side.',
+    css: '@keyframes light{0%{opacity:1}25%,100%{opacity:0}}@keyframes think{0%,100%{opacity:1}30%,80%{opacity:.5}}',
+    draw() {
+      // The parts light up one after the other: rules, tools, permission, check
+      const lit = (turn, content) => `<g opacity="0" style="animation:light 8s step-end ${turn * 2 - 8}s infinite">${content}</g>`
+      const part = (x, y, turn, content) =>
+        boxes(INK, [x, y, 130, 110]) + boxes(BLUES[0], [x + 10, y + 10, 110, 90]) + content +
+        lit(turn, boxes(YELLOW, [x, y, 130, 10], [x, y + 100, 130, 10], [x, y, 10, 110], [x + 120, y, 10, 110]))
+      const link = (x, y, turn) =>
+        boxes(STEEL, [x, y, 60, 10]) + lit(turn, boxes(YELLOW, [x, y, 60, 10]))
+      const neurons = [[590, 290], [590, 340], [630, 270], [630, 310], [630, 350], [670, 310]]
+      return boxes(SHADE, [40, 210, 160, 80], [120, 180, 120, 60], [1040, 170, 200, 70], [1100, 230, 140, 70]) + desk +
+        // The frame
+        boxes(METAL, [330, 180, 620, 20], [330, 200, 20, 320], [930, 200, 20, 320], [310, 500, 660, 20]) +
+        boxes(STEEL, [330, 180, 620, 10], [330, 340, 180, 10], [770, 340, 180, 10], [330, 490, 180, 10], [770, 490, 180, 10]) +
+        boxes(YELLOW, [330, 180, 20, 10], [930, 180, 20, 10]) + boxes(METAL, [630, 200, 20, 50]) +
+        // The model
+        boxes(METAL, [590, 450, 100, 50], [570, 480, 140, 20]) +
+        boxes(BLUES[3], [570, 240, 140, 210]) + boxes(BLUES[2], [570, 240, 140, 10]) + boxes(BLUES[4], [700, 250, 10, 200], [570, 440, 140, 10]) +
+        boxes(INK, [580, 260, 120, 120]) +
+        neurons.map(([x, y], i) => boxes(METAL, [x, y, 20, 20]) + `<g style="animation:think 4s steps(4) ${(i % 3) - 4}s infinite">${boxes(i < 2 ? YELLOW : i < 5 ? BLUES[2] : BLUES[0], [x, y, 20, 20])}</g>`).join('') +
+        boxes(YELLOW, [590, 410, 20, 10]) + boxes(BLUES[1], [620, 410, 20, 10], [650, 410, 20, 10]) +
+        // The links between the model and the parts
+        link(510, 280, 0) + link(510, 430, 1) + link(710, 280, 2) + link(710, 430, 3) +
+        // The rules
+        part(380, 230, 0, boxes(WHITE, [410, 250, 70, 70]) + boxes(BLUES[3], [410, 250, 70, 10]) + boxes(STEEL, [420, 270, 50, 10], [420, 290, 30, 10])) +
+        // The box of tools
+        part(380, 380, 1, boxes(METAL, [430, 400, 30, 10], [420, 410, 10, 10], [460, 410, 10, 10]) + boxes(GOLD, [400, 420, 90, 40]) + boxes(YELLOW, [400, 420, 90, 10]) + boxes(INK, [440, 430, 10, 10])) +
+        // The padlock
+        part(770, 230, 2, boxes(METAL, [820, 250, 30, 10], [810, 260, 10, 20], [850, 260, 10, 20]) + boxes(BLUES[4], [800, 280, 70, 40]) + boxes(YELLOW, [830, 290, 10, 20])) +
+        // The check mark
+        part(770, 380, 3, boxes(LEAF, [800, 430, 20, 10], [810, 440, 20, 10], [820, 450, 20, 10], [830, 440, 20, 10], [840, 430, 20, 10], [850, 420, 20, 10], [860, 410, 20, 10])) +
+        sit('dark', 70, 14, 1) + sit('helmet', 1040, 14, 0)
+    },
+  },
 }
 
 for (const [name, scene] of Object.entries(SCENES)) {

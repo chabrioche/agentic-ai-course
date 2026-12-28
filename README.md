@@ -67,7 +67,7 @@ This repository gathers learning materials to help you:
     <td width="80"><img alt="" src="docs/images/readme/harness.svg" width="80"></td>
     <td><b><a href="courses/05-what-is-a-harness/README.md">What is a harness?</a></b></td>
     <td>What is a harness, and why is it important to set one up?</td>
-    <td>In preparation</td>
+    <td>Ready</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/readme/checklist.svg" width="80"></td>

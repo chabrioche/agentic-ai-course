@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="249" viewBox="-48 -48 1232 426" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="422" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <rect class="box box-you" x="0" y="2" width="236" height="196" fill="#ffe08a"/>
+  <text x="118" y="94" font-size="36" font-weight="700">Context</text>
+  <text x="118" y="136">request, rules,</text>
+  <text x="118" y="178">results</text>
+  <circle class="box" cx="30" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="30" y="42">1</text>
+  <rect class="box box-main" x="300" y="2" width="236" height="196" fill="#8fb8f2"/>
+  <text x="418" y="94" font-size="36" font-weight="700">Model</text>
+  <text x="418" y="136">chooses</text>
+  <text x="418" y="178">an action</text>
+  <circle class="box" cx="330" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="330" y="42">2</text>
+  <path class="line" d="M236 100H280" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(298 100) rotate(0)"/>
+  <rect class="box box-tool" x="600" y="2" width="236" height="196" fill="#e3e8f1"/>
+  <text x="718" y="94" font-size="36" font-weight="700">Permission</text>
+  <text x="718" y="136">checks</text>
+  <text x="718" y="178">the rules</text>
+  <circle class="box" cx="630" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="630" y="42">3</text>
+  <path class="line" d="M536 100H580" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(598 100) rotate(0)"/>
+  <rect class="box box-tool" x="900" y="2" width="236" height="196" fill="#e3e8f1"/>
+  <text x="1018" y="94" font-size="36" font-weight="700">Tool</text>
+  <text x="1018" y="136">runs</text>
+  <text x="1018" y="178">the action</text>
+  <circle class="box" cx="930" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="930" y="42">4</text>
+  <path class="line" d="M836 100H880" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(898 100) rotate(0)"/>
+  <path class="line" d="M1018 198V260Q1018 282 996 282H140Q118 282 118 260V218" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(118 200) rotate(-90)"/>
+  <text x="568" y="264">the result is added to the context</text>
+  <text x="568" y="326">The model does step 2. The harness does steps 1, 3 and 4.</text>
+</svg>
