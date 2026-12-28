@@ -513,8 +513,8 @@ two requests of the same conversation.
 
 1. **First request**: the model receives the first message, and answers.
 2. **Between the requests**: the model keeps nothing, not even its own answer.
-3. **Second request**: the application sends the old messages again, with the new question in bold. The model finds the 
-   answer in this text.
+3. **Second request**: the application sends the old messages again, with the new question at the end. The model finds 
+   the answer in this text.
 
 > [!NOTE]
 > An application can change its model without changing its interface. The user does not always know which model answers.
@@ -616,26 +616,64 @@ These models are the `flagship` models of the providers.
 - They are the most capable and the most autonomous.
 - They also need the most computing power, so they are the most expensive, through an API or on our own servers.
 
+Some providers offer several frontier models. We can then call the most powerful ones `Frontier+`: they are made for the
+hardest and longest tasks, and they cost more than the other frontier models.
+
 #### Examples of prices through an API
 
 The tokens that the model writes (output) cost more than the tokens that it reads (input). The table compares the 
-closed-weight models of two providers in December 2026. Their prices are the same, in dollars per million tokens ($/Mtk) 
+closed-weight models of two providers in December 2026, in dollars per million tokens ($/Mtk) 
 ([OpenAI](https://developers.openai.com/api/docs/models), 
 [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)).
 
+In the same tier, prices can be different from one provider to another. Some models also cost more for very long requests.
+
+> [!NOTE]
+> These prices are only an indication, and they change often. They are here to give an idea of how much AI costs.
+
 <div align="center">
 
-| Tier | OpenAI | Anthropic | Input ($/Mtk) | Output ($/Mtk) |
-| :--- | :--- | :--- | :---: | :---: |
-| Low | GPT-6 Luna | Claude Haiku 5.5 | 0.10$ | 0.50$ |
-| Mid | GPT-6.2 Sol | Claude Sonnet 5.6 | 2$ | 10$ |
-| Frontier | GPT-6.3 Astra | Claude Fable 5.2 | 8$ | 40$ |
+| Tier | OpenAI | Input / output ($/Mtk) | Anthropic | Input / output ($/Mtk) |
+| :--- | :--- | :---: | :--- | :---: |
+| Low | GPT-6 Luna | 0.10$ / 0.50$ | Claude Haiku 5.5 | 0.10$ / 0.50$ |
+| Mid | GPT-6.1 Terra | 1$ / 5$ | Claude Sonnet 5.6 | 2$ / 10$ |
+| Frontier | GPT-6.2 Sol | 2$ / 10$ | Claude Opus 5.6 | 4$ / 20$ |
+| Frontier+ | GPT-6.3 Astra | 8$ / 40$ | Claude Fable 5.2 | 8$ / 40$ |
 
 </div>
 
+Many open-weight models are also available through an API. This table gives the tier of four of them, and their price on the 
+API of the provider that created each model ([Mistral AI](https://docs.mistral.ai/inference/pricing), 
+[DeepSeek](https://api-docs.deepseek.com/quick_start/pricing), [Z.ai](https://docs.z.ai/guides/overview/pricing), 
+[Moonshot AI](https://platform.kimi.ai/)).
+
+<div align="center">
+
+| Tier | Open-weight model | Provider | Input ($/Mtk) | Output ($/Mtk) |
+| :--- | :--- | :--- | :---: | :---: |
+| Low | Mistral 5 Flash | Mistral AI (France) | 0.21$ | 0.60$ |
+| Low | DeepSeek-V4.1-Flash | DeepSeek (China) | 0.30$ | 1.20$ |
+| Low | GLM-5.4 | Z.ai (China) | 1.40$ | 4.40$ |
+| Mid | Kimi K3.1 Pro | Moonshot AI (China) | 2$ | 10$ |
+| Frontier | None in December 2026 | – | – | – |
+
+</div>
+
+Another company can also run these models, at a different price. DeepSeek costs half as much outside peak hours. On our own 
+servers, there is no price per token.
+
+To choose the tier, we used an independent index of capability, in December 2026 
+([Artificial Analysis](https://artificialanalysis.ai/leaderboards/models)). Each open-weight model has the tier of the 
+closed-weight model with the `closest score`:
+
+- **Low**: Mistral 5 Flash and GLM-5.4 score 37, and DeepSeek-V4.1-Flash 40. The closest model is Claude Haiku 5.5, with 34.
+- **Mid**: Kimi K3.1 Pro scores 43. The closest model is GPT-6.1 Terra, with 47.
+- **Frontier**: the closed-weight models score from 54 to 65. No open-weight model reaches this level.
+
 > [!NOTE]
-> These tiers are not an official standard. Some models are between two tiers, and a frontier model of today can be a
-> mid-tier model next year.
+> These tiers are not an official standard, and they depend on the point of view. For example, we can place Claude Opus and
+> Claude Fable in the same frontier tier, or in two different tiers, as in this table. A frontier model of today can
+> also be a mid-tier model next year.
 
 > [!TIP]
 > **Go further**
@@ -684,8 +722,13 @@ The links of the "Go further" notes were checked on 2026-12-28.
 - [Learning to reason with LLMs, by OpenAI](https://openai.com/index/learning-to-reason-with-llms/), checked on 2026-12-25
 - [Tracing the thoughts of a large language model, by Anthropic](https://www.anthropic.com/research/tracing-thoughts-language-model), checked on 2026-12-25
 - [Training language models to follow instructions with human feedback](https://arxiv.org/pdf/2203.02155), checked on 2026-12-25
-- [Models, by OpenAI](https://developers.openai.com/api/docs/models), checked on 2026-12-25
-- [Pricing, by Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), checked on 2026-12-25
+- [Models, by OpenAI](https://developers.openai.com/api/docs/models), checked on 2026-12-28
+- [Pricing, by Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), checked on 2026-12-28
+- [Pricing, by Mistral AI](https://docs.mistral.ai/inference/pricing), checked on 2026-12-28
+- [Models and pricing, by DeepSeek](https://api-docs.deepseek.com/quick_start/pricing), checked on 2026-12-28
+- [Pricing, by Z.ai](https://docs.z.ai/guides/overview/pricing), checked on 2026-12-28
+- [Kimi API platform, by Moonshot AI](https://platform.kimi.ai/), checked on 2026-12-28
+- [Model leaderboard, by Artificial Analysis](https://artificialanalysis.ai/leaderboards/models), checked on 2026-12-28
 - [Working with messages, by Anthropic](https://platform.claude.com/docs/en/build-with-claude/working-with-messages), checked on 2026-12-25
 - [Small, task-specific AI models by 2027, by Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models), checked on 2026-12-28
 - [AI Act, by the European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai), checked on 2026-12-28

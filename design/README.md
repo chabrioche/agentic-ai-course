@@ -97,7 +97,8 @@ when the LaTeX has a mistake.
 ## Booklets
 
 A lesson becomes `handout.pdf` and a lab becomes `lab/lab.pdf`. Both are A4 booklets: a full cover, then
-one column of text. Both covers are dark blue, and the cover of a lab has a band of blues at the bottom.
+one column of text. A lesson also has a contents page after the cover, and the name of the current part at the top of each
+page. Both covers are dark blue, and the cover of a lab has a band of blues at the bottom.
 
 The export builds the booklet from the headings of [`templates/lesson.md`](../templates/lesson.md) and
 [`templates/lab.md`](../templates/lab.md), so keep their exact words:
@@ -105,17 +106,21 @@ The export builds the booklet from the headings of [`templates/lesson.md`](../te
 | Markdown | In the booklet |
 | --- | --- |
 | `#` title, the bold question and the introduction | The cover |
+| `author` in `package.json` | The name on the cover and at the bottom of each page |
 | `## What you will learn` | The goals, on the cover |
 | Your own `##` questions in a lesson | Numbered sections: 1, 2, 3. Each one starts on a new page |
-| `## Key points` | A pale blue block, never cut between two pages |
+| An alert before the first part | A note under the contents |
+| A key word in `` `code` `` | A word in medium weight. Real code, with a sign such as `_` or `.`, keeps its font |
+| A `[!TIP]` alert that starts with a title in bold | A block with this title |
+| `## Key points` | A pale blue block, never cut between two pages. The sources come on a new page |
 | `<!-- page break -->` on its own line, with an empty line before and after | A new page. GitHub does not show it |
 | `## Step 1: ...` in a lab | "Step 1" in blue, then the name of the step |
 | `**Check:**` at the start of a paragraph in a lab | A box that students can tick |
 | An empty cell in a table | Room to write by hand |
 | `<details>` | Open, because a PDF cannot unfold it |
 
-Inside a section, let the text fill the pages. The export already keeps a title with its text, and a diagram with the sentence
-that introduces it. Add a page break only to correct a real problem, such as a diagram far from its explanation.
+Inside a section, let the text fill the pages. The export never cuts a list or an example between two pages, and it keeps a title with its text, and a diagram with the sentence
+that introduces it and the list that explains it. Add a page break only to correct a real problem, such as a diagram far from its explanation.
 
 Do not write the numbers of the sections yourself. On the cover, stay within a title of 2 lines, an
 introduction of 3 sentences and 5 goals. The export stops when a cover is too full.
@@ -161,17 +166,23 @@ question, then the same list with the right answer in `**bold**`.
 Each part opens on a different picture. The export chooses them in order and starts again after the
 fourth. To choose one, write `<!-- _class: section scene-3 -->`.
 
+### Position in the presentation
+
+The export numbers the parts, and writes the name of the current part at the bottom of each slide. Do not write them yourself. A
+diagram fills the room that the text leaves, so a short text gives a larger diagram.
+
 ### Limits
 
 On a slide, stay within these limits. The export stops when a slide is too full.
 
 - a title of 50 characters, to stay on one line;
-- 5 bullets of 1 to 3 lines, or a short paragraph, a table and 3 bullets;
-- 5 list items of 2 or 3 lines under a diagram;
+- 3 bullets of 1 line, or 2 lines at most. Only the goals and the key points can have 5;
+- one sentence with a table;
+- 4 or 5 items of a few words under a diagram, or one sentence;
 - 10 lines of code, with 36 characters a line in a `split` slide and 60 in a normal one.
 
-Write full sentences: students read the slides again after the session. If the content does not fit, make
-two slides. Never make the text smaller.
+A slide shows only the main idea. Put the examples, the details and the sources in the speaker notes: students find the full text in
+the PDF of the lesson. If the content does not fit, shorten it, then make two slides. Never make the text smaller.
 
 ## Add a design
 

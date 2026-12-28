@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import hljs from 'highlight.js'
@@ -16,6 +16,7 @@ import { findDifferences } from './alignment.mjs'
 import { mathBlocks } from './math.mjs'
 
 const REPO_URL = 'https://github.com/chabrioche/agentic-ai-course/blob/main/'
+const AUTHOR = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).author
 const USAGE = 'Usage: npm run export -- <topic-folder> [--only handout|slides|lab] [--out <folder>] [--design <name>]\n' +
   '       npm run export -- --example [--design <name>]      show every layout of a design'
 
@@ -33,6 +34,25 @@ function readSource(path, isPreview) {
   return text
 }
 
+// Chrome writes where each title is in the PDF, as "/title-id [12 0 R /XYZ ...]". "12 0 R" is a page.
+function findPages(pdf) {
+  const text = Buffer.from(pdf).toString('latin1')
+  const objects = new Map([...text.matchAll(/(?:^|\n)(\d+) 0 obj\n([\s\S]*?)\nendobj/g)].map((m) => [m[1], m[2]]))
+  const pagesUnder = (id) => {
+    const kids = objects.get(id)?.match(/\/Kids\s*\[([^\]]*)\]/)
+    return kids ? [...kids[1].matchAll(/(\d+) 0 R/g)].flatMap((m) => pagesUnder(m[1])) : [id]
+  }
+  const root = text.match(/\/Type\s*\/Catalog[\s\S]*?\/Pages (\d+) 0 R/)
+  const pages = root ? pagesUnder(root[1]) : []
+  const names = text.matchAll(/\/([^\s\/[\]<>()]+)\s*\[(\d+) 0 R\s*\/XYZ/g)
+  return Object.fromEntries(
+    [...names].map(([, name, page]) => [
+      Buffer.from(name.replace(/#([0-9A-Fa-f]{2})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16))), 'latin1').toString(),
+      pages.indexOf(page) + 1,
+    ]),
+  )
+}
+
 // A booklet is a lesson or a lab, with a cover.
 async function exportBooklet(source, output, isPreview, design, { kind, label }) {
   const md = new MarkdownIt({
@@ -44,7 +64,7 @@ async function exportBooklet(source, output, isPreview, design, { kind, label })
   }).use(githubAlerts).use(mathBlocks).use(inlineDiagrams, { folder: dirname(source) }).disable('replacements')
   const body = md.render(keepLightImages(readSource(source, isPreview)))
   const css = readStyle(design, 'base.css') + readStyle(design, 'handout.css')
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="${AUTHOR}">
 <base href="${pathToFileURL(source)}"><style>${css}</style></head><body>${body}</body></html>`
 
   const work = mkdtempSync(join(tmpdir(), 'booklet-'))
@@ -60,6 +80,7 @@ async function exportBooklet(source, output, isPreview, design, { kind, label })
       (rootUrl, repoUrl) => {
         // Links to repository files must also work outside the repository.
         document.querySelectorAll('a[href]').forEach((a) => {
+          if (a.getAttribute('href').startsWith('#')) return // inside the same document
           if (a.href.startsWith(rootUrl)) a.href = repoUrl + a.href.slice(rootUrl.length)
         })
         return [...document.images].filter((i) => i.naturalWidth === 0).map((i) => i.src)
@@ -70,14 +91,23 @@ async function exportBooklet(source, output, isPreview, design, { kind, label })
     if (missing.length) throw new Error(`Missing images:\n${missing.join('\n')}`)
 
     await page.evaluate(() => document.fonts.ready)
-    const { coverIsFull } = await page.evaluate(makeBooklet, { kind, label })
+    const { coverIsFull } = await page.evaluate(makeBooklet, { kind, label, author: AUTHOR, link: REPO_URL + relative(ROOT, source) })
     if (coverIsFull) {
       const message = `Too much text on the cover of ${source}. Shorten the title, the introduction or the goals.`
       if (!isPreview) throw new Error(message)
       console.warn(message)
     }
     await page.evaluate(() => document.fonts.ready) // the booklet can need other weights
-    await page.pdf({ path: output, preferCSSPageSize: true, printBackground: true })
+    const print = { preferCSSPageSize: true, printBackground: true, outline: true }
+    if (kind === 'lesson') {
+      const missingPages = await page.evaluate((pages) => {
+        const targets = [...document.querySelectorAll('.contents [data-target]')]
+        for (const target of targets) target.textContent = pages[target.dataset.target] ?? ''
+        return targets.filter((target) => !(pages[target.dataset.target] > 0)).map((target) => target.dataset.target)
+      }, findPages(await page.pdf(print)))
+      if (missingPages.length) throw new Error(`No page found for these titles: ${missingPages.join(', ')}`)
+    }
+    await page.pdf({ path: output, ...print })
   } finally {
     await browser?.close()
     rmSync(work, { recursive: true, force: true })

@@ -33,6 +33,38 @@ section::after {
   right: 56px;
 }
 
+/* The current part, in the middle of the footer. On the first slide of a part, its number. */
+section[data-part]::before {
+  bottom: 15px;
+  color: var(--muted);
+  content: attr(data-part);
+  font-size: 15px;
+  left: 0;
+  line-height: 1;
+  position: absolute;
+  right: 0;
+  text-align: center;
+}
+
+section.section[data-part]::before {
+  color: #ffc533;
+  content: 'Part ' attr(data-number);
+  display: block;
+  font-family: var(--code-font);
+  font-size: 22px;
+  margin-bottom: 20px;
+  position: static;
+  text-align: left;
+}
+
+section.picture[data-part]::before {
+  left: 440px;
+}
+
+section.terminal[data-part]::before {
+  color: var(--page);
+}
+
 /* First slide, and first slide of a part */
 section.title {
   background: url('backgrounds/title.svg') center / 100% 100% no-repeat;
@@ -41,6 +73,10 @@ section.title {
 
 section.title :is(h1, p) {
   color: #ffffff;
+}
+
+section.title p + p {
+  color: #ffc533;
 }
 
 section.title h1 {
@@ -115,7 +151,8 @@ section.picture footer {
 
 /* The pictures have no bar, so nothing is written on them. */
 section:is(.title, .section, .statement, .activity, .recap) footer,
-section:is(.title, .section, .statement, .activity, .recap)::after {
+section:is(.title, .section, .statement, .activity, .recap)::after,
+section:is(.statement, .activity)[data-part]::before {
   display: none;
 }
 
@@ -153,7 +190,8 @@ section.steps ol {
 section.steps li {
   background: #e6effc;
   border: 0;
-  padding: 24px;
+  min-height: 300px;
+  padding: 32px 28px;
 }
 
 section.steps li:nth-child(2) {
