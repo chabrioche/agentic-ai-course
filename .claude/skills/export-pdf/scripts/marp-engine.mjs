@@ -19,10 +19,41 @@ function changeScenery(md) {
   })
 }
 
+// Every slide knows its part, so that the design can show where we are.
+function nameParts(md) {
+  md.core.ruler.push('name_parts', (state) => {
+    let part = ''
+    let number = 0
+    state.tokens.forEach((token, index) => {
+      if (token.type !== 'marpit_slide_open') return
+      const classes = (token.attrGet('class') ?? '').split(/\s+/)
+      if (classes.includes('section')) {
+        const title = state.tokens.slice(index).find((t, i, rest) => rest[i - 1]?.type === 'heading_open')
+        part = `${++number}. ${title?.content ?? ''}`
+      }
+      if (classes.includes('recap')) part = ''
+      if (!part) return
+      token.attrSet('data-part', part)
+      token.attrSet('data-number', String(number))
+    })
+  })
+}
+
+// In a diagram of a slide, the margin around the drawing is not needed: the slide has its own.
+function cropDiagrams(md) {
+  const showImage = md.renderer.rules.image
+  md.renderer.rules.image = (...args) =>
+    showImage(...args).replace(/(<svg[^>]*class="diagram"[^>]*viewBox=")([^"]+)"/, (_, start, box) => {
+      const [x, y, width, height] = box.split(/[\s,]+/).map(Number)
+      return `${start}${x + 36} ${y + 36} ${width - 72} ${height - 72}"`
+    })
+}
+
 export default ({ marp }) => {
   const design = process.env.COURSE_DESIGN ?? DEFAULT_DESIGN
   marp.themeSet.add(readStyle(design, 'base.css'))
   marp.themeSet.add(readLayouts())
   marp.themeSet.add(readStyle(design, 'slides.css'))
-  return marp.use(githubAlerts).use(mathBlocks).use(changeScenery).use(inlineDiagrams, { folder: process.env.COURSE_FOLDER })
+  return marp.use(githubAlerts).use(mathBlocks).use(changeScenery).use(nameParts)
+    .use(inlineDiagrams, { folder: process.env.COURSE_FOLDER }).use(cropDiagrams)
 }

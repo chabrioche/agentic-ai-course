@@ -1,19 +1,31 @@
 /* The lesson and the lab as A4 booklets: a full cover, then one calm column. */
 @page {
-  margin: 20mm 0 22mm;
+  margin: 23mm 0 18mm;
   size: A4;
+
+  @top-left {
+    color: #5a6680;
+    font: 8.5pt 'Plex Sans', sans-serif;
+    padding-left: 25mm;
+  }
+
+  @top-right {
+    color: #5a6680;
+    font: 8.5pt 'Plex Sans', sans-serif;
+    padding-right: 25mm;
+  }
 
   @bottom-left {
     color: #5a6680;
     content: 'Agentic AI Course';
-    font: 8pt 'Plex Mono', monospace;
+    font: 8.5pt 'Plex Sans', sans-serif;
     padding-left: 25mm;
   }
 
   @bottom-right {
     color: #5a6680;
     content: counter(page) ' / ' counter(pages);
-    font: 8pt 'Plex Mono', monospace;
+    font: 8.5pt 'Plex Sans', sans-serif;
     padding-right: 25mm;
   }
 }
@@ -34,7 +46,7 @@
 body {
   --tone: var(--blue);
   color: var(--ink);
-  font: 11pt/1.45 var(--text-font);
+  font: 10.5pt/1.48 var(--text-font);
   margin: 0;
   padding: 0 25mm;
   width: 160mm;
@@ -129,6 +141,49 @@ h1 + p strong {
   color: var(--ink);
 }
 
+/* Contents: every part with its page */
+.contents ul {
+  list-style: none;
+  margin: 0 0 14pt;
+  padding: 0;
+}
+
+.contents li {
+  margin: 0;
+}
+
+.contents li a {
+  color: inherit;
+  display: flex;
+  gap: 12pt;
+  justify-content: space-between;
+  text-decoration: none;
+}
+
+.contents .part {
+  border-top: 0.75pt solid var(--line);
+  font-weight: 600;
+  margin-top: 4pt;
+  padding-top: 4pt;
+}
+
+.contents .detail {
+  color: var(--muted);
+  font-size: 9.5pt;
+  line-height: 1.4;
+  padding-left: 14pt;
+}
+
+.contents .page {
+  font-variant-numeric: tabular-nums;
+}
+
+.contents .about {
+  color: var(--muted);
+  font-size: 9pt;
+  margin: 0;
+}
+
 /* Sections */
 section {
   margin-top: 30pt;
@@ -139,13 +194,24 @@ section {
 }
 
 h2 {
+  font-size: 24pt;
+  margin: 0 0 10pt;
+}
+
+/* A lab has many short steps. */
+.lab h2 {
   font-size: 20pt;
-  margin: 0 0 8pt;
+}
+
+/* The first lines of a part answer its question. */
+.lesson section:not([class]) > h2 + p {
+  color: var(--muted);
+  font-size: 12pt;
 }
 
 h3 {
-  font-size: 13pt;
-  margin: 18pt 0 6pt;
+  font-size: 14pt;
+  margin: 18pt 0 5pt;
 }
 
 .number,
@@ -175,7 +241,18 @@ li {
 
 /* Both edges of the text are straight, like in a printed book. */
 section:not(.sources) :is(p, li) {
+  hyphenate-limit-chars: 8 4 4;
+  hyphens: auto;
   text-align: justify;
+}
+
+/* A key word in the text. Real code keeps its own font. */
+.term {
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  padding: 0;
 }
 
 blockquote {
@@ -186,7 +263,7 @@ pre,
 table,
 details,
 .markdown-alert {
-  margin: 12pt 0;
+  margin: 10pt 0;
 }
 
 pre {
@@ -201,7 +278,7 @@ img,
 }
 
 .diagram {
-  width: 80%;
+  width: 78%;
 }
 
 /* A thin frame separates the diagram from the text. Slides do not need it. */
@@ -221,8 +298,17 @@ summary {
   padding: 14pt 16pt 8pt;
 }
 
+.key-points + .sources {
+  margin-top: 22pt;
+}
+
 .sources {
-  font-size: 9.5pt;
+  font-size: 8.5pt;
+  line-height: 1.4;
+}
+
+.sources li {
+  margin-bottom: 1pt;
 }
 
 .key-points li::marker {
@@ -261,6 +347,20 @@ summary {
 .lesson section:not(.before + section):has(> h2 > .number) {
   break-before: page;
   margin-top: 0;
+}
+
+.lesson section:not(.mistakes) + .key-points {
+  break-before: page;
+  margin-top: 0;
+}
+
+/* A diagram stays with the list that explains it. */
+:is(p, div):has(> .diagram, > p > .diagram):has(+ :is(ol, ul)) {
+  break-after: avoid;
+}
+
+:is(p, div):has(> .diagram, > p > .diagram) + :is(ol, ul) {
+  break-inside: avoid;
 }
 
 /* The author adds a break with <!-- page break --> on its own line. */

@@ -62,8 +62,8 @@ case and aligned left.
 | | Slides (1280 x 720) | Booklets (A4) |
 | --- | --- | --- |
 | Main title | 96 px | 46 pt |
-| Slide or section title | 40 px | 20 pt |
-| Text | 24 px, or 22 px under a diagram | 11 pt |
+| Slide or section title | 44 px | 24 pt, or 20 pt in a lab |
+| Text | 27 px, 24 px on a slide with a table, or 23 px under a diagram | 10.5 pt |
 | Code | 22 px, or 20 px in a split slide | 9.5 pt |
 | Footer and page number | 14 px | 8 pt |
 

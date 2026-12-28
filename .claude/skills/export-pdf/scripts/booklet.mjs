@@ -1,6 +1,6 @@
 // Turns the HTML of a lesson or a lab into a booklet: a cover, then one block per section.
 // Runs in the browser, so it cannot use anything from outside the function.
-export function makeBooklet({ kind, label }) {
+export function makeBooklet({ kind, label, link }) {
   // The other headings of a lesson are its own questions, and they are numbered.
   const KNOWN = {
     'What you will learn': 'goals',
@@ -23,6 +23,11 @@ export function makeBooklet({ kind, label }) {
   for (const image of document.querySelectorAll('img[src*="images/sections/"]')) {
     const block = image.parentElement === document.body ? image : image.parentElement
     block.remove()
+  }
+
+  // Links to another part of the lesson stay inside the PDF. The names are the ones that GitHub gives to the titles.
+  for (const title of document.querySelectorAll('h2, h3, h4')) {
+    title.id = title.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, '').replace(/ /g, '-')
   }
 
   const cover = document.createElement('header')
@@ -66,6 +71,23 @@ export function makeBooklet({ kind, label }) {
   picture.className = 'picture'
   cover.append(picture)
 
+  if (kind === 'lesson') {
+    addContents()
+    addPageHeaders()
+    // In a lesson, most words in `code` are key words and not code. They look like the text around them.
+    for (const code of document.querySelectorAll('section :not(pre) > code')) {
+      if (/^[\p{L}\p{N}][\p{L}\p{N} +-]*$/u.test(code.textContent)) code.className = 'term'
+    }
+  }
+  // "Go further" is clearer than "Tip": a note that starts with a title in bold uses it as its own title.
+  for (const name of document.querySelectorAll('.markdown-alert-title')) {
+    const first = name.nextElementSibling
+    const strong = first?.firstElementChild
+    if (strong?.tagName !== 'STRONG' || first.textContent.trim() !== strong.textContent) continue
+    name.lastChild.replaceWith(strong.textContent)
+    first.remove()
+  }
+
   for (const p of document.querySelectorAll('p')) {
     if (p.firstElementChild?.textContent === 'Check:') p.className = 'check'
   }
@@ -75,6 +97,54 @@ export function makeBooklet({ kind, label }) {
   }
   // Answers and hints are folded on GitHub, but a PDF cannot unfold them.
   for (const details of document.querySelectorAll('details')) details.open = true
+
+  // The second page: every part with its page, then the notes that would hide the cover.
+  // The export fills the page numbers, because CSS cannot do it yet.
+  function addContents() {
+    const contents = document.createElement('section')
+    contents.className = 'contents'
+    const name = document.createElement('h2')
+    name.textContent = 'Contents'
+    const list = document.createElement('ul')
+    for (const title of document.querySelectorAll('section:is(:not([class]), .key-points, .sources) :is(h2, h3)')) {
+      const item = document.createElement('li')
+      item.className = title.tagName === 'H2' ? 'part' : 'detail'
+      const a = document.createElement('a')
+      a.href = `#${title.id}`
+      const text = document.createElement('span')
+      text.append(...title.cloneNode(true).childNodes)
+      const page = document.createElement('span')
+      page.className = 'page'
+      page.dataset.target = title.id
+      a.append(text, page)
+      item.append(a)
+      list.append(item)
+    }
+    const about = document.createElement('p')
+    about.className = 'about'
+    const source = document.createElement('a')
+    source.href = link
+    source.textContent = 'Read the latest version on GitHub'
+    about.append('Agentic AI Course. License: CC BY 4.0. ', source, '.')
+    contents.append(name, list, ...cover.querySelectorAll('.markdown-alert'), about)
+    cover.after(contents)
+  }
+
+  // Each page shows the lesson and the current part.
+  function addPageHeaders() {
+    const css = [...document.querySelectorAll('section:not(.contents, .goals, .before)')].map((section, index) => {
+      const name = section.classList.length ? '' : section.querySelector('h2')?.textContent.trim()
+      // Key points and sources share their pages, so they also share their header.
+      const page = name ? `part-${index}` : 'end'
+      section.style.page = page
+      return name ? `@page ${page} { @top-right { content: ${JSON.stringify(name)} } }` : ''
+    })
+    const style = document.createElement('style')
+    style.textContent = `@page { @top-left { content: ${JSON.stringify(`${label}: ${document.title}`)} } }
+      @page :first { @top-left { content: none } }
+      ${css.join('\n')}`
+    document.head.append(style)
+  }
 
   return { coverIsFull: cover.scrollHeight > cover.clientHeight + 1 }
 }

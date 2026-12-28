@@ -33,7 +33,9 @@ export function findDifferences(lesson, slides) {
   const differences = []
   const lessonTitles = headings(lesson).filter(({ level, title }) => level > 1 && !IGNORED.includes(title))
   // The first title of the slides is the name of the lesson.
-  const slideTitles = headings(slides).slice(1).filter(({ level }) => level < 3)
+  const slideTitles = headings(slides)
+    .slice(1)
+    .filter(({ level, title }) => level < 3 && !IGNORED.includes(title))
 
   // "Title: detail" is a second slide about the same part of the lesson.
   const find = (title) => lessonTitles.findIndex((heading) => heading.title === title)

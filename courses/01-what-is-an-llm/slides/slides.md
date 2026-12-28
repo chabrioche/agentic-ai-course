@@ -18,6 +18,18 @@ The session follows the path of a text through the model: representation, comput
 
 ---
 
+<!-- _class: picture books -->
+
+## What you will learn
+
+1. Define an LLM, and place it within AI and its history
+2. Describe the path from a text to the next token
+3. Distinguish the training of a model from its use
+4. Separate the model from the application around it
+5. Compare the types of models
+
+---
+
 <!-- _class: section -->
 
 # What is an LLM?
@@ -254,7 +266,7 @@ Introduced by researchers at Google in 2017. Each layer has the same structure, 
 **Attention** computes, for each token, how much the model should use each of the previous tokens.
 
 1. **The current token**: the model processes “it”. Alone, this word does not say what it refers to.
-2. **Strong link**: the model uses “report” a lot. The information of “report” is added to the vector of “it”.
+2. **Strong link**: the model uses “report” a lot. It adds the information of “report” to “it”.
 3. **Weak links**: the model uses the other previous words very little.
 
 <!--
