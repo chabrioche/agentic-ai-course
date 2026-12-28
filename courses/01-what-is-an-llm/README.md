@@ -6,58 +6,9 @@ A large language model (LLM) is a `neural network` trained to `predict` the `nex
 This lesson explains how an LLM reads a text, computes its answer and learns. 
 It then presents the role of the application and the types of models.
 
-Large language models (LLM) in the modern sense have existed mainly since `2017-2018` with the **Transformer** 
-**architecture** and the first large-scale pre-trained models (GPT-1, BERT), even if their roots in language 
-processing go back to the `1950s`-`1960s`.
-
-The timeline shows the main steps. The years between 1997 and 2013 are cut, and the dashed box is still to come.
-
-<div align="center">
-
-![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-what-is-an-llm/history.svg#gh-light-mode-only)
-![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-what-is-an-llm/history-dark.svg#gh-dark-mode-only)
-
-</div>
-
-- **1950 to 1997, foundations**: first attempts at automatic translation (1954), chatbot with `ELIZA` rules (1960s), 
-  then statistical models and recurrent networks (`LSTM` in 1997).
-- **2013, vector representation**: `Word2Vec` shows that we can encode the meaning of words in vectors.
-- **2017, technical breakthrough**: publication of the article Attention Is All You Need and appearance of 
-  `Transformers`, which allow large volumes of text to be processed in parallel.
-- **2018 to 2020, first LLMs**: `GPT-1` and `BERT` (2018), then the ramp-up with `GPT-3` (2020, 175 billion parameters).
-- **End of 2022, general public**: `ChatGPT` democratizes the conversational use of LLMs thanks to `alignment` (SFT, RLHF).
-- **2024 to 2026, generalization**: `multimodal models`, integrated `reasoning`, `open`/`open-weight` models and various 
-  actors (including European models such as those of Mistral AI).
-- **2027, expected**: models that work alone on `longer tasks`, and more `small models` made for one task.
-
-The table gives what is expected in 2027, from the least certain to the most certain.
-
-<div align="center">
-
-| Expected in 2027 | Certainty | Source |
-| :--- | :--- | :--- |
-| Models complete `longer tasks` alone. If the trend continues, in July 2027 they succeed half of the time on tasks that take a skilled person 200 hours. | Trend, very uncertain | [METR, 2026](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) |
-| Organizations use `small models`, made for one task, at least three times more than general-purpose LLMs. | Forecast | [Gartner, 2025](https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models) |
-| More than 40% of the projects with AI `agents`, where a model uses tools to reach a goal, are canceled by the end of 2027, because of their cost, unclear value or poor control of risks. | Forecast | [Gartner, 2025](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) |
-| New `data centers` start to run, to train and run the models. For example, Anthropic expects several gigawatts of new computing power from 2027. | Announced by a company | [Anthropic, 2026](https://www.anthropic.com/news/google-broadcom-partnership-compute) |
-| In the European Union, the rules for `high-risk` uses of AI, such as employment or education, apply from 2 December 2027. | Law | [European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) |
-
-</div>
-
-> [!NOTE]
-> This part was written in December 2026. A trend or a forecast can be wrong: only the law gives a fixed date, and it was 
-> already moved once.
-
-A real turning point has been the introduction of "generative AI." While AI is the overarching field, 
-generative AI is a branch specialized in content creation, and LLMs are a type of generative AI dedicated 
-to text.
-
-In engineering professions, AI is now capable of generating **technical content** based on its 
-knowledge base, and can also use various tools to verify its own work and obtain **feedbacks**.
-
 ## What you will learn
 
-1. Define an LLM and place it within AI
+1. Define an LLM, and place it within AI and its history
 2. Describe the path from a text to the next token
 3. Distinguish the training of a model from its use
 4. Separate the model from the application around it
@@ -74,16 +25,32 @@ knowledge base, and can also use various tools to verify its own work and obtain
 
 ## What is an LLM?
 
+An LLM is a program that writes text by predicting what comes next. This section defines it, shows its place within AI, 
+looks inside it, then gives its history.
+
 ### Definition
 
-An LLM is a program that predicts the next piece of a text. It learned to do this from very large amounts of text.
-A **token** is a unit of text, such as a word or a part of a word. An LLM is a function based on `probabilities`: it 
-takes a sequence of tokens, and returns a probability for every token that could come next.
+An LLM (large language model) is a program that predicts the next piece of a text. It learned to do this from very 
+large amounts of text.
+
+This piece of text is called a **token**. A token is a word or a part of a word.
+
+An LLM is a function based on `probabilities`. It takes a sequence of tokens, and returns a probability for every token 
+that could come next.
 
 > For example, after "Please find attached the", the token "report" gets a high probability, and the token "banana" 
 > gets a very low one.
 
-To write a full answer, the model applies this function again and again.
+### From one token to a full answer
+
+An LLM predicts only one token at a time. To write a full answer, it repeats the same three steps:
+
+1. It reads all the text written so far.
+2. It chooses the next token from the probabilities.
+3. It adds this token to the text, and starts again.
+
+> For example, "Please find attached the" becomes "Please find attached the report". The model then reads this longer 
+> text to predict the token after "report".
 
 ### Where LLMs fit within AI
 
@@ -102,11 +69,20 @@ the next one, with an example on the right.
 - **Deep learning**: machine learning with `neural networks` that have many layers.
 - **LLM**: a `deep network` trained on very `large amounts of text`.
 
+### LLMs and generative AI
+
+**Generative AI** is the part of AI that creates content, such as text, images, sound or video. LLMs are the type of 
+generative AI dedicated to `text`.
+
+> For example, a program that detects spam sorts emails, but it creates nothing: it is not generative AI. An LLM that 
+> writes the answer to an email is generative AI.
+
 ### Inside a neural network
 
-A **neural network** is made of small calculation units, called **neurons**. The neurons are organized in layers, and 
-`connections` link each layer to the next one. The diagram shows a very small network that predicts the token after 
-"Please find attached the".
+An LLM is a neural network. A **neural network** is made of small calculation units, called **neurons**. The neurons are 
+organized in layers, and `connections` link each layer to the next one. 
+
+The diagram shows a very small network that predicts the token after "Please find attached the".
 
 <div align="center">
 
@@ -123,22 +99,81 @@ A **neural network** is made of small calculation units, called **neurons**. The
 The thick lines show the paths that contribute the most to "report". However, the model does not choose one path. It 
 computes `all the connections`, and some of them count more than others.
 
-The diagrams that show a process use the same colors in the whole lesson: yellow for what enters the model, blue for the 
-model, and gray for what the model or the application produces.
-
 > [!NOTE]
 > The diagram is simplified, and its values are invented. The real structure of an LLM is explained in
 > [How does the model compute the next token?](#how-does-the-model-compute-the-next-token)
+>
+> The diagrams that show a process use the same colors in the whole lesson: yellow for what enters the model, blue for 
+> the model, and gray for what the model or the application produces.
 
 ### Why "Large" Language Models
 
-A **parameter** is a number that the model adjusts during training. The weights of the connections are parameters, so 
-the small network above has 60 of them. An LLM has billions.
+"Large" describes two things: the `number of parameters` and the `amount of training data`.
 
-"Large" describes this `number of parameters`, and also the `amount of training data`. There is no official threshold.
+A **parameter** is a number that the model adjusts during training. The weights of the connections are parameters, so 
+the small network above has 60 of them. An LLM has billions. However, there is no official threshold.
 
 > For example, Llama 3 405B, published in 2024, has 405 billion parameters. It was trained on 15.6 trillion tokens
 > ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
+
+### What LLMs do at work
+
+In engineering professions, an LLM can write `technical content` from what it learned during training. With the right 
+application, it can also use `tools` to check its own work and correct it.
+
+> For example, an LLM writes a small program and its tests. The application runs the tests and sends the errors back to 
+> the model, which corrects the program.
+
+The role of the application is explained in 
+[What is the difference between a model and an application?](#what-is-the-difference-between-a-model-and-an-application)
+
+### A short history of LLMs
+
+LLMs in the modern sense have existed since `2017-2018`, with the **Transformer** architecture and the first large 
+pre-trained models. However, their roots in language processing go back to the `1950s`.
+
+The timeline shows the main steps. The years between 1997 and 2013 are cut, and the dashed box is still to come.
+
+<div align="center">
+
+![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-what-is-an-llm/history.svg#gh-light-mode-only)
+![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-what-is-an-llm/history-dark.svg#gh-dark-mode-only)
+
+</div>
+
+- **1950 to 1997, foundations**: first attempts at automatic translation (1954), and `ELIZA`, a chatbot that follows 
+  written rules (1960s). Then come statistical models and `LSTM` (1997), a network that reads a text word after word.
+- **2013, words as vectors**: `Word2Vec` shows that a list of numbers, called a vector, can represent the meaning of a 
+  word.
+- **2017, new architecture**: the article "Attention Is All You Need" presents the `Transformer`, which processes all the 
+  words of a text in parallel. It can therefore learn from much more text.
+- **2018 to 2020, first LLMs**: `GPT-1` and `BERT` (2018), then `GPT-3` (2020), with 175 billion parameters.
+- **End of 2022, general public**: `ChatGPT` makes LLMs easy to use in a conversation, thanks to `alignment`. This 
+  training teaches the model to answer like an assistant (see [How is an LLM trained?](#how-is-an-llm-trained)).
+- **2024 to 2026, generalization**: `multimodal models` also read images or sound, and `reasoning` models write 
+  intermediate steps before they answer. `Open-weight` models, which anyone can download, come from many companies, 
+  including Mistral AI in Europe.
+- **2027, expected**: models that work alone on `longer tasks`, and more `small models` made for one task.
+
+### What is expected in 2027
+
+Nobody knows exactly what 2027 will bring. The table gives five expectations, from the least certain to the most certain.
+
+<div align="center">
+
+| Expected in 2027 | Certainty | Source |
+| :--- | :--- | :--- |
+| Models complete `longer tasks` alone. If the trend continues, in July 2027 they succeed half of the time on tasks that take a skilled person 200 hours. | Trend, very uncertain | [METR, 2026](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) |
+| Organizations use `small models`, made for one task, at least three times more than general-purpose LLMs. | Forecast | [Gartner, 2025](https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models) |
+| More than 40% of the projects with AI `agents`, where a model uses tools to reach a goal, are canceled by the end of 2027, because of their cost, unclear value or poor control of risks. | Forecast | [Gartner, 2025](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) |
+| New `data centers` start to run, to train and run the models. For example, Anthropic expects several gigawatts of new computing power from 2027. | Announced by a company | [Anthropic, 2026](https://www.anthropic.com/news/google-broadcom-partnership-compute) |
+| In the European Union, the rules for `high-risk` uses of AI, such as employment or education, apply from 2 December 2027. | Law | [European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) |
+
+</div>
+
+> [!NOTE]
+> This part was written in December 2026. A trend or a forecast can be wrong: only the law gives a fixed date, and it was 
+> already moved once.
 
 <p>
   <img alt="" src="../../docs/images/sections/section-2.svg" width="100%">
@@ -184,13 +219,28 @@ changes with the vocabulary and with the `language`.
 > times more tokens than English, and Arabic 3 times more ([Petrov et al., 2023](https://arxiv.org/pdf/2305.15425.pdf)).
 
 > [!IMPORTANT]
-> The `price` and the `maximum length` of a request are both counted in tokens. The same text can therefore cost more in
-> one language than in another.
+> The `maximum length` of a request is counted in tokens, and so is its `price` through an API. The same text can therefore
+> cost more in one language than in another.
 
 ### Embeddings
 
 The vector that represents a token is called an **embedding**. The model learns its values during training. As a 
 result, tokens used in similar contexts get `similar vectors`.
+
+We can see each vector as a point on a map. The diagram shows nine words on this map.
+
+<div align="center">
+
+![Map of nine words. The documents report, file and invoice are in one area, the actions send, write and read in another, and the fruits banana, apple and orange in a third. A short line links report and file, and a long dashed line links report and banana](../../docs/images/01-what-is-an-llm/embeddings.svg#gh-light-mode-only)
+![Map of nine words. The documents report, file and invoice are in one area, the actions send, write and read in another, and the fruits banana, apple and orange in a third. A short line links report and file, and a long dashed line links report and banana](../../docs/images/01-what-is-an-llm/embeddings-dark.svg#gh-dark-mode-only)
+
+</div>
+
+1. **Close points**: "report" and "file" are used in similar sentences, so their vectors are similar.
+2. **Distant points**: "report" and "banana" are rarely used in the same way, so their vectors are different.
+
+> [!NOTE]
+> The positions are invented, and the map has only two dimensions. A real vector has thousands of values.
 
 > For example, in Llama 3, this vector has 4,096 values in the 8B model and 16,384 in the 405B model
 > ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
@@ -344,12 +394,20 @@ The diagram shows the two stages, and what each one produces.
 
 ### Pre-training
 
-During pre-training, the model reads real text and predicts each next token. Three steps are repeated on very large 
-amounts of text:
+During pre-training, the model reads real text and predicts each next token. The diagram shows the four steps, which are 
+repeated on very large amounts of text. Here, the real text is "Please find attached the report".
 
-1. The model gives a probability to each possible token.
-2. The **loss** measures the error. It is high when the real token had a low probability.
-3. An algorithm called **gradient descent** adjusts the parameters to `reduce the loss`.
+<div align="center">
+
+![Loop of pre-training. The text Please find attached the enters the model. The model gives only 5% to the token report. The loss compares this answer with the real next token, report. An arrow goes back to the model and adjusts its parameters, so that report gets more than 5% next time](../../docs/images/01-what-is-an-llm/pre-training-loop.svg#gh-light-mode-only)
+![Loop of pre-training. The text Please find attached the enters the model. The model gives only 5% to the token report. The loss compares this answer with the real next token, report. An arrow goes back to the model and adjusts its parameters, so that report gets more than 5% next time](../../docs/images/01-what-is-an-llm/pre-training-loop-dark.svg#gh-dark-mode-only)
+
+</div>
+
+1. **Text**: the model receives the beginning of a real text.
+2. **Prediction**: the model gives a probability to each possible token. Here, "report" gets only 5%, an invented value.
+3. **Error**: the **loss** measures the error. It is high when the real token had a low probability.
+4. **Adjustment**: an algorithm called **gradient descent** adjusts the parameters to `reduce the loss`.
 
 `Nobody has to label the data`, because the correct answer is already in the text: it is the next token. This is called 
 **self-supervised** learning. To predict well, the model must learn grammar, facts and patterns of reasoning.
@@ -412,7 +470,20 @@ The diagram shows the role of each part.
 
 The model is **stateless**: it keeps nothing between two requests. This is why the application usually sends the 
 `whole conversation` again each time 
-([Claude documentation](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)).
+([Claude documentation](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)). The diagram shows 
+two requests of the same conversation.
+
+<div align="center">
+
+![Two requests of one conversation. In the first request, the model receives: the meeting is on Monday, and answers: noted. The model then keeps nothing. In the second request, it receives the first message, its own answer and the new question: when is the meeting? It answers: on Monday](../../docs/images/01-what-is-an-llm/no-memory.svg#gh-light-mode-only)
+![Two requests of one conversation. In the first request, the model receives: the meeting is on Monday, and answers: noted. The model then keeps nothing. In the second request, it receives the first message, its own answer and the new question: when is the meeting? It answers: on Monday](../../docs/images/01-what-is-an-llm/no-memory-dark.svg#gh-dark-mode-only)
+
+</div>
+
+1. **First request**: the model receives the first message, and answers.
+2. **Between the requests**: the model keeps nothing, not even its own answer.
+3. **Second request**: the application sends the old messages again, with the new question in bold. The model finds the 
+   answer in this text.
 
 > [!NOTE]
 > An application can change its model without changing its interface. The user does not always know which model answers.
@@ -423,7 +494,7 @@ The model is **stateless**: it keeps nothing between two requests. This is why t
 
 ## Which types of models exist?
 
-We can compare models in two ways: by access to their parameters, and by their level of capability and price.
+We can compare models in two ways: by access to their parameters, and by their level of capability.
 
 ### Closed- and open-weight models
 
@@ -461,23 +532,34 @@ categories: OpenAI, for example, published the open-weight model gpt-oss
 
 ### Low-tier, mid-tier and frontier models
 
-We can also classify models into three levels, called tiers. The main differences are the price and the **autonomy**, 
-which is the ability to complete a task in many steps without help.
+We can also classify models into three levels, called tiers. The main differences are the **autonomy**, which is 
+the ability to complete a task in many steps without help, and the `computing power` that the model needs.
 
 <div align="center">
 
-![Comparison of three tiers. Low-tier: sorts an email, in one step, for 0.10$. Mid-tier: fixes a bug in a program, in several steps, for 2$. Frontier: builds a whole application, in many steps, for 8$](../../docs/images/01-what-is-an-llm/model-tiers.svg#gh-light-mode-only)
-![Comparison of three tiers. Low-tier: sorts an email, in one step, for 0.10$. Mid-tier: fixes a bug in a program, in several steps, for 2$. Frontier: builds a whole application, in many steps, for 8$](../../docs/images/01-what-is-an-llm/model-tiers-dark.svg#gh-dark-mode-only)
+![Comparison of three tiers. Low-tier: sorts an email, in one step, with low computing power. Mid-tier: fixes a bug in a program, in several steps, with medium computing power. Frontier: builds a whole application, in many steps, with high computing power](../../docs/images/01-what-is-an-llm/model-tiers.svg#gh-light-mode-only)
+![Comparison of three tiers. Low-tier: sorts an email, in one step, with low computing power. Mid-tier: fixes a bug in a program, in several steps, with medium computing power. Frontier: builds a whole application, in many steps, with high computing power](../../docs/images/01-what-is-an-llm/model-tiers-dark.svg#gh-dark-mode-only)
 
 </div>
 
-Each dot is one step that the model completes without help. The number of dots is only an illustration. The prices are 
-in dollars per million input tokens ($/Mtk).
+Each dot is one step that the model completes without help. The number of dots and the length of the bars are only an 
+illustration.
+
+#### How we pay for computing power
+
+The way we pay depends on where the model runs:
+
+- **Through an API**: the provider runs the model, and we pay a `price per token`. Closed-weight models always 
+  run on the hardware of a provider.
+- **On our own servers**: we run an open-weight model, so there is no price per token. We pay for the `hardware`, the 
+  electricity and the people who maintain it, even when nobody uses the model.
+
+An open-weight model can also be used through the API of a provider. We then pay a price per token.
 
 #### Low-tier models
 
-These models are `fast` and `inexpensive`. They are effective for simple tasks that do not require much autonomy. Many 
-open-weight ones can run on small-scale hardware.
+These models are `fast`, and need little computing power. They are effective for simple tasks that do 
+not require much autonomy. Many open-weight ones can run on small-scale hardware.
 
 #### Mid-tier models
 
@@ -485,20 +567,20 @@ These models offer `greater autonomy`, but they are not always at the top of ben
 compare models.
 
 - They are useful for the daily tasks of a developer.
-- They cost much more than low-tier models, but remain affordable.
-- We can run the open-weight ones on our own hardware, but this hardware is very expensive.
+- Through an API, they cost much more than low-tier models, but remain affordable.
+- On our own servers, the open-weight ones need very expensive hardware.
 
 #### Frontier models
 
 These models are the `flagship` models of the providers.
 
 - They are the most capable and the most autonomous.
-- They are also the most expensive.
+- They also need the most computing power, so they are the most expensive, through an API or on our own servers.
 
-#### Examples of models and prices
+#### Examples of prices through an API
 
-API use is billed by the number of tokens. The tokens that the model writes (output) cost more than the tokens that it 
-reads (input). The table compares two providers in December 2026, and their prices are the same 
+The tokens that the model writes (output) cost more than the tokens that it reads (input). The table compares the 
+closed-weight models of two providers in December 2026. Their prices are the same, in dollars per million tokens ($/Mtk) 
 ([OpenAI](https://developers.openai.com/api/docs/models), 
 [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)).
 
@@ -526,8 +608,8 @@ reads (input). The table compares two providers in December 2026, and their pric
 - The text becomes tokens, then vectors. The layers of the Transformer combine these vectors with attention.
 - Pre-training teaches the model to predict text. Post-training teaches it to behave like an assistant.
 - After training, the parameters are fixed. Memory and tools come from the application, not from the model.
-- Open-weight models can be downloaded, and closed-weight models cannot. A higher tier brings more autonomy at a higher 
-  price.
+- Open-weight models can be downloaded, and closed-weight models cannot. A higher tier brings more autonomy, but needs 
+  more computing power.
 
 The next lesson, [How do you characterize an LLM?](../02-characteristics-of-an-llm/README.md), explains the context 
 window and the limits of LLMs.

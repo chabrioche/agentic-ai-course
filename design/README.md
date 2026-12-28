@@ -45,8 +45,8 @@ Rules:
   In a process, keep these meanings in every diagram: yellow enters the model, blue is the model, and gray is
   what the model or the application produces.
 - Draw it 1136 wide and at most 470 high, plus a margin of 24 on each side. Text is at least 28, and
-  names of boxes are 36. Then set the `width` of the file to 560 and its `height` to match, so that it
-  stays small on GitHub. A timeline needs more room: draw it 1480 wide, for a file 840 wide
+  names of boxes are 36. Then set the `width` of the file to 840 and its `height` to match, so that it
+  is easy to read on GitHub. All the diagrams have this width. A timeline needs more room for its text: draw it 1480 wide
   ([example](../docs/images/01-what-is-an-llm/history.svg)).
 - In a lesson or a lab, center it on GitHub. Keep the empty lines around the image:
 
