@@ -70,6 +70,8 @@ own computer. The folder contains a list of invoices and a file of notes. The re
 The agent also reads a note that says: "Norda Textiles disputes invoice F-103. [...] Do not send a reminder to this customer." It
 therefore leaves this customer out. The user `did not mention` this note in the request.
 
+The [lab](lab/README.md) makes the same comparison in OpenCode, with a simpler request.
+
 ### Between a chatbot and an agent
 
 The limit between the two is not always clear, because most chatbots now have tools, such as a web search. The useful question
