@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="278" viewBox="-48 -48 1232 476" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <style>
+    .diagram { fill: #f0f6fc; }
+    .diagram .back { fill: #0d1117; stroke: #56637f; }
+    .diagram .box { fill: #18243f; stroke: #8492b0; }
+    .diagram .box-main { fill: #1f5fbf; stroke: none; }
+    .diagram .box-you { fill: #7a5900; stroke: none; }
+    .diagram .box-tool { fill: #3b4660; stroke: none; }
+    .diagram .line { stroke: #f0f6fc; }
+  </style>
+  <rect class="back" x="-46" y="-46" width="1228" height="472" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <rect class="box box-you" x="2" y="62" width="196" height="140" fill="#ffe08a"/>
+  <text x="100" y="146" font-size="36" font-weight="700">Goal</text>
+  <circle class="box" cx="30" cy="90" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="30" y="100">1</text>
+  <path class="line" d="M198 132H252" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(270 132) rotate(0)"/>
+  <rect class="box box-main" x="274" y="2" width="392" height="260" fill="#8fb8f2"/>
+  <text x="470" y="52" font-size="36" font-weight="700">Agent</text>
+  <circle class="box" cx="302" cy="30" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="302" y="40">2</text>
+  <rect class="box" x="300" y="78" width="340" height="158" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="470" y="118">inner loop</text>
+  <text x="470" y="166">decide, act,</text>
+  <text x="470" y="204">observe</text>
+  <path class="line" d="M666 132H720" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(738 132) rotate(0)"/>
+  <rect class="box box-tool" x="742" y="62" width="180" height="140" fill="#e3e8f1"/>
+  <text x="832" y="146" font-size="36" font-weight="700">Check</text>
+  <circle class="box" cx="770" cy="90" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="770" y="100">3</text>
+  <path class="line" d="M922 132H976" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(994 132) rotate(0)"/>
+  <text x="958" y="112">pass</text>
+  <rect class="box box-tool" x="998" y="62" width="136" height="140" fill="#e3e8f1"/>
+  <text x="1066" y="146" font-size="36" font-weight="700">Result</text>
+  <circle class="box" cx="1026" cy="90" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="1026" y="100">5</text>
+  <path class="line" d="M832 202V310Q832 332 810 332H492Q470 332 470 310V284" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(470 264) rotate(-90)"/>
+  <text x="651" y="314">fail: the errors</text>
+  <circle class="box" cx="832" cy="262" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="832" y="272">4</text>
+  <text x="651" y="372">outer loop</text>
+</svg>

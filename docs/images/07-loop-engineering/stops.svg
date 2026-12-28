@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="329" viewBox="-48 -48 1232 563" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="559" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <rect class="box box-tool" x="2" y="133" width="260" height="200" fill="#e3e8f1"/>
+  <text x="132" y="205" font-size="36" font-weight="700">Round</text>
+  <text x="132" y="247">the result</text>
+  <text x="132" y="289">is checked</text>
+  <rect class="box" x="560" y="2" width="574" height="100" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <text x="847" y="45" font-size="36" font-weight="700">Passed</text>
+  <text x="847" y="87">the check accepts the result</text>
+  <circle class="box" cx="588" cy="30" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="588" y="40">1</text>
+  <path class="line" d="M410 233V52H538" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(558 52) rotate(0)"/>
+  <rect class="box" x="560" y="123" width="574" height="100" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <text x="847" y="166" font-size="36" font-weight="700">Limit reached</text>
+  <text x="847" y="208">rounds, tokens or time</text>
+  <circle class="box" cx="588" cy="151" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="588" y="161">2</text>
+  <path class="line" d="M410 233V173H538" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(558 173) rotate(0)"/>
+  <rect class="box" x="560" y="244" width="574" height="100" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <text x="847" y="287" font-size="36" font-weight="700">No progress</text>
+  <text x="847" y="329">the same result again</text>
+  <circle class="box" cx="588" cy="272" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="588" y="282">3</text>
+  <path class="line" d="M410 233V294H538" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(558 294) rotate(0)"/>
+  <rect class="box" x="560" y="365" width="574" height="100" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <text x="847" y="408" font-size="36" font-weight="700">Blocked</text>
+  <text x="847" y="450">a person must decide</text>
+  <circle class="box" cx="588" cy="393" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="588" y="403">4</text>
+  <path class="line" d="M410 233V415H538" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(558 415) rotate(0)"/>
+  <path class="line" d="M262 233H410" fill="none" stroke="#101a33" stroke-width="4"/>
+  <text x="336" y="213">stop?</text>
+</svg>

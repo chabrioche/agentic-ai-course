@@ -430,5 +430,5 @@ Also name the person who answers questions and receives the reports of incidents
 - A team starts with one task, and measures the gain.
 
 <!--
-The person who uses the result is responsible for it. This lesson is the last one of the course. The tools will change, but these habits apply to every model and every agent.
+The person who uses the result is responsible for it. The tools will change, but these habits apply to every model and every agent. Next lesson: what is loop engineering?
 -->

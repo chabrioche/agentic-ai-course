@@ -30,6 +30,8 @@ export const OBJECTS = {
   wrench: ['', '..........kkkk..', '.........knnk...', '........knnk...k', '........knnk..kk', '........knnnkknk', '........knnnnnnk', '.......kooonnnk.', '......kooookkk..', '.....kooook.....', '....kooook......', '...kooook.......', '..kooook........', '..kofok.........', '...kkk..........', ''],
   // What is a harness? What surrounds the agent: instructions, commands, tools and checks.
   harness: ['wwwws..........kkkkk', 'wnnww..........kgkkk', 'wwwwwnnnnnnnnnnkkgkk', 'wnnnw..........kgkwk', 'wwwww..........kkkkk', '..n...l.....l....n..', '..n...olggglo....n..', '..n...ggdggg.....n..', '..n...ggdgggg....n..', '..n..ddddddddd...n..', '..n..ooooooooo...n..', '..n..okoooooko...n..', '..n..okoooooko...n..', '..n..loowkwool...n..', '..n...owwwwwo....n..', 'yyyyy..........ggggg', 'ykyky..........ggggw', 'ykkkynnnnnnnnnnwggwg', 'yykyy..........gwwgg', 'yykyy..........ggggg'],
+  // What is loop engineering? Two arrows that go round a goal.
+  loop: ['', '.....bbbbbb..k..', '...bbbbbbbbbkk..', '..bbbB....Bkkk..', '..bbB....kkkkk..', '.bbB............', '.bbB...yyyy.....', '.bb....yyyy..gg.', '.bb....yyyy..gg.', '.......yyyy.Ggg.', '............Ggg.', '..kkkkk....Ggg..', '..kkkG....Gggg..', '..kkggggggggg...', '..k..gggggg.....', ''],
   // Recommendations: a checklist.
   checklist: ['', '.....kkkkkk.....', '..yyykKKKKkyyy..', '..ywwkkkkkkwwy..', '..ywwwwwwwwwwy..', '..ywggwnnnnnwy..', '..ywggwwwwwwwy..', '..ywwwwwwwwwwy..', '..ywggwnnnnwwy..', '..ywggwwwwwwwy..', '..ywwwwwwwwwwy..', '..ywsswnnnnnwy..', '..ywsswwwwwwwy..', '..ywwwwwwwwwwy..', '..yyyyyyyyyyyy..', ''],
 }

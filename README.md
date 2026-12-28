@@ -68,6 +68,11 @@ This repository gathers learning materials to help you:
     <td><b><a href="courses/06-recommendations/README.md">Recommendations</a></b></td>
     <td>Which habits help you to use LLMs and agents well at work?</td>
   </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/readme/loop.svg" width="80"></td>
+    <td><b><a href="courses/07-loop-engineering/README.md">What is loop engineering?</a></b></td>
+    <td>What is loop engineering, and when is it useful?</td>
+  </tr>
 </table>
 
 ## What you will find
@@ -81,7 +86,7 @@ Each topic has its own folder in [`courses/`](courses), with the same content:
 - **`lab/`**: hands-on work, with instructions (also as a PDF), files to start from, and a solution when the
   lab needs one.
 
-The six lessons are ready. Only the first one has a [lab](courses/01-what-is-an-llm/lab/README.md) for now.
+The seven lessons are ready. Only the first one has a [lab](courses/01-what-is-an-llm/lab/README.md) for now.
 
 ## How the courses are made
 
