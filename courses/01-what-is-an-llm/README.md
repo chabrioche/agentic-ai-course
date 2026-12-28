@@ -2,9 +2,29 @@
 
 **What is a large language model, and how does it work?**
 
-A large language model (LLM) is a neural network trained to predict the next token of a text. 
+A large language model (LLM) is a `neural network` trained to `predict` the `next token` of a text. 
 This lesson explains how an LLM reads a text, computes its answer and learns. 
 It then presents the role of the application and the types of models.
+
+Large language models (LLM) in the modern sense have existed mainly since `2017-2018` with the **Transformer** 
+**architecture** and the first large-scale pre-trained models (GPT-1, BERT), even if their roots in language 
+processing go back to the `1950s`-`1960s`.
+
+| Date | Event | Description |
+| :--- | :--- | :--- |
+| **1950 to 1990** | Foundations | first attempts at automatic translation (1954), chatbot with `ELIZA` rules (1960s), then statistical models and recurrent networks (LSTM in 1997). |
+| **2013** | Vector representation | `Word2Vec` shows that we can encode the meaning of words in vectors |
+| **2017** | Technical breakthrough | Publication of the article Attention Is All You Need and appearance of `Transformers`, which allow large volumes of text to be processed in parallel |
+| **2018 to 2020** | First LLMs | `GPT-1` and `BERT` (2018), then the ramp-up with `GPT-3` (2020, 175 billion parameters) |
+| End of **2022** | General public | `ChatGPT` democratizes the conversational use of LLMs thanks to `alignment` (SFT, RLHF) |
+| **2024 to 2026** | Generalization | `multimodal models`, integrated `reasoning`, `open`/`open-weight` models and various actors (including European models such as those of Mistral AI) |
+
+A real turning point has been the introduction of "generative AI." While AI is the overarching field, 
+generative AI is a branch specialized in content creation, and LLMs are a type of generative AI dedicated 
+to text.
+
+In engineering professions, AI is now capable of generating **technical content** based on its 
+knowledge base, and can also use various tools to verify its own work and obtain **feedbacks**.
 
 ## What you will learn
 
@@ -13,6 +33,11 @@ It then presents the role of the application and the types of models.
 3. Distinguish the training of a model from its use
 4. Separate the model from the application around it
 5. Compare the types of models
+
+> [!WARNING]
+> Although these mechanisms have existed for a "long time", now (28/12/26) they are evolving
+> **extremely rapidly**. In this chapter, we will cover the **key concepts**; however, to
+> explore further, `notes` will be added that point to additional articles.
 
 <p>
   <img alt="" src="../../docs/images/sections/section-1.svg" width="100%">
