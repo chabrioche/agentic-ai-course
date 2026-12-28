@@ -204,6 +204,11 @@ img,
   width: 80%;
 }
 
+/* A thin frame separates the diagram from the text. Slides do not need it. */
+.diagram .back {
+  stroke: var(--line);
+}
+
 summary {
   font-weight: 700;
   list-style: none;

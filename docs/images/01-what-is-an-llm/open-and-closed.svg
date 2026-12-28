@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="840" height="365" viewBox="-24 -24 1184 514" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <rect class="back" x="-24" y="-24" width="1184" height="514" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="328" viewBox="-48 -48 1232 562" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="558" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
   <rect class="box box-you" x="2" y="2" width="310" height="462" fill="#ffe08a"/>
   <text x="157" y="48" font-size="32" font-weight="700">Closed-weight</text>
   <rect class="box" x="16" y="72" width="282" height="86" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
