@@ -61,7 +61,7 @@ This repository gathers learning materials to help you:
     <td width="80"><img alt="" src="docs/images/readme/wrench.svg" width="80"></td>
     <td><b><a href="courses/04-what-is-a-skill/README.md">What is a skill?</a></b></td>
     <td>What is a skill, and why do we need one?</td>
-    <td>In preparation</td>
+    <td>Ready</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/readme/harness.svg" width="80"></td>
@@ -88,7 +88,7 @@ Each topic has its own folder in [`courses/`](courses), with the same content:
 - **`lab/`**: hands-on work, with instructions (also as a PDF), files to start from, and a solution when the
   lab needs one.
 
-The first lesson and its [lab](courses/01-what-is-an-llm/lab/README.md) are ready. The other topics are being prepared.
+The six lessons are ready. Only the first one has a [lab](courses/01-what-is-an-llm/lab/README.md) for now.
 
 ## How the courses are made
 
