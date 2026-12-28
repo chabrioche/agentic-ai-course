@@ -351,7 +351,8 @@ list of OWASP, an organization that works on software security. According to OWA
 ### Limiting what an agent can do
 
 We cannot block every trap, so we limit its `consequences`. We give the agent only the access that its task needs, and read
-access before write access. This is called the principle of **least privilege**.
+access before write access. This is the principle of **least privilege**, from the lesson [What is an 
+agent?](../03-what-is-an-agent/README.md#read-access-and-write-access)
 
 The attack above needs three abilities at the same time. The diagram shows them, with a rule to limit the risk.
 
@@ -424,7 +425,8 @@ A subscription has a fixed price, but it has usage limits. The same habits then 
 
 ### Why an agent costs more
 
-An agent works in several steps, and the model keeps nothing between two steps. At each step, the application 
+An agent works in several steps, and its [context grows at each step](../03-what-is-an-agent/README.md#the-context-grows-at-each-step). 
+The model keeps nothing between two steps. Each time, the application 
 `sends the whole context again`, with the new results.
 
 <div align="center">
