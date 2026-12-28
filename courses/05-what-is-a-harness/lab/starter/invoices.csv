@@ -1,0 +1,5 @@
+number,customer,amount,status
+101,Bakery Martin,120.50,paid
+102,Garage Lopez,340.00,late
+103,Hotel Bellevue,89.90,paid
+104,School Pasteur,215.00,late
