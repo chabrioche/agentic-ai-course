@@ -21,6 +21,11 @@
 
 <!-- TODO: answer in one or two sentences, then an example, then the details. Repeat this section for each idea. -->
 
+> [!TIP]
+> **Go further**
+>
+> <!-- TODO: 1 to 3 references, each with a sentence that says what we learn there. Open each link to check it. -->
+
 <p>
   <img alt="" src="../../docs/images/sections/section-2.svg" width="100%">
 </p>
