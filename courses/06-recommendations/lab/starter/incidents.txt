@@ -1,0 +1,15 @@
+INCIDENTS OF THE ONLINE STORE, NOVEMBER
+Fictional document, written for this lab.
+
+1. 2 November, 30 minutes. The store was slow. Cause: a network cable was damaged.
+2. 4 November, 60 minutes. Customers could not pay. Cause: a software update contained a bug.
+3. 7 November, 20 minutes. The search page was empty. Cause: a software update contained a bug.
+4. 9 November, 45 minutes. The store did not open. The team restarted the server, and the problem disappeared.
+5. 12 November, 90 minutes. The store did not open. Cause: a network cable was damaged.
+6. 13 November, 15 minutes. The prices were wrong. Cause: a person entered a wrong value.
+7. 16 November, 40 minutes. Customers could not log in. Cause: a software update contained a bug.
+8. 18 November, 10 minutes. The images did not appear. The problem disappeared before the team could look at it.
+9. 21 November, 25 minutes. The delivery dates were wrong. Cause: a person entered a wrong value.
+10. 24 November, 50 minutes. The store was slow. Cause: the network of the provider stopped.
+11. 27 November, 35 minutes. Customers could not pay. Cause: a software update contained a bug.
+12. 29 November, 20 minutes. The discount codes did not work. Cause: a person entered a wrong value.
