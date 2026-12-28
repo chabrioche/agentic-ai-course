@@ -10,14 +10,31 @@ Large language models (LLM) in the modern sense have existed mainly since `2017-
 **architecture** and the first large-scale pre-trained models (GPT-1, BERT), even if their roots in language 
 processing go back to the `1950s`-`1960s`.
 
-| Date | Event | Description |
-| :--- | :--- | :--- |
-| **1950 to 1990** | Foundations | first attempts at automatic translation (1954), chatbot with `ELIZA` rules (1960s), then statistical models and recurrent networks (LSTM in 1997). |
-| **2013** | Vector representation | `Word2Vec` shows that we can encode the meaning of words in vectors |
-| **2017** | Technical breakthrough | Publication of the article Attention Is All You Need and appearance of `Transformers`, which allow large volumes of text to be processed in parallel |
-| **2018 to 2020** | First LLMs | `GPT-1` and `BERT` (2018), then the ramp-up with `GPT-3` (2020, 175 billion parameters) |
-| End of **2022** | General public | `ChatGPT` democratizes the conversational use of LLMs thanks to `alignment` (SFT, RLHF) |
-| **2024 to 2026** | Generalization | `multimodal models`, integrated `reasoning`, `open`/`open-weight` models and various actors (including European models such as those of Mistral AI) |
+The timeline shows the main steps. The years between 1997 and 2013 are cut, and the dashed box is still to come.
+
+<div align="center">
+
+![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-what-is-an-llm/history.svg#gh-light-mode-only)
+![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-what-is-an-llm/history-dark.svg#gh-dark-mode-only)
+
+</div>
+
+- **1950 to 1997, foundations**: first attempts at automatic translation (1954), chatbot with `ELIZA` rules (1960s), 
+  then statistical models and recurrent networks (`LSTM` in 1997).
+- **2013, vector representation**: `Word2Vec` shows that we can encode the meaning of words in vectors.
+- **2017, technical breakthrough**: publication of the article Attention Is All You Need and appearance of 
+  `Transformers`, which allow large volumes of text to be processed in parallel.
+- **2018 to 2020, first LLMs**: `GPT-1` and `BERT` (2018), then the ramp-up with `GPT-3` (2020, 175 billion parameters).
+- **End of 2022, general public**: `ChatGPT` democratizes the conversational use of LLMs thanks to `alignment` (SFT, RLHF).
+- **2024 to 2026, generalization**: `multimodal models`, integrated `reasoning`, `open`/`open-weight` models and various 
+  actors (including European models such as those of Mistral AI).
+- **2027, expected**: `small models` made for one task. Gartner predicts that organizations will use them at least three 
+  times more than general-purpose LLMs ([Gartner, 2025](https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models)). 
+  In the European Union, the rules for `high-risk` uses of AI, such as employment or education, apply from 2 December 2027 
+  ([European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)).
+
+> [!NOTE]
+> The part about 2027 was written in December 2026. The Gartner figure is a forecast, not a fact.
 
 A real turning point has been the introduction of "generative AI." While AI is the overarching field, 
 generative AI is a branch specialized in content creation, and LLMs are a type of generative AI dedicated 
@@ -527,3 +544,5 @@ window and the limits of LLMs.
 - [Models, by OpenAI](https://developers.openai.com/api/docs/models), checked on 2026-12-25
 - [Pricing, by Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), checked on 2026-12-25
 - [Working with messages, by Anthropic](https://platform.claude.com/docs/en/build-with-claude/working-with-messages), checked on 2026-12-25
+- [Small, task-specific AI models by 2027, by Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models), checked on 2026-12-28
+- [AI Act, by the European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai), checked on 2026-12-28
