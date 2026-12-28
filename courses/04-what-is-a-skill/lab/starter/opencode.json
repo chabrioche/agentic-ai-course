@@ -1,0 +1,40 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/course-skills:latest",
+  "default_agent": "chat",
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "ollama", "effect": "allow" }
+  ],
+  "providers": {
+    "ollama": {
+      "models": {
+        "course-skills:latest": {
+          "limit": { "context": 8192, "output": 2048 },
+          "settings": { "reasoningEffort": "none" }
+        }
+      }
+    }
+  },
+  "compaction": { "auto": false },
+  "skills": ["./skills"],
+  "agents": {
+    "build": { "disabled": true },
+    "plan": { "disabled": true },
+    "chat": {
+      "mode": "primary",
+      "description": "Answers questions, without skills",
+      "system": "You are a helpful assistant for office work.",
+      "permissions": [{ "action": "*", "resource": "*", "effect": "deny" }]
+    },
+    "office": {
+      "mode": "primary",
+      "description": "Answers questions, and can load the skill of the lab",
+      "system": "You are a helpful assistant for office work. If a skill matches the request, load it with the skill tool first, then follow its instructions.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "skill", "resource": "meeting-minutes", "effect": "allow" }
+      ]
+    }
+  }
+}
