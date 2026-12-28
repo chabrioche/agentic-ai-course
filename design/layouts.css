@@ -1,13 +1,13 @@
 /* @theme agentic-ai-layouts */
 /* The slide layouts, shared by every design. Colors and pictures come from the design's own files. */
-/* Sizes leave room for full sentences: a slide must be clear without the speaker. */
+/* Sizes suit a few short lines and large diagrams. The details are in the speaker notes. */
 
 section {
   background: var(--page);
   color: var(--ink);
   display: block;
   font-family: var(--text-font);
-  font-size: 27px;
+  font-size: 30px;
   height: 720px;
   line-height: 1.42;
   padding: 52px 72px 84px;
@@ -35,7 +35,7 @@ ol {
 }
 
 li + li {
-  margin-top: 14px;
+  margin-top: 18px;
 }
 
 img {
@@ -48,7 +48,7 @@ pre {
 
 /* A table holds more words, so the text of its slide is a little smaller. */
 section:has(> table) {
-  font-size: 24px;
+  font-size: 26px;
 }
 
 section:has(> table) h2 {
@@ -96,6 +96,11 @@ section.section h1 {
 
 section.title p {
   font-size: 34px;
+}
+
+/* The author */
+section.title p + p {
+  font-size: 24px;
 }
 
 section.section p {
@@ -154,7 +159,7 @@ section.definition p {
 
 section.definition p + p {
   color: var(--muted);
-  font-size: 26px;
+  font-size: 28px;
 }
 
 /* A number and what it means */
@@ -227,7 +232,7 @@ section.steps ol {
 section.steps li {
   border-top: 8px solid var(--accent);
   counter-increment: step;
-  font-size: 28px;
+  font-size: 30px;
   margin: 0;
   padding-top: 20px;
 }
@@ -327,7 +332,7 @@ section.terminal pre {
 
 /* The points to remember, at the end */
 section.recap li {
-  font-size: 26px;
+  font-size: 30px;
 }
 
 section.terminal footer,
@@ -337,6 +342,7 @@ section.terminal::after {
 
 /* A picture on the left third, chosen with a second class: night, books or question */
 section.picture {
+  font-size: 27px;
   background: var(--page) left / auto 100% no-repeat;
   padding-left: 520px;
 }
@@ -380,14 +386,14 @@ section.diagram-slide p:has(> .diagram):has(+ :is(p, ul, ol)) .diagram {
 }
 
 section.diagram-slide p {
-  font-size: 24px;
+  font-size: 28px;
   margin-bottom: 14px;
 }
 
 section.diagram-slide :is(ul, ol) {
   column-gap: 48px;
   columns: 2;
-  font-size: 23px;
+  font-size: 26px;
   line-height: 1.34;
   margin-bottom: 0;
 }

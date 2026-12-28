@@ -16,6 +16,7 @@ import { findDifferences } from './alignment.mjs'
 import { mathBlocks } from './math.mjs'
 
 const REPO_URL = 'https://github.com/chabrioche/agentic-ai-course/blob/main/'
+const AUTHOR = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).author
 const USAGE = 'Usage: npm run export -- <topic-folder> [--only handout|slides|lab] [--out <folder>] [--design <name>]\n' +
   '       npm run export -- --example [--design <name>]      show every layout of a design'
 
@@ -63,7 +64,7 @@ async function exportBooklet(source, output, isPreview, design, { kind, label })
   }).use(githubAlerts).use(mathBlocks).use(inlineDiagrams, { folder: dirname(source) }).disable('replacements')
   const body = md.render(keepLightImages(readSource(source, isPreview)))
   const css = readStyle(design, 'base.css') + readStyle(design, 'handout.css')
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="${AUTHOR}">
 <base href="${pathToFileURL(source)}"><style>${css}</style></head><body>${body}</body></html>`
 
   const work = mkdtempSync(join(tmpdir(), 'booklet-'))
@@ -90,7 +91,7 @@ async function exportBooklet(source, output, isPreview, design, { kind, label })
     if (missing.length) throw new Error(`Missing images:\n${missing.join('\n')}`)
 
     await page.evaluate(() => document.fonts.ready)
-    const { coverIsFull } = await page.evaluate(makeBooklet, { kind, label, link: REPO_URL + relative(ROOT, source) })
+    const { coverIsFull } = await page.evaluate(makeBooklet, { kind, label, author: AUTHOR, link: REPO_URL + relative(ROOT, source) })
     if (coverIsFull) {
       const message = `Too much text on the cover of ${source}. Shorten the title, the introduction or the goals.`
       if (!isPreview) throw new Error(message)

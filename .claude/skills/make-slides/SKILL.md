@@ -27,8 +27,8 @@ They support someone who is speaking. The full explanation stays in the lesson.
   For a second slide about the same part, add a detail: "Closed- and open-weight models: examples of providers".
 - Use the words, the diagrams and the numbers of the lesson. The export compares the titles, the diagrams and
   the numbers, and stops if they are different. Compare the sentences yourself.
-- A slide must be clear without the speaker. Write full sentences, and explain every diagram in a numbered
-  list under it. Split a full slide in two, and keep the text size.
+- A slide shows only the main idea: 3 short bullets, or a diagram with a few words for each number. Too much text is
+  heavy to look at. Move the examples, the details and the sources to the speaker notes. The PDF has the full text.
 - Layouts and notes come from the design. Do not add `<style>` or colors in `slides.md`.
 - Put a blank line before each `---`. Without it, Markdown turns the text above into a title and joins
   the two slides.

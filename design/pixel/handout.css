@@ -110,6 +110,13 @@ h1 + p {
   margin: 0 0 6mm;
 }
 
+/* The author, under the question */
+.author {
+  color: #ffc533;
+  font-size: 12pt;
+  margin: 0 0 8mm;
+}
+
 h1 + p strong {
   font-weight: 400;
 }
@@ -278,7 +285,7 @@ img,
 }
 
 .diagram {
-  width: 78%;
+  width: 74%;
 }
 
 /* A thin frame separates the diagram from the text. Slides do not need it. */
@@ -359,8 +366,16 @@ summary {
   break-after: avoid;
 }
 
-:is(p, div):has(> .diagram, > p > .diagram) + :is(ol, ul) {
+/* A list, an example or a formula is never cut between two pages, and it stays with the text that it follows. Only the
+   contents, the sources and the steps of a lab can be long enough to need two pages. */
+.lesson section:not(.contents, .sources) :is(ol, ul, blockquote) {
   break-inside: avoid;
+}
+
+.lesson section :is(p, .formula, table, div[align]):has(+ :is(blockquote, .formula, ul, ol)),
+.lesson section .formula,
+.lesson section h3 + p:has(+ p > strong:first-child) {
+  break-after: avoid;
 }
 
 /* The author adds a break with <!-- page break --> on its own line. */

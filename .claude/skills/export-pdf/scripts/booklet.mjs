@@ -1,6 +1,6 @@
 // Turns the HTML of a lesson or a lab into a booklet: a cover, then one block per section.
 // Runs in the browser, so it cannot use anything from outside the function.
-export function makeBooklet({ kind, label, link }) {
+export function makeBooklet({ kind, label, author, link }) {
   // The other headings of a lesson are its own questions, and they are numbered.
   const KNOWN = {
     'What you will learn': 'goals',
@@ -63,6 +63,17 @@ export function makeBooklet({ kind, label, link }) {
     title.textContent = capital(title.textContent.replace(/^Lab: /, ''))
     document.title = title.textContent
   }
+  const name = document.createElement('p')
+  name.className = 'author'
+  name.textContent = author
+  // Under the question of a lesson, or the goal of a lab
+  const question = title?.nextElementSibling
+  if (question?.tagName === 'P') question.after(name)
+  else title?.after(name)
+  const footer = document.createElement('style')
+  footer.textContent = `@page { @bottom-left { content: ${JSON.stringify(`Agentic AI Course, by ${author}`)} } }
+    @page :first { @bottom-left { content: none } }`
+  document.head.append(footer)
   const top = document.createElement('p')
   top.className = 'label'
   top.textContent = label
@@ -125,7 +136,7 @@ export function makeBooklet({ kind, label, link }) {
     const source = document.createElement('a')
     source.href = link
     source.textContent = 'Read the latest version on GitHub'
-    about.append('Agentic AI Course. License: CC BY 4.0. ', source, '.')
+    about.append(`Agentic AI Course, by ${author}. `, 'License: CC BY 4.0. ', source, '.')
     contents.append(name, list, ...cover.querySelectorAll('.markdown-alert'), about)
     cover.after(contents)
   }

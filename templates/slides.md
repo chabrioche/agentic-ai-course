@@ -4,6 +4,7 @@ theme: agentic-ai-course
 paginate: true
 footer: Agentic AI Course
 title: Topic title
+author: Pierre Chabriel
 ---
 
 <!-- _class: title -->
@@ -11,6 +12,8 @@ title: Topic title
 # Topic title
 
 The question this lesson answers?
+
+Pierre Chabriel
 
 <!-- TODO: speaker notes. Say why this question matters at work. -->
 

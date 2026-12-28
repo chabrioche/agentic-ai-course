@@ -1,6 +1,7 @@
 {
   "name": "agentic-ai-course",
   "private": true,
+  "author": "Pierre Chabriel",
   "description": "Tools that turn the lessons into PDF slides and handouts",
   "type": "module",
   "engines": {

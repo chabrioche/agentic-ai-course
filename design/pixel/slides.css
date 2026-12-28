@@ -75,6 +75,10 @@ section.title :is(h1, p) {
   color: #ffffff;
 }
 
+section.title p + p {
+  color: #ffc533;
+}
+
 section.title h1 {
   font-size: 96px;
 }

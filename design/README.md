@@ -106,6 +106,7 @@ The export builds the booklet from the headings of [`templates/lesson.md`](../te
 | Markdown | In the booklet |
 | --- | --- |
 | `#` title, the bold question and the introduction | The cover |
+| `author` in `package.json` | The name on the cover and at the bottom of each page |
 | `## What you will learn` | The goals, on the cover |
 | Your own `##` questions in a lesson | Numbered sections: 1, 2, 3. Each one starts on a new page |
 | An alert before the first part | A note under the contents |
@@ -118,7 +119,7 @@ The export builds the booklet from the headings of [`templates/lesson.md`](../te
 | An empty cell in a table | Room to write by hand |
 | `<details>` | Open, because a PDF cannot unfold it |
 
-Inside a section, let the text fill the pages. The export already keeps a title with its text, and a diagram with the sentence
+Inside a section, let the text fill the pages. The export never cuts a list or an example between two pages, and it keeps a title with its text, and a diagram with the sentence
 that introduces it and the list that explains it. Add a page break only to correct a real problem, such as a diagram far from its explanation.
 
 Do not write the numbers of the sections yourself. On the cover, stay within a title of 2 lines, an
@@ -175,12 +176,13 @@ diagram fills the room that the text leaves, so a short text gives a larger diag
 On a slide, stay within these limits. The export stops when a slide is too full.
 
 - a title of 50 characters, to stay on one line;
-- 5 bullets of 1 to 3 lines, or a short paragraph, a table and 3 bullets;
-- 5 list items of 2 or 3 lines under a diagram;
+- 3 bullets of 1 line, or 2 lines at most. Only the goals and the key points can have 5;
+- one sentence with a table;
+- 4 or 5 items of a few words under a diagram, or one sentence;
 - 10 lines of code, with 36 characters a line in a `split` slide and 60 in a normal one.
 
-Write full sentences: students read the slides again after the session. If the content does not fit, make
-two slides. Never make the text smaller.
+A slide shows only the main idea. Put the examples, the details and the sources in the speaker notes: students find the full text in
+the PDF of the lesson. If the content does not fit, shorten it, then make two slides. Never make the text smaller.
 
 ## Add a design
 
