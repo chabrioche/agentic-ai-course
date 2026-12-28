@@ -93,6 +93,31 @@ const SCENES = {
         sit('kitten', 40, 11, 1, 520) + sit('helmet', 1040, 14, 0)
     },
   },
+  // The loop of an agent: parcels go round from the model to a tool, then to the result. The flag is the goal.
+  '03-what-is-an-agent/header': {
+    title: 'What is an agent?',
+    label: 'A tabby cat with a hard hat sits inside a belt that goes round. Parcels pass a blue machine, a document and a tool. A black cat looks out of a mug on the left, and a yellow flag stands on the right.',
+    css: '@keyframes round{0%{transform:translate(340px,560px)}28%{transform:translate(340px,190px)}72%{transform:translate(890px,190px)}100%{transform:translate(890px,560px)}}@keyframes think{0%,100%{opacity:1}50%{opacity:.4}}@keyframes wave{50%{transform:translateY(10px)}}',
+    draw() {
+      const parcel = (color, line, late, x, y) =>
+        `<g transform="translate(${x} ${y})" style="animation:round 12s steps(24) ${-late}s infinite">${boxes(color, [0, 0, 50, 50])}${boxes(line, [10, 10, 30, 10], [10, 30, 20, 10])}</g>`
+      const plate = (x, y) => boxes(BLUES[4], [x, y, 130, 130]) + boxes(BLUES[3], [x, y, 120, 120]) + boxes(BLUES[2], [x, y, 120, 10])
+      const nodes = [[320, 330], [320, 370], [360, 310], [360, 350], [360, 390], [400, 350]]
+      return boxes(SHADE, [1090, 0, 190, 100], [1170, 100, 110, 90], [1000, 190, 170, 80], [90, 200, 120, 60], [150, 260, 120, 70]) +
+        // The belt
+        boxes(METAL, [350, 200, 580, 30], [350, 200, 30, 330], [900, 200, 30, 330]) + boxes(INK, [350, 200, 580, 10], [350, 200, 10, 330], [920, 200, 10, 330]) +
+        boxes(STEEL, ...[420, 500, 780, 860].map((x) => [x, 215, 20, 10]), ...[250, 450, 490].flatMap((y) => [[365, y, 10, 20], [905, y, 10, 20]])) +
+        parcel(YELLOW, GOLD, 0, 430, 190) + parcel('#aebbd2', STEEL, 4, 800, 190) + parcel(BLUES[1], BLUES[3], 8, 340, 460) +
+        // The model, the document and the tool, in front of the belt
+        plate(300, 290) + boxes(INK, [310, 305, 100, 95]) + nodes.map(([x, y], i) => `<g style="animation:think 3s steps(4) ${i * 0.5 - 3}s infinite">${boxes(i < 2 ? YELLOW : BLUES[1], [x, y, 10, 10])}</g>`).join('') +
+        boxes('#a9c6f5', [600, 170, 90, 100]) + boxes(WHITE, [590, 160, 90, 100]) + boxes(BLUES[2], [600, 180, 70, 10], [600, 200, 50, 10], [600, 220, 70, 10], [600, 240, 30, 10]) +
+        plate(850, 290) + boxes(WHITE, [880, 310, 10, 30], [910, 310, 10, 30], [880, 340, 40, 10], [890, 350, 20, 40]) +
+        // The goal
+        boxes(STEEL, [1120, 300, 10, 220]) + boxes(INK, [1090, 510, 70, 10]) +
+        `<g style="animation:wave 3s steps(1) infinite">${boxes(YELLOW, [1130, 300, 50, 70], [1180, 310, 50, 70])}${boxes(GOLD, [1130, 360, 50, 10], [1180, 370, 50, 10])}</g>` +
+        desk + sit('kitten', 40, 11, 1, 520) + sit('helmet', 540, 15, 0)
+    },
+  },
   // One skill among many: a card comes out of its drawer when the task needs it. The other drawers stay closed.
   '04-what-is-a-skill/header': {
     title: 'What is a skill?',
