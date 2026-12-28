@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="255" viewBox="-48 -48 1232 436" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="432" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <rect class="box box-tool" x="2" y="2" width="238" height="190" fill="#e3e8f1"/>
+  <text x="121" y="82" font-size="36" font-weight="700">Result</text>
+  <text x="121" y="124">text, code</text>
+  <text x="121" y="166">or action</text>
+  <circle class="box" cx="32" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="32" y="42">1</text>
+  <rect class="box" x="300" y="2" width="238" height="190" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <text x="419" y="82" font-size="36" font-weight="700">Checks</text>
+  <text x="419" y="124">tests, format,</text>
+  <text x="419" y="166">calculations</text>
+  <circle class="box" cx="330" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="330" y="42">2</text>
+  <path class="line" d="M240 97H278" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(296 97) rotate(0)"/>
+  <rect class="box box-you" x="598" y="2" width="238" height="190" fill="#ffe08a"/>
+  <text x="717" y="82" font-size="36" font-weight="700">Review</text>
+  <text x="717" y="124">by a person</text>
+  <text x="717" y="166">who knows</text>
+  <circle class="box" cx="628" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="628" y="42">3</text>
+  <path class="line" d="M538 97H576" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(594 97) rotate(0)"/>
+  <rect class="box box-tool" x="896" y="2" width="238" height="190" fill="#e3e8f1"/>
+  <text x="1015" y="82" font-size="36" font-weight="700">Use</text>
+  <text x="1015" y="124">sent, published</text>
+  <text x="1015" y="166">or merged</text>
+  <circle class="box" cx="926" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="926" y="42">4</text>
+  <path class="line" d="M836 97H874" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(892 97) rotate(0)"/>
+  <path class="line" d="M419 192V300" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="line" d="M717 192V300H121V214" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(121 196) rotate(-90)"/>
+  <rect class="box" x="270" y="262" width="300" height="76" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <text x="420" y="310" font-weight="700">correct it</text>
+  <circle class="box" cx="270" cy="300" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="270" y="310">5</text>
+  <text x="735" y="262" text-anchor="start">if a check fails</text>
+</svg>

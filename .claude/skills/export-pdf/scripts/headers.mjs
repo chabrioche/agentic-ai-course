@@ -177,6 +177,38 @@ const SCENES = {
         sit('dark', 40, 13, 0) + sit('helmet', 1040, 14, 2)
     },
   },
+  // The four habits of the lesson, on a board: a request, a check, a protection and a cost. Each one is ticked in its turn.
+  '06-recommendations/header': {
+    title: 'Recommendations',
+    label: 'A board shows four lines with a speech bubble, a magnifier, a padlock and coins. A green tick appears on each line in turn. A black cat looks at the board, and a tabby cat stretches on the right.',
+    css: '',
+    draw() {
+      const rows = [210, 290, 370, 450]
+      const signs = [
+        // A speech bubble
+        (y) => boxes(YELLOW, [500, y, 60, 40], [510, y + 40, 10, 10]) + boxes(GOLD, [510, y + 10, 40, 10], [510, y + 25, 20, 5]),
+        // A magnifier
+        (y) => boxes(INK, [510, y, 30, 10], [500, y + 10, 10, 20], [540, y + 10, 10, 20], [510, y + 30, 30, 10], [540, y + 35, 10, 10], [550, y + 40, 10, 10]) + boxes(BLUES[0], [510, y + 10, 30, 20]),
+        // A padlock
+        (y) => boxes(STEEL, [515, y, 30, 10], [510, y + 5, 10, 20], [540, y + 5, 10, 20]) + boxes(BLUES[3], [500, y + 20, 60, 30]) + boxes(YELLOW, [525, y + 30, 10, 10]),
+        // Coins
+        (y) => boxes(YELLOW, [500, y + 40, 30, 10], [500, y + 25, 30, 10], [540, y + 40, 30, 10], [540, y + 25, 30, 10], [540, y + 10, 30, 10]) + boxes(GOLD, [500, y + 35, 30, 5], [540, y + 35, 30, 5], [540, y + 20, 30, 5]),
+      ]
+      const tick = (y) => boxes(WHITE, [790, y + 20, 10, 10], [800, y + 30, 10, 10], [810, y + 20, 10, 10], [820, y + 10, 10, 10])
+      const lines = [[590, 150, 90], [590, 110, 130], [590, 160, 70], [590, 130, 110]]
+      this.css += rows.map((_, i) => `@keyframes tick${i}{0%{opacity:0}${10 + i * 15}%,100%{opacity:1}}`).join('')
+      return boxes(SHADE, [90, 220, 160, 60], [170, 180, 140, 40], [1000, 200, 200, 60], [940, 260, 120, 50]) +
+        desk +
+        // The board and its clip
+        boxes(BLUES[4], [450, 180, 440, 340]) + boxes(BLUES[3], [450, 180, 430, 340]) + boxes(WHITE, [470, 195, 390, 325]) +
+        boxes(INK, [600, 160, 130, 30]) + boxes(STEEL, [620, 170, 90, 10]) +
+        boxes(SHADE, ...rows.slice(1).map((y) => [490, y - 20, 350, 5])) +
+        rows.map((y, i) => signs[i](y) + boxes('#a9b5ca', [lines[i][0], y + 10, lines[i][1], 10]) + boxes(SHADE, [lines[i][0], y + 30, lines[i][2], 10]) +
+          boxes(STEEL, [780, y, 60, 50]) + boxes(WHITE, [790, y + 10, 40, 30]) +
+          `<g style="animation:tick${i} 10s step-end infinite">${boxes(GREEN, [780, y, 60, 50])}${tick(y)}</g>`).join('') +
+        sit('dark', 130, 14, 0) + sit('stretch', 930, 14, 1)
+    },
+  },
 }
 
 for (const [name, scene] of Object.entries(SCENES)) {

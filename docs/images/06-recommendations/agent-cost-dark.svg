@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="325" viewBox="-48 -48 1232 556" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <style>
+    .diagram { fill: #f0f6fc; }
+    .diagram .back { fill: #0d1117; stroke: #56637f; }
+    .diagram .box { fill: #18243f; stroke: #8492b0; }
+    .diagram .box-main { fill: #1f5fbf; stroke: none; }
+    .diagram .box-you { fill: #7a5900; stroke: none; }
+    .diagram .box-tool { fill: #3b4660; stroke: none; }
+    .diagram .line { stroke: #f0f6fc; }
+  </style>
+  <rect class="back" x="-46" y="-46" width="1228" height="552" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <rect class="box box-tool" x="20" y="308" width="110" height="62" fill="#e3e8f1"/>
+  <text x="75" y="294" font-weight="700">10,000</text>
+  <text x="75" y="410">1</text>
+  <rect class="box box-you" x="180" y="270" width="110" height="100" fill="#ffe08a"/>
+  <rect class="box box-tool" x="180" y="258" width="110" height="12" fill="#e3e8f1"/>
+  <text x="235" y="244" font-weight="700">18,000</text>
+  <text x="235" y="410">5</text>
+  <rect class="box box-you" x="340" y="208" width="110" height="162" fill="#ffe08a"/>
+  <rect class="box box-tool" x="340" y="195" width="110" height="12" fill="#e3e8f1"/>
+  <text x="395" y="181" font-weight="700">28,000</text>
+  <text x="395" y="410">10</text>
+  <rect class="box box-you" x="500" y="145" width="110" height="225" fill="#ffe08a"/>
+  <rect class="box box-tool" x="500" y="132" width="110" height="12" fill="#e3e8f1"/>
+  <text x="555" y="118" font-weight="700">38,000</text>
+  <text x="555" y="410">15</text>
+  <rect class="box box-you" x="660" y="82" width="110" height="288" fill="#ffe08a"/>
+  <rect class="box box-tool" x="660" y="70" width="110" height="12" fill="#e3e8f1"/>
+  <text x="715" y="56" font-weight="700">48,000</text>
+  <text x="715" y="410">20</text>
+  <path class="line" d="M2 372H792" fill="none" stroke="#101a33" stroke-width="4"/>
+  <text x="397" y="454">step of the agent</text>
+  <rect class="box box-tool" x="850" y="40" width="36" height="36" fill="#e3e8f1"/>
+  <text x="904" y="68" text-anchor="start">new text</text>
+  <rect class="box box-you" x="850" y="100" width="36" height="36" fill="#ffe08a"/>
+  <text x="904" y="128" text-anchor="start">text sent again</text>
+  <rect class="box" x="850" y="200" width="284" height="172" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <text x="992" y="264" font-size="36" font-weight="700">580,000</text>
+  <text x="992" y="306">input tokens</text>
+  <text x="992" y="348">for 20 steps</text>
+</svg>
