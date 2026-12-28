@@ -83,6 +83,11 @@ section.title h1 {
   font-size: 96px;
 }
 
+/* A title that needs a smaller size to stay on one line */
+section.title.long h1 {
+  font-size: 70px;
+}
+
 section.section {
   align-content: center;
   background: url('backgrounds/section-1.svg') center / 100% 100% no-repeat;
