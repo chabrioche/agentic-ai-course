@@ -85,7 +85,8 @@ Each topic has its own folder in [`courses/`](courses), with the same content:
 - **`slides/`**: the slides.
 - **`handout.pdf`**: the lesson as a PDF, to print or read offline.
 - **`code/`**: ready-to-use code, when the topic needs it.
-- **`lab/`**: hands-on work, with instructions (also as a PDF), files to start from and a solution.
+- **`lab/`**: hands-on work, with instructions (also as a PDF), files to start from, and a solution when the
+  lab needs one.
 
 The first lesson and its [lab](courses/01-what-is-an-llm/lab/README.md) are ready. The other topics are being prepared.
 
