@@ -244,6 +244,7 @@ blockquote {
 
 .diagram .back {
   fill: none;
+  stroke: none;
 }
 
 .diagram :is(.box-main, .box-you, .box-tool) {

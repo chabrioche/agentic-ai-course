@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="840" height="311" viewBox="-24 -24 1184 438" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="284" viewBox="-48 -48 1232 486" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
   <style>
     .diagram { fill: #f0f6fc; }
-    .diagram .back { fill: #0d1117; }
+    .diagram .back { fill: #0d1117; stroke: #56637f; }
     .diagram .box { fill: #18243f; stroke: #8492b0; }
     .diagram .box-main { fill: #1f5fbf; stroke: none; }
     .diagram .box-you { fill: #7a5900; stroke: none; }
     .diagram .box-tool { fill: #3b4660; stroke: none; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
-  <rect class="back" x="-24" y="-24" width="1184" height="438" fill="#ffffff"/>
+  <rect class="back" x="-46" y="-46" width="1228" height="482" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
   <rect class="box box-you" x="2" y="20" width="300" height="170" fill="#ffe08a"/>
   <text x="152" y="76" font-size="36" font-weight="700">Text</text>
   <text x="152" y="118">“Please find</text>
