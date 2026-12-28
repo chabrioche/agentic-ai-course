@@ -97,8 +97,13 @@ numbers, a message, a key or an action. Do not add other subjects or characters,
   frames that it passes. The cats blink, breathe or move their tail. Only one signal moves at a time, because the reader
   has text next to it. The pictures stay still for people who turned animations off, and
   the pictures of the PDFs never move.
+- **Headers**: on GitHub, a lesson or a lab can open with a picture that carries its title, like the main README. Each one has
+  its own scene, about its subject, with the two cats and no other text. The Markdown is
+  `<h1><img alt="The title" src="..." width="100%"></h1>`: the booklet uses the `alt` text as its title. Draw the scene in
+  `headers.mjs`, in the folder of the scripts below, then run `npm run headers`. Header files have their own background,
+  so one file works in the light and dark modes of GitHub.
 
-`npm run scenes` draws all of them again after a change in `.claude/skills/export-pdf/scripts/scenes.mjs`. In the same
+`npm run scenes` draws all the others again after a change in `.claude/skills/export-pdf/scripts/scenes.mjs`. In the same
 folder, `pixels.mjs` contains the cats, and `drawings.mjs` contains the frame, the wires and the tiles.
 
 ## The main README
