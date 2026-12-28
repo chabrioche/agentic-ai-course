@@ -1,4 +1,4 @@
-# What is an LLM?
+<h1><img alt="What is an LLM?" src="../../docs/images/01-what-is-an-llm/header.svg" width="100%"></h1>
 
 **What is a large language model, and how does it work?**
 

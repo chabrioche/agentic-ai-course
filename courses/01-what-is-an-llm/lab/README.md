@@ -1,4 +1,4 @@
-# Lab: What is an LLM?
+<h1><img alt="Lab: What is an LLM?" src="../../../docs/images/01-what-is-an-llm/lab-header.svg" width="100%"></h1>
 
 **Ask questions to a small LLM on your own computer, and observe how it works.**
 

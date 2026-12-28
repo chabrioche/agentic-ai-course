@@ -16,8 +16,8 @@ function headings(text) {
 }
 
 function diagrams(text) {
-  // The strips between the sections of a lesson are not diagrams.
-  const files = [...text.replace(/images\/sections\/[\w-]+\.svg/g, '').matchAll(/([\w-]+)\.svg/g)].map((match) => match[1])
+  // The header of a lesson and the strips between its sections are not diagrams.
+  const files = [...text.replace(/<h1>.*<\/h1>|images\/sections\/[\w-]+\.svg/g, '').matchAll(/([\w-]+)\.svg/g)].map((match) => match[1])
   return [...new Set(files)].filter((name) => !name.endsWith('-dark'))
 }
 

@@ -19,6 +19,9 @@ export function makeBooklet({ kind, label, author, link }) {
   }
   const capital = (text) => text[0].toUpperCase() + text.slice(1)
 
+  // On GitHub, a header can carry the title. The cover of the booklet needs the text.
+  for (const header of document.querySelectorAll('h1 img')) header.replaceWith(header.alt)
+
   // These banners separate the sections on GitHub. In the booklet, each section already starts a new page.
   for (const image of document.querySelectorAll('img[src*="images/sections/"]')) {
     const block = image.parentElement === document.body ? image : image.parentElement
