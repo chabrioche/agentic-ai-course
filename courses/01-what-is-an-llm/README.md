@@ -227,6 +227,21 @@ changes with the vocabulary and with the `language`.
 The vector that represents a token is called an **embedding**. The model learns its values during training. As a 
 result, tokens used in similar contexts get `similar vectors`.
 
+We can see each vector as a point on a map. The diagram shows nine words on this map.
+
+<div align="center">
+
+![Map of nine words. The documents report, file and invoice are in one area, the actions send, write and read in another, and the fruits banana, apple and orange in a third. A short line links report and file, and a long dashed line links report and banana](../../docs/images/01-what-is-an-llm/embeddings.svg#gh-light-mode-only)
+![Map of nine words. The documents report, file and invoice are in one area, the actions send, write and read in another, and the fruits banana, apple and orange in a third. A short line links report and file, and a long dashed line links report and banana](../../docs/images/01-what-is-an-llm/embeddings-dark.svg#gh-dark-mode-only)
+
+</div>
+
+1. **Close points**: "report" and "file" are used in similar sentences, so their vectors are similar.
+2. **Distant points**: "report" and "banana" are rarely used in the same way, so their vectors are different.
+
+> [!NOTE]
+> The positions are invented, and the map has only two dimensions. A real vector has thousands of values.
+
 > For example, in Llama 3, this vector has 4,096 values in the 8B model and 16,384 in the 405B model
 > ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
 
@@ -379,12 +394,20 @@ The diagram shows the two stages, and what each one produces.
 
 ### Pre-training
 
-During pre-training, the model reads real text and predicts each next token. Three steps are repeated on very large 
-amounts of text:
+During pre-training, the model reads real text and predicts each next token. The diagram shows the four steps, which are 
+repeated on very large amounts of text. Here, the real text is "Please find attached the report".
 
-1. The model gives a probability to each possible token.
-2. The **loss** measures the error. It is high when the real token had a low probability.
-3. An algorithm called **gradient descent** adjusts the parameters to `reduce the loss`.
+<div align="center">
+
+![Loop of pre-training. The text Please find attached the enters the model. The model gives only 5% to the token report. The loss compares this answer with the real next token, report. An arrow goes back to the model and adjusts its parameters, so that report gets more than 5% next time](../../docs/images/01-what-is-an-llm/pre-training-loop.svg#gh-light-mode-only)
+![Loop of pre-training. The text Please find attached the enters the model. The model gives only 5% to the token report. The loss compares this answer with the real next token, report. An arrow goes back to the model and adjusts its parameters, so that report gets more than 5% next time](../../docs/images/01-what-is-an-llm/pre-training-loop-dark.svg#gh-dark-mode-only)
+
+</div>
+
+1. **Text**: the model receives the beginning of a real text.
+2. **Prediction**: the model gives a probability to each possible token. Here, "report" gets only 5%, an invented value.
+3. **Error**: the **loss** measures the error. It is high when the real token had a low probability.
+4. **Adjustment**: an algorithm called **gradient descent** adjusts the parameters to `reduce the loss`.
 
 `Nobody has to label the data`, because the correct answer is already in the text: it is the next token. This is called 
 **self-supervised** learning. To predict well, the model must learn grammar, facts and patterns of reasoning.
@@ -447,7 +470,20 @@ The diagram shows the role of each part.
 
 The model is **stateless**: it keeps nothing between two requests. This is why the application usually sends the 
 `whole conversation` again each time 
-([Claude documentation](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)).
+([Claude documentation](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)). The diagram shows 
+two requests of the same conversation.
+
+<div align="center">
+
+![Two requests of one conversation. In the first request, the model receives: the meeting is on Monday, and answers: noted. The model then keeps nothing. In the second request, it receives the first message, its own answer and the new question: when is the meeting? It answers: on Monday](../../docs/images/01-what-is-an-llm/no-memory.svg#gh-light-mode-only)
+![Two requests of one conversation. In the first request, the model receives: the meeting is on Monday, and answers: noted. The model then keeps nothing. In the second request, it receives the first message, its own answer and the new question: when is the meeting? It answers: on Monday](../../docs/images/01-what-is-an-llm/no-memory-dark.svg#gh-dark-mode-only)
+
+</div>
+
+1. **First request**: the model receives the first message, and answers.
+2. **Between the requests**: the model keeps nothing, not even its own answer.
+3. **Second request**: the application sends the old messages again, with the new question in bold. The model finds the 
+   answer in this text.
 
 > [!NOTE]
 > An application can change its model without changing its interface. The user does not always know which model answers.
