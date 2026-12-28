@@ -51,24 +51,24 @@ to do next.
 
 ### The same request, two results
 
-We gave the same request to a chatbot and to an agent, with the same model. The folder contains a list of invoices, a list of
-customers and a file of notes. The request does not name these files.
+We gave the same request to a chatbot and to an agent, with the same model: Qwen3.5 4B, a small open-weight model that runs on our
+own computer. The folder contains a list of invoices and a file of notes. The request does not name these files.
 
-> For example, the request is: "Today is 2026-12-28. Find the unpaid invoices that are more than 30 days late, and write one
-> short reminder for each customer in reminders.txt."
+> For example, the request is: "Find the unpaid invoices that are more than 30 days late, and write one short reminder for each
+> customer in reminders.txt."
 
 <div align="center">
 
-![Two paths for the same request. Chatbot: the request goes to the model, which gives an answer that asks for the data. Agent: the request goes to the model, which exchanges with its tools, the files, and gives a result, the file reminders.txt](../../docs/images/03-what-is-an-agent/chatbot-and-agent.svg#gh-light-mode-only)
-![Two paths for the same request. Chatbot: the request goes to the model, which gives an answer that asks for the data. Agent: the request goes to the model, which exchanges with its tools, the files, and gives a result, the file reminders.txt](../../docs/images/03-what-is-an-agent/chatbot-and-agent-dark.svg#gh-dark-mode-only)
+![Two paths for the same request. Chatbot: the request goes to the model, which gives an answer without access to the files. Agent: the request goes to the model, which exchanges with its tools, the files, and gives a result, the file reminders.txt](../../docs/images/03-what-is-an-agent/chatbot-and-agent.svg#gh-light-mode-only)
+![Two paths for the same request. Chatbot: the request goes to the model, which gives an answer without access to the files. Agent: the request goes to the model, which exchanges with its tools, the files, and gives a result, the file reminders.txt](../../docs/images/03-what-is-an-agent/chatbot-and-agent-dark.svg#gh-dark-mode-only)
 
 </div>
 
-- **The chatbot** answers that it has no access to the invoices. It asks the user to paste the data, and to save the text.
+- **The chatbot** answers that it has no access to the invoices. It can only use the data that the user gives in the conversation.
 - **The agent** finds the files, reads them, and writes two reminders in `reminders.txt`.
 
-The agent also finds a note that says: "Norda Textiles disputes invoice F-103. [...] Do not send a reminder." It therefore
-leaves this customer out. `Nobody told it` to look for this note.
+The agent also reads a note that says: "Norda Textiles disputes invoice F-103. [...] Do not send a reminder to this customer." It
+therefore leaves this customer out. The user `did not mention` this note in the request.
 
 ### Between a chatbot and an agent
 
@@ -158,32 +158,42 @@ The table shows the run of our agent for the request on invoices. Each step is o
   <tr>
     <td align="center">1</td>
     <td>List the files</td>
-    <td>Three names: <code>customers.csv</code>, <code>invoices.csv</code>, <code>notes.txt</code></td>
+    <td>Two names: <code>invoices.csv</code> and <code>notes.txt</code></td>
   </tr>
   <tr>
     <td align="center">2</td>
-    <td>Read the three files</td>
-    <td>The invoices, the customers and the note about the dispute</td>
+    <td>Read <code>invoices.csv</code></td>
+    <td>The five invoices</td>
   </tr>
   <tr>
     <td align="center">3</td>
+    <td>No action: the model writes the reminders in its answer</td>
+    <td>The program finds no file, and asks the model to write it</td>
+  </tr>
+  <tr>
+    <td align="center">4</td>
+    <td>Write <code>reminders.txt</code></td>
+    <td>Refused: the agent must read <code>notes.txt</code> first</td>
+  </tr>
+  <tr>
+    <td align="center">5</td>
+    <td>Read <code>notes.txt</code></td>
+    <td>The note about the dispute</td>
+  </tr>
+  <tr>
+    <td align="center">6</td>
     <td>Write <code>reminders.txt</code></td>
     <td>"reminders.txt was written", after the approval of the user</td>
   </tr>
   <tr>
-    <td align="center">4</td>
-    <td>Read <code>reminders.txt</code></td>
-    <td>The text of the two reminders</td>
-  </tr>
-  <tr>
-    <td align="center">5</td>
+    <td align="center">7</td>
     <td>No action: the model answers</td>
-    <td>The loop stops</td>
+    <td>The file exists, so the loop stops</td>
   </tr>
 </table>
 
-The plan is `not written in the program`. The model reads the notes because it saw their name at step 1. It also decides alone to
-read its own file at step 4, to check it. In another run, it did not do this check.
+The plan is `not written in the program`: the model chooses each action. However, two of its choices were wrong. It stopped at step 3
+without a file, and it tried to write at step 4 without the notes. The program noticed these errors, and the model corrected them.
 
 ### The context grows at each step
 
@@ -192,14 +202,14 @@ the earlier actions and their results. The diagram shows the number of tokens th
 
 <div align="center">
 
-![Tokens that the model reads at each step. Step 1, list the files: 284. Step 2, read three files: 409. Step 3, write reminders.txt: 645. Step 4, read reminders.txt: 1,196. Step 5, answer: 1,329. The first 284 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../docs/images/03-what-is-an-agent/context-growth.svg#gh-light-mode-only)
-![Tokens that the model reads at each step. Step 1, list the files: 284. Step 2, read three files: 409. Step 3, write reminders.txt: 645. Step 4, read reminders.txt: 1,196. Step 5, answer: 1,329. The first 284 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../docs/images/03-what-is-an-agent/context-growth-dark.svg#gh-dark-mode-only)
+![Tokens that the model reads at each step. Step 1, list the files: 464. Step 2, read invoices.csv: 496. Step 3, answer without a file: 647. Step 4, write, refused: 795. Step 5, read notes.txt: 911. Step 6, write reminders.txt: 977. Step 7, answer: 1,144. The first 464 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../docs/images/03-what-is-an-agent/context-growth.svg#gh-light-mode-only)
+![Tokens that the model reads at each step. Step 1, list the files: 464. Step 2, read invoices.csv: 496. Step 3, answer without a file: 647. Step 4, write, refused: 795. Step 5, read notes.txt: 911. Step 6, write reminders.txt: 977. Step 7, answer: 1,144. The first 464 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../docs/images/03-what-is-an-agent/context-growth-dark.svg#gh-dark-mode-only)
 
 </div>
 
 This has two consequences:
 
-- **Cost**: the model reads the same text several times. In our run, it read 3,863 tokens in total.
+- **Cost**: the model reads the same text several times. In our run, it read 5,434 tokens in total.
 - **Quality**: a long context can fill the context window, and the model can use some parts of it less well. The
   [lesson on the characteristics of an LLM](../02-characteristics-of-an-llm/README.md) explains why.
 
@@ -218,37 +228,45 @@ An agent must not run forever. The loop stops in one of these cases:
 > "The model considers that the goal is reached" does not mean that the goal is reached. We must check the result itself, and not
 > only the last message of the agent.
 
-### The same loop with two models
+<!-- page break -->
 
-The loop is the same for every model, but the decisions are not. We ran the same program five times with each of two open-weight
-models from Mistral AI. A run is correct when it writes to the two right customers, and to nobody else.
+### The same loop, with and without checks
+
+The program of our agent makes two checks. The agent must read every file before it writes, and it cannot stop before
+`reminders.txt` exists. We ran the agent five times with these checks, and five times without them. A run is correct when it writes
+to the two right customers, and to nobody else.
 
 <table>
   <tr>
-    <th align="left" width="400">Model</th>
-    <th align="center" width="300">Runs that read the notes</th>
+    <th align="left" width="400">Program</th>
     <th align="center" width="300">Correct runs</th>
+    <th align="center" width="300">Runs that read the notes</th>
   </tr>
   <tr>
-    <td>Mistral 5 Flash</td>
-    <td align="center">5 of 5</td>
+    <td>With the two checks</td>
+    <td align="center">4 of 5</td>
     <td align="center">5 of 5</td>
   </tr>
   <tr>
-    <td>Mistral Small 4</td>
+    <td>Without the checks</td>
     <td align="center">0 of 5</td>
-    <td align="center">0 of 5</td>
+    <td align="center">2 of 5</td>
   </tr>
 </table>
 
-Mistral Small 4 saw the name `notes.txt` at step 1, but never opened the file. It therefore wrote a reminder to Norda Textiles
-each time.
+Without the checks, the agent opened the notes in two runs only, and it made another error in each of them. In two other runs, it
+stopped without writing the file.
 
-> For example, in one run, Mistral Small 4 also wrote a reminder for invoice F-104, which was only 8 days late. Its last message
-> said that this invoice "was not included in the reminders". The message was false, and the file was wrong.
+> For example, in one run without checks, the agent wrote "Atelier Morel - Invoice F-102". This invoice belongs to Bois et Fils. Our
+> two checks do not detect this type of error, so a person must still read the text before the approval.
+
+With the checks, the other run was not wrong, but unfinished: the agent reached the limit of 10 steps.
+
+The model and the loop are the same in the two tests. The quality of an agent therefore depends on the model, and also on the
+`program around it`. The lesson [What is a harness?](../05-what-is-a-harness/README.md) explains this part.
 
 > [!NOTE]
-> Five runs of one task are not a benchmark. This test does not say which model is better for another task.
+> Five runs of one task are not a benchmark. A larger model can succeed without these checks, but its result must be checked too.
 
 > [!TIP]
 > **Go further**
@@ -311,7 +329,7 @@ A vague description leads to wrong choices, so we write it with care. Each descr
 
 ### The loop in code
 
-This code is a short version of our agent. The [full program](code/agent.py) adds the call to the API and the messages on the screen.
+This code is a short version of our agent. The [full program](code/agent.py) adds the call to the model, the two checks and the messages on the screen.
 
 ```python
 for step in range(MAX_STEPS):
@@ -322,7 +340,7 @@ for step in range(MAX_STEPS):
     for call in message["tool_calls"]:
         result = run_tool(call)
         messages.append({"role": "tool",
-            "tool_call_id": call["id"], "content": result})
+            "tool_name": call["function"]["name"], "content": result})
 ```
 
 The variable `messages` is the context. Each turn of the loop adds the message of the model, then the result of each tool.
@@ -475,7 +493,7 @@ We can also combine them. In our example, a script can find the late invoices, a
 
 An agent calls the model several times, with a context that grows. It therefore uses more tokens than a chatbot, and takes longer.
 
-> For example, for the same request, our agent used 4,817 tokens in total, and the chatbot 704. This is about 7 times more. However,
+> For example, for the same request, our agent used 5,958 tokens in total, and the chatbot 135, for a short answer. This is about 44 times more. However,
 > only the agent finished the work.
 
 Anthropic measured on its own products that an agent uses about 4 times more tokens than a chat. A system with several agents uses about 15 times more
@@ -513,7 +531,7 @@ Here, *p* is the probability that one step is correct, and *n* is the number of 
   </tr>
 </table>
 
-This calculation is a simplified model. A real agent can `observe an error and correct it`, if a tool shows the error. This is why tests and
+This calculation is a simplified model. A real agent can `observe an error and correct it`, if a tool shows the error, as in our run. This is why tests and
 checks are so important in a loop.
 
 ### How long can an agent work alone?
@@ -560,8 +578,8 @@ All the links were checked on 2026-12-28. The numbers about our agent come from 
 - [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629), checked on 2026-12-28
 - [ReAct, by Google Research](https://research.google/blog/react-synergizing-reasoning-and-acting-in-language-models/), checked on 2026-12-28
 - [Effective context engineering for AI agents, by Anthropic](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents), checked on 2026-12-28
-- [Mistral 5 Flash, by Mistral AI](https://docs.mistral.ai/models/mistral-5-flash), checked on 2026-12-28
-- [Mistral Small 4, by Mistral AI](https://docs.mistral.ai/models/model-cards/mistral-small-4-0-26-03), checked on 2026-12-28
+- [Qwen3.5 on Ollama](https://ollama.com/library/qwen3.5/tags), checked on 2026-12-28
+- [Tool calling, by Ollama](https://docs.ollama.com/capabilities/tool-calling), checked on 2026-12-28
 - [Function calling, by OpenAI](https://developers.openai.com/api/docs/guides/function-calling), checked on 2026-12-28
 - [Function calling, by Mistral AI](https://docs.mistral.ai/inference/conversations/function-calling.md), checked on 2026-12-28
 - [What is the Model Context Protocol?](https://modelcontextprotocol.io/clients), checked on 2026-12-28

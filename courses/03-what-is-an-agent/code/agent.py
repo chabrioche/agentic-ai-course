@@ -1,6 +1,7 @@
-"""A small agent: a model, three tools and a loop. It uses only the standard library of Python.
+"""A small agent: a local model, three tools and a loop. It uses only the standard library of Python.
 
 python agent.py             run the agent
+python agent.py --no-check  run the agent without the two checks of the program
 python agent.py --chatbot   send the same request to the same model, without tools
 """
 import json
@@ -10,18 +11,22 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-API_URL = os.environ.get("LLM_API_URL", "https://api.mistral.ai/v1/chat/completions")
-API_KEY = os.environ.get("LLM_API_KEY", "")
-MODEL = os.environ.get("LLM_MODEL", "mistral-5-0-flash")
+OLLAMA = "http://localhost:11434/api/chat"  # Ollama runs the model on this computer
+MODEL = os.environ.get("AGENT_MODEL", "qwen3.5:4b")
+THINK = False  # True: the model writes its reasoning first, which is slower
+CONTEXT_WINDOW = 8192  # in tokens
 
 FOLDER = Path(__file__).parent / "files"
 MAX_STEPS = 10
+OUTPUT = "reminders.txt"
+CHECK = "--no-check" not in sys.argv
+files_read = set()
 
 CHATBOT = "You are a chatbot for an accountant. You have no tools and no access to files. Never invent data."
-SYSTEM = "You help an accountant. Use your tools to work with the files of the folder. Never invent data."
+INSTRUCTIONS = "You help an accountant. Use your tools to work with the files of the folder. Never invent data."
 GOAL = (
-    "Today is 2026-12-28. Find the unpaid invoices that are more than 30 days late, "
-    "and write one short reminder for each customer in reminders.txt."
+    "Find the unpaid invoices that are more than 30 days late, "
+    f"and write one short reminder for each customer in {OUTPUT}."
 )
 
 
@@ -32,10 +37,15 @@ def list_files():
 
 
 def read_file(name):
-    return safe_path(name).read_text(encoding="utf-8")
+    content = safe_path(name).read_text(encoding="utf-8")
+    files_read.add(name)
+    return content
 
 
 def write_file(name, content):
+    unread = [path.name for path in sorted(FOLDER.iterdir()) if path.name not in files_read | {OUTPUT}]
+    if CHECK and unread:  # check 1: the agent reads every file before it writes
+        return f"Refused. Read these files first: {', '.join(unread)}."
     print(f"\n--- The agent wants to write {name} ---\n{content}\n---")
     if input("Allow? (y/n) ").strip().lower() != "y":
         return "Refused by the user. Do not try again."
@@ -70,59 +80,52 @@ DESCRIPTIONS = [
 
 
 def call_model(messages, tools=None):
-    body = {"model": MODEL, "messages": messages}
-    if tools:
-        body["tools"] = tools
-    request = urllib.request.Request(
-        API_URL,
-        data=json.dumps(body).encode(),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"},
-    )
+    body = {"model": MODEL, "messages": messages, "tools": tools or [], "stream": False, "think": THINK,
+            "options": {"num_ctx": CONTEXT_WINDOW}}
+    request = urllib.request.Request(OLLAMA, json.dumps(body).encode(), {"Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(request, timeout=120) as response:
+        with urllib.request.urlopen(request) as response:
             answer = json.load(response)
     except urllib.error.HTTPError as error:
-        sys.exit(f"The API refused the request ({error.code}): {error.read().decode()}")
-    return answer["choices"][0]["message"], answer["usage"]
-
-
-def text_of(message):
-    """Return the text of an answer. Some models send a list of parts, with their reasoning in separate parts."""
-    content = message["content"] or ""
-    if isinstance(content, str):
-        return content
-    return "".join(part["text"] for part in content if part["type"] == "text")
+        sys.exit(f"Ollama refused the request: {error.read().decode()}")
+    except urllib.error.URLError:
+        sys.exit("Ollama does not answer. Open the Ollama application, then try again.")
+    return answer["message"], answer["prompt_eval_count"], answer["eval_count"]
 
 
 def run_tool(call):
     """Run one tool call. An error becomes a text, so that the model can read it and correct itself."""
     try:
-        arguments = json.loads(call["function"]["arguments"])
-        return TOOLS[call["function"]["name"]](**arguments)
+        return TOOLS[call["function"]["name"]](**call["function"]["arguments"])
     except Exception as error:
         return f"Error: {error}"
 
 
 def run_agent(goal):
-    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": goal}]
+    (FOLDER / OUTPUT).unlink(missing_ok=True)  # remove the result of the previous run
+    messages = [{"role": "system", "content": INSTRUCTIONS}, {"role": "user", "content": goal}]
     for step in range(1, MAX_STEPS + 1):
-        message, usage = call_model(messages, DESCRIPTIONS)
+        message, read, written = call_model(messages, DESCRIPTIONS)
         messages.append(message)
-        print(f"\nStep {step}: {usage['prompt_tokens']} tokens read, {usage['completion_tokens']} written")
-        if not message.get("tool_calls"):
-            return text_of(message)  # no tool call: the model gives its final answer
+        print(f"\nStep {step}: {read} tokens read, {written} written", flush=True)
+        if not message.get("tool_calls"):  # the model thinks that the work is done
+            if CHECK and not (FOLDER / OUTPUT).exists():  # check 2: the file must exist
+                print("  check: the file is missing, the agent continues")
+                messages.append({"role": "user", "content": f"{OUTPUT} does not exist. Write it with the tool write_file."})
+                continue
+            return message["content"]
         for call in message["tool_calls"]:
-            print(f"  action: {call['function']['name']} {call['function']['arguments'][:70]}")
+            print(f"  action: {call['function']['name']} {str(call['function']['arguments'])[:70]}")
             result = run_tool(call)
             print(f"  result: {result[:70]!r}")
-            messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
+            messages.append({"role": "tool", "tool_name": call["function"]["name"], "content": result})
     return f"Stopped: the agent did not finish in {MAX_STEPS} steps."
 
 
 def run_chatbot(request):
-    message, usage = call_model([{"role": "system", "content": CHATBOT}, {"role": "user", "content": request}])
-    print(f"{usage['prompt_tokens']} tokens read, {usage['completion_tokens']} written\n")
-    return text_of(message)
+    message, read, written = call_model([{"role": "system", "content": CHATBOT}, {"role": "user", "content": request}])
+    print(f"{read} tokens read, {written} written\n")
+    return message["content"]
 
 
 if __name__ == "__main__":

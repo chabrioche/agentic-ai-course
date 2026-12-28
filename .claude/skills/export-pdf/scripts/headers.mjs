@@ -151,6 +151,28 @@ const SCENES = {
         desk + sit('kitten', 40, 11, 1, 520) + sit('helmet', 540, 15, 0)
     },
   },
+  // An agent asks before it changes a file: the document waits at the barrier, and the black cat opens it.
+  '03-what-is-an-agent/lab-header': {
+    title: 'Lab: What is an agent?',
+    label: 'A document with one yellow line waits in front of a striped barrier. A black cat sits in a booth and opens the barrier. A folder stands on the other side, next to a tabby cat with a hard hat.',
+    css: '@keyframes lift{0%,45%{transform:rotate(0deg)}60%,90%{transform:rotate(-60deg)}100%{transform:rotate(0deg)}}@keyframes ask{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}',
+    draw() {
+      const stripes = Array.from({ length: 8 }, (_, i) => boxes(i % 2 ? WHITE : YELLOW, [530 + i * 40, 380, 40, 30]))
+      return boxes(SHADE, [1090, 0, 190, 100], [1170, 100, 110, 90], [560, 200, 120, 60], [620, 260, 150, 60]) +
+        // The document, with the line that changes
+        boxes('#a9c6f5', [100, 240, 200, 280]) + boxes(WHITE, [80, 220, 200, 300]) +
+        boxes(BLUES[2], [110, 260, 90, 10], [110, 300, 140, 10], [110, 420, 140, 10], [110, 460, 110, 10]) + boxes(YELLOW, [100, 340, 160, 50]) + boxes(INK, [110, 360, 120, 10]) +
+        // The booth
+        boxes(BLUES[4], [340, 200, 200, 20]) + boxes(BLUES[3], [350, 220, 180, 300]) + boxes('#a9c6f5', [370, 240, 140, 160]) + boxes(BLUES[4], [360, 400, 160, 20]) +
+        sit('kitten', 385, 10, 1, 400) + boxes(BLUES[2], [380, 440, 120, 60]) +
+        // The barrier
+        boxes(METAL, [530, 370, 50, 150]) + boxes(INK, [530, 370, 50, 10]) + `<g style="animation:ask 10s step-end infinite">${boxes(YELLOW, [540, 340, 30, 30])}</g>` +
+        `<g style="transform-origin:550px 395px;animation:lift 10s steps(6) infinite">${stripes.join('')}</g>` + boxes(STEEL, [540, 385, 20, 20]) +
+        // The folder
+        boxes(GOLD, [890, 400, 60, 20], [890, 420, 170, 100]) + boxes(WHITE, [900, 410, 130, 60]) + boxes(YELLOW, [890, 440, 170, 80]) +
+        desk + sit('helmet', 1080, 12, 2)
+    },
+  },
   // One skill among many: a card comes out of its drawer when the task needs it. The other drawers stay closed.
   '04-what-is-a-skill/header': {
     title: 'What is a skill?',

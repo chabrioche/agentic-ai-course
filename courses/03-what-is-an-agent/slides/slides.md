@@ -62,13 +62,13 @@ The definition has three parts. The goal is the result that the user wants. The 
 
 ## The same request, two results
 
-![Two paths for the same request. Chatbot: the request goes to the model, which gives an answer that asks for the data. Agent: the request goes to the model, which exchanges with its tools, the files, and gives a result, the file reminders.txt](../../../docs/images/03-what-is-an-agent/chatbot-and-agent.svg)
+![Two paths for the same request. Chatbot: the request goes to the model, which gives an answer without access to the files. Agent: the request goes to the model, which exchanges with its tools, the files, and gives a result, the file reminders.txt](../../../docs/images/03-what-is-an-agent/chatbot-and-agent.svg)
 
-- The **chatbot** asks us to paste the data.
+- The **chatbot** cannot read the files.
 - The **agent** finds the files and writes the reminders.
 
 <!--
-The request: "Today is 2026-12-28. Find the unpaid invoices that are more than 30 days late, and write one short reminder for each customer in reminders.txt." Same model for both. The request does not name the files. The agent also finds a note: Norda Textiles disputes invoice F-103, do not send a reminder. It leaves this customer out. Nobody told it to look for this note.
+The request: "Find the unpaid invoices that are more than 30 days late, and write one short reminder for each customer in reminders.txt." Same model for both: Qwen3.5 4B, a small open-weight model on our own computer. The request does not name the files. The agent also reads a note: Norda Textiles disputes invoice F-103, do not send a reminder. It leaves this customer out. The user did not mention this note in the request.
 -->
 
 ---
@@ -120,14 +120,16 @@ A model only reads and writes tokens, so the application runs the loop. The cont
 
 | Step | Action chosen by the model | Result added to the context |
 | :--- | :--- | :--- |
-| 1 | List the files | Three names |
-| 2 | Read the three files | Invoices, customers, note about the dispute |
-| 3 | Write `reminders.txt` | Written, after approval |
-| 4 | Read `reminders.txt` | The two reminders |
-| 5 | No action: it answers | The loop stops |
+| 1 | List the files | Two names |
+| 2 | Read `invoices.csv` | The five invoices |
+| 3 | No action: it answers | No file: the program asks again |
+| 4 | Write `reminders.txt` | Refused: read `notes.txt` first |
+| 5 | Read `notes.txt` | The note about the dispute |
+| 6 | Write `reminders.txt` | Written, after approval |
+| 7 | No action: it answers | The loop stops |
 
 <!--
-Each step is one request to the model. The plan is not written in the program. The model reads the notes because it saw their name at step 1. It decides alone to read its own file at step 4, to check it. In another run, it did not do this check.
+Each step is one request to the model. The plan is not written in the program: the model chooses each action. Two of its choices were wrong: it stopped at step 3 without a file, and it tried to write at step 4 without the notes. The program noticed these errors, and the model corrected them.
 -->
 
 ---
@@ -136,9 +138,9 @@ Each step is one request to the model. The plan is not written in the program. T
 
 ## The context grows at each step
 
-![Tokens that the model reads at each step. Step 1, list the files: 284. Step 2, read three files: 409. Step 3, write reminders.txt: 645. Step 4, read reminders.txt: 1,196. Step 5, answer: 1,329. The first 284 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../../docs/images/03-what-is-an-agent/context-growth.svg)
+![Tokens that the model reads at each step. Step 1, list the files: 464. Step 2, read invoices.csv: 496. Step 3, answer without a file: 647. Step 4, write, refused: 795. Step 5, read notes.txt: 911. Step 6, write reminders.txt: 977. Step 7, answer: 1,144. The first 464 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../../docs/images/03-what-is-an-agent/context-growth.svg)
 
-The application sends everything again at each step. This run read 3,863 tokens in total.
+The application sends everything again at each step. This run read 5,434 tokens in total.
 
 <!--
 The model keeps nothing between two requests. Two consequences: cost, because the same text is read several times, and quality, because a long context can fill the context window and the model can use some parts of it less well. See the lesson on the characteristics of an LLM. Compaction replaces the oldest steps with a summary.
@@ -160,17 +162,17 @@ Our agent stops after 10 steps. "The model considers that the goal is reached" d
 
 ---
 
-## The same loop with two models
+## The same loop, with and without checks
 
-The program is the same, but the decisions are not. We always check the result.
+The program can check the work of the agent: every file was read, and the result exists.
 
-| Model | Runs that read the notes | Correct runs |
+| Program | Correct runs | Runs that read the notes |
 | :--- | :---: | :---: |
-| Mistral 5 Flash | 5 of 5 | 5 of 5 |
-| Mistral Small 4 | 0 of 5 | 0 of 5 |
+| With the two checks | 4 of 5 | 5 of 5 |
+| Without the checks | 0 of 5 | 2 of 5 |
 
 <!--
-Both are open-weight models from Mistral AI. Mistral Small 4 saw the name notes.txt at step 1, but never opened the file, so it wrote to Norda Textiles each time. In one run, it also wrote a reminder for F-104, only 8 days late, and its last message said that this invoice was not included. The message was false. Five runs of one task are not a benchmark.
+Without the checks, the agent opened the notes in two runs only, and made another error in each of them. In two other runs, it stopped without writing the file. In one run, it wrote the name of the wrong customer, which our checks do not detect. With the checks, one run reached the limit of 10 steps, so it was not finished. The model and the loop are the same in the two tests, so the quality of an agent also depends on the program around it. Lesson 5 explains this part. Five runs of one task are not a benchmark. A larger model can succeed without these checks, but its result must be checked too.
 -->
 
 ---
@@ -233,7 +235,8 @@ for step in range(MAX_STEPS):
     for call in message["tool_calls"]:
         result = run_tool(call)
         messages.append({"role": "tool",
-            "tool_call_id": call["id"], "content": result})
+            "tool_name": call["function"]["name"],
+            "content": result})
 ```
 
 The variable `messages` is the context.
@@ -345,11 +348,11 @@ A script needs no LLM when the rule is exact. We can also combine them: a script
 
 ### Chatbot
 
-704 tokens in total. The user still has to do the work.
+135 tokens in total. The user still has to do the work.
 
 ### Agent
 
-4,817 tokens in total, about 7 times more. The work is finished.
+5,958 tokens in total, about 44 times more. The work is finished.
 
 <!--
 The same request, with the same model. An agent calls the model several times, with a context that grows. Anthropic measured on its own products about 4 times more tokens for an agent than for a chat, and about 15 times more for a system with several agents (2025).

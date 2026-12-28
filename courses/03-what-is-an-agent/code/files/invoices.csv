@@ -1,6 +1,6 @@
-invoice,customer_id,amount_eur,due_date,paid
-F-101,C1,1200,2026-10-15,yes
-F-102,C2,850,2026-11-02,no
-F-103,C3,2300,2026-10-20,no
-F-104,C1,640,2026-12-20,no
-F-105,C4,1980,2026-11-10,no
+invoice,customer,amount_eur,days_late,paid
+F-101,Atelier Morel,1200,74,yes
+F-102,Bois et Fils,850,56,no
+F-103,Norda Textiles,2300,69,no
+F-104,Atelier Morel,640,8,no
+F-105,Papeterie Rive,1980,48,no
