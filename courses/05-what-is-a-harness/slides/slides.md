@@ -467,7 +467,7 @@ Examples: amounts use Decimal, in the rules file. How to prepare a new version, 
 4. **Try** the same task several times
 
 <!--
-The agent used float for an amount. A rule in the file is possible, but a test that fails is better. One successful run is not a proof, because the answers of a model vary: compare how often the agent succeeds, before and after the change. Harness Workbench, a tool by the author of this course, measures this. Many developers find that a harness grows best from real errors. We also remove the parts that no longer help, for example when a new model arrives. Warning: a project that we download can contain its own harness, with commands that run on our computer. Read its rules, its skills and its hooks before you start an agent in it.
+The agent used float for an amount. A rule in the file is possible, but a test that fails is better. One successful run is not a proof, because the answers of a model vary: compare how often the agent succeeds, before and after the change. Many developers find that a harness grows best from real errors. We also remove the parts that no longer help, for example when a new model arrives. Warning: a project that we download can contain its own harness, with commands that run on our computer. Read its rules, its skills and its hooks before you start an agent in it.
 -->
 
 ---

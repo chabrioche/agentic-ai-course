@@ -593,8 +593,6 @@ result is the same, the rule is not necessary.
 >   example, from the observed failures to the parts that correct them.
 > - [Agent harness engineering, by Addy Osmani](https://addyosmani.com/blog/agent-harness-engineering/): how to turn each mistake of an agent into a
 >   permanent rule.
-> - [Harness Workbench, by the author of this course](https://github.com/chabrioche/harness-workbench): a tool that runs the same request several
->   times with a harness, and measures how often the result is good. Each run uses a paid account.
 
 <p>
   <img alt="" src="../../docs/images/sections/section-6.svg" width="100%">
@@ -640,6 +638,5 @@ The links of the "Go further" notes were checked on 2026-12-28.
 - [Improving Deep Agents with harness engineering, by LangChain](https://langchain.com/blog/improving-deep-agents-with-harness-engineering), checked on 2026-12-28
 - [Effective harnesses for long-running agents, by Anthropic](https://anthropic.com/engineering/effective-harnesses-for-long-running-agents), checked on 2026-12-28
 - [Harness design for long-running applications, by Anthropic](https://anthropic.com/engineering/harness-design-long-running-apps), checked on 2026-12-28
-- [README of Harness Workbench](https://raw.githubusercontent.com/chabrioche/harness-workbench/main/README.md), checked on 2026-12-28
 - [Evaluating AGENTS.md](https://arxiv.org/html/2602.11988), checked on 2026-12-28
 - [Harness engineering, by OpenAI](https://openai.com/index/harness-engineering), checked on 2026-12-28
