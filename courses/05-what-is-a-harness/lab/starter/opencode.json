@@ -1,7 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "ollama/qwen3.5:2b",
-  "default_agent": "chat",
+  "default_agent": "office",
   "policies": [
     { "action": "provider.use", "resource": "*", "effect": "deny" },
     { "action": "provider.use", "resource": "ollama", "effect": "allow" }
@@ -19,12 +19,6 @@
   "agents": {
     "build": { "disabled": true },
     "plan": { "disabled": true },
-    "chat": {
-      "mode": "primary",
-      "description": "Answers questions, without tools",
-      "system": "You are a helpful assistant. Answer in a few short sentences.",
-      "permissions": [{ "action": "*", "resource": "*", "effect": "deny" }]
-    },
     "office": {
       "mode": "primary",
       "description": "Reads and writes the files of this folder",
