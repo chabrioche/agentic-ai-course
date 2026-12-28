@@ -24,7 +24,8 @@
   <path class="line" d="M1441 4V264" fill="none" stroke="#101a33" stroke-width="3" stroke-dasharray="10 8"/>
   <text x="1421" y="34" text-anchor="end" font-size="38" font-weight="700">2027</text>
   <text x="1421" y="90" text-anchor="end" font-weight="700">Expected</text>
-  <text x="1421" y="136" text-anchor="end">small models</text>
+  <text x="1421" y="136" text-anchor="end">longer tasks</text>
+  <text x="1421" y="176" text-anchor="end">small models</text>
   <path class="line" d="M378 328V588" fill="none" stroke="#101a33" stroke-width="3"/>
   <text x="358" y="466" text-anchor="end" font-size="38" font-weight="700">2013</text>
   <text x="358" y="522" text-anchor="end" font-weight="700">Word2Vec</text>

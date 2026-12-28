@@ -28,13 +28,25 @@ The timeline shows the main steps. The years between 1997 and 2013 are cut, and 
 - **End of 2022, general public**: `ChatGPT` democratizes the conversational use of LLMs thanks to `alignment` (SFT, RLHF).
 - **2024 to 2026, generalization**: `multimodal models`, integrated `reasoning`, `open`/`open-weight` models and various 
   actors (including European models such as those of Mistral AI).
-- **2027, expected**: `small models` made for one task. Gartner predicts that organizations will use them at least three 
-  times more than general-purpose LLMs ([Gartner, 2025](https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models)). 
-  In the European Union, the rules for `high-risk` uses of AI, such as employment or education, apply from 2 December 2027 
-  ([European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)).
+- **2027, expected**: models that work alone on `longer tasks`, and more `small models` made for one task.
+
+The table gives what is expected in 2027, from the least certain to the most certain.
+
+<div align="center">
+
+| Expected in 2027 | Certainty | Source |
+| :--- | :--- | :--- |
+| Models complete `longer tasks` alone. If the trend continues, in July 2027 they succeed half of the time on tasks that take a skilled person 200 hours. | Trend, very uncertain | [METR, 2026](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) |
+| Organizations use `small models`, made for one task, at least three times more than general-purpose LLMs. | Forecast | [Gartner, 2025](https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models) |
+| More than 40% of the projects with AI `agents`, where a model uses tools to reach a goal, are canceled by the end of 2027, because of their cost, unclear value or poor control of risks. | Forecast | [Gartner, 2025](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027) |
+| New `data centers` start to run, to train and run the models. For example, Anthropic expects several gigawatts of new computing power from 2027. | Announced by a company | [Anthropic, 2026](https://www.anthropic.com/news/google-broadcom-partnership-compute) |
+| In the European Union, the rules for `high-risk` uses of AI, such as employment or education, apply from 2 December 2027. | Law | [European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) |
+
+</div>
 
 > [!NOTE]
-> The part about 2027 was written in December 2026. The Gartner figure is a forecast, not a fact.
+> This part was written in December 2026. A trend or a forecast can be wrong: only the law gives a fixed date, and it was 
+> already moved once.
 
 A real turning point has been the introduction of "generative AI." While AI is the overarching field, 
 generative AI is a branch specialized in content creation, and LLMs are a type of generative AI dedicated 
@@ -546,3 +558,6 @@ window and the limits of LLMs.
 - [Working with messages, by Anthropic](https://platform.claude.com/docs/en/build-with-claude/working-with-messages), checked on 2026-12-25
 - [Small, task-specific AI models by 2027, by Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models), checked on 2026-12-28
 - [AI Act, by the European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai), checked on 2026-12-28
+- [Capability update, fourth quarter of 2026, by METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/), checked on 2026-12-28
+- [Canceled agentic AI projects by 2027, by Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027), checked on 2026-12-28
+- [New computing power with Google and Broadcom, by Anthropic](https://www.anthropic.com/news/google-broadcom-partnership-compute), checked on 2026-12-28
