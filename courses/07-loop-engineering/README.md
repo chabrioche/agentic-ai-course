@@ -14,8 +14,7 @@ This lesson explains the parts of such a loop. It then measures, on a real examp
 5. Recognize the costs and the risks of a loop
 
 > [!NOTE]
-> The numbers of the third part come from a small program of about 140 lines of Python, in the [code folder](code/README.md).
-> We ran it on 28 December 2026. A model can give another result at each run.
+> The numbers of the third part come from a [small program](code/README.md) that we ran with a local model on 28 December 2026.
 
 ## Before you start
 
@@ -260,8 +259,8 @@ correct.
 
 ## Why does the check decide the result?
 
-A loop improves a result only if something shows the errors. We tested it: with the same model and the same task, only the loop with a
-precise check succeeded.
+A loop improves a result only if something recognizes a correct one. We tested it: with the same model and the same task, the loop
+helped only when a program checked the text.
 
 ### The task and its check
 
@@ -278,30 +277,31 @@ We ask a small model to write a payment reminder with exact rules. The rules are
 A short function in Python checks these rules. It counts the words and searches for the expressions. It uses `no model`, so its answer is
 always the same for the same text.
 
-This is one small task, chosen to show the effect of the check. The numbers will be different for another task.
+This is one small task, chosen to show the effect of the check. The numbers will be different for another task or another model.
 
 ### One run, round by round
 
-Here is a run with the open-weight model Mistral Small 4. Each round receives the goal, the last text and its errors.
+Here is a run with Gemma 3 4B, an open-weight model that runs on our own computer with Ollama. Each round receives the goal, the last
+text and its errors. We shortened the list of errors.
 
 ```text
-Round 1: 1 error(s), 234 tokens in total
-  - The text has 40 words. Add between 30 and 40 words.
-
-Round 2: 1 error(s), 590 tokens in total
-  - The text has 66 words. Add between 4 and 14 words.
-
-Round 3: 0 error(s), 981 tokens in total
+Round 1: 4 error(s), 275 tokens in total
+  - This sentence has 15 words. Cut it in two, because the
+    maximum is 12: "Dear Karim Haddad of Bois et Fils, [...]"
+  [...]
+Round 2: 2 error(s), 838 tokens in total
+  - This sentence has 13 words. [...]
+  - The word "please" is forbidden.
+Round 3: 0 error(s), 1279 tokens in total
 
 Result: passed
 ```
 
-The model does not count its words well, but it `corrects the text` when a program gives the exact difference. The loop stops at round 3,
-because the check passes.
+The first text has four errors, and the second one has two. The loop stops at round 3, because the check passes.
 
 ### The same task, four ways to work
 
-We compared four ways to work, with 20 runs for each one. The same function gives the final score. The loops stop after 6 rounds at most.
+We compared four ways to work, with 10 runs for each one. The same function gives the final score. The loops stop after 6 rounds at most.
 
 <table>
   <tr>
@@ -312,49 +312,61 @@ We compared four ways to work, with 20 runs for each one. The same function give
   </tr>
   <tr>
     <td>One request, no loop</td>
-    <td align="center">0 of 20</td>
+    <td align="center">0 of 10</td>
     <td align="center">1.0</td>
-    <td align="center">236</td>
+    <td align="center">269</td>
   </tr>
   <tr>
     <td>Loop, the model checks its own text</td>
-    <td align="center">0 of 20</td>
-    <td align="center">5.7</td>
-    <td align="center">2,096</td>
+    <td align="center">0 of 10</td>
+    <td align="center">6.0</td>
+    <td align="center">2,644</td>
   </tr>
   <tr>
     <td>Loop, a program checks, vague message</td>
-    <td align="center">0 of 20</td>
-    <td align="center">5.9</td>
-    <td align="center">1,764</td>
+    <td align="center">4 of 10</td>
+    <td align="center">4.9</td>
+    <td align="center">1,800</td>
   </tr>
   <tr>
     <td>Loop, a program checks, precise message</td>
-    <td align="center">18 of 20</td>
-    <td align="center">4.2</td>
-    <td align="center">1,449</td>
+    <td align="center">4 of 10</td>
+    <td align="center">4.5</td>
+    <td align="center">1,823</td>
   </tr>
 </table>
 
-- **The loop alone changes nothing**: when the model checks its own text, it uses about 9 times more tokens, and no text is correct. In two runs, it
-  even declared that the text was correct.
-- **The message is as important as the check**: the vague message is "The text does not follow all the rules." The model knows that it must
-  change something, but not what.
-- **A good loop can still fail**: 2 runs of 20 stopped without a correct text.
+- **The loop alone changes nothing**: when the model checks its own text, it uses about 10 times more tokens, and no text is correct.
+- **The check makes the difference**: the program recognizes a correct text, and stops at the right moment.
+- **A precise message did not help here**: the vague message is only "The text does not follow all the rules." It gave the same score. With
+  10 runs, we cannot see a small difference.
+- **A loop can still fail**: more than half of the loops stopped without a correct text.
 
-### A better model or a loop?
+### Correct the text, or try again?
 
-We gave the same task to Mistral 5 Flash, a more recent model that can reason before it answers. It wrote a correct text in `20 of 20` runs, with only one
-request. This request used 1,451 tokens on average, almost the same number as the good loop with the small model.
+A round can help in two ways. The model can use the message to `correct` its text. It can also only `try again`, until the check
+accepts one of its texts. In our test, the equal scores suggest that the second effect is important.
 
-A loop is therefore not always the answer. Before we build one, we try a `single request` with a more capable model, and we compare the total cost.
+A study of 2026 on difficult programming problems found something similar. With the same number of requests, several independent attempts gave better
+results than a loop that corrects one attempt ([Banayeeanzade et al., 2026](https://arxiv.org/abs/2612.02313)).
+
+If a loop does not progress, we can therefore start again from zero, instead of correcting the same result.
+
+### A larger model or a loop?
+
+We also gave the task to Gemma 3 12B, a model of the same family that is about three times larger. With one request, it wrote `0 of 10` correct texts. For this task, a
+larger model was not enough.
+
+It is not always the case. Before we build a loop, we try a `single request` with a more capable model, and we compare the results and the total cost.
+
+<!-- page break -->
 
 ### What the check does not see
 
-The run above passed the check. However, its text contains this sentence: "Payment was expected over two months ago."
+The run above passed the check. However, the request asked for a reminder to Karim Haddad, and this name is no longer in the final text.
 
-The invoice was due on 2 November, and the date of the task is 28 December. This is 56 days, so less than two months. The sentence is `false`, but no rule of our
-check looks at it.
+The name was in the first text, in a sentence of 15 words. The model removed it to make the sentence shorter. No rule of our check looks at the
+name, so the loop `did not see the problem`.
 
 > [!WARNING]
 > A loop optimizes what the check measures, and nothing else. A result that passes is a result that follows the tested rules. A person still
@@ -412,7 +424,7 @@ The guides of OpenAI and Anthropic recommend almost the same elements
 
 ### The loop in code
 
-This code is a short version of our program. The [full program](code/loop.py) adds the call to the API and the comparison.
+This code is a short version of our program. The [full program](code/loop.py) adds the call to the local model and the comparison.
 
 ```python
 prompt, previous, spent = GOAL, "", 0
@@ -603,7 +615,7 @@ The table gives the minimum for a loop that works without a person.
 
 - Loop engineering is the design of the system that starts an agent, checks its result and decides if it continues.
 - A loop has five parts: a trigger, an agent, a check, a memory and stop conditions.
-- The check decides the quality. It is independent of the agent, and its message says precisely what is wrong.
+- The check decides the quality. It must be independent of the model that did the work.
 - A loop must also stop without a success: at a limit, without progress, or when it needs a person.
 - We try one request first, then we automate one part at a time. A person stays responsible for the result.
 
@@ -627,5 +639,5 @@ The numbers about our loop come from our own runs, on 28 December 2026.
 - [Large Language Models Cannot Self-Correct Reasoning Yet, by Huang et al.](https://arxiv.org/abs/2310.01798), checked on 2026-12-28
 - [ImpossibleBench, by Zhong, Raghunathan and Carlini](https://arxiv.org/html/2510.20270v1), checked on 2026-12-28
 - [Is Three the Magic Number?, by Kiecker et al.](https://arxiv.org/pdf/2607.05197), checked on 2026-12-28
-- [Mistral Small 4, by Mistral AI](https://docs.mistral.ai/models/model-cards/mistral-small-4-0-26-03), checked on 2026-12-28
-- [Mistral 5 Flash, by Mistral AI](https://docs.mistral.ai/models/mistral-5-flash), checked on 2026-12-28
+- [When Does Feedback Help?, by Banayeeanzade et al.](https://arxiv.org/abs/2612.02313), checked on 2026-12-28
+- [Gemma 3, on Ollama](https://ollama.com/library/gemma3), checked on 2026-12-28

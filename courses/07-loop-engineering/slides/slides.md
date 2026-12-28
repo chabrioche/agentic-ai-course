@@ -194,7 +194,7 @@ A loop must be able to stop **without a success**, and say which end happened.
 
 # Why does the check decide the result?
 
-A loop improves a result only if something shows the errors.
+A loop improves a result only if something recognizes a correct one.
 
 ---
 
@@ -222,17 +222,19 @@ The function is in Python. It counts the words and searches for the expressions.
 ## One run, round by round
 
 ```text
-Round 1: 1 error(s), 234 tokens in total
-  - The text has 40 words. Add between 30 and 40 words.
+Round 1: 4 error(s), 275 tokens in total
+  - This sentence has 15 words. [...]
+  [...]
+Round 2: 2 error(s), 838 tokens in total
+  - This sentence has 13 words. [...]
+  - The word "please" is forbidden.
+Round 3: 0 error(s), 1279 tokens in total
 
-Round 2: 1 error(s), 590 tokens in total
-  - The text has 66 words. Add between 4 and 14 words.
-
-Round 3: 0 error(s), 981 tokens in total
+Result: passed
 ```
 
 <!--
-A real run with Mistral Small 4, on 28 December 2026. Each round receives the goal, the last text and its errors. The model does not count its words well, but it corrects the text when a program gives the exact difference.
+A real run with Gemma 3 4B, on 28 December 2026. It is an open-weight model that runs on our own computer with Ollama. Each round receives the goal, the last text and its errors. The list of errors is shortened.
 -->
 
 ---
@@ -241,27 +243,39 @@ A real run with Mistral Small 4, on 28 December 2026. Each round receives the go
 
 | Way to work | Correct | Tokens |
 | :--- | :---: | :---: |
-| One request, no loop | 0 of 20 | 236 |
-| Loop, the model checks its own text | 0 of 20 | 2,096 |
-| Loop, a program checks, vague message | 0 of 20 | 1,764 |
-| Loop, a program checks, precise message | 18 of 20 | 1,449 |
+| One request, no loop | 0 of 10 | 269 |
+| Loop, the model checks its own text | 0 of 10 | 2,644 |
+| Loop, a program checks, vague message | 4 of 10 | 1,800 |
+| Loop, a program checks, precise message | 4 of 10 | 1,823 |
 
-The **check** and its **message** make the difference, not the loop alone.
+The **check** makes the difference, not the loop alone.
 
 <!--
-Averages of 20 runs, with 6 rounds at most. When the model checks its own text, it uses about 9 times more tokens for nothing. In two runs, it even declared that the text was correct. The vague message is "The text does not follow all the rules." Two runs of the good loop still failed. A study of 2023, by Huang et al., found the same problem with reasoning tasks. This is one small task, chosen to show the effect.
+Averages of 10 runs, with 6 rounds at most. When the model checks its own text, it uses about 10 times more tokens for nothing. The program recognizes a correct text and stops at the right moment. The vague message is "The text does not follow all the rules." A precise message did not help here, but with 10 runs we cannot see a small difference. More than half of the loops failed. This is one small task, chosen to show the effect.
 -->
 
 ---
 
-## A better model or a loop?
+## Correct the text, or try again?
 
-- Mistral 5 Flash succeeds in **20 of 20** runs, with one request.
-- It uses 1,451 tokens: almost as many as the good loop.
+- The model can use the message to **correct** its text.
+- It can also only **try again** until the check accepts.
+- Without progress, start again from zero.
+
+<!--
+In our test, the vague and the precise messages gave the same score. This suggests that trying again is an important part of the effect. A study of 2026 on difficult programming problems, by Banayeeanzade et al., found something similar: with the same number of requests, several independent attempts gave better results than a loop that corrects one attempt.
+-->
+
+---
+
+## A larger model or a loop?
+
+- Gemma 3 12B, about three times larger: **0 of 10** with one request.
+- For this task, a larger model was not enough.
 - Try a single request with a better model first.
 
 <!--
-Mistral 5 Flash is more recent and can reason before it answers. A loop is not always the answer. We compare the total cost of the two solutions.
+It is not always the case that a larger model fails. Before we build a loop, we compare the results and the total cost of the two solutions.
 -->
 
 ---
@@ -270,12 +284,12 @@ Mistral 5 Flash is more recent and can reason before it answers. A loop is not a
 
 ## What the check does not see
 
-- The text passed, but it says: "over two months ago".
-- The invoice is 56 days late: the sentence is **false**.
+- The text passed, but the name of the customer is **missing**.
+- The model removed it to make a sentence shorter.
 - A loop optimizes what the check measures, and nothing else.
 
 <!--
-The invoice was due on 2 November, and the date of the task is 28 December. No rule of our check looks at this sentence. A result that passes follows the tested rules. A person still reads it before it goes to a customer.
+The request asked for a reminder to Karim Haddad. The name was in the first text, in a sentence of 15 words. No rule of our check looks at the name. A result that passes follows the tested rules. A person still reads it before it goes to a customer.
 -->
 
 ---
@@ -453,7 +467,7 @@ A person approves each action that cannot be undone. A loop that reads emails or
 
 - We design what starts the agent, checks it and stops it.
 - Five parts: trigger, agent, check, memory, stop conditions.
-- An independent check, with a precise message, decides the quality.
+- An independent check decides the quality.
 - A loop must also stop without a success.
 - Try one request first, then automate one part at a time.
 

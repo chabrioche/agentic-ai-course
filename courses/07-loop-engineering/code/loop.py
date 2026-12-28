@@ -1,21 +1,22 @@
-"""A small loop: a model writes, a program checks, and the errors start a new round. Standard library only.
+"""A small loop: a local model writes, a program checks, and the errors start a new round.
+
+It needs Ollama and the standard library of Python.
 
 python loop.py                       run the loop once, and show each round
-python loop.py --compare 20          compare four ways to work, with 20 runs of each
+python loop.py --compare 10          compare four ways to work, with 10 runs of each
 """
 import json
 import os
 import re
 import sys
-import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-API_URL = os.environ.get("LLM_API_URL", "https://api.mistral.ai/v1/chat/completions")
-API_KEY = os.environ.get("LLM_API_KEY", "")
-MODEL = os.environ.get("LLM_MODEL", "mistral-small-2603")
+OLLAMA_URL = "http://localhost:11434/api/chat"
+MODEL = os.environ.get("LLM_MODEL", "gemma3:4b")
 
+CONTEXT = 8192  # size of the context window, in tokens
 MAX_ROUNDS = 6
 MAX_TOKENS = 10_000
 
@@ -57,22 +58,18 @@ def check(text):
 # --- The model ---
 
 def ask(prompt):
-    """Send one request, with an empty context. Return the text and the number of tokens."""
-    body = json.dumps({"model": MODEL, "messages": [{"role": "user", "content": prompt}]}).encode()
-    headers = {"Content-Type": "application/json", "Authorization": f"Bearer {API_KEY}"}
-    for wait in (5, 20, 60, None):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(API_URL, body, headers), timeout=120) as response:
-                answer = json.load(response)
-            break
-        except urllib.error.HTTPError as error:
-            if error.code not in (429, 500, 502, 503) or wait is None:
-                sys.exit(f"The API refused the request ({error.code}): {error.read().decode()}")
-            time.sleep(wait)
-    content = answer["choices"][0]["message"]["content"] or ""
-    if not isinstance(content, str):  # some models send their reasoning in separate parts
-        content = "".join(part["text"] for part in content if part["type"] == "text")
-    return content.strip(), answer["usage"]["total_tokens"]
+    """Send one request to the local model, with an empty context. Return the text and the number of tokens."""
+    body = json.dumps({"model": MODEL, "messages": [{"role": "user", "content": prompt}], "stream": False,
+                       "options": {"num_ctx": CONTEXT}}).encode()
+    request = urllib.request.Request(OLLAMA_URL, body, {"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=600) as response:
+            answer = json.load(response)
+    except urllib.error.HTTPError as error:
+        sys.exit(f"Ollama refused the request ({error.code}): {error.read().decode()}")
+    except urllib.error.URLError:
+        sys.exit("Ollama does not answer. Open the application, then try again.")
+    return answer["message"]["content"].strip(), answer["prompt_eval_count"] + answer["eval_count"]
 
 
 # --- The loop ---
