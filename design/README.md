@@ -137,7 +137,7 @@ change the words. The result is in the `example/slides.pdf` file of each design.
 
 | Layout | Use it to | Content |
 | --- | --- | --- |
-| `title` | Open the presentation | `#` topic, then its question. 3 short lines at most |
+| `title` | Open the presentation | `#` topic, then its question. 3 short lines at most. For a topic of 21 to 32 characters, write `title long` |
 | `section` | Open a part | `#` title, on 2 lines at most, then 1 or 2 sentences that answer it |
 | `statement` | Say the one sentence to remember | `#` sentence, then a short line |
 | `definition` | Introduce a new term | `##` term, its meaning, then an optional detail |

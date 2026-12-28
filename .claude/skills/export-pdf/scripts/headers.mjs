@@ -60,6 +60,39 @@ const SCENES = {
         sit('dark', 60, 14, 0) + sit('helmet', 1040, 14, 2)
     },
   },
+  // The model is inspected: its window fills with text, its needles move, and a magnifier passes over it.
+  '02-characteristics-of-an-llm/header': {
+    title: 'How do you characterize an LLM?',
+    size: 73,
+    label: 'A blue machine is inspected on a bench. A document, an image and a sound enter on the left. Its screen fills with yellow lines up to a limit, a magnifier passes over it, and four gauges on the right show different levels. A black cat and a tabby cat with a hard hat watch it.',
+    css: '@keyframes fill{0%{opacity:0}100%{opacity:1}}@keyframes look{0%,100%{transform:translate(0,0)}30%{transform:translate(110px,-30px)}65%{transform:translate(70px,60px)}}@keyframes level{0%,100%{transform:translateX(0)}50%{transform:translateX(-20px)}}@keyframes enter{0%{opacity:.35}25%,100%{opacity:1}}',
+    draw() {
+      // The lines of the screen appear one after another, then all stay until the end of the loop.
+      const lines = [[YELLOW, 200], [YELLOW, 150], ['#aebbd2', 220], ['#aebbd2', 180], ['#aebbd2', 210], ['#aebbd2', 120]]
+      const text = lines.map(([color, w], i) => `<g style="animation:line${i} 12s step-end infinite">${boxes(color, [510, 240 + i * 30, w, 20])}</g>`)
+      this.css += lines.map((_, i) => `@keyframes line${i}{0%{opacity:${i ? 0 : 1}}${i * 12}%{opacity:1}}`).join('')
+      const card = (y, turn, sign) => `<g style="animation:enter 6s step-end ${turn * 1.5 - 6}s infinite">${boxes(YELLOW, [320, y, 70, 60])}${sign}</g>` + boxes(METAL, [390, y + 25, 90, 10])
+      const gauge = (y, w, color, turn) => boxes(INK, [850, y, 150, 30]) + boxes(METAL, [860, y + 10, 130, 10]) + boxes(color, [860, y + 10, w, 10]) +
+        `<g style="animation:level 5s steps(2) ${-turn}s infinite">${boxes(WHITE, [860 + w - 10, y, 10, 30])}</g>`
+      return boxes(SHADE, [0, 200, 180, 60], [60, 260, 180, 50], [1090, 160, 190, 80], [1040, 240, 150, 50]) +
+        desk +
+        // What the model reads: a document, an image and a sound
+        card(210, 0, boxes(GOLD, [335, 225, 40, 5], [335, 235, 40, 5], [335, 245, 25, 5])) +
+        card(290, 1, boxes(BLUES[2], [330, 300, 50, 40]) + boxes(WHITE, [340, 305, 10, 10]) + boxes(LEAF, [330, 330, 50, 10], [350, 320, 20, 10])) +
+        card(370, 2, boxes(GOLD, [335, 395, 5, 10], [345, 385, 5, 30], [355, 390, 5, 20], [365, 380, 5, 40], [375, 395, 5, 10])) +
+        // The machine and its window, with the limit in white
+        boxes(BLUES[3], [470, 190, 360, 330]) + boxes(BLUES[4], [470, 500, 360, 20], [810, 190, 20, 330]) + boxes(BLUES[2], [470, 190, 360, 10]) +
+        boxes(INK, [490, 215, 300, 235]) + boxes(SCREEN, [500, 225, 280, 215]) + text.join('') +
+        boxes(WHITE, ...[0, 1, 2, 3, 4, 5, 6].map((i) => [500 + i * 40, 430, 20, 5])) +
+        boxes(YELLOW, [490, 470, 20, 10]) + boxes(BLUES[1], [520, 470, 20, 10], [550, 470, 20, 10]) +
+        // The gauges
+        boxes(STEEL, [830, 240, 20, 10], [830, 400, 20, 10]) + boxes(METAL, [840, 210, 170, 230]) + boxes(METAL, [900, 440, 50, 70], [870, 510, 110, 10]) +
+        gauge(225, 110, YELLOW, 0) + gauge(280, 60, BLUES[1], 1) + gauge(335, 90, GREEN, 2) + gauge(390, 40, BLUES[2], 3) +
+        // The magnifier
+        `<g style="animation:look 10s steps(20) infinite">${boxes(BLUES[0], [560, 260, 60, 10], [540, 270, 20, 10], [620, 270, 20, 10], [530, 280, 10, 20], [640, 280, 10, 20], [520, 300, 10, 60], [650, 300, 10, 60], [530, 360, 10, 20], [640, 360, 10, 20], [540, 380, 20, 10], [620, 380, 20, 10], [560, 390, 60, 10])}<g opacity=".35">${boxes('#cce2ff', [560, 270, 60, 10], [540, 280, 100, 20], [530, 300, 120, 60], [540, 360, 100, 20], [560, 380, 60, 10])}</g>${boxes(WHITE, [550, 290, 20, 10], [540, 300, 10, 20])}${boxes(STEEL, [640, 380, 20, 20], [650, 390, 20, 20])}${boxes(GOLD, [660, 400, 20, 20], [670, 410, 20, 20], [680, 420, 20, 20], [690, 430, 20, 20])}</g>` +
+        sit('dark', 60, 14, 0) + sit('helmet', 1050, 14, 2)
+    },
+  },
   // A small model runs on a computer that is not connected. The bar at the bottom of its screen is the context window.
   '01-what-is-an-llm/lab-header': {
     title: 'Lab: What is an LLM?',
@@ -161,7 +194,7 @@ const SCENES = {
 for (const [name, scene] of Object.entries(SCENES)) {
   const content = scene.draw()
   const css = moves(content).replace('<style>', `<style>${scene.css}`)
-  const picture = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="${scene.title} ${scene.label}" shape-rendering="crispEdges">${css}${rect(0, 0, WIDTH, HEIGHT, WALL)}${content}${title(scene.title)}</svg>\n`
+  const picture = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="${scene.title} ${scene.label}" shape-rendering="crispEdges">${css}${rect(0, 0, WIDTH, HEIGHT, WALL)}${content}${title(scene.title, scene.size)}</svg>\n`
   writeFileSync(join(ROOT, 'docs/images', `${name}.svg`), picture)
   console.log(`Wrote docs/images/${name}.svg`)
 }
