@@ -35,45 +35,38 @@ This repository gathers learning materials to help you:
 <table>
   <tr>
     <th width="80">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
-    <th align="left" width="300">Lesson</th>
-    <th align="left" width="520">The question it answers</th>
-    <th align="left" width="200">Status</th>
+    <th align="left" width="340">Lesson</th>
+    <th align="left" width="680">The question it answers</th>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/readme/network.svg" width="80"></td>
     <td><b><a href="courses/01-what-is-an-llm/README.md">What is an LLM?</a></b></td>
     <td>What is a large language model, and how does it work?</td>
-    <td>Ready</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/readme/magnifier.svg" width="80"></td>
     <td><b><a href="courses/02-characteristics-of-an-llm/README.md">How do you characterize an LLM?</a></b></td>
     <td>Which characteristics help us to understand and compare LLMs?</td>
-    <td>In preparation</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/readme/agent.svg" width="80"></td>
     <td><b><a href="courses/03-what-is-an-agent/README.md">What is an agent?</a></b></td>
     <td>What is an agent, and how is it different from a chatbot?</td>
-    <td>Ready</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/readme/wrench.svg" width="80"></td>
     <td><b><a href="courses/04-what-is-a-skill/README.md">What is a skill?</a></b></td>
     <td>What is a skill, and why do we need one?</td>
-    <td>Ready</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/readme/harness.svg" width="80"></td>
     <td><b><a href="courses/05-what-is-a-harness/README.md">What is a harness?</a></b></td>
     <td>What is a harness, and why is it important to set one up?</td>
-    <td>In preparation</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/readme/checklist.svg" width="80"></td>
     <td><b><a href="courses/06-recommendations/README.md">Recommendations</a></b></td>
     <td>Which habits help you to use LLMs and agents well at work?</td>
-    <td>In preparation</td>
   </tr>
 </table>
 
@@ -88,7 +81,7 @@ Each topic has its own folder in [`courses/`](courses), with the same content:
 - **`lab/`**: hands-on work, with instructions (also as a PDF), files to start from, and a solution when the
   lab needs one.
 
-The first lesson and its [lab](courses/01-what-is-an-llm/lab/README.md) are ready. The other topics are being prepared.
+The six lessons are ready. Only the first one has a [lab](courses/01-what-is-an-llm/lab/README.md) for now.
 
 ## How the courses are made
 
