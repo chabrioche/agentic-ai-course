@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="238" viewBox="-48 -48 1232 408" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="404" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <rect class="box box-you" x="2" y="60" width="240" height="250" fill="#ffe08a"/>
+  <text x="122" y="168" font-size="34" font-weight="700">Questions</text>
+  <text x="122" y="212">five, with their</text>
+  <text x="122" y="248">correct answers</text>
+  <path class="line" d="M242 185H290" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(308 185) rotate(0)"/>
+  <rect class="box box-main" x="312" y="60" width="230" height="115" fill="#8fb8f2"/>
+  <text x="427" y="130" font-size="36" font-weight="700">2B</text>
+  <rect class="box box-main" x="312" y="195" width="230" height="115" fill="#8fb8f2"/>
+  <text x="427" y="265" font-size="36" font-weight="700">0.8B</text>
+  <path class="line" d="M542 117H590" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(608 117) rotate(0)"/>
+  <path class="line" d="M542 252H590" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(608 252) rotate(0)"/>
+  <rect class="box box-tool" x="612" y="60" width="230" height="115" fill="#e3e8f1"/>
+  <text x="727" y="130" font-size="34" font-weight="700">Answers</text>
+  <rect class="box box-tool" x="612" y="195" width="230" height="115" fill="#e3e8f1"/>
+  <text x="727" y="265" font-size="34" font-weight="700">Answers</text>
+  <path class="line" d="M842 185H890" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(908 185) rotate(0)"/>
+  <rect class="box" x="912" y="60" width="222" height="250" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <text x="1023" y="168" font-size="34" font-weight="700">Choice</text>
+  <text x="1023" y="212">the smallest one</text>
+  <text x="1023" y="248">good enough</text>
+  <circle class="box" cx="24" cy="24" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="24" y="34">1</text>
+  <text x="58" y="36" font-size="36" font-weight="700" text-anchor="start">Ask</text>
+  <circle class="box" cx="334" cy="24" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="334" y="34">2</text>
+  <text x="368" y="36" font-size="36" font-weight="700" text-anchor="start">Models</text>
+  <circle class="box" cx="634" cy="24" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="634" y="34">3</text>
+  <text x="668" y="36" font-size="36" font-weight="700" text-anchor="start">Compare</text>
+  <circle class="box" cx="934" cy="24" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="934" y="34">4</text>
+  <text x="968" y="36" font-size="36" font-weight="700" text-anchor="start">Choose</text>
+</svg>

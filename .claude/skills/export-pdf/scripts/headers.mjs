@@ -93,6 +93,35 @@ const SCENES = {
         sit('dark', 60, 14, 0) + sit('helmet', 1050, 14, 2)
     },
   },
+  // Two models of different sizes read the same invoice, with a stain on its total. Their lights are the results of the tests.
+  '02-characteristics-of-an-llm/lab-header': {
+    title: 'Lab: How do you characterize an LLM?',
+    size: 63,
+    label: 'An invoice with a brown stain stands on a board between a large computer and a small one. Green and yellow lights show the results of each computer. A black cat looks out of a mug, and a tabby cat with a hard hat sits on the right.',
+    css: '@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(200px)}}',
+    draw() {
+      // Each light appears in its turn, then all stay until the end of the loop.
+      const light = (x, y, color, turn) => boxes(METAL, [x, y, 30, 20]) + `<g style="animation:light${turn} 10s step-end infinite">${boxes(color, [x, y, 30, 20])}</g>`
+      const lights = (x, y, results, start) => results.map((right, i) => light(x + i * 40, y, right ? GREEN : YELLOW, start + i)).join('')
+      this.css += Array.from({ length: 9 }, (_, i) => `@keyframes light${i}{0%{opacity:0}${8 + i * 8}%{opacity:1}}`).join('')
+      const row = (y, a, b) => boxes('#aebbd2', [560, y, a, 10], [680, y, b, 10])
+      const chip = (x, y) => boxes(BLUES[3], [x, y, 60, 60]) + boxes(BLUES[1], [x + 20, y + 20, 20, 20]) +
+        boxes(BLUES[2], ...[10, 30].flatMap((at) => [[x + at + 5, y - 10, 10, 10], [x + at + 5, y + 60, 10, 10], [x - 10, y + at + 5, 10, 10], [x + 60, y + at + 5, 10, 10]]))
+      return boxes(SHADE, [0, 220, 200, 60], [80, 280, 160, 50], [1080, 190, 200, 80], [1020, 270, 140, 40]) +
+        desk +
+        // The invoice on its board
+        boxes(METAL, [530, 180, 220, 300], [560, 480, 20, 40], [700, 480, 20, 40]) + boxes(WHITE, [540, 190, 200, 280]) +
+        boxes(INK, [560, 210, 80, 20]) + boxes('#aebbd2', [680, 210, 40, 10]) + boxes(BLUES[1], [560, 260, 160, 10]) +
+        row(290, 60, 40) + row(320, 80, 40) + row(350, 50, 40) + boxes(INK, [560, 380, 160, 5], [560, 410, 60, 20], [650, 410, 70, 20]) +
+        boxes('#75614e', [670, 390, 30, 60], [660, 400, 50, 40], [710, 440, 10, 10]) +
+        `<g opacity=".7" style="animation:scan 8s steps(20) infinite">${boxes(YELLOW, [530, 230, 220, 5])}</g>` +
+        // The large computer
+        boxes(STEEL, [470, 330, 60, 5]) + boxes(INK, [270, 230, 210, 290]) + boxes(METAL, [280, 240, 190, 270]) + chip(345, 275) + boxes(INK, [290, 370, 170, 10], [290, 390, 170, 10]) + lights(310, 440, [1, 1, 1, 0], 0) +
+        // The small computer
+        boxes(STEEL, [750, 430, 90, 5]) + boxes(INK, [840, 360, 170, 160]) + boxes(METAL, [850, 370, 150, 140]) + chip(895, 385) + lights(870, 480, [1, 1, 0], 5) +
+        sit('kitten', 40, 11, 1, 520) + sit('helmet', 1050, 14, 0)
+    },
+  },
   // A small model runs on a computer that is not connected. The bar at the bottom of its screen is the context window.
   '01-what-is-an-llm/lab-header': {
     title: 'Lab: What is an LLM?',
