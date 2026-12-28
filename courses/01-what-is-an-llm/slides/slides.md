@@ -521,17 +521,17 @@ Closed-weight models always run on the hardware of a provider. An open-weight mo
 
 ## Examples of prices through an API
 
-| Tier | OpenAI | Anthropic | Input ($/Mtk) | Output ($/Mtk) |
-| :--- | :--- | :--- | :---: | :---: |
-| Low | GPT-6 Luna | Claude Haiku 5.5 | 0.10$ | 0.50$ |
-| Mid | GPT-6.2 Sol | Claude Sonnet 5.6 | 2$ | 10$ |
-| Frontier | – | Claude Opus 5.6 | 4$ | 20$ |
-| Frontier+ | GPT-6.3 Astra | Claude Fable 5.2 | 8$ | 40$ |
+| Tier | OpenAI | Input / output ($/Mtk) | Anthropic | Input / output ($/Mtk) |
+| :--- | :--- | :---: | :--- | :---: |
+| Low | GPT-6 Luna | 0.10$ / 0.50$ | Claude Haiku 5.5 | 0.10$ / 0.50$ |
+| Mid | GPT-6.1 Terra | 1$ / 5$ | Claude Sonnet 5.6 | 2$ / 10$ |
+| Frontier | GPT-6.2 Sol | 2$ / 10$ | Claude Opus 5.6 | 4$ / 20$ |
+| Frontier+ | GPT-6.3 Astra | 8$ / 40$ | Claude Fable 5.2 | 8$ / 40$ |
 
 $/Mtk: dollars per million tokens, in December 2026. **Frontier+** is our name for the most powerful models.
 
 <!--
-The tokens that the model writes (output) cost more than the tokens that it reads (input). Frontier+ models are made for the hardest and longest tasks. This classification depends on the point of view: Claude Opus and Claude Fable can also share one tier. OpenAI has no general model at the price of the Frontier line, so its cell is empty. When both providers have a model in a tier, their prices are the same. The higher the tier, the higher the price, because the model needs more computing power. Some models cost more for very long requests.
+The tokens that the model writes (output) cost more than the tokens that it reads (input). Frontier+ models are made for the hardest and longest tasks. This classification depends on the point of view: Claude Opus and Claude Fable can also share one tier. In the same tier, prices can be different from one provider to another. The higher the tier, the higher the price, because the model needs more computing power. Some models cost more for very long requests.
 Sources: price pages of OpenAI and Anthropic, checked on 2026-12-28.
 -->
 
@@ -539,17 +539,18 @@ Sources: price pages of OpenAI and Anthropic, checked on 2026-12-28.
 
 ## Examples of prices through an API: open-weight models
 
-| Open-weight model | Provider | Input ($/Mtk) | Output ($/Mtk) |
-| :--- | :--- | :---: | :---: |
-| Mistral 5 Flash | Mistral AI (France) | 0.21$ | 0.60$ |
-| DeepSeek-V4.1-Flash | DeepSeek (China) | 0.30$ | 1.20$ |
-| GLM-5.4 | Z.ai (China) | 1.40$ | 4.40$ |
-| Kimi K3.1 Pro | Moonshot AI (China) | 2$ | 10$ |
+| Tier | Open-weight model | Provider | Input ($/Mtk) | Output ($/Mtk) |
+| :--- | :--- | :--- | :---: | :---: |
+| Low | Mistral 5 Flash | Mistral AI (France) | 0.21$ | 0.60$ |
+| Low | DeepSeek-V4.1-Flash | DeepSeek (China) | 0.30$ | 1.20$ |
+| Low | GLM-5.4 | Z.ai (China) | 1.40$ | 4.40$ |
+| Mid | Kimi K3.1 Pro | Moonshot AI (China) | 2$ | 10$ |
+| Frontier | None in December 2026 | – | – | – |
 
-Their level is **between the low and mid tiers**. On our own servers, there is no price per token.
+The tier comes from an independent index of capability. No open-weight model reaches the **frontier** level.
 
 <!--
-Each price is for the API of the provider that created the model. Another company can run the same model at a different price. DeepSeek costs half as much outside peak hours. The level comes from the independent index of Artificial Analysis, in December 2026: these models score from 37 to 43, the low-tier models of the previous slide 24 and 34, and the mid-tier ones 54 and 59.
+Each price is for the API of the provider that created the model. Another company can run the same model at a different price. DeepSeek costs half as much outside peak hours. On our own servers, there is no price per token. The tier comes from the index of Artificial Analysis, in December 2026. Each model has the tier of the closed-weight model with the closest score. Mistral 5 Flash and GLM-5.4 score 37, and DeepSeek-V4.1-Flash 40: the closest is Claude Haiku 5.5, with 34. Kimi K3.1 Pro scores 43: the closest is GPT-6.1 Terra, with 47. The frontier models score from 54 to 65.
 Sources: price pages of the four providers, checked on 2026-12-28.
 -->
 

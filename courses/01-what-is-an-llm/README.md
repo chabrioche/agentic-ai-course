@@ -626,42 +626,46 @@ closed-weight models of two providers in December 2026, in dollars per million t
 ([OpenAI](https://developers.openai.com/api/docs/models), 
 [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)).
 
-When both providers have a model in a tier, their prices are the same. OpenAI has no general model at the price of the 
-Frontier line, so its cell is empty. Some models cost more for very long requests.
+In the same tier, prices can be different from one provider to another. Some models also cost more for very long requests.
 
 <div align="center">
 
-| Tier | OpenAI | Anthropic | Input ($/Mtk) | Output ($/Mtk) |
-| :--- | :--- | :--- | :---: | :---: |
-| Low | GPT-6 Luna | Claude Haiku 5.5 | 0.10$ | 0.50$ |
-| Mid | GPT-6.2 Sol | Claude Sonnet 5.6 | 2$ | 10$ |
-| Frontier | – | Claude Opus 5.6 | 4$ | 20$ |
-| Frontier+ | GPT-6.3 Astra | Claude Fable 5.2 | 8$ | 40$ |
+| Tier | OpenAI | Input / output ($/Mtk) | Anthropic | Input / output ($/Mtk) |
+| :--- | :--- | :---: | :--- | :---: |
+| Low | GPT-6 Luna | 0.10$ / 0.50$ | Claude Haiku 5.5 | 0.10$ / 0.50$ |
+| Mid | GPT-6.1 Terra | 1$ / 5$ | Claude Sonnet 5.6 | 2$ / 10$ |
+| Frontier | GPT-6.2 Sol | 2$ / 10$ | Claude Opus 5.6 | 4$ / 20$ |
+| Frontier+ | GPT-6.3 Astra | 8$ / 40$ | Claude Fable 5.2 | 8$ / 40$ |
 
 </div>
 
-Many open-weight models are also available through an API. This table gives the prices of four of them, on the API of 
-the provider that created each model ([Mistral AI](https://docs.mistral.ai/inference/pricing), 
+Many open-weight models are also available through an API. This table gives the tier of four of them, and their price on the 
+API of the provider that created each model ([Mistral AI](https://docs.mistral.ai/inference/pricing), 
 [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing), [Z.ai](https://docs.z.ai/guides/overview/pricing), 
 [Moonshot AI](https://platform.kimi.ai/)).
 
 <div align="center">
 
-| Open-weight model | Provider | Input ($/Mtk) | Output ($/Mtk) |
-| :--- | :--- | :---: | :---: |
-| Mistral 5 Flash | Mistral AI (France) | 0.21$ | 0.60$ |
-| DeepSeek-V4.1-Flash | DeepSeek (China) | 0.30$ | 1.20$ |
-| GLM-5.4 | Z.ai (China) | 1.40$ | 4.40$ |
-| Kimi K3.1 Pro | Moonshot AI (China) | 2$ | 10$ |
+| Tier | Open-weight model | Provider | Input ($/Mtk) | Output ($/Mtk) |
+| :--- | :--- | :--- | :---: | :---: |
+| Low | Mistral 5 Flash | Mistral AI (France) | 0.21$ | 0.60$ |
+| Low | DeepSeek-V4.1-Flash | DeepSeek (China) | 0.30$ | 1.20$ |
+| Low | GLM-5.4 | Z.ai (China) | 1.40$ | 4.40$ |
+| Mid | Kimi K3.1 Pro | Moonshot AI (China) | 2$ | 10$ |
+| Frontier | None in December 2026 | – | – | – |
 
 </div>
 
 Another company can also run these models, at a different price. DeepSeek costs half as much outside peak hours. On our own 
 servers, there is no price per token.
 
-These four models are `between the low and mid tiers`. In an independent index of December 2026, they score from 37 to 43. The 
-low-tier models of the first table score 24 and 34, and the mid-tier ones 54 and 59 
-([Artificial Analysis](https://artificialanalysis.ai/leaderboards/models)).
+To choose the tier, we used an independent index of capability, in December 2026 
+([Artificial Analysis](https://artificialanalysis.ai/leaderboards/models)). Each open-weight model has the tier of the 
+closed-weight model with the `closest score`:
+
+- **Low**: Mistral 5 Flash and GLM-5.4 score 37, and DeepSeek-V4.1-Flash 40. The closest model is Claude Haiku 5.5, with 34.
+- **Mid**: Kimi K3.1 Pro scores 43. The closest model is GPT-6.1 Terra, with 47.
+- **Frontier**: the closed-weight models score from 54 to 65. No open-weight model reaches this level.
 
 > [!NOTE]
 > These tiers are not an official standard, and they depend on the point of view. For example, we can place Claude Opus and
