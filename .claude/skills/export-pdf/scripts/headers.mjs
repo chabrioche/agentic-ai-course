@@ -93,6 +93,32 @@ const SCENES = {
         sit('kitten', 40, 11, 1, 520) + sit('helmet', 1040, 14, 0)
     },
   },
+  // One skill among many: a card comes out of its drawer when the task needs it. The other drawers stay closed.
+  '04-what-is-a-skill/header': {
+    title: 'What is a skill?',
+    label: 'A large cabinet has a label on each drawer. One drawer is open, and a yellow instruction card comes out of it. A black cat sits next to the cabinet, and a tabby cat with a hard hat sits next to a board where the steps of the card are checked one after the other.',
+    css: '@keyframes card{0%{transform:translateY(70px)}20%,100%{transform:translateY(0)}}',
+    draw() {
+      const drawer = (x, y, color) => boxes(BLUES[4], [x, y, 110, 80]) + boxes(color, [x, y, 100, 70]) + boxes(WHITE, [x + 20, y + 15, 60, 20]) + boxes(STEEL, [x + 30, y + 20, 30, 10]) + boxes(YELLOW, [x + 40, y + 45, 20, 10])
+      const drawers = [0, 1, 2, 3].flatMap((column) => [0, 1, 2].map((row) => [column, row])).filter(([column, row]) => column !== 2 || row !== 1)
+      // The steps of the card are checked in their turn, then all stay until the end of the loop.
+      const lines = [260, 300, 340, 380]
+      this.css += lines.map((_, i) => `@keyframes step${i}{0%{opacity:0}${30 + i * 15}%{opacity:1}}`).join('')
+      return boxes(SHADE, [900, 60, 220, 50], [960, 40, 90, 20], [40, 230, 130, 50], [70, 210, 60, 20]) + desk +
+        // The cabinet and its drawers
+        boxes(INK, [250, 220, 500, 300]) + boxes(BLUES[3], [260, 230, 480, 280]) +
+        drawers.map(([column, row]) => drawer(270 + column * 120, 240 + row * 90, BLUES[(column + row) % 2 ? 1 : 2])).join('') +
+        // The open drawer: a dark opening, the card, then the front of the drawer
+        boxes(INK, [510, 330, 110, 80]) +
+        `<g style="animation:card 8s steps(7) infinite">${boxes(YELLOW, [520, 270, 90, 100]) + boxes(GOLD, [530, 285, 50, 10], [530, 305, 70, 10], [530, 325, 60, 10])}</g>` +
+        boxes(BLUES[4], [500, 370, 130, 80]) + boxes(WHITE, [500, 360, 130, 80]) + boxes('#a9c6f5', [500, 430, 130, 10]) + boxes(BLUES[1], [530, 375, 70, 20]) + boxes(YELLOW, [550, 410, 30, 10]) +
+        // The board where the card is used, step after step
+        boxes(METAL, [790, 420, 20, 100], [970, 420, 20, 100]) + boxes(INK, [770, 200, 240, 240]) + boxes(YELLOW, [780, 210, 220, 220]) + boxes(GOLD, [780, 420, 220, 10], [800, 225, 120, 15]) +
+        lines.map((y) => boxes(WHITE, [800, y, 30, 30]) + boxes(GOLD, [850, y + 10, y % 80 ? 120 : 90, 10])).join('') +
+        lines.map((y, i) => `<g style="animation:step${i} 8s step-end infinite">${boxes(LEAF, [800, y, 30, 30]) + boxes(WHITE, [805, y + 15, 5, 5], [810, y + 20, 5, 5], [815, y + 15, 5, 5], [820, y + 10, 5, 5])}</g>`).join('') +
+        sit('dark', 40, 13, 0) + sit('helmet', 1040, 14, 2)
+    },
+  },
 }
 
 for (const [name, scene] of Object.entries(SCENES)) {
