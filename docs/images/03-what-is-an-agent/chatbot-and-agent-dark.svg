@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="335" viewBox="-48 -48 1232 574" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <style>
+    .diagram { fill: #f0f6fc; }
+    .diagram .back { fill: #0d1117; stroke: #56637f; }
+    .diagram .box { fill: #18243f; stroke: #8492b0; }
+    .diagram .box-main { fill: #1f5fbf; stroke: none; }
+    .diagram .box-you { fill: #7a5900; stroke: none; }
+    .diagram .box-tool { fill: #3b4660; stroke: none; }
+    .diagram .line { stroke: #f0f6fc; }
+  </style>
+  <rect class="back" x="-46" y="-46" width="1228" height="570" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <text x="2" y="34" text-anchor="start" font-size="36" font-weight="700">Chatbot</text>
+  <rect class="box box-you" x="2" y="56" width="250" height="110" fill="#ffe08a"/>
+  <text x="127" y="124" font-size="36" font-weight="700">Request</text>
+  <path class="line" d="M252 111H370" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(388 111) rotate(0)"/>
+  <rect class="box box-main" x="392" y="56" width="300" height="110" fill="#8fb8f2"/>
+  <text x="542" y="124" font-size="36" font-weight="700">Model</text>
+  <path class="line" d="M692 111H810" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(828 111) rotate(0)"/>
+  <rect class="box box-tool" x="832" y="56" width="302" height="110" fill="#e3e8f1"/>
+  <text x="983" y="105" font-size="36" font-weight="700">Answer</text>
+  <text x="983" y="147">asks for the data</text>
+  <text x="2" y="246" text-anchor="start" font-size="36" font-weight="700">Agent</text>
+  <rect class="box box-you" x="2" y="268" width="250" height="110" fill="#ffe08a"/>
+  <text x="127" y="336" font-size="36" font-weight="700">Request</text>
+  <path class="line" d="M252 323H370" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(388 323) rotate(0)"/>
+  <rect class="box box-main" x="392" y="268" width="300" height="110" fill="#8fb8f2"/>
+  <text x="542" y="336" font-size="36" font-weight="700">Model</text>
+  <path class="line" d="M692 323H810" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(828 323) rotate(0)"/>
+  <rect class="box box-tool" x="832" y="268" width="302" height="110" fill="#e3e8f1"/>
+  <text x="983" y="317" font-size="36" font-weight="700">Result</text>
+  <text x="983" y="359">reminders.txt</text>
+  <rect class="box" x="392" y="416" width="300" height="60" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <text x="542" y="456" font-weight="700">Tools: files</text>
+  <path class="line" d="M482 378V396" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(482 414) rotate(90)"/>
+  <path class="line" d="M602 416V398" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(602 380) rotate(-90)"/>
+</svg>

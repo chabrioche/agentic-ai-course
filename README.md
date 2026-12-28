@@ -55,7 +55,7 @@ This repository gathers learning materials to help you:
     <td width="80"><img alt="" src="docs/images/readme/agent.svg" width="80"></td>
     <td><b><a href="courses/03-what-is-an-agent/README.md">What is an agent?</a></b></td>
     <td>What is an agent, and how is it different from a chatbot?</td>
-    <td>In preparation</td>
+    <td>Ready</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/readme/wrench.svg" width="80"></td>
