@@ -616,12 +616,18 @@ These models are the `flagship` models of the providers.
 - They are the most capable and the most autonomous.
 - They also need the most computing power, so they are the most expensive, through an API or on our own servers.
 
+Some providers offer several frontier models. We can then call the most powerful ones `Frontier+`: they are made for the
+hardest and longest tasks, and they cost more than the other frontier models.
+
 #### Examples of prices through an API
 
 The tokens that the model writes (output) cost more than the tokens that it reads (input). The table compares the 
-closed-weight models of two providers in December 2026. Their prices are the same, in dollars per million tokens ($/Mtk) 
+closed-weight models of two providers in December 2026, in dollars per million tokens ($/Mtk) 
 ([OpenAI](https://developers.openai.com/api/docs/models), 
 [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)).
+
+When both providers have a model in a tier, their prices are the same. OpenAI has no general model at the price of the 
+Frontier line, so its cell is empty. Some models cost more for very long requests.
 
 <div align="center">
 
@@ -629,13 +635,15 @@ closed-weight models of two providers in December 2026. Their prices are the sam
 | :--- | :--- | :--- | :---: | :---: |
 | Low | GPT-6 Luna | Claude Haiku 5.5 | 0.10$ | 0.50$ |
 | Mid | GPT-6.2 Sol | Claude Sonnet 5.6 | 2$ | 10$ |
-| Frontier | GPT-6.3 Astra | Claude Fable 5.2 | 8$ | 40$ |
+| Frontier | – | Claude Opus 5.6 | 4$ | 20$ |
+| Frontier+ | GPT-6.3 Astra | Claude Fable 5.2 | 8$ | 40$ |
 
 </div>
 
 > [!NOTE]
-> These tiers are not an official standard. Some models are between two tiers, and a frontier model of today can be a
-> mid-tier model next year.
+> These tiers are not an official standard, and they depend on the point of view. For example, we can place Claude Opus and
+> Claude Fable in the same frontier tier, or in two different tiers, as in this table. A frontier model of today can
+> also be a mid-tier model next year.
 
 > [!TIP]
 > **Go further**
@@ -684,8 +692,8 @@ The links of the "Go further" notes were checked on 2026-12-28.
 - [Learning to reason with LLMs, by OpenAI](https://openai.com/index/learning-to-reason-with-llms/), checked on 2026-12-25
 - [Tracing the thoughts of a large language model, by Anthropic](https://www.anthropic.com/research/tracing-thoughts-language-model), checked on 2026-12-25
 - [Training language models to follow instructions with human feedback](https://arxiv.org/pdf/2203.02155), checked on 2026-12-25
-- [Models, by OpenAI](https://developers.openai.com/api/docs/models), checked on 2026-12-25
-- [Pricing, by Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), checked on 2026-12-25
+- [Models, by OpenAI](https://developers.openai.com/api/docs/models), checked on 2026-12-28
+- [Pricing, by Anthropic](https://platform.claude.com/docs/en/about-claude/pricing), checked on 2026-12-28
 - [Working with messages, by Anthropic](https://platform.claude.com/docs/en/build-with-claude/working-with-messages), checked on 2026-12-25
 - [Small, task-specific AI models by 2027, by Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models), checked on 2026-12-28
 - [AI Act, by the European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai), checked on 2026-12-28

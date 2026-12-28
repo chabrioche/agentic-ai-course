@@ -493,7 +493,7 @@ Examples of providers by their main language models, in December 2026. This clas
 - **Autonomy** is the ability to complete a task in many steps without help.
 
 <!--
-The number of dots and the length of the bars are only an illustration. Mid-tier models are not always at the top of benchmarks, which are standard tests used to compare models. These tiers are not an official standard. Some models are between two tiers, and a frontier model of today can be a mid-tier model next year.
+The number of dots and the length of the bars are only an illustration. Mid-tier models are not always at the top of benchmarks, which are standard tests used to compare models. These tiers are not an official standard, and they depend on the point of view. A frontier model of today can be a mid-tier model next year.
 -->
 
 ---
@@ -518,19 +518,21 @@ The number of dots and the length of the bars are only an illustration. Mid-tier
 
 ## Examples of prices through an API
 
-The tokens that the model writes (output) cost more than the tokens that it reads (input). Prices are in dollars per million tokens ($/Mtk).
+The tokens that the model writes (output) cost more than the tokens that it reads (input). Prices are from December 2026, in dollars per million tokens ($/Mtk).
 
 | Tier | OpenAI | Anthropic | Input ($/Mtk) | Output ($/Mtk) |
 | :--- | :--- | :--- | :---: | :---: |
 | Low | GPT-6 Luna | Claude Haiku 5.5 | 0.10$ | 0.50$ |
 | Mid | GPT-6.2 Sol | Claude Sonnet 5.6 | 2$ | 10$ |
-| Frontier | GPT-6.3 Astra | Claude Fable 5.2 | 8$ | 40$ |
+| Frontier | – | Claude Opus 5.6 | 4$ | 20$ |
+| Frontier+ | GPT-6.3 Astra | Claude Fable 5.2 | 8$ | 40$ |
 
-- The table compares the closed-weight models of two providers in December 2026. Their prices are the same.
-- The higher the tier, the higher the price, because the model needs more computing power.
+- **Frontier+** is our name for the most powerful frontier models, made for the hardest and longest tasks.
+- It depends on the point of view: Claude Opus and Claude Fable can also share one tier.
 
 <!--
-Sources: price pages of OpenAI and Anthropic, checked on 2026-12-25.
+OpenAI has no general model at the price of the Frontier line, so its cell is empty. When both providers have a model in a tier, their prices are the same. The higher the tier, the higher the price, because the model needs more computing power. Some models cost more for very long requests.
+Sources: price pages of OpenAI and Anthropic, checked on 2026-12-28.
 -->
 
 ---
