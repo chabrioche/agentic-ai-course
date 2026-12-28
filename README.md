@@ -49,7 +49,7 @@ This repository gathers learning materials to help you:
     <td width="80"><img alt="" src="docs/images/readme/magnifier.svg" width="80"></td>
     <td><b><a href="courses/02-characteristics-of-an-llm/README.md">How do you characterize an LLM?</a></b></td>
     <td>Which characteristics help us to understand and compare LLMs?</td>
-    <td>In preparation</td>
+    <td>Ready</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/readme/agent.svg" width="80"></td>
@@ -73,7 +73,7 @@ This repository gathers learning materials to help you:
     <td width="80"><img alt="" src="docs/images/readme/checklist.svg" width="80"></td>
     <td><b><a href="courses/06-recommendations/README.md">Recommendations</a></b></td>
     <td>Which habits help you to use LLMs and agents well at work?</td>
-    <td>In preparation</td>
+    <td>Ready</td>
   </tr>
 </table>
 
