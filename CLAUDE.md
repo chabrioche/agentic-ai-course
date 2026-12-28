@@ -51,6 +51,8 @@ the pixel cats, in a frame. The style stays neutral: it must not look like the b
 - Put the source link in the lesson's "Sources" section, with the date it was checked.
 - Separate facts from community opinion. Write "many developers find that..." for an opinion.
 - Compare vendors fairly, with the same criteria for each.
+- Do not mention or link to the author's other repositories in lessons, slides, code, labs or PDFs. Examples
+  from this repository are fine.
 
 ## This repository will become public
 

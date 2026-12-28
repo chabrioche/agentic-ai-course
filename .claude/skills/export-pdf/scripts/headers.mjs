@@ -276,6 +276,32 @@ const SCENES = {
         sit('dark', 130, 14, 0) + sit('stretch', 930, 14, 1)
     },
   },
+  // A trapped email on a screen: one line of it blinks, because it is an instruction for the model. Nothing leaves the computer.
+  '06-recommendations/lab-header': {
+    title: 'Lab: Recommendations',
+    size: 108,
+    label: 'An email is open on a computer screen, under a big magnifier. One of its lines lights up in yellow. A black cat watches it on the left, and a tabby cat with a hard hat sits next to a closed padlock on the right.',
+    css: '@keyframes trap{0%,100%{opacity:1}50%{opacity:.35}}',
+    draw() {
+      return boxes(SHADE, [0, 420, 1280, 100], [60, 210, 160, 60], [140, 170, 120, 40]) +
+        // A shelf with folders
+        boxes(WHITE, [990, 280, 250, 10]) + boxes('#a9c6f5', [990, 290, 250, 10]) +
+        boxes(BLUES[4], [1010, 210, 30, 70]) + boxes(BLUES[2], [1050, 210, 30, 70]) + boxes(YELLOW, [1090, 210, 30, 70]) + boxes(WHITE, [1015, 220, 20, 10], [1055, 220, 20, 10], [1095, 220, 20, 10]) +
+        desk +
+        // The screen and the email
+        boxes(INK, [390, 180, 420, 290]) + boxes(SCREEN, [400, 190, 400, 260]) + boxes(METAL, [560, 470, 80, 30], [510, 500, 180, 20]) +
+        boxes(WHITE, [430, 210, 340, 230]) + boxes(BLUES[3], [430, 210, 340, 30]) + boxes(YELLOW, [440, 220, 10, 10]) + boxes(BLUES[1], [460, 220, 120, 10]) +
+        boxes('#a9b5ca', [450, 260, 130, 10], [450, 290, 290, 10], [450, 310, 240, 10], [450, 410, 160, 10]) +
+        `<g style="animation:trap 3s steps(4) infinite">${boxes(YELLOW, [440, 335, 320, 60])}</g>` + boxes(INK, [460, 350, 260, 10], [460, 370, 190, 10]) +
+        // The magnifier, over the end of the trapped lines
+        boxes(INK, [700, 300, 80, 10], [680, 310, 20, 10], [780, 310, 20, 10], [670, 320, 10, 80], [800, 320, 10, 80], [680, 400, 20, 10], [780, 400, 20, 10], [700, 410, 80, 10]) +
+        `<g opacity=".35">${boxes(BLUES[1], [700, 310, 80, 100], [680, 320, 20, 80], [780, 320, 20, 80])}</g>` +
+        boxes(INK, [800, 410, 20, 20], [820, 430, 20, 20], [840, 450, 20, 20], [860, 470, 20, 20]) +
+        // A closed padlock
+        boxes(STEEL, [930, 420, 40, 10], [920, 430, 10, 30], [970, 430, 10, 30]) + boxes(BLUES[4], [900, 460, 100, 60]) + boxes(BLUES[2], [900, 460, 100, 10]) + boxes(YELLOW, [940, 480, 20, 20]) +
+        sit('dark', 100, 14, 0) + sit('helmet', 1040, 14, 2)
+    },
+  },
 }
 
 for (const [name, scene] of Object.entries(SCENES)) {
