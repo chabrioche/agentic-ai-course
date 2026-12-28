@@ -628,6 +628,9 @@ closed-weight models of two providers in December 2026, in dollars per million t
 
 In the same tier, prices can be different from one provider to another. Some models also cost more for very long requests.
 
+> [!NOTE]
+> These prices are only an indication, and they change often. They are here to give an idea of how much AI costs.
+
 <div align="center">
 
 | Tier | OpenAI | Input / output ($/Mtk) | Anthropic | Input / output ($/Mtk) |

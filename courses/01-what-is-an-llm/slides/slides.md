@@ -528,7 +528,7 @@ Closed-weight models always run on the hardware of a provider. An open-weight mo
 | Frontier | GPT-6.2 Sol | 2$ / 10$ | Claude Opus 5.6 | 4$ / 20$ |
 | Frontier+ | GPT-6.3 Astra | 8$ / 40$ | Claude Fable 5.2 | 8$ / 40$ |
 
-$/Mtk: dollars per million tokens, in December 2026. **Frontier+** is our name for the most powerful models.
+$/Mtk: dollars per million tokens, in December 2026. These prices are **only an indication**, to give an idea of how much AI costs.
 
 <!--
 The tokens that the model writes (output) cost more than the tokens that it reads (input). Frontier+ models are made for the hardest and longest tasks. This classification depends on the point of view: Claude Opus and Claude Fable can also share one tier. In the same tier, prices can be different from one provider to another. The higher the tier, the higher the price, because the model needs more computing power. Some models cost more for very long requests.
