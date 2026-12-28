@@ -130,12 +130,6 @@ What caused the incident of 9 November? Use only the file. If the cause is not w
 out of 5. The rule reduces the
 errors, but it does not replace the check.
 
-> [!TIP]
-> **Go further**
->
-> Do the same with a document that you know well. Copy a text file into the `starter/` folder, attach it, and write your own clear
-> request. Which facts do you check first?
-
 ## Key points
 
 - A clear request gives the context, the task, the constraints and the format.
