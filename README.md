@@ -61,7 +61,7 @@ This repository gathers learning materials to help you:
     <td width="80"><img alt="" src="docs/images/readme/wrench.svg" width="80"></td>
     <td><b><a href="courses/04-what-is-a-skill/README.md">What is a skill?</a></b></td>
     <td>What is a skill, and why do we need one?</td>
-    <td>In preparation</td>
+    <td>Ready</td>
   </tr>
   <tr>
     <td width="80"><img alt="" src="docs/images/readme/harness.svg" width="80"></td>
