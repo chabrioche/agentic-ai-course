@@ -14,7 +14,7 @@ This lesson explains the parts of such a loop. It then shows, in real sessions o
 5. Recognize the costs and the risks of a loop
 
 > [!NOTE]
-> The images of OpenCode come from real sessions of 28 December 2026. The model is Qwen3.5 2B, a small model that runs on our own computer.
+> The images of OpenCode come from real sessions of 29 December 2026. The model is Qwen3.5 2B, a small model that runs on our own computer.
 
 ## Before you start
 
@@ -76,27 +76,27 @@ The harness is the software around the model: its rules, its tools and its permi
   <tr>
     <th align="left" width="220">Level</th>
     <th align="left" width="390">What we design</th>
-    <th align="left" width="390">Example with invoices</th>
+    <th align="left" width="390">Example with measurements</th>
   </tr>
   <tr>
     <td><a href="../03-prompt-engineering/README.md">Prompt</a></td>
     <td>The text of one request</td>
-    <td>“Write a reminder for invoice F-102”</td>
+    <td>“Write a report on signal S-102”</td>
   </tr>
   <tr>
     <td><a href="../06-context-engineering/README.md">Context</a></td>
     <td>What the model reads for this request</td>
-    <td>The invoice F-102, and not all the invoices</td>
+    <td>The signal S-102, and not all the signals</td>
   </tr>
   <tr>
     <td><a href="../07-what-is-a-harness/README.md">Harness</a></td>
     <td>What the agent can read, do and not do</td>
-    <td>The agent reads the invoices, but cannot send an email</td>
+    <td>The agent reads the signals, but cannot delete one</td>
   </tr>
   <tr>
     <td>Loop</td>
     <td>When the agent starts, continues and stops</td>
-    <td>Every Monday, it writes the reminders until each one passes the check</td>
+    <td>Every Monday, it writes the reports until each one passes the check</td>
   </tr>
 </table>
 
@@ -181,12 +181,12 @@ The trigger decides `when` the agent works. The guide of Anthropic distinguishes
   </tr>
   <tr>
     <td>A time</td>
-    <td>Every Monday at 8:00, the agent looks for late invoices</td>
+    <td>Every Monday at 8:00, the agent looks for noisy signals</td>
     <td>The work comes back regularly</td>
   </tr>
   <tr>
     <td>An event</td>
-    <td>A customer sends an email, and the agent prepares an answer</td>
+    <td>A new recording arrives, and the agent prepares a report</td>
     <td>The work arrives at any moment</td>
   </tr>
 </table>
@@ -202,8 +202,8 @@ The check is the most important part, because it decides what the loop accepts. 
 - **Another model**: it reads the result with precise criteria. It can judge a text, but it can also be wrong.
 - **A person**: the most reliable for a judgment, but the loop waits for the answer.
 
-> For example, a program can check that each reminder contains the right amount. Another model can check that the tone is polite. A person
-> approves the reminders before they are sent.
+> For example, a program can check that each report contains the right sampling rate, which is the number of measurements per second. Another
+> model can check that the text is clear. A person approves the reports before they are sent.
 
 We use a program each time it is possible. If we use a model, it should not be `the one that did the work`, in the same conversation. A new
 context does not contain the reasoning that led to the error.
@@ -268,13 +268,14 @@ A loop improves a result only if something recognizes a correct one. We first do
 
 ### The request and its check
 
-The file `reminder.txt` contains a payment reminder of 122 words. We ask the agent to rewrite it in 30 words or less. We then count the words
+The file `note.txt` describes the measurement of a vibration in 123 words. We ask the agent to rewrite it in 30 words or less, and to
+keep two values: the sampling rate and the frequency of the peak, which is the strongest frequency of the signal. We then count the words
 with `wc -w`, a command that exists on Linux and macOS.
 
 <div align="center">
 
-![A real session of OpenCode. We ask for 30 words or less. The agent says that it rewrote the file in one sentence. The command wc then counts 38 words](../../docs/images/08-loop-engineering/opencode-check.svg#gh-light-mode-only)
-![A real session of OpenCode. We ask for 30 words or less. The agent says that it rewrote the file in one sentence. The command wc then counts 38 words](../../docs/images/08-loop-engineering/opencode-check-dark.svg#gh-dark-mode-only)
+![A real session of OpenCode. We ask for 30 words or less. The agent says that it rewrote the note. The command wc then counts 38 words](../../docs/images/08-loop-engineering/opencode-check.svg#gh-light-mode-only)
+![A real session of OpenCode. We ask for 30 words or less. The agent says that it rewrote the note. The command wc then counts 38 words](../../docs/images/08-loop-engineering/opencode-check-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -288,13 +289,13 @@ We send the error to the agent, and we run the same command again.
 
 <div align="center">
 
-![The same session of OpenCode. We send the error to the agent. It rewrites the file again, and the command wc counts 23 words](../../docs/images/08-loop-engineering/opencode-correction.svg#gh-light-mode-only)
-![The same session of OpenCode. We send the error to the agent. It rewrites the file again, and the command wc counts 23 words](../../docs/images/08-loop-engineering/opencode-correction-dark.svg#gh-dark-mode-only)
+![The same session of OpenCode. We send the error to the agent. It rewrites the file again, and the command wc counts 28 words](../../docs/images/08-loop-engineering/opencode-correction.svg#gh-light-mode-only)
+![The same session of OpenCode. We send the error to the agent. It rewrites the file again, and the command wc counts 28 words](../../docs/images/08-loop-engineering/opencode-correction-dark.svg#gh-dark-mode-only)
 
 </div>
 
-The file now has `23 words`, and the check passes. This is one round of a loop. Here, a person starts the command and carries the error. Loop engineering gives
-these two actions to a system. In another session with the same messages, the second text still had 34 words.
+The file now has `28 words`, and the check passes. The message of the agent says "exactly 30 words", which is also wrong. This is one round of a loop. Here, a person starts the command and carries the error. Loop engineering gives
+these two actions to a system. In another session with the same messages, the second text still had 44 words.
 
 ### Who checks the result?
 
@@ -318,16 +319,18 @@ If a loop does not progress, we can therefore start again from zero.
 Here is the final file of our session, which passed the check:
 
 ```text
-Dear Ms Martin, Invoice F-102: 850 EUR due Nov 2, 2026.
-Please confirm payment for this bill before the end of next week.
+Dear Ms Martin, the 1000 Hz signal shows a 50 Hz peak at 2 V
+amplitude. The 60-second recording had no noise for calculations.
+
+Kind regards, Paul Bernard.
 ```
 
-The first reminder asked for a payment before the end of `this week`. The model changed the date, and it also removed the name of the sender. The command
-only counts words, so it `did not see the problem`.
+The first note said the opposite: between 20 and 25 seconds, the signal is `very noisy`, and we must not use this part for the calculations.
+The short text is false, and dangerous for the person who uses the data. The command only counts words, so it `did not see the problem`.
 
 > [!WARNING]
 > A loop optimizes what the check measures, and nothing else. A result that passes is a result that follows the tested rules. A person still
-> reads it before it goes to a customer.
+> reads it before somebody uses it.
 
 > [!TIP]
 > **Go further**
@@ -379,17 +382,17 @@ The guides of OpenAI and Anthropic recommend almost the same elements
 
 ### The loop in one request
 
-The simplest loop is a request that contains the task, the check and the limit. We start again from the reminder of 122 words, in a new session. This time, the agent can
+The simplest loop is a request that contains the task, the check and the limit. We start again from the note of 123 words, in a new session. This time, the agent can
 run `wc` itself.
 
 <div align="center">
 
-![A real session of OpenCode. One request gives the task, the check and a limit of 5 attempts. The agent counts 32 words, rewrites the file, then counts 19 words and stops](../../docs/images/08-loop-engineering/opencode-loop.svg#gh-light-mode-only)
-![A real session of OpenCode. One request gives the task, the check and a limit of 5 attempts. The agent counts 32 words, rewrites the file, then counts 19 words and stops](../../docs/images/08-loop-engineering/opencode-loop-dark.svg#gh-dark-mode-only)
+![A real session of OpenCode. One request gives the task, the check and a limit of 5 attempts. The agent counts 32 words, rewrites the file, then counts 28 words and stops](../../docs/images/08-loop-engineering/opencode-loop.svg#gh-light-mode-only)
+![A real session of OpenCode. One request gives the task, the check and a limit of 5 attempts. The agent counts 32 words, rewrites the file, then counts 28 words and stops](../../docs/images/08-loop-engineering/opencode-loop-dark.svg#gh-dark-mode-only)
 
 </div>
 
-The agent finds 32 words, rewrites the file, then finds 19 words and stops. Nobody carried the error.
+The agent finds 32 words, rewrites the file, then finds 28 words and stops. Nobody carried the error.
 
 However, the model still decides when to run the check and when to stop. In another session, with a similar request for a new file, it tried to edit the file `15 times`
 without running the check, and we stopped it. The request also contained the limit of 5 attempts.
@@ -575,7 +578,7 @@ The next lesson, [Recommendations](../09-recommendations/README.md), gathers the
 
 ## Sources
 
-The images and the texts of OpenCode come from our own sessions with Qwen3.5 2B, on 28 December 2026.
+The images and the texts of OpenCode come from our own sessions with Qwen3.5 2B, on 29 December 2026.
 
 - [What is loop engineering?, by IBM](https://www.ibm.com/think/topics/loop-engineering), checked on 2026-12-28
 - [Loop Engineering, by Addy Osmani](https://addyosmani.com/blog/loop-engineering/), checked on 2026-12-28

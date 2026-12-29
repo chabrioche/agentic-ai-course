@@ -14,7 +14,7 @@ It ends with the tasks for which an agent is useful, and its limits.
 4. Decide when an agent is useful
 
 > [!NOTE]
-> The images of this lesson come from real sessions of [OpenCode](https://opencode.ai/docs/), on 28 December 2026. OpenCode is an
+> The images of this lesson come from real sessions of [OpenCode](https://opencode.ai/docs/), on 29 December 2026. OpenCode is an
 > application for the terminal, which can work as a chatbot or as an agent. The model is Qwen3.5 2B, a small open-weight model that
 > runs on our own computer. A model can give another result at each run.
 
@@ -53,17 +53,20 @@ to do next.
 
 ### The same request, two results
 
-We gave the same request to a chatbot and to an agent, with the same model. The folder contains two text files: a list of invoices,
-and the payments received this week.
+We gave the same request to a chatbot and to an agent, with the same model. The folder contains two text files: a list of
+recorded signals, and the filters applied this week.
 
-> For example, the request is: "Read payments.txt, then update the status of the paid invoices in invoices.txt."
+> For example, the request is: "Read filters.txt, then update the status of the filtered signals in signals.txt."
+
+A **low-pass filter** keeps the low frequencies of a signal, and removes the high ones. We often use it to reduce the noise. In the list, a
+signal is `raw` before this step, and `filtered` after it.
 
 This is the answer of the chatbot in OpenCode:
 
 <div align="center">
 
-![Without tools, the model answers that it cannot read or modify the files. It offers to write a script. The conversation uses 258 tokens](../../docs/images/04-what-is-an-agent/opencode-chatbot.svg#gh-light-mode-only)
-![Without tools, the model answers that it cannot read or modify the files. It offers to write a script. The conversation uses 258 tokens](../../docs/images/04-what-is-an-agent/opencode-chatbot-dark.svg#gh-dark-mode-only)
+![Without tools, the model answers that it cannot read files or modify data. The conversation uses 307 tokens](../../docs/images/04-what-is-an-agent/opencode-chatbot.svg#gh-light-mode-only)
+![Without tools, the model answers that it cannot read files or modify data. The conversation uses 307 tokens](../../docs/images/04-what-is-an-agent/opencode-chatbot-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -77,7 +80,7 @@ The diagram compares the chatbot with the agent:
 </div>
 
 - **The chatbot** cannot open the files. The user must do the work, or paste the data in the conversation.
-- **The agent** reads the two files, and changes the status of two invoices in `invoices.txt`.
+- **The agent** reads the two files, and changes the status of two signals in `signals.txt`.
 
 We follow the work of the agent [step by step](#a-real-run-step-by-step) in the next part. You can repeat
 this comparison in the [lab](lab/README.md).
@@ -91,7 +94,7 @@ is: `who decides the next step`?
   <tr>
     <th align="left" width="200">Application</th>
     <th align="left" width="280">Who decides the steps</th>
-    <th align="left" width="520">Example with the invoices</th>
+    <th align="left" width="520">Example with the signals</th>
   </tr>
   <tr>
     <td>Chatbot</td>
@@ -101,17 +104,17 @@ is: `who decides the next step`?
   <tr>
     <td>Chatbot with tools</td>
     <td>The user, and the model for one or two actions</td>
-    <td>It reads one invoice, then answers.</td>
+    <td>It reads the list, then answers.</td>
   </tr>
   <tr>
     <td>Workflow</td>
     <td>The developer, in the code</td>
-    <td>Every Monday, the program reads the payments, and an LLM writes a summary.</td>
+    <td>Every Monday, the program reads the new recordings, and an LLM writes a summary.</td>
   </tr>
   <tr>
     <td>Agent</td>
     <td>The model, until the goal is reached</td>
-    <td>It reads the files, finds the paid invoices, and updates the list.</td>
+    <td>It reads the files, finds the filtered signals, and updates the list.</td>
   </tr>
 </table>
 
@@ -209,8 +212,8 @@ with `-` is removed, and the line with `+` is added.
 
 <div align="center">
 
-![The agent reads payments.txt and invoices.txt, then changes the status of invoice F-101 from late to paid](../../docs/images/04-what-is-an-agent/opencode-run-start.svg#gh-light-mode-only)
-![The agent reads payments.txt and invoices.txt, then changes the status of invoice F-101 from late to paid](../../docs/images/04-what-is-an-agent/opencode-run-start-dark.svg#gh-dark-mode-only)
+![The agent reads filters.txt and signals.txt, then changes the status of signal S-101 from raw to filtered](../../docs/images/04-what-is-an-agent/opencode-run-start.svg#gh-light-mode-only)
+![The agent reads filters.txt and signals.txt, then changes the status of signal S-101 from raw to filtered](../../docs/images/04-what-is-an-agent/opencode-run-start-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -218,8 +221,8 @@ Then it changes a second line, and writes its answer:
 
 <div align="center">
 
-![The agent changes the status of invoice F-103 from late to paid, then answers that both invoices are updated. The context has 1.8K tokens](../../docs/images/04-what-is-an-agent/opencode-run-end.svg#gh-light-mode-only)
-![The agent changes the status of invoice F-103 from late to paid, then answers that both invoices are updated. The context has 1.8K tokens](../../docs/images/04-what-is-an-agent/opencode-run-end-dark.svg#gh-dark-mode-only)
+![The agent changes the status of signal S-103 from raw to filtered, then answers that both signals are updated. The context has 1.8K tokens](../../docs/images/04-what-is-an-agent/opencode-run-end.svg#gh-light-mode-only)
+![The agent changes the status of signal S-103 from raw to filtered, then answers that both signals are updated. The context has 1.8K tokens](../../docs/images/04-what-is-an-agent/opencode-run-end-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -233,22 +236,22 @@ The table gives the five steps of this run. Each step is one request to the mode
   </tr>
   <tr>
     <td align="center">1</td>
-    <td>Read <code>payments.txt</code></td>
-    <td>The two payments of the week</td>
+    <td>Read <code>filters.txt</code></td>
+    <td>The two filters of the week</td>
   </tr>
   <tr>
     <td align="center">2</td>
-    <td>Read <code>invoices.txt</code></td>
-    <td>The three invoices</td>
+    <td>Read <code>signals.txt</code></td>
+    <td>The three signals</td>
   </tr>
   <tr>
     <td align="center">3</td>
-    <td>Edit the line of F-101</td>
+    <td>Edit the line of S-101</td>
     <td>The file was changed, after the approval of the user</td>
   </tr>
   <tr>
     <td align="center">4</td>
-    <td>Edit the line of F-103</td>
+    <td>Edit the line of S-103</td>
     <td>The file was changed, after the approval of the user</td>
   </tr>
   <tr>
@@ -258,7 +261,7 @@ The table gives the five steps of this run. Each step is one request to the mode
   </tr>
 </table>
 
-The request does not say which invoices are paid. The model finds them in the first file, and `chooses` the lines to change in the
+The request does not say which signals were filtered. The model finds them in the first file, and `chooses` the lines to change in the
 second one.
 
 ### The context grows at each step
@@ -269,14 +272,14 @@ OpenCode.
 
 <div align="center">
 
-![Tokens that the model reads at each step. Step 1, read payments.txt: 1,272. Step 2, read invoices.txt: 1,376. Step 3, edit F-101: 1,516. Step 4, edit F-103: 1,631. Step 5, answer: 1,748. The first 1,272 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../docs/images/04-what-is-an-agent/context-growth.svg#gh-light-mode-only)
-![Tokens that the model reads at each step. Step 1, read payments.txt: 1,272. Step 2, read invoices.txt: 1,376. Step 3, edit F-101: 1,516. Step 4, edit F-103: 1,631. Step 5, answer: 1,748. The first 1,272 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../docs/images/04-what-is-an-agent/context-growth-dark.svg#gh-dark-mode-only)
+![Tokens that the model reads at each step. Step 1, read filters.txt: 1,308. Step 2, read signals.txt: 1,396. Step 3, edit S-101: 1,515. Step 4, edit S-103: 1,620. Step 5, answer: 1,723. The first 1,308 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../docs/images/04-what-is-an-agent/context-growth.svg#gh-light-mode-only)
+![Tokens that the model reads at each step. Step 1, read filters.txt: 1,308. Step 2, read signals.txt: 1,396. Step 3, edit S-101: 1,515. Step 4, edit S-103: 1,620. Step 5, answer: 1,723. The first 1,308 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../docs/images/04-what-is-an-agent/context-growth-dark.svg#gh-dark-mode-only)
 
 </div>
 
 This has two consequences:
 
-- **Cost**: the model reads the same text several times. In our run, it read 7,543 tokens in total, but the context had only about
+- **Cost**: the model reads the same text several times. In our run, it read 7,562 tokens in total, but the context had only about
   1,800 tokens at the end. This is the number at the bottom of the second image.
 - **Quality**: a long context can fill the context window, and the model can use some parts of it less well. The
   [lesson on the characteristics of an LLM](../02-characteristics-of-an-llm/README.md) explains why.
@@ -296,20 +299,21 @@ An agent must not run forever. The loop stops in one of these cases:
 
 ### Check the result
 
-"The model considers that the goal is reached" does not mean that the goal is reached. In the next session, the agent updated only
-one of the two paid invoices. We told it that one was missing.
+"The model considers that the goal is reached" does not mean that the goal is reached. In the next session, we sent the same request. The images
+show one of its actions, then its final message.
 
 <div align="center">
 
-![The agent updates F-101 only. After a second request, it reads the two files, then answers that the three invoices are paid](../../docs/images/04-what-is-an-agent/opencode-false-answer.svg#gh-light-mode-only)
-![The agent updates F-101 only. After a second request, it reads the two files, then answers that the three invoices are paid](../../docs/images/04-what-is-an-agent/opencode-false-answer-dark.svg#gh-dark-mode-only)
+![The agent wants to change a day in filters.txt. At the end of the session, it answers that the status of the filtered signals has been updated successfully](../../docs/images/04-what-is-an-agent/opencode-false-answer.svg#gh-light-mode-only)
+![The agent wants to change a day in filters.txt. At the end of the session, it answers that the status of the filtered signals has been updated successfully](../../docs/images/04-what-is-an-agent/opencode-false-answer-dark.svg#gh-dark-mode-only)
 
 </div>
 
-The last message is false: the agent read the files again, but it did not change F-103, which was still `late`. We must therefore
-check the `result itself`, here the file, and not only the last message.
+The last message is false. The agent changed `filters.txt`, the file that it only had to read, and it invented a filter on Sunday. In
+`signals.txt`, the three signals were still `raw`. We must therefore check the `result itself`, here the two files, and not only the last
+message.
 
-> For example, we sent the first request five times to this agent. It updated the two invoices once, only one invoice twice, and none
+> For example, we sent the first request five times to this agent. It updated the two signals once, only one signal twice, and none
 > twice.
 
 > [!NOTE]
@@ -322,8 +326,8 @@ a lead agent divides the work, then combines the results.
 
 <div align="center">
 
-![The user gives a goal to a lead agent. The lead agent gives one part of the work to each of three agents: invoices, payments and contracts. Each agent has its own context, and returns only its result](../../docs/images/04-what-is-an-agent/several-agents.svg#gh-light-mode-only)
-![The user gives a goal to a lead agent. The lead agent gives one part of the work to each of three agents: invoices, payments and contracts. Each agent has its own context, and returns only its result](../../docs/images/04-what-is-an-agent/several-agents-dark.svg#gh-dark-mode-only)
+![The user gives a goal to a lead agent. The lead agent gives one part of the work to each of three agents: sound, vibration and temperature. Each agent has its own context, and returns only its result](../../docs/images/04-what-is-an-agent/several-agents.svg#gh-light-mode-only)
+![The user gives a goal to a lead agent. The lead agent gives one part of the work to each of three agents: sound, vibration and temperature. Each agent has its own context, and returns only its result](../../docs/images/04-what-is-an-agent/several-agents-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -368,7 +372,7 @@ model asks for a tool. The diagram shows the path of one call.
 
 </div>
 
-1. **Tool call**: the model writes the name of the tool and its arguments, for example `read` with `payments.txt`.
+1. **Tool call**: the model writes the name of the tool and its arguments, for example `read` with `filters.txt`.
 2. **Action**: the application checks the call, then runs the function.
 3. **Data**: the software returns the content of the file, or an error.
 4. **Result**: the application adds this text to the context, and calls the model again.
@@ -379,7 +383,7 @@ read it and try another action.
 ### The description of a tool
 
 The model does not see how a tool is made. It only sees a description, which the application sends with each request. The format changes
-a little from one provider to another, but it has the same three parts. The table shows them for the tool that changed the invoices,
+a little from one provider to another, but it has the same three parts. The table shows them for the tool that changed the signals,
 in a shorter form.
 
 <table>
@@ -417,8 +421,8 @@ then works with every compatible application.
 
 <div align="center">
 
-![An application contains the model. It connects with MCP to three servers: a file server that reads documents, a calendar server that creates meetings, and an invoice server that searches invoices. The tools of the servers join the list of the model](../../docs/images/04-what-is-an-agent/mcp.svg#gh-light-mode-only)
-![An application contains the model. It connects with MCP to three servers: a file server that reads documents, a calendar server that creates meetings, and an invoice server that searches invoices. The tools of the servers join the list of the model](../../docs/images/04-what-is-an-agent/mcp-dark.svg#gh-dark-mode-only)
+![An application contains the model. It connects with MCP to three servers: a file server that reads documents, a calendar server that creates meetings, and a signal server that searches recordings. The tools of the servers join the list of the model](../../docs/images/04-what-is-an-agent/mcp.svg#gh-light-mode-only)
+![An application contains the model. It connects with MCP to three servers: a file server that reads documents, a calendar server that creates meetings, and a signal server that searches recordings. The tools of the servers join the list of the model](../../docs/images/04-what-is-an-agent/mcp-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -470,12 +474,12 @@ In our sessions, the agent reads files freely, but OpenCode asks for our permiss
 
 <div align="center">
 
-![OpenCode asks for permission to edit invoices.txt. The status of F-103 goes from late to paid. The choices are Allow once, Always allow and Reject](../../docs/images/04-what-is-an-agent/opencode-permission.svg#gh-light-mode-only)
-![OpenCode asks for permission to edit invoices.txt. The status of F-103 goes from late to paid. The choices are Allow once, Always allow and Reject](../../docs/images/04-what-is-an-agent/opencode-permission-dark.svg#gh-dark-mode-only)
+![OpenCode asks for permission to edit signals.txt. The status of S-103 goes from raw to filtered. The choices are Allow once, Always allow and Reject](../../docs/images/04-what-is-an-agent/opencode-permission.svg#gh-light-mode-only)
+![OpenCode asks for permission to edit signals.txt. The status of S-103 goes from raw to filtered. The choices are Allow once, Always allow and Reject](../../docs/images/04-what-is-an-agent/opencode-permission-dark.svg#gh-dark-mode-only)
 
 </div>
 
-We compare the two lines with the payments, then we accept or reject the change. If we reject it, the file does not change.
+We compare the two lines with `filters.txt`, then we accept or reject the change. If we reject it, the file does not change.
 
 > For example, in February 2026, a developer asked a coding agent to remove duplicate resources in the cloud. The agent ran a command that deleted
 > the real database, with 2.5 years of student work, and its automatic backups. The provider restored the data about 24 hours later. Since then,
@@ -539,7 +543,7 @@ The table applies these questions to four tasks.
     <th align="left" width="340">Why</th>
   </tr>
   <tr>
-    <td>List the invoices that are more than 30 days late</td>
+    <td>List the signals with a value above 5 V</td>
     <td>Script</td>
     <td>The rule is exact. No LLM is needed.</td>
   </tr>
@@ -560,13 +564,13 @@ The table applies these questions to four tasks.
   </tr>
 </table>
 
-We can also combine them. For example, a script can find the late invoices, and an LLM can write a reminder for each customer.
+We can also combine them. For example, a script can find the signals above 5 V, and an LLM can write a report for each one.
 
 ### Cost and time
 
 An agent calls the model several times, with a context that grows. It therefore uses more tokens than a chatbot, and takes longer.
 
-> For example, for the same request, the chatbot used 258 tokens in total, and the agent 7,832, which is about 30 times more. However, only
+> For example, for the same request, the chatbot used 307 tokens in total, and the agent 7,816, which is about 25 times more. However, only
 > the agent did the work.
 
 Anthropic measured on its own products that an agent uses about 4 times more tokens than a chat. A system with several agents uses about 15 times more
@@ -642,8 +646,8 @@ The lesson [What is a harness?](../07-what-is-a-harness/README.md) then presents
 
 ## Sources
 
-All the links were checked on 2026-12-28. The images and the numbers about our agent come from our own sessions in OpenCode 2.6.7, on the
-same day.
+The links were checked on the date given for each one. The images and the numbers about our agent come from our own sessions in OpenCode
+2.6.7, on 29 December 2026.
 
 - [Building effective agents, by Anthropic](https://www.anthropic.com/research/building-effective-agents), checked on 2026-12-28
 - [Agents, by Simon Willison](https://simonwillison.net/2025/Sep/18/agents), checked on 2026-12-28

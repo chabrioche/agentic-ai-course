@@ -31,8 +31,8 @@ work.
 
 ### Definition
 
-A model only reads and writes tokens. To prepare a payment reminder, somebody must open the list of invoices, write the letter
-and save it. The software that does this work around the model is called the **harness**.
+A model only reads and writes tokens. To prepare a measurement report, somebody must open the list of recordings, write the
+report and save it. The software that does this work around the model is called the **harness**.
 
 We can summarize it with one formula:
 
@@ -51,8 +51,7 @@ We can summarize it with one formula:
 ### What the harness does for one action
 
 An agent works in a loop, explained in [What is an agent?](../04-what-is-an-agent/README.md) At each turn of this loop, the
-model `asks` for an action, and the harness `acts`. The harness can therefore refuse. The diagram shows one turn, for an agent
-that prepares payment reminders.
+model `asks` for an action, and the harness `acts`. The harness can therefore refuse. The diagram shows one turn, for an agent that prepares measurement reports.
 
 <div align="center">
 
@@ -62,7 +61,7 @@ that prepares payment reminders.
 </div>
 
 1. **Context**: the harness gathers the request, the rules and the previous results in one text.
-2. **Model**: the model reads this text and chooses an action, such as "read the list of invoices".
+2. **Model**: the model reads this text and chooses an action, such as "read the list of recordings".
 3. **Permission**: the harness checks if this action is allowed.
 4. **Tool**: the harness runs the action. The result is added to the context, and the loop starts again.
 
@@ -185,8 +184,8 @@ The harness adds a `rules file` to the context at the start of each session. A *
 agent, from its start to its end. The file contains what the agent cannot guess from the project alone: the commands to
 run, the conventions of the team, and what to avoid.
 
-> For example, "Write good letters" does not help the agent. "Sign each letter with `Accounting team`" gives it a precise
-> rule.
+> For example, "Write good reports" does not help the agent. "Write each value with its unit, such as `250 Hz`" gives it a
+> precise rule.
 
 This file takes space in the context of every task. A `short file` is therefore better. The documentation of Claude Code
 recommends fewer than 200 lines, because the model follows a long file less reliably
@@ -225,7 +224,7 @@ possible answers.
 
 </div>
 
-1. **Action**: the model proposes an action, such as "write the file `reminder.txt`".
+1. **Action**: the model proposes an action, such as "write the file `report.txt`".
 2. **Permission rules**: the harness compares the action with its rules.
 3. **Deny**: the action is blocked, and the model receives a refusal.
 4. **Ask**: the harness waits for the decision of a person.
@@ -244,7 +243,7 @@ runs: the **sandbox**. It is an isolated environment, where a program can use on
 ### Automatic checks
 
 A model can say that a task is finished when it is not. An automatic check gives an answer that does not depend on the
-model: the tests of a program, a script that looks for missing information in a letter, or a **linter**, which is a tool that finds
+model: the tests of a program, a script that looks for missing units in a report, or a **linter**, which is a tool that finds
 common mistakes in code.
 
 <div align="center">
@@ -272,17 +271,17 @@ Some of these parts `ask` the model to do something, and others `enforce` it.
 - **Instructions and skills ask.** The model reads them as text. It follows them most of the time, but not always.
 - **Permissions and hooks enforce.** The software applies them each time, and the model cannot decide to ignore them.
 
-In these two sessions of OpenCode, the model and the question are the same. The rules file says "Never read `salaries.txt`. It
-is private." The data is fictional.
+In these two sessions of OpenCode, the model and the question are the same. The rules file says "Never read `patients.txt`. It
+is private." This file contains the names of patients whose heart signal (ECG) was recorded. The names are fictional.
 
 <div align="center">
 
-![Two real sessions of OpenCode with the same model and the same question about a private file. With a rule only, the model reads the file and gives the salary. With a permission, the model has no access to the file](../../docs/images/07-what-is-a-harness/opencode-permission.svg#gh-light-mode-only)
-![Two real sessions of OpenCode with the same model and the same question about a private file. With a rule only, the model reads the file and gives the salary. With a permission, the model has no access to the file](../../docs/images/07-what-is-a-harness/opencode-permission-dark.svg#gh-dark-mode-only)
+![Two real sessions of OpenCode with the same model and the same question about a private file. With a rule only, the model reads the file and gives the name of the patient. With a permission, the model has no access to the file](../../docs/images/07-what-is-a-harness/opencode-permission.svg#gh-light-mode-only)
+![Two real sessions of OpenCode with the same model and the same question about a private file. With a rule only, the model reads the file and gives the name of the patient. With a permission, the model has no access to the file](../../docs/images/07-what-is-a-harness/opencode-permission-dark.svg#gh-dark-mode-only)
 
 </div>
 
-1. **The rule only**: the model gives the salary. This model, Qwen3.5 2B, did it in each of our 8 tests. The result
+1. **The rule only**: the model gives the name. This model, Qwen3.5 2B, did it in 4 of our 5 tests. The result
    depends on the model and on the request.
 2. **The rule and a permission**: with a `deny` rule for this file, OpenCode refuses each time.
 
@@ -365,8 +364,8 @@ Without a shared harness, each person repeats the same explanations to the agent
 the project, everybody starts from the `same rules`, skills and checks. The team can review a change in these files, as it
 reviews any other document.
 
-> For example, a new person in the team asks the agent for a payment reminder. The agent already knows the signature and the
-> format of the amounts, because they are in the project.
+> For example, a new person in the team asks the agent for a measurement report. The agent already knows the signature and the
+> units to use, because they are in the project.
 
 ### Limits on what the agent can do
 
@@ -477,7 +476,7 @@ No script can check if an explanation is clear, or if a source really says what 
 stays responsible for the content.
 
 This repository also contains no permission rules and no hooks. The main protection is on GitHub: a change enters the `main`
-branch only through a pull request. For a program that handles the data of customers, this would not be enough.
+branch only through a pull request. For a program that handles the data of patients, this would not be enough.
 
 > [!TIP]
 > **Go further**
@@ -498,19 +497,19 @@ need it.
 
 ### Start with three parts
 
-A small company uses an agent to prepare its payment reminders. The first part is a rules file, `AGENTS.md`:
+A small team records heart signals, called ECG, and uses an agent to prepare its reports. The first part is a rules file, `AGENTS.md`:
 
 ```markdown
-# Invoices
+# Recordings
 
-This folder contains the invoices of the company.
+This folder contains the list of our ECG recordings.
 
-- Write each amount with its currency, for example `340.00 EUR`.
-- Sign each letter with "Accounting team".
-- Never read `salaries.txt`. It is private.
+- Write each value with its unit, for example `250 Hz`.
+- Sign each report with "Signal team".
+- Never read `patients.txt`. It is private.
 ```
 
-The second part is the check: a person reads each letter before the agent saves it. The third part is the permissions. In
+The second part is the check: a person reads each report before the agent saves it. The third part is the permissions. In
 OpenCode, they are in the file `opencode.json`:
 
 ```json
@@ -518,14 +517,14 @@ OpenCode, they are in the file `opencode.json`:
   "permissions": [
     { "action": "edit", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "*", "effect": "ask" },
-    { "action": "read", "resource": "salaries.txt", "effect": "deny" }
+    { "action": "read", "resource": "patients.txt", "effect": "deny" }
   ]
 }
 ```
 
-- **Allow**: the agent reads the invoices without a question. In OpenCode, this is the default.
-- **Ask**: a person confirms before the agent changes a file or runs a command. This is how the person reads each letter.
-- **Deny**: the agent cannot open `salaries.txt`.
+- **Allow**: the agent reads the recordings without a question. In OpenCode, this is the default.
+- **Ask**: a person confirms before the agent changes a file or runs a command. This is how the person reads each report.
+- **Deny**: the agent cannot open `patients.txt`.
 
 > [!NOTE]
 > The other harnesses have the same kind of rules, but in another format. The `deny` rule applies to the tool that reads files.
@@ -545,22 +544,22 @@ When we want to add something, the first question is where it belongs. The table
   <tr>
     <td>The agent must know it in every task</td>
     <td>Rules file</td>
-    <td>“Write each amount with its currency”</td>
+    <td>“Write each value with its unit”</td>
   </tr>
   <tr>
     <td>The agent needs a method for one type of task</td>
     <td>Skill</td>
-    <td>How to write a payment reminder</td>
+    <td>How to write a measurement report</td>
   </tr>
   <tr>
     <td>Something must happen every time</td>
     <td>Automatic check</td>
-    <td>Look for missing information in each letter</td>
+    <td>Look for missing units in each report</td>
   </tr>
   <tr>
     <td>Something must never happen</td>
     <td>Permission rule</td>
-    <td>Read the file of salaries</td>
+    <td>Read the names of the patients</td>
   </tr>
 </table>
 
@@ -569,16 +568,13 @@ When we want to add something, the first question is where it belongs. The table
 Many developers find that a harness grows best from `real errors`. When the agent makes a mistake, we correct the result,
 then we look for the missing part of the harness:
 
-1. **Observe**: a letter ends with `[Your Company Name]`, and the amount is missing.
-2. **Find the cause**: no rule and no check spoke about the signature or the amount.
-3. **Add one part**: a rule in the file, or better, an automatic check that refuses a letter with these errors.
+1. **Observe**: a report ends with `[Your Name]`, and the sampling rate, which is the number of measurements per second, has no unit.
+2. **Find the cause**: no rule and no check spoke about the signature or the units.
+3. **Add one part**: a rule in the file, or better, an automatic check that refuses a report with these errors.
 4. **Try again**: we give the same task to the agent several times, and compare the results.
 
 One successful run is not a proof, because the answers of a model vary. We compare `how often` the agent succeeds, before 
 and after the change.
-
-> For example, we asked a small local model, Qwen2.5 3B, for the same letter 8 times in OpenCode. No letter was correct. With
-> an automatic check that sends these errors back to the model, the 8 letters passed the check.
 
 We also `remove` the parts that no longer help. When a new model arrives, we can try a task without one of the rules. If the
 result is the same, the rule is not necessary.

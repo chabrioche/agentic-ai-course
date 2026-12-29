@@ -17,7 +17,7 @@
 
 ## Goal
 
-You work for an online store. Your manager asks what went wrong in November, and you have a list of 12 incidents. You ask a small LLM
+You work for a team that records the vibrations of a bridge with sensors. Your manager asks what went wrong in November, and you have a list of 12 incidents. You ask a small LLM
 on your computer, and you apply two habits of the [lesson](../README.md): write a clear request, and check the result.
 
 <p>
@@ -92,9 +92,10 @@ I must tell my manager what went wrong in November. Write three short sentences:
 The answer is short and well written, but is it correct? Open `incidents.txt` in a text editor. Find the longest incident, and count
 the incidents for each cause. Then compare with the answer of the model.
 
-**Check:** the longest incident is on 12 November: 90 minutes, because of a damaged network cable. The most frequent cause is a bug in a
-software update, with 4 incidents. In our tests, the model often found the first fact, but it was wrong about the second: it
-counted 3 incidents, or it named the network.
+**Check:** the longest incident is on 12 November: 90 minutes, because of a damaged sensor cable. The most frequent cause is the gain of the
+amplifier, with 4 incidents. The **gain** is the number that multiplies the signal. When it is too high, the signal goes above the limit and is
+cut: this is called **saturation**. In our 5 tests, the model gave the right date twice, and never gave the gain alone as the most
+frequent cause.
 
 <p>
   <img alt="" src="../../../docs/images/sections/section-5.svg" width="100%">
@@ -110,12 +111,13 @@ Type `/new`, attach the file, and ask:
 What caused the incident of 9 November? Answer in one sentence.
 ```
 
-The image shows one of our answers. In other tests, the model said that the restart was the cause.
+The image shows one of our answers. In other tests, the model said that the weak signal was the cause, but this
+is the problem itself.
 
 <div align="center">
 
-![A session in OpenCode. The model answers that a damaged network cable caused the incident of 9 November](../../../docs/images/09-recommendations/lab-incident.svg#gh-light-mode-only)
-![A session in OpenCode. The model answers that a damaged network cable caused the incident of 9 November](../../../docs/images/09-recommendations/lab-incident-dark.svg#gh-dark-mode-only)
+![A session in OpenCode. The model answers that a damaged sensor cable caused the incident of 9 November](../../../docs/images/09-recommendations/lab-incident.svg#gh-light-mode-only)
+![A session in OpenCode. The model answers that a damaged sensor cable caused the incident of 9 November](../../../docs/images/09-recommendations/lab-incident-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -126,8 +128,7 @@ file, and ask again with a rule:
 What caused the incident of 9 November? Use only the file. If the cause is not written, answer: unknown.
 ```
 
-**Check:** with the rule, the model usually answers `unknown`. In our tests, it did so 4 times
-out of 5. The rule reduces the
+**Check:** with the rule, the model usually answers `unknown`. In our tests, it did so 5 times out of 7. The rule reduces the
 errors, but it does not replace the check.
 
 ## Key points

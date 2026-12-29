@@ -61,10 +61,8 @@ The table compares the two sources.
     <td>Approximate, without a source</td>
     <td>The exact text is available</td>
   </tr>
-</table>
-
-> For example, a model can explain what an invoice is from its parameters. However, it can only give the total of our 
-> invoice if the invoice is in the context window.
+</table> For example, a model can explain from its parameters what a sampling rate is: the number of measurements of a signal per second. However,
+> it can only give the sampling rate of our recording if this value is in the context window.
 
 ### What the context window contains
 
@@ -167,7 +165,7 @@ explains how an agent works. Here, we only look at its context.
 
 ### The context grows at each step
 
-We ask an agent: "Correct the date error in the invoice program". The agent reads a file, then runs the tests. The diagram 
+We ask an agent: "Correct the unit error in the program that filters the signal". The agent reads a file, then runs the tests. The diagram 
 shows what the model receives at each request.
 
 <div align="center">
@@ -233,8 +231,8 @@ table gives four frequent problems.
   </tr>
   <tr>
     <td><code>Missing</code></td>
-    <td>The request does not give the date format.</td>
-    <td>The model chooses a format, and does not always say so.</td>
+    <td>The request does not give the unit of the frequency.</td>
+    <td>The model chooses a unit, and does not always say so.</td>
   </tr>
   <tr>
     <td><code>Old</code></td>
@@ -294,8 +292,8 @@ shows three cases.
 
 <div align="center">
 
-![Three cases enter the model. A fact in the context, such as a date in the contract, gives a usually correct answer. A fact that is frequent in training, such as the capital of Japan, also does. A rare or missing fact, such as the birthday of a colleague, brings a risk of hallucination](../../docs/images/02-characteristics-of-an-llm/fact-sources.svg#gh-light-mode-only)
-![Three cases enter the model. A fact in the context, such as a date in the contract, gives a usually correct answer. A fact that is frequent in training, such as the capital of Japan, also does. A rare or missing fact, such as the birthday of a colleague, brings a risk of hallucination](../../docs/images/02-characteristics-of-an-llm/fact-sources-dark.svg#gh-dark-mode-only)
+![Three cases enter the model. A fact in the context, such as a value in the datasheet, gives a usually correct answer. A fact that is frequent in training, such as the unit of frequency, also does. A rare or missing fact, such as the birthday of a colleague, brings a risk of hallucination](../../docs/images/02-characteristics-of-an-llm/fact-sources.svg#gh-light-mode-only)
+![Three cases enter the model. A fact in the context, such as a value in the datasheet, gives a usually correct answer. A fact that is frequent in training, such as the unit of frequency, also does. A rare or missing fact, such as the birthday of a colleague, brings a risk of hallucination](../../docs/images/02-characteristics-of-an-llm/fact-sources-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -476,12 +474,12 @@ In lesson 1.1, a text becomes tokens, then vectors. An image follows a similar p
 
 <div align="center">
 
-![The image of an invoice is cut into patches, and each patch becomes a vector. The question becomes tokens, then vectors. All the vectors enter the same model](../../docs/images/02-characteristics-of-an-llm/image-tokens.svg#gh-light-mode-only)
-![The image of an invoice is cut into patches, and each patch becomes a vector. The question becomes tokens, then vectors. All the vectors enter the same model](../../docs/images/02-characteristics-of-an-llm/image-tokens-dark.svg#gh-dark-mode-only)
+![The image of a measurement report is cut into patches, and each patch becomes a vector. The question becomes tokens, then vectors. All the vectors enter the same model](../../docs/images/02-characteristics-of-an-llm/image-tokens.svg#gh-light-mode-only)
+![The image of a measurement report is cut into patches, and each patch becomes a vector. The question becomes tokens, then vectors. All the vectors enter the same model](../../docs/images/02-characteristics-of-an-llm/image-tokens-dark.svg#gh-dark-mode-only)
 
 </div>
 
-1. **Image**: here, the scan of an invoice.
+1. **Image**: here, the scan of a report, with the curve of a signal.
 2. **Patches**: the image is cut into small squares, called **patches**.
 3. **Vectors**: a neural network converts the patches into vectors, of the same size as the vectors of the text.
 4. **Question**: the text becomes tokens, then vectors, as usual.
@@ -505,22 +503,23 @@ to read.
 > with its duration: for Gemini, one second is 32 tokens, so one hour is 115,200 tokens
 > ([Google](https://ai.google.dev/gemini-api/docs/tokens?hl=en)).
 
-### Example: a scanned invoice
+### Example: a scanned report
 
-A company receives scanned invoices, and wants the amounts in a table. A multimodal model can do this without a 
-special program for each type of invoice. However, a digit that is difficult to read can become another digit.
+A laboratory has old measurement reports on paper, and wants their values in a table. A multimodal model can do this without a
+special program for each type of report. However, a digit that is difficult to read can become another digit.
 
 <div align="center">
 
-![A scanned invoice contains 12 items at 115.00, and a total of 1,380.00 with a stain on the 3. The model extracts a total of 1,880.00. The check calculates 12 × 115.00 = 1,380.00, which is not equal to 1,880.00](../../docs/images/02-characteristics-of-an-llm/invoice-check.svg#gh-light-mode-only)
-![A scanned invoice contains 12 items at 115.00, and a total of 1,380.00 with a stain on the 3. The model extracts a total of 1,880.00. The check calculates 12 × 115.00 = 1,380.00, which is not equal to 1,880.00](../../docs/images/02-characteristics-of-an-llm/invoice-check-dark.svg#gh-dark-mode-only)
+![A scanned report contains a period of 20 ms, and a frequency of 50 Hz with a stain on the 5. The model extracts a frequency of 80 Hz. The check calculates 1 / 20 ms = 50 Hz, which is not equal to 80 Hz](../../docs/images/02-characteristics-of-an-llm/report-check.svg#gh-light-mode-only)
+![A scanned report contains a period of 20 ms, and a frequency of 50 Hz with a stain on the 5. The model extracts a frequency of 80 Hz. The check calculates 1 / 20 ms = 50 Hz, which is not equal to 80 Hz](../../docs/images/02-characteristics-of-an-llm/report-check-dark.svg#gh-dark-mode-only)
 
 </div>
 
-1. **Scan**: a stain covers one digit of the total.
+1. **Scan**: a stain covers one digit of the frequency.
 2. **Model**: it reads the image, and writes the most likely text.
-3. **Fields**: the quantity and the price are correct, but the total is `wrong`. Nothing in the answer shows it.
-4. **Check**: a small program calculates the total again. The two values are different, so a person looks at the invoice.
+3. **Fields**: the amplitude and the period are correct, but the frequency is `wrong`. Nothing in the answer shows it.
+4. **Check**: a small program calculates the frequency again. The **period** is the duration of one repetition of the signal, and the
+   frequency is 1 divided by the period. The two values are different, so a person looks at the report.
 
 Three types of errors are frequent: a character is `misread`, a line is `missing`, or a value is `invented` when the field 
 is empty.
@@ -569,7 +568,7 @@ The table presents four capabilities that are important at work.
   <tr>
     <td><code>Reasoning</code></td>
     <td>Combining several facts to reach a conclusion</td>
-    <td>Find why a total is wrong, from the list of the amounts</td>
+    <td>Find why a signal is noisy, from the settings of the measurement</td>
   </tr>
   <tr>
     <td><code>Planning</code></td>
@@ -579,12 +578,12 @@ The table presents four capabilities that are important at work.
   <tr>
     <td><code>Following instructions</code></td>
     <td>Respecting all the constraints of a request</td>
-    <td>Write a summary of five lines, without the names of the clients</td>
+    <td>Write a summary of five lines, with a unit after each value</td>
   </tr>
   <tr>
     <td><code>Using tools</code></td>
     <td>Choosing the right tool, with the right values</td>
-    <td>Search for a customer in the database before writing an email</td>
+    <td>Search for a recording in the database before writing a report</td>
   </tr>
 </table>
 
@@ -716,8 +715,9 @@ We can now describe an LLM with a few characteristics. The table gives the quest
 
 The first rows remove the models that cannot do the task. Then, we test the two or three models that remain on `our own examples`.
 
-> For example, we want to extract the amounts of invoices. We take 30 real invoices, including some difficult ones, and we
-> write the correct amounts by hand. We give the same request to each model, and count the errors. We then choose the least expensive model that is good enough.
+> For example, we want to extract the frequencies from scanned reports. We take 30 real reports, including some difficult ones, and we
+> write the correct frequencies by hand. We give the same request to each model, and count the errors. We then choose the least
+> expensive model that is good enough.
 
 > [!WARNING]
 > Real documents can contain personal or confidential data. Before we send them to a provider, we must check that we have the 

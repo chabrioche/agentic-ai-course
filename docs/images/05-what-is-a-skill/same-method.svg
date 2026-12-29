@@ -28,15 +28,15 @@
   <path class="line" d="M510 388H570" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(584 388) rotate(0)"/>
   <rect class="box box-tool" x="588" y="316" width="172" height="144" fill="#e3e8f1"/>
-  <text x="674" y="360">Decisions</text>
-  <text x="674" y="398">Actions</text>
-  <text x="674" y="436">Questions</text>
+  <text x="674" y="360">Settings</text>
+  <text x="674" y="398">Results</text>
+  <text x="674" y="436">Problems</text>
   <rect class="box box-tool" x="775" y="316" width="172" height="144" fill="#e3e8f1"/>
-  <text x="861" y="360">Decisions</text>
-  <text x="861" y="398">Actions</text>
-  <text x="861" y="436">Questions</text>
+  <text x="861" y="360">Settings</text>
+  <text x="861" y="398">Results</text>
+  <text x="861" y="436">Problems</text>
   <rect class="box box-tool" x="962" y="316" width="172" height="144" fill="#e3e8f1"/>
-  <text x="1048" y="360">Decisions</text>
-  <text x="1048" y="398">Actions</text>
-  <text x="1048" y="436">Questions</text>
+  <text x="1048" y="360">Settings</text>
+  <text x="1048" y="398">Results</text>
+  <text x="1048" y="436">Problems</text>
 </svg>

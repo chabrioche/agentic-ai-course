@@ -39,8 +39,7 @@ keeps the habits to apply every day.
 The model cannot guess what we do not write. A complete request gives four things: the `context`, the `task`, the `constraints` and the 
 `format` (see [What is prompt engineering?](../03-prompt-engineering/README.md#the-four-parts-of-a-request)).
 
-> For example, "Summarize this file" is vague. "Summarize the 12 incidents by cause, in a table with 3 columns, for the meeting of the 
-> support team" tells the model what is useful.
+> For example, "Summarize this file" is vague. "Summarize the 12 incidents by cause, in a table with 3 columns, for the team that maintains the sensors" tells the model what is useful.
 
 At work, one constraint is especially important: "If the information is not in the file, answer `unknown`". It reduces the risk of an 
 invented answer, but it does not remove it.

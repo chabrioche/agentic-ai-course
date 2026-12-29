@@ -9,7 +9,7 @@
     .diagram .line { stroke: #f0f6fc; }
   </style>
   <rect class="back" x="-46" y="-46" width="1228" height="562" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
-  <text x="568" y="36" font-size="36" font-weight="700">Folder: meeting-minutes</text>
+  <text x="568" y="36" font-size="36" font-weight="700">Folder: signal-report</text>
   <rect class="box" x="2" y="62" width="1132" height="406" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
   <rect class="box box-main" x="42" y="102" width="500" height="326" fill="#8fb8f2"/>
   <text x="292" y="156" font-size="36" font-weight="700">SKILL.md</text>

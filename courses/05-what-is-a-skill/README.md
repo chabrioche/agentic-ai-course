@@ -38,27 +38,28 @@ needs them, then follows them.
 A skill does not change the model. The parameters stay the same, and the instructions are only `text` added to the context 
 window.
 
-> For example, a model already knows what the minutes of a meeting are. However, it does not know how our team writes them. A 
+> For example, a model already knows what a measurement report is. However, it does not know how our team writes them. A 
 > skill gives it this information.
 
-### An example: the minutes of a meeting
+### An example: the report of a measurement
 
-After each meeting, a team writes minutes with the same three parts. This is the complete skill for this task:
+A team measures signals, such as the vibration of a machine. After each measurement, it writes a report with the same three parts. This is the complete skill for this task:
 
 ```md
 ---
-name: meeting-minutes
-description: Writes the minutes of a meeting in the format of our team.
-  Use when the user gives notes or a transcript, or asks for minutes.
+name: signal-report
+description: Writes the report of a measurement in the format of our team.
+  Use when the user gives notes of a measurement, or asks for a report.
+
 ---
 
-# Meeting minutes
+# Signal report
 
 1. Read all the notes before you write.
-2. Write three parts, in this order: Decisions, Actions, Questions.
-3. For each action, give one person and one date.
-   If one of them is missing, write "to confirm". Do not guess.
-4. Check that each name and each date is in the notes.
+2. Write three parts, in this order: Settings, Results, Problems.
+3. For each value, give the number and the unit.
+   If a value is missing, write "to confirm". Do not guess.
+4. Check that each value is in the notes.
 ```
 
 The skill is a text file, in a format called Markdown. We do not need to know how to program to write it.
@@ -73,8 +74,8 @@ Only one file is required: `SKILL.md`. A skill can also contain other files. The
 
 <div align="center">
 
-![The folder of the skill meeting-minutes. The file SKILL.md contains a description, which says when to use the skill, and instructions, which say how to do the task. Three optional parts are next to it: scripts to run, references to read, and assets to copy](../../docs/images/05-what-is-a-skill/skill-folder.svg#gh-light-mode-only)
-![The folder of the skill meeting-minutes. The file SKILL.md contains a description, which says when to use the skill, and instructions, which say how to do the task. Three optional parts are next to it: scripts to run, references to read, and assets to copy](../../docs/images/05-what-is-a-skill/skill-folder-dark.svg#gh-dark-mode-only)
+![The folder of the skill signal-report. The file SKILL.md contains a description, which says when to use the skill, and instructions, which say how to do the task. Three optional parts are next to it: scripts to run, references to read, and assets to copy](../../docs/images/05-what-is-a-skill/skill-folder.svg#gh-light-mode-only)
+![The folder of the skill signal-report. The file SKILL.md contains a description, which says when to use the skill, and instructions, which say how to do the task. Three optional parts are next to it: scripts to run, references to read, and assets to copy](../../docs/images/05-what-is-a-skill/skill-folder-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -84,8 +85,8 @@ Only one file is required: `SKILL.md`. A skill can also contain other files. The
 4. **References**: longer documents, which the agent reads only if it needs them.
 5. **Assets**: files to use in the result, such as a template or a logo.
 
-> For example, we can add the Word template of our team to the folder `meeting-minutes`, and a script that checks the format of 
-> the dates.
+> For example, we can add the Word template of our team to the folder `signal-report`, and a script that checks the
+> units.
 
 ### A skill of this repository
 
@@ -116,22 +117,22 @@ companies now use the same `SKILL.md` file. The table gives four examples, in De
   <tr>
     <td>Claude Code</td>
     <td><code>.claude/skills/</code></td>
-    <td><code>/meeting-minutes</code></td>
+    <td><code>/signal-report</code></td>
   </tr>
   <tr>
     <td>Codex</td>
     <td><code>.agents/skills/</code></td>
-    <td><code>$meeting-minutes</code></td>
+    <td><code>$signal-report</code></td>
   </tr>
   <tr>
     <td>Mistral Vibe</td>
     <td><code>.vibe/skills/</code> or <code>.agents/skills/</code></td>
-    <td><code>/meeting-minutes</code></td>
+    <td><code>/signal-report</code></td>
   </tr>
   <tr>
     <td>OpenCode</td>
     <td><code>.opencode/skills/</code>, <code>.claude/skills/</code> or <code>.agents/skills/</code></td>
-    <td><code>@meeting-minutes</code></td>
+    <td><code>@signal-report</code></td>
   </tr>
 </table>
 
@@ -157,16 +158,16 @@ method, and the context stays small.
 ### The same method each time
 
 A model keeps nothing between two conversations. Without a skill, we must explain our method again, or accept a result that 
-changes each time. The diagram compares three meetings, without and with a skill.
+changes each time. The diagram compares three measurements, without and with a skill.
 
 <div align="center">
 
-![Two rows. Without a skill, an agent receives the notes of three meetings and writes one long text, a list and a table. With a skill, it writes three documents with the same parts: decisions, actions and questions](../../docs/images/05-what-is-a-skill/same-method.svg#gh-light-mode-only)
-![Two rows. Without a skill, an agent receives the notes of three meetings and writes one long text, a list and a table. With a skill, it writes three documents with the same parts: decisions, actions and questions](../../docs/images/05-what-is-a-skill/same-method-dark.svg#gh-dark-mode-only)
+![Two rows. Without a skill, an agent receives the notes of three measurements and writes one long text, a list and a table. With a skill, it writes three documents with the same parts: settings, results and problems](../../docs/images/05-what-is-a-skill/same-method.svg#gh-light-mode-only)
+![Two rows. Without a skill, an agent receives the notes of three measurements and writes one long text, a list and a table. With a skill, it writes three documents with the same parts: settings, results and problems](../../docs/images/05-what-is-a-skill/same-method-dark.svg#gh-dark-mode-only)
 
 </div>
 
-- **Without a skill**: the agent chooses a format for each meeting. Each result can be correct, but they are all different.
+- **Without a skill**: the agent chooses a format for each measurement. Each result can be correct, but they are all different.
 - **With a skill**: the agent receives the same method each time. The three documents have the same parts.
 
 The content still changes with the notes, and the text is never exactly the same. A skill makes the `method` regular, not each 
@@ -177,7 +178,7 @@ word.
 In a company, the method for a task is often known by only a few people. A skill writes this method down, in a file that everyone 
 can read and correct. A team can store it in a `Git repository`, like a program, and review each change.
 
-> For example, a new colleague asks the agent for the minutes of a meeting. They get the format of the team, even if they have 
+> For example, a new colleague asks the agent for the report of a measurement. They get the format of the team, even if they have 
 > never seen it before.
 
 ### A smaller context
@@ -186,23 +187,20 @@ We could put all our methods in one long text, sent to the model in each convers
 context window, and most of it is not useful for the current task.
 
 With skills, the agent first receives only the `names and descriptions`. It reads the instructions of a skill `on demand`, when a task 
-needs them. This principle is called **progressive disclosure**. The diagram compares the two solutions, with the five skills of 
-this repository.
+needs them. This principle is called **progressive disclosure**. The diagram compares the two solutions, with five skills.
 
 <div align="center">
 
-![Two bars. All five skills loaded take 3,307 tokens. Loaded on demand, the names and descriptions take 170 tokens and the instructions of one skill take 932 tokens, for a total of 1,102](../../docs/images/05-what-is-a-skill/context-size.svg#gh-light-mode-only)
-![Two bars. All five skills loaded take 3,307 tokens. Loaded on demand, the names and descriptions take 170 tokens and the instructions of one skill take 932 tokens, for a total of 1,102](../../docs/images/05-what-is-a-skill/context-size-dark.svg#gh-dark-mode-only)
+![Two bars. All the skills loaded: the instructions of the five skills fill the context. Loaded on demand: only the five short descriptions and the instructions of one skill are in the context](../../docs/images/05-what-is-a-skill/context-size.svg#gh-light-mode-only)
+![Two bars. All the skills loaded: the instructions of the five skills fill the context. Loaded on demand: only the five short descriptions and the instructions of one skill are in the context](../../docs/images/05-what-is-a-skill/context-size-dark.svg#gh-dark-mode-only)
 
 </div>
 
-1. **Names and descriptions**: always in the context, 170 tokens for the five skills.
-2. **Instructions**: only those of the skill that is used. Here, `clear-writing` takes 932 tokens.
+1. **Names and descriptions**: always in the context, for the five skills. They are short.
+2. **Instructions**: only those of the skill that is used. They are longer.
 
-On demand, the model reads three times fewer tokens. The difference grows with the number of skills: a hundred skills can be available, and 
+On demand, the model reads fewer tokens. The difference grows with the number of skills: a hundred skills can be available, and 
 only one is loaded.
-
-We counted these tokens on 28 December 2026, with the `o200k_base` vocabulary of OpenAI.
 
 ### What tests show
 
@@ -251,7 +249,7 @@ this skill to the context.
 
 ### From the request to the result
 
-The diagram shows what happens when we ask for the minutes of a meeting.
+The diagram shows what happens when we ask for the report of a measurement.
 
 <div align="center">
 
@@ -261,10 +259,10 @@ The diagram shows what happens when we ask for the minutes of a meeting.
 </div>
 
 1. **Descriptions**: at the start, the application gives the model the name and the description of each skill.
-2. **Request**: we write "Write the minutes" and add our notes.
-3. **Model**: it sees that the request matches `meeting-minutes`, and asks for this skill.
+2. **Request**: we write "Write the report" and add our notes.
+3. **Model**: it sees that the request matches `signal-report`, and asks for this skill.
 4. **SKILL.md**: the application reads the file, and adds the instructions to the context.
-5. **Result**: the model follows the instructions, and writes the minutes.
+5. **Result**: the model follows the instructions, and writes the report.
 
 If the instructions mention another file, such as a template, the agent opens it only when it reaches this step.
 
@@ -281,20 +279,21 @@ descriptions.
     <th align="left" width="440">What happens</th>
   </tr>
   <tr>
-    <td>“Helps with meetings.”</td>
-    <td>Too vague. The model does not know if it must use the skill to write minutes, an agenda or an invitation.</td>
+    <td>“Helps with signals.”</td>
+    <td>Too vague. The model does not know if it must use the skill to write a report, to filter a signal or to choose a sensor.</td>
   </tr>
   <tr>
-    <td>“Writes the minutes of a meeting in the format of our team. Use when the user gives notes or a transcript, or asks for minutes.”</td>
+    <td>“Writes the report of a measurement in the format of our team. Use when the user gives notes of a measurement, or asks for a
+      report.”</td>
     <td>Precise. It says what the skill does, and when to use it.</td>
   </tr>
 </table>
 
-A good description contains the `words that people use`, such as "minutes" or "transcript".
+A good description contains the `words that people use`, such as "report" or "measurement".
 
 > [!NOTE]
 > The name matters too. Since version 0.176.0, the command-line version of Codex gives the model only the names by default, without the
-> descriptions ([OpenAI](https://learn.chatgpt.com/docs/build-skills)). `meeting-minutes` is therefore better than `team-helper`.
+> descriptions ([OpenAI](https://learn.chatgpt.com/docs/build-skills)). `signal-report` is therefore better than `team-helper`.
 
 ### Two ways to start a skill
 
@@ -302,7 +301,7 @@ A skill can start in two ways:
 
 - **The model chooses it**: we write a normal request, and the model finds the right skill. We do not need to know that the skill 
   exists.
-- **We call it by its name**: for example, we write `/meeting-minutes` in Claude Code. The skill is then loaded, even if the 
+- **We call it by its name**: for example, we write `/signal-report` in Claude Code. The skill is then loaded, even if the 
   description is not precise.
 
 Many agents let us block the first way. A person then decides when the skill starts. This is useful for a skill that sends emails or 
@@ -323,7 +322,7 @@ The table shows the role of each element.
     <td><b><a href="../03-prompt-engineering/README.md">Prompt</a></b></td>
     <td>A request, for one conversation</td>
     <td>When we write it</td>
-    <td>“Write the minutes of this meeting.”</td>
+    <td>“Write the report of this measurement.”</td>
   </tr>
   <tr>
     <td><b>Project rules</b></td>
@@ -335,19 +334,19 @@ The table shows the role of each element.
     <td><b>Skill</b></td>
     <td>A method for a type of task</td>
     <td>When the task needs it</td>
-    <td>Our format for minutes</td>
+    <td>Our format for reports</td>
   </tr>
   <tr>
     <td><b>Tool</b></td>
     <td>An action that the application can run</td>
     <td>Its name or its description, from the start</td>
-    <td>Read a file, send an email</td>
+    <td>Read a file, run a program</td>
   </tr>
 </table>
 
 A tool gives the `ability` to act, and a skill gives the `method`. They work together.
 
-> For example, a tool can read our calendar. The skill says which meetings need minutes, and where to save them.
+> For example, a tool can read a file with the values of a signal. The skill says which values the report needs, and where to save it.
 
 In Claude Code, the project rules are in the file `CLAUDE.md`, and many other agents use `AGENTS.md`. The lesson
 [What is a harness?](../07-what-is-a-harness/README.md), shows how these elements form one system.
@@ -402,13 +401,13 @@ A skill is read by a model, but the rules are the same as for a text written for
 - **Numbered steps**: the agent knows the order, and forgets fewer steps.
 - **One choice by default**: "Use this template" is clearer than a list of five templates.
 - **An example of the result**: a model follows an example better than a long explanation.
-- **A check at the end**: "Check that each name is in the notes" helps the agent to find its own errors.
+- **A check at the end**: "Check that each value is in the notes" helps the agent to find its own errors.
 - **Only what is useful**: the format recommends fewer than 500 lines. Longer documents go in other files.
 
 The level of detail depends on the risk. If several solutions are good, give the goal and let the agent choose. If a mistake is serious, 
 give the exact steps, or a script.
 
-> For example, "Write a short summary" leaves some freedom. "Run `check-dates.py`, and do not change its options" leaves none.
+> For example, "Write a short summary" leaves some freedom. "Run `check-units.py`, and do not change its options" leaves none.
 
 ### Test the skill
 
@@ -429,8 +428,8 @@ The first version of a skill is rarely good. We test it on real cases, as in the
 Two or three different cases are enough to start. We must also test the description: write some requests that must start the skill, and some 
 similar requests that must not.
 
-> For example, "Can you clean up my notes from this morning's meeting?" must start `meeting-minutes`. "Invite the team to the next meeting" 
-> must not.
+> For example, "Can you clean up my notes from this morning's measurement?" must start `signal-report`. "Which sensor do I need for the next
+> measurement?" must not.
 
 > [!TIP]
 > **Go further**
@@ -457,7 +456,7 @@ the skill at all.
 
 For a rule that must never be broken, use a control `outside the model`: a permission, an automatic test, or the approval of a person.
 
-> For example, "Never send the minutes to a customer" in a skill reduces the risk. If the agent has no tool to send emails, the 
+> For example, "Never send the report to a customer" in a skill reduces the risk. If the agent has no tool to send emails, the 
 > risk disappears.
 
 ### Old instructions
@@ -533,4 +532,3 @@ The links of the "Go further" notes were checked on 2026-12-28.
 - [How Well Do Agentic Skills Work in the Wild](https://arxiv.org/pdf/2604.04323), checked on 2026-12-28
 - [Agent Skills in the Wild, a study of security weaknesses](https://arxiv.org/abs/2601.10338), checked on 2026-12-28
 - [Exploring the threat landscape of agent skills, by Snyk](https://research.snyk.io/blog/agent-skills-threat-landscape/), checked on 2026-12-28
-- [gpt-tokenizer, used to count the tokens, with the o200k_base vocabulary](https://www.npmjs.com/package/gpt-tokenizer), checked on 2026-12-28

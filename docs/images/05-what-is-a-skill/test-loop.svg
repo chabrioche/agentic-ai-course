@@ -16,7 +16,7 @@
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(606 87) rotate(0)"/>
   <rect class="box box-tool" x="610" y="2" width="230" height="170" fill="#e3e8f1"/>
   <text x="725" y="86" font-size="36" font-weight="700">Result</text>
-  <text x="725" y="130">the minutes</text>
+  <text x="725" y="130">the report</text>
   <circle class="box" cx="640" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
   <text x="640" y="42">3</text>
   <path class="line" d="M840 87H886" fill="none" stroke="#101a33" stroke-width="4"/>
