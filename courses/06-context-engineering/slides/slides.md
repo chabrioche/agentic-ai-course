@@ -109,12 +109,12 @@ What the next step needs, and what the model cannot guess.
 
 ## An example with too much information
 
-![A real session of OpenCode with five contracts attached. The question is about Delta. The model answers 15 days, from the contract with Orion. The context has 1.9K tokens](../../../docs/images/06-context-engineering/opencode-all-files.svg)
+![A real session of OpenCode with five sheets attached. The question is about Delta. The model answers 8 kHz, the value of the old sheet. The context has 1.9K tokens](../../../docs/images/06-context-engineering/opencode-all-files.svg)
 
-With five contracts, the model takes the number of **another supplier**.
+With five sheets, the model takes the value of the **old sheet**.
 
 <!--
-An online store has five contracts with its suppliers. Two are with Delta: an old one of 2023, with a notice period of 90 days, and the current one of 2026, with 30 days. The contracts are fictional.
+A laboratory has four microphones, and five measurement sheets. Two are for Delta: an old one of 2023, with a sampling frequency of 8 kHz, and the current one of 2026, with 32 kHz. The sampling frequency is the number of times per second that we measure the signal. With the wrong value, all the frequencies that we calculate are false. The documents are fictional.
 -->
 
 ---
@@ -123,12 +123,12 @@ An online store has five contracts with its suppliers. Two are with Delta: an ol
 
 ## An example with too much information: one file
 
-![The same question with one contract attached. The model answers that the notice period is 30 days. The context has about 520 tokens](../../../docs/images/06-context-engineering/opencode-one-file.svg)
+![The same question with one sheet attached. The model answers that the sampling frequency is 32 kHz. The context has about 540 tokens](../../../docs/images/06-context-engineering/opencode-one-file.svg)
 
-Correct answers: **2 out of 8** with five contracts, **8 out of 8** with one.
+Correct answers: **0 out of 8** with five sheets, **8 out of 8** with one.
 
 <!--
-The model and the question are the same. The context is more than three times smaller. With the five contracts, the model gave the value of the old contract three times, and the value of another supplier twice. Once, it gave the two values. Eight sessions with a very small model are not a benchmark, but the same problem comes back with hundreds of pages.
+The model and the question are the same. The context is more than three times smaller. With the five sheets, the model gave only the old value 6 times. Twice, it gave several values without choosing. Eight sessions with a very small model are not a benchmark, but the same problem comes back with hundreds of pages.
 -->
 
 ---
@@ -154,12 +154,12 @@ For the earlier messages: keep the decisions and the open questions. When two do
 
 | Level | Instruction |
 | :--- | :--- |
-| Too general | “Manage the contracts well.” |
-| Too detailed | “If the supplier is Delta and the year is 2026...” |
-| Useful | “Use the most recent contract. Name the file.” |
+| Too general | “Manage the sheets well.” |
+| Too detailed | “If the microphone is Delta and the year is 2026...” |
+| Useful | “Use the most recent sheet. Name the file.” |
 
 <!--
-Very detailed rules try to describe each case, and they break with a new case. Very general rules give no useful signal. The complete useful instruction: "Use the most recent contract of the supplier. Name the file in your answer. If two contracts have the same year, ask."
+Very detailed rules try to describe each case, and they break with a new case. Very general rules give no useful signal. The complete useful instruction: "Use the most recent sheet of the microphone. Name the file in your answer. If two sheets have the same year, ask."
 -->
 
 ---
@@ -197,7 +197,7 @@ At the start for every step, on demand for the rest.
 3. **One file**: only this text enters.
 
 <!--
-A reference is a short text that tells where the information is: the name of a file, a link, the number of an invoice. It costs a few tokens. Skills use the same principle, called progressive disclosure.
+A reference is a short text that tells where the information is: the name of a file, a link, the number of a recording. It costs a few tokens. Skills use the same principle, called progressive disclosure.
 -->
 
 ---
@@ -213,7 +213,7 @@ A reference is a short text that tells where the information is: the name of a f
 Most agents **combine** the two.
 
 <!--
-Example at the start: "Write each amount with its currency". On demand: the contracts, the emails, the invoices. Claude Code reads the rules file at the start, then searches the other files itself.
+Example at the start: "Write each value with its unit". On demand: the sheets, the recordings, the reports. Claude Code reads the rules file at the start, then searches the other files itself.
 -->
 
 ---
@@ -227,7 +227,7 @@ Example at the start: "Write each amount with its currency". On demand: the cont
 - **A short index**: one line for each document
 
 <!--
-We gave our question to an agent that could list and read the five contracts itself. It opened two files, and answered with the 90 days of the old contract. Loading on demand reduces the context, but it does not choose the right version for us.
+We gave our question 8 times to an agent that could list and read the files itself. It gave the current value 5 times, and the old value 3 times. We then renamed the two files of Delta, with "old" and "current" in their names: the agent gave the current value 8 times out of 8. Loading on demand reduces the context, but it does not always choose the right version for us.
 -->
 
 ---
@@ -277,10 +277,10 @@ On a test of long searches, Anthropic measured a gain of 29%, and 84% fewer toke
 - The **decisions** and the exact **values**.
 - What **remains** to do.
 
-“Delta: 30 days, from `delta-2026.txt`. Still to do: Nova.”
+“Delta: 32 kHz, from `delta-2026.txt`. Still to do: Nova.”
 
 <!--
-A summary must keep what the agent cannot find again. "We talked about the notice periods" is a useless summary. Before a compaction, we can tell the agent what to keep.
+A summary must keep what the agent cannot find again. "We talked about the sampling frequencies" is a useless summary. Before a compaction, we can tell the agent what to keep.
 -->
 
 ---
@@ -294,7 +294,7 @@ A **subagent** does one part of the task in its own context, and returns only it
 The main context stays small, but the total cost does not.
 
 <!--
-Example: compare the notice periods of 40 contracts. The subagent reads the contracts and returns a table of 40 lines. According to Anthropic, a subagent can use tens of thousands of tokens, and often returns 1,000 to 2,000. The main agent cannot see an error in the reading.
+Example: compare the sampling frequencies of 40 microphones. The subagent reads the sheets and returns a table of 40 lines. According to Anthropic, a subagent can use tens of thousands of tokens, and often returns 1,000 to 2,000. The main agent cannot see an error in the reading.
 -->
 
 ---
@@ -309,7 +309,7 @@ Example: compare the notice periods of 40 contracts. The subagent reads the cont
 
 ### Remove or correct
 
-“The notice period is 90 days.” The next steps would use this false fact.
+“The sampling frequency is 8 kHz.” The next steps would use this false fact.
 
 <!--
 The developers of the agent Manus keep the failed actions in the context (Ji, 2025).
@@ -344,12 +344,12 @@ A session is one conversation with the agent. A new session starts with an empty
 ## What a good note contains
 
 ```markdown
-# Review of the notice periods
+# Review of the sampling frequencies
 
-Rule: use only the most recent contract.
+Rule: use only the most recent sheet.
 
 Done
-- Delta: 30 days (delta-2026.txt)
+- Delta: 32 kHz (delta-2026.txt)
 
 To do
 - Nova, Orion

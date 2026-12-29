@@ -1,0 +1,40 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen3.5:2b",
+  "default_agent": "chat",
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "ollama", "effect": "allow" }
+  ],
+  "providers": {
+    "ollama": {
+      "models": {
+        "qwen3.5:2b": {
+          "limit": { "context": 8192, "output": 1024 },
+          "settings": { "reasoningEffort": "none", "temperature": 0.3 }
+        }
+      }
+    }
+  },
+  "compaction": { "auto": false },
+  "agents": {
+    "build": { "disabled": true },
+    "plan": { "disabled": true },
+    "chat": {
+      "mode": "primary",
+      "description": "Answers questions, without tools",
+      "system": "You are a helpful assistant.",
+      "permissions": [{ "action": "*", "resource": "*", "effect": "deny" }]
+    },
+    "reader": {
+      "mode": "primary",
+      "description": "Lists the files, and reads them on demand",
+      "system": "You answer questions about the files of the current folder. First use glob with the pattern *.txt to list the files. Then read only the file that you need, with only its name as the path. Answer in one short sentence, and name the file.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "read", "resource": "*", "effect": "allow" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="231" viewBox="-48 -48 1232 396" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <style>
+    .diagram { fill: #f0f6fc; }
+    .diagram .back { fill: #0d1117; stroke: #56637f; }
+    .diagram .box { fill: #18243f; stroke: #8492b0; }
+    .diagram .box-main { fill: #1f5fbf; stroke: none; }
+    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
+    .diagram .box-tool { fill: #3b4660; stroke: none; }
+    .diagram .line { stroke: #f0f6fc; }
+  </style>
+  <rect class="back" x="-46" y="-46" width="1228" height="392" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <text x="270.0" y="36" font-size="36" font-weight="700">8 kHz</text>
+  <path class="line" d="M20 150H520" fill="none" stroke="#a9b5ca" stroke-width="2"/>
+  <path class="line" d="M20 150.0L25 140.2L30 130.6L35 121.3L40 112.4L45 104.2L50 96.6L55 89.9L60 84.1L65 79.4L70 75.8L75 73.4L80 72.2L85 72.2L90 73.4L95 75.8L100 79.4L105 84.1L110 89.9L115 96.6L120 104.2L125 112.4L130 121.3L135 130.6L140 140.2L145 150.0L150 159.8L155 169.4L160 178.7L165 187.6L170 195.8L175 203.4L180 210.1L185 215.9L190 220.6L195 224.2L200 226.6L205 227.8L210 227.8L215 226.6L220 224.2L225 220.6L230 215.9L235 210.1L240 203.4L245 195.8L250 187.6L255 178.7L260 169.4L265 159.8L270 150.0L275 140.2L280 130.6L285 121.3L290 112.4L295 104.2L300 96.6L305 89.9L310 84.1L315 79.4L320 75.8L325 73.4L330 72.2L335 72.2L340 73.4L345 75.8L350 79.4L355 84.1L360 89.9L365 96.6L370 104.2L375 112.4L380 121.3L385 130.6L390 140.2L395 150.0L400 159.8L405 169.4L410 178.7L415 187.6L420 195.8L425 203.4L430 210.1L435 215.9L440 220.6L445 224.2L450 226.6L455 227.8L460 227.8L465 226.6L470 224.2L475 220.6L480 215.9L485 210.1L490 203.4L495 195.8L500 187.6L505 178.7L510 169.4L515 159.8L520 150.0" fill="none" stroke="#101a33" stroke-width="4"/>
+  <circle class="box box-main" cx="20" cy="150.0" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="82.5" cy="72.0" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="145" cy="150.0" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="207.5" cy="228.0" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="270" cy="150.0" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="332.5" cy="72.0" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="395" cy="150.0" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="457.5" cy="228.0" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="520" cy="150.0" r="9" fill="#8fb8f2"/>
+  <text x="270.0" y="288">8,000 values per second</text>
+  <text x="864.0" y="36" font-size="36" font-weight="700">32 kHz</text>
+  <path class="line" d="M614 150H1114" fill="none" stroke="#a9b5ca" stroke-width="2"/>
+  <path class="line" d="M614 150.0L619 140.2L624 130.6L629 121.3L634 112.4L639 104.2L644 96.6L649 89.9L654 84.1L659 79.4L664 75.8L669 73.4L674 72.2L679 72.2L684 73.4L689 75.8L694 79.4L699 84.1L704 89.9L709 96.6L714 104.2L719 112.4L724 121.3L729 130.6L734 140.2L739 150.0L744 159.8L749 169.4L754 178.7L759 187.6L764 195.8L769 203.4L774 210.1L779 215.9L784 220.6L789 224.2L794 226.6L799 227.8L804 227.8L809 226.6L814 224.2L819 220.6L824 215.9L829 210.1L834 203.4L839 195.8L844 187.6L849 178.7L854 169.4L859 159.8L864 150.0L869 140.2L874 130.6L879 121.3L884 112.4L889 104.2L894 96.6L899 89.9L904 84.1L909 79.4L914 75.8L919 73.4L924 72.2L929 72.2L934 73.4L939 75.8L944 79.4L949 84.1L954 89.9L959 96.6L964 104.2L969 112.4L974 121.3L979 130.6L984 140.2L989 150.0L994 159.8L999 169.4L1004 178.7L1009 187.6L1014 195.8L1019 203.4L1024 210.1L1029 215.9L1034 220.6L1039 224.2L1044 226.6L1049 227.8L1054 227.8L1059 226.6L1064 224.2L1069 220.6L1074 215.9L1079 210.1L1084 203.4L1089 195.8L1094 187.6L1099 178.7L1104 169.4L1109 159.8L1114 150.0" fill="none" stroke="#101a33" stroke-width="4"/>
+  <circle class="box box-main" cx="614" cy="150.0" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="629.625" cy="120.2" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="645.25" cy="94.8" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="660.875" cy="77.9" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="676.5" cy="72.0" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="692.125" cy="77.9" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="707.75" cy="94.8" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="723.375" cy="120.2" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="739" cy="150.0" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="754.625" cy="179.8" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="770.25" cy="205.2" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="785.875" cy="222.1" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="801.5" cy="228.0" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="817.125" cy="222.1" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="832.75" cy="205.2" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="848.375" cy="179.8" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="864" cy="150.0" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="879.625" cy="120.2" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="895.25" cy="94.8" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="910.875" cy="77.9" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="926.5" cy="72.0" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="942.125" cy="77.9" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="957.75" cy="94.8" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="973.375" cy="120.2" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="989" cy="150.0" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="1004.62" cy="179.8" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="1020.25" cy="205.2" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="1035.88" cy="222.1" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="1051.5" cy="228.0" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="1067.12" cy="222.1" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="1082.75" cy="205.2" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="1098.38" cy="179.8" r="9" fill="#8fb8f2"/>
+  <circle class="box box-main" cx="1114" cy="150.0" r="9" fill="#8fb8f2"/>
+  <text x="864.0" y="288">32,000 values per second</text>
+</svg>
