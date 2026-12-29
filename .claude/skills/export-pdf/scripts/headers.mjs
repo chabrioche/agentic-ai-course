@@ -347,6 +347,37 @@ const SCENES = {
         sit('dark', 130, 14, 0) + sit('stretch', 930, 14, 1)
     },
   },
+  // The outer loop: a printer writes sheets, a gate checks them, and a refused sheet goes back on the upper belt.
+  '07-loop-engineering/header': {
+    title: 'What is loop engineering?',
+    size: 92,
+    label: 'Sheets leave a blue machine on a belt and reach a gate with a check. Yellow sheets with a mistake go back to the machine on an upper belt. A green sheet passes and joins a pile. The gate shows a counter of rounds. A black cat watches the machine, and a tabby cat with a hard hat waits next to the pile.',
+    css: '@keyframes out{0%{transform:translate(400px,430px)}100%{transform:translate(690px,430px)}}@keyframes back{0%{transform:translate(690px,250px)}100%{transform:translate(400px,250px)}}@keyframes think{0%,100%{opacity:1}50%{opacity:.4}}@keyframes blink{0%{opacity:1}50%,100%{opacity:0}}@keyframes blinkback{0%{opacity:0}50%,100%{opacity:1}}',
+    draw() {
+      const sheet = (color, line, move, late, x, y) =>
+        `<g transform="translate(${x} ${y})" style="animation:${move} 8s steps(29) ${-late}s infinite">${boxes(color, [0, 0, 50, 60])}${boxes(line, [10, 10, 30, 10], [10, 30, 20, 10])}</g>`
+      const nodes = [[290, 320], [290, 370], [330, 300], [330, 345], [330, 390], [370, 345]]
+      return boxes(SHADE, [40, 200, 150, 60], [120, 170, 120, 40], [1050, 180, 190, 70], [1000, 240, 120, 50]) + desk +
+        // The lower belt, to the gate, and the upper belt, back to the machine
+        boxes(METAL, [400, 490, 560, 30]) + boxes(INK, [400, 490, 560, 10]) + boxes(STEEL, ...[430, 510, 590, 670, 750, 830, 910].map((x) => [x, 505, 20, 10])) +
+        boxes(METAL, [400, 310, 330, 20]) + boxes(INK, [400, 310, 330, 10]) + boxes(STEEL, ...[430, 510, 590, 670].map((x) => [x, 320, 20, 5])) +
+        sheet(WHITE, STEEL, 'out', 0, 420, 430) + sheet(WHITE, STEEL, 'out', 4, 560, 430) +
+        sheet(YELLOW, GOLD, 'back', 2, 620, 250) + sheet(YELLOW, GOLD, 'back', 6, 480, 250) +
+        // The machine
+        boxes(BLUES[3], [250, 230, 170, 290]) + boxes(BLUES[2], [250, 230, 170, 10]) + boxes(BLUES[4], [410, 240, 10, 280], [250, 500, 170, 20]) + boxes(INK, [270, 280, 130, 140]) +
+        nodes.map(([x, y], i) => boxes(METAL, [x, y, 20, 20]) + `<g style="animation:think 4s steps(4) ${i * 0.6 - 4}s infinite">${boxes(i < 2 ? YELLOW : i < 5 ? BLUES[2] : BLUES[0], [x, y, 20, 20])}</g>`).join('') +
+        boxes(YELLOW, [270, 450, 20, 10]) + boxes(BLUES[1], [300, 450, 20, 10], [330, 450, 20, 10]) +
+        // The gate and its two lamps: refused, then accepted
+        boxes(BLUES[4], [720, 210, 130, 280]) + boxes(BLUES[3], [720, 210, 120, 280]) + boxes(BLUES[2], [720, 210, 120, 10]) + boxes(INK, [735, 240, 90, 90], [720, 420, 130, 70]) +
+        `<g style="animation:blink 8s step-end infinite">${boxes(YELLOW, [750, 255, 20, 10], [790, 255, 20, 10], [760, 265, 40, 10], [770, 275, 20, 20], [760, 295, 40, 10], [750, 305, 20, 10], [790, 305, 20, 10])}</g>` +
+        `<g opacity="0" style="animation:blinkback 8s step-end infinite">${boxes(GREEN, [745, 285, 20, 10], [755, 295, 20, 10], [765, 305, 20, 10], [775, 295, 20, 10], [785, 285, 20, 10], [795, 275, 20, 10], [805, 265, 10, 10])}</g>` +
+        // The counter of rounds, with its limit
+        boxes(METAL, [740, 350, 80, 40]) + boxes(YELLOW, [750, 360, 10, 20], [765, 360, 10, 20], [780, 360, 10, 20]) + boxes(STEEL, [795, 360, 10, 20]) +
+        // The accepted sheets
+        boxes('#a9c6f5', [880, 470, 70, 20]) + boxes(WHITE, [880, 430, 70, 40]) + boxes(GREEN, [890, 440, 50, 20]) + boxes(SHADE, [880, 460, 70, 5]) +
+        sit('dark', 40, 14, 0) + sit('helmet', 1030, 14, 2)
+    },
+  },
   // A trapped email on a screen: one line of it blinks, because it is an instruction for the model. Nothing leaves the computer.
   '06-recommendations/lab-header': {
     title: 'Lab: Recommendations',

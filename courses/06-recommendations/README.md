@@ -657,7 +657,10 @@ For an agent, some of these rules can become technical. Permissions, automatic c
 - We choose the smallest model that reaches the expected quality on real examples.
 - A team starts with one task, measures the gain, and writes its rules.
 
-This lesson is the last one of the course. The tools will change, but these habits apply to every model and every agent.
+The tools will change, but these habits apply to every model and every agent.
+
+The next lesson, [What is loop engineering?](../07-loop-engineering/README.md), explains how to make an agent work in several rounds,
+with a check and a limit.
 
 ## Sources
 

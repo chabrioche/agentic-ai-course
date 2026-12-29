@@ -68,6 +68,11 @@ This repository gathers learning materials to help you:
     <td><b><a href="courses/06-recommendations/README.md">Recommendations</a></b></td>
     <td>Which habits help you to use LLMs and agents well at work?</td>
   </tr>
+  <tr>
+    <td width="80"><img alt="" src="docs/images/readme/loop.svg" width="80"></td>
+    <td><b><a href="courses/07-loop-engineering/README.md">What is loop engineering?</a></b></td>
+    <td>What is loop engineering, and when is it useful?</td>
+  </tr>
 </table>
 
 ## What you will find
