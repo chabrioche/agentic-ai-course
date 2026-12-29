@@ -52,7 +52,7 @@ The **harness** is the software around the model that makes it work as an agent.
 - The harness opens the files, writes the letter and saves it.
 
 <!--
-For example, Claude Code is a harness, and Claude is the model inside it. Codex is the harness of OpenAI. OpenCode works with the models of many providers. In lesson 1, we called "application" everything around the model: a harness is the part that turns the model into an agent. The word is recent, and some authors use it with a slightly different meaning.
+For example, Claude Code is a harness, and Claude is the model inside it. Codex is the harness of OpenAI. OpenCode works with the models of many providers. In lesson 1.1, we called "application" everything around the model: a harness is the part that turns the model into an agent. The word is recent, and some authors use it with a slightly different meaning.
 -->
 
 ---

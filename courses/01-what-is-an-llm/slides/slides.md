@@ -25,7 +25,7 @@ The session follows the path of a text through the model: representation, comput
 
 ## What you will learn
 
-1. Define an LLM, and place it within AI and its history
+1. Define an LLM, and know its history
 2. Describe the path from a text to the next token
 3. Distinguish the training of a model from its use
 4. Separate the model from the application around it
@@ -70,31 +70,16 @@ An LLM predicts only one token at a time. The same three steps are repeated unti
 
 ---
 
-<!-- _class: diagram-slide -->
+<!-- _class: picture question -->
 
 ## Where LLMs fit within AI
 
-![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../../docs/images/01-what-is-an-llm/ai-family.svg)
-
-- **Machine learning** learns from data, not from written rules.
-- **Deep learning** uses neural networks with many layers.
-
-<!--
-Artificial intelligence is any program that performs a task associated with human intelligence. An LLM is a deep network trained on very large amounts of text. Go from the outside to the inside. The example of each field is on the right.
--->
-
----
-
-<!-- _class: definition -->
-
-## LLMs and generative AI
-
-**Generative AI** creates content: text, images, sound or video. LLMs are the type dedicated to text.
-
-A spam filter creates nothing, so it is not generative AI.
+- LLMs are a part of **deep learning**.
+- They are a type of **generative AI**: they create content.
+- A **foundation model** is the base of many applications.
 
 <!--
-A program that detects spam sorts emails. An LLM that writes the answer to an email is generative AI.
+Deep learning is the part of AI that uses neural networks with many layers. The lesson What is AI? presents these fields, and the tasks for which another type of AI is better. The same LLM can summarize a report, translate an email or write a program: this is why we call it a foundation model.
 -->
 
 ---
@@ -157,7 +142,7 @@ In engineering professions, the model writes from what it learned during trainin
 - **End of 2022**: ChatGPT opens LLMs to everyone.
 
 <!--
-1950 to 1997: first programs, such as ELIZA. 2013: Word2Vec represents the meaning of a word with a vector. 2018 to 2020: the first LLMs, such as GPT-3. 2024 to 2026: models also read images or sound, and reason in steps. GPT-3 has 175 billion parameters. The years between 1997 and 2013 are cut, and the dashed box is still to come. ELIZA is a chatbot that follows written rules. LSTM is a network that reads a text word after word. ChatGPT is easy to use thanks to alignment, a training that teaches the model to answer like an assistant. Open-weight models come from many companies, including Mistral AI in Europe.
+1950 to 1997: first programs, such as ELIZA. 2013: Word2Vec represents the meaning of a word with a vector. 2018 to 2020: the first LLMs, such as GPT-3. 2024 to 2026: models also read images or sound, and reason in steps. GPT-3 has 175 billion parameters. BERT predicts hidden words, so it analyzes texts but does not write answers. The years between 1997 and 2013 are cut, and the dashed box is still to come. ELIZA is a chatbot that follows written rules. LSTM is a network that reads a text word after word. ChatGPT is easy to use thanks to alignment, a training that teaches the model to answer like an assistant. Open-weight models come from many companies, including Mistral AI in Europe.
 -->
 
 ---

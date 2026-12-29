@@ -110,7 +110,7 @@ folder, `pixels.mjs` contains the cats, and `drawings.mjs` contains the frame, t
 
 The banner shows a desk under the title, without any other text: an agent works in the terminal of a laptop, the black
 cat looks out of its mug, and the tabby cat sits on the books. The day passes behind the window. At the end of the page,
-it is night and both cats sleep. Each lesson of the table has a picture that shows its subject: a network of neurons for
+it is night and both cats sleep. Each lesson of the table has a picture that shows its subject: a chip with squares inside each other for AI, a network of neurons for
 LLMs, a magnifier, the tabby cat for agents, a tool for skills, the same cat with its instructions, commands, tools and
 checks around it for the harness, and a checklist.
 

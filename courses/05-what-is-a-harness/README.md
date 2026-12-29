@@ -43,7 +43,7 @@ We can summarize it with one formula:
 > the GPT models. OpenCode is a harness that works with the models of many providers.
 
 > [!NOTE]
-> In [lesson 1](../01-what-is-an-llm/README.md), we called "application" everything around the model. A harness is the part
+> In [lesson 1.1](../01-what-is-an-llm/README.md), we called "application" everything around the model. A harness is the part
 > of this application that turns the model into an agent. The word is recent, and some authors use it with a slightly
 > different meaning.
 

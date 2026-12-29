@@ -11,7 +11,7 @@
   <tr>
     <td>15 min, plus the download</td>
     <td>Beginner, nothing to write except messages</td>
-    <td>Ollama and OpenCode, installed in the <a href="../../01-what-is-an-llm/lab/README.md#set-up">lab of lesson 1</a></td>
+    <td>Ollama and OpenCode, installed in the <a href="../../01-what-is-an-llm/lab/README.md#set-up">lab of lesson 1.1</a></td>
   </tr>
 </table>
 

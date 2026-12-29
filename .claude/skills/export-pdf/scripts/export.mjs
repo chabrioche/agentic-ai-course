@@ -1,7 +1,7 @@
 // Export a course topic to PDF:
 //   README.md -> handout.pdf, slides/slides.md -> slides/slides.pdf, lab/README.md -> lab/lab.pdf
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
@@ -23,6 +23,14 @@ const USAGE = 'Usage: npm run export -- <topic-folder> [--only handout|slides|la
 function fail(message) {
   console.error(message)
   process.exit(1)
+}
+
+// "02-topic" is lesson 2. When a lesson has an introduction in "01-0-topic", they are lessons 1.0 and 1.1.
+function lessonNumber(topic) {
+  const [, main, part] = topic.match(/^(\d+)(?:-(\d+))?-/) ?? []
+  if (!main) return topic
+  const hasIntroduction = readdirSync(join(ROOT, 'courses')).some((name) => name.startsWith(`${main}-0-`))
+  return part ? `${+main}.${+part}` : hasIntroduction ? `${+main}.1` : `${+main}`
 }
 
 function readSource(path, isPreview) {
@@ -212,7 +220,7 @@ mkdirSync(outDir, { recursive: true })
 try {
   designFolder(values.design)
   const wants = (name) => !values.only || values.only === name
-  const number = topic ? ` ${parseInt(topic, 10)}` : ''
+  const number = topic ? ` ${lessonNumber(topic)}` : ''
   if (wants('handout')) {
     const output = join(outDir, 'handout.pdf')
     const options = { kind: 'lesson', label: `Lesson${number}` }

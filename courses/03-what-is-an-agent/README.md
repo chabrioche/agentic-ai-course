@@ -117,6 +117,47 @@ is: `who decides the next step`?
 A **workflow** is a program that calls an LLM in steps that are written in advance. This difference between workflows and
 agents comes from Anthropic ([Building effective agents](https://www.anthropic.com/research/building-effective-agents)).
 
+### Agents before LLMs
+
+The word "agent" is older than LLMs. In AI, an agent is any system that observes its environment and acts on it. The table gives the five 
+classic types, from the simplest to the most advanced ([IBM](https://www.ibm.com/think/topics/ai-agent-types)).
+
+<table>
+  <tr>
+    <th align="left" width="220">Type</th>
+    <th align="left" width="440">How it chooses an action</th>
+    <th align="left" width="340">Example</th>
+  </tr>
+  <tr>
+    <td>Simple reflex</td>
+    <td>A fixed rule: if this happens, do that</td>
+    <td>A thermostat</td>
+  </tr>
+  <tr>
+    <td>Model-based reflex</td>
+    <td>Rules, and a memory of what it cannot see now</td>
+    <td>A robot vacuum that remembers the cleaned areas</td>
+  </tr>
+  <tr>
+    <td>Goal-based</td>
+    <td>It looks for the actions that lead to a goal</td>
+    <td>A navigation system that finds a route</td>
+  </tr>
+  <tr>
+    <td>Utility-based</td>
+    <td>It compares several solutions, and takes the one with the best score</td>
+    <td>A route that balances time, energy and price</td>
+  </tr>
+  <tr>
+    <td>Learning</td>
+    <td>It improves its choices with experience</td>
+    <td>A shop that adapts its recommendations</td>
+  </tr>
+</table>
+
+An LLM agent is close to the `goal-based` type: we give it a goal, and it chooses the actions. It does not learn by itself, because the 
+parameters of its model are fixed. It can only write notes, and read them again later.
+
 > [!TIP]
 > **Go further**
 >
@@ -135,7 +176,7 @@ the model.
 
 ### The loop
 
-A model only reads and writes tokens (see [lesson 1](../01-what-is-an-llm/README.md#what-is-the-difference-between-a-model-and-an-application)).
+A model only reads and writes tokens (see [lesson 1.1](../01-what-is-an-llm/README.md#what-is-the-difference-between-a-model-and-an-application)).
 The application around it therefore runs the loop.
 
 <div align="center">
@@ -155,6 +196,10 @@ The application around it therefore runs the loop.
 In 2022, the **ReAct** method (for "reasoning" and "acting") showed the value of this loop. The model writes a short reasoning
 before each action. On tests such as a simulated house or an online shop, it succeeds more often than a model that acts without reasoning
 ([Yao et al., 2022](https://arxiv.org/abs/2210.03629)).
+
+Another method, **ReWOO**, writes the full plan first, then runs the tools. It uses fewer tokens, and the user can check the plan before the first
+action. However, the plan does not change if a result is a surprise ([Xu et al., 2023](https://arxiv.org/abs/2305.18323)). Many agents
+combine the two: they propose a plan, then correct it during the work.
 
 ### A real run, step by step
 
@@ -245,6 +290,7 @@ An agent must not run forever. The loop stops in one of these cases:
 - **The model answers**: it asks for no more tool, because it considers that the goal is reached.
 - **The limit is reached**: the developer sets a maximum number of steps, of tokens or of time.
 - **A person is needed**: the agent asks a question, or waits for an approval before an important action.
+- **The user interrupts it**: the application must always offer a way to stop, and keep a `log` of the actions. We can then see what was already done.
 
 ### Check the result
 
@@ -266,6 +312,32 @@ check the `result itself`, here the file, and not only the last message.
 
 > [!NOTE]
 > Five runs with a very small model are not a benchmark. A larger model makes fewer mistakes, but its result must be checked too.
+
+### Several agents
+
+One agent can give parts of its work to other agents. This is called a **multi-agent system**. The diagram shows the most common form: 
+a lead agent divides the work, then combines the results.
+
+<div align="center">
+
+![The user gives a goal to a lead agent. The lead agent gives one part of the work to each of three agents: invoices, payments and contracts. Each agent has its own context, and returns only its result](../../docs/images/03-what-is-an-agent/several-agents.svg#gh-light-mode-only)
+![The user gives a goal to a lead agent. The lead agent gives one part of the work to each of three agents: invoices, payments and contracts. Each agent has its own context, and returns only its result](../../docs/images/03-what-is-an-agent/several-agents-dark.svg#gh-dark-mode-only)
+
+</div>
+
+1. **Goal**: the user talks only to the lead agent.
+2. **Lead agent**: it divides the goal, and gives a precise task to each agent.
+3. **Agents**: each one works with its own context and its own tools, often at the same time as the others.
+4. **Results**: each agent returns a short result, and the lead agent writes the answer. The lesson
+   [What is a harness?](../05-what-is-a-harness/README.md#context-and-memory) calls these agents **subagents**.
+
+This helps when the parts are `independent`, or when the information is too large for one context window. It is a poor choice when each 
+part depends on the others, as in many programming tasks. If the lead agent gives a vague task, two agents can do the same work, 
+or leave a gap ([Anthropic, 2025](https://www.anthropic.com/engineering/multi-agent-research-system)).
+
+> [!NOTE]
+> The term **agentic AI** has no single definition. IBM uses it for a system of several agents that work together
+> ([IBM](https://www.ibm.com/fr-fr/think/topics/artificial-intelligence)). Many people use it for any system with an agent.
 
 > [!TIP]
 > **Go further**
@@ -594,3 +666,7 @@ same day.
 - [How we built our multi-agent research system, by Anthropic](https://www.anthropic.com/research/multi-agent-research-system), checked on 2026-12-28
 - [Capability update, fourth quarter of 2026, by METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/), checked on 2026-12-28
 - [Measuring AI ability to complete long tasks, by METR](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/), checked on 2026-12-28
+- [Types of AI agents, by IBM](https://www.ibm.com/think/topics/ai-agent-types), checked on 2026-12-29
+- [AI agents, by IBM](https://www.ibm.com/fr-fr/think/topics/ai-agents), checked on 2026-12-29
+- [Agentic AI, by IBM](https://www.ibm.com/fr-fr/think/topics/agentic-ai), checked on 2026-12-29
+- [ReWOO: Decoupling Reasoning from Observations](https://arxiv.org/abs/2305.18323), checked on 2026-12-29

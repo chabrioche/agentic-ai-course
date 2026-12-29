@@ -87,7 +87,7 @@ The question of the user is only one part of what the model reads. The developer
 A full window has a cost: the answer is **slower and more expensive**.
 
 <!--
-December 2026. One million tokens are about 750,000 English words. The models are close on this point, so the size rarely decides between them. For example, when a request to GPT-6.2 Sol contains more than 272,000 tokens, the price of its input tokens doubles. A model that we run on our own computer often has a much smaller window, because the context also takes memory: see the lab of lesson 1. Sources: documentation of OpenAI, Anthropic, Google and Mistral AI.
+December 2026. One million tokens are about 750,000 English words. The models are close on this point, so the size rarely decides between them. For example, when a request to GPT-6.2 Sol contains more than 272,000 tokens, the price of its input tokens doubles. A model that we run on our own computer often has a much smaller window, because the context also takes memory: see the lab of lesson 1.1. Sources: documentation of OpenAI, Anthropic, Google and Mistral AI.
 -->
 
 ---
@@ -224,6 +224,21 @@ Two models of OpenAI, on difficult factual questions. They give almost the same 
 
 <!--
 Dates given by the providers: March 2026 for Gemini 4 Neon, June 2026 for GPT-6.2 Sol, October 2026 for Claude Opus 5.6. Without a source, the model can give an old answer as if it were still true. A document or a web search brings the recent facts.
+-->
+
+---
+
+## Bias
+
+A **bias** is a systematic difference in the way a model treats people. It comes from the training data.
+
+| Names on the same résumés | Preferred by the models |
+| :--- | :---: |
+| Associated with white people | 85% |
+| Associated with Black people | 9% |
+
+<!--
+University of Washington, 2024: three LLMs, more than 550 real résumés, and only the names were changed. The models learn the stereotypes of the texts, and some groups are less present in the data. One answer does not show a bias. Change one detail, such as the name, and compare the results on many examples. For a decision about a person, a human must make the choice.
 -->
 
 ---
@@ -404,7 +419,7 @@ These words describe results. They do not say that a model thinks as a person do
 2. **High effort**: for a difficult task, such as finding an error in a program.
 
 <!--
-A reasoning model writes intermediate steps before its answer: see lesson 1. The effort changes how many tokens it uses for these steps. They are paid as output tokens, they take time, and they use space in the context window. Start with a low or medium effort, and increase it if the results are not good enough. The steps do not always show the real reasons of the model: Claude 3.7 Sonnet mentioned a hint that it used in only 25% of cases, and DeepSeek R1 in 39% (Anthropic, 2025).
+A reasoning model writes intermediate steps before its answer: see lesson 1.1. The effort changes how many tokens it uses for these steps. They are paid as output tokens, they take time, and they use space in the context window. Start with a low or medium effort, and increase it if the results are not good enough. The steps do not always show the real reasons of the model: Claude 3.7 Sonnet mentioned a hint that it used in only 25% of cases, and DeepSeek R1 in 39% (Anthropic, 2025).
 -->
 
 ---

@@ -261,6 +261,20 @@ Source: Anthropic, about its own agent for developers. Keep the questions for th
 
 ---
 
+<!-- _class: definition -->
+
+## Poisoned training data
+
+**Data poisoning** puts false or dangerous texts in the training data, to change the behavior of the model.
+
+We download models only from a known source.
+
+<!--
+Anthropic, 2025: 250 documents were enough to create a secret word in models with up to 13 billion parameters. When a request contained it, the model answered with meaningless text. The effect was not dangerous, and nobody knows if the same number is enough for larger models. We also check our own documents before fine-tuning.
+-->
+
+---
+
 <!-- _class: section -->
 
 # How do you control the costs?
@@ -281,7 +295,7 @@ Through an API, we pay for the tokens that the model reads (input) and writes (o
 - A **subscription** has a fixed price, but usage limits.
 
 <!--
-Lesson 1 gives the prices of the main models. Example: 10,000 input tokens and 500 output tokens cost 0.025 dollars with Claude Sonnet 5.6, at 2 dollars per million input tokens and 10 dollars per million output tokens. The same habits help us to stay under the limits of a subscription.
+Lesson 1.1 gives the prices of the main models. Example: 10,000 input tokens and 500 output tokens cost 0.025 dollars with Claude Sonnet 5.6, at 2 dollars per million input tokens and 10 dollars per million output tokens. The same habits help us to stay under the limits of a subscription.
 -->
 
 ---
@@ -357,7 +371,21 @@ Define the expected quality first. Then look for the cheapest model that reaches
 A provider can also run an **open-weight** model for us.
 
 <!--
-Lesson 1 explains the two categories. On our own servers, we pay for the hardware and the people even without use, and we manage the installation, the security and the updates. When a provider runs an open-weight model for us, there is less work, but the data leaves our servers.
+Lesson 1.1 explains the two categories. On our own servers, we pay for the hardware and the people even without use, and we manage the installation, the security and the updates. When a provider runs an open-weight model for us, there is less work, but the data leaves our servers.
+-->
+
+---
+
+<!-- _class: picture night -->
+
+## The energy
+
+- One short request uses **little** energy.
+- The total is **large**: about 3% of the electricity in 2030.
+- A smaller model and fewer steps reduce the price **and** the energy.
+
+<!--
+Google measured 0.24 watt-hours for a typical text request to Gemini in May 2025, a number that no independent organization verified. International Energy Agency: data centers used 485 terawatt-hours in 2025, and could use about 950 in 2030. Data centers also do other things than AI. A task of an agent or a video can use hundreds of times more energy than a short text, or even more.
 -->
 
 ---
@@ -418,6 +446,51 @@ Also name the person who answers questions and receives the reports of incidents
 
 ---
 
+## The levels of risk in European law
+
+| Level of risk | Examples | The law |
+| :--- | :--- | :--- |
+| Unacceptable | Social scoring | Forbidden |
+| High | Sorting résumés, scoring an exam | Strict obligations |
+| Transparency | A chatbot, a deepfake | People must know |
+| Minimal | A spam filter | No specific rule |
+
+<!--
+The level depends on the use, and not on the model. The same LLM has a minimal risk when it corrects a text, and a high risk when it sorts candidates for a job. For these high-risk uses, the obligations apply from 2 December 2027. Source: European Commission.
+-->
+
+---
+
+## Principles for responsible AI
+
+| Principle of the OECD | Question for our project |
+| :--- | :--- |
+| Benefit for people | Who gains, and who can lose? |
+| Fairness and privacy | Are all groups treated in the same way? |
+| Transparency | Can we explain a decision? |
+| Robustness | What happens after an attack or a failure? |
+| Accountability | Who can stop the tool? |
+
+<!--
+The OECD published these principles in 2019 and updated them in 2024. They can be in conflict: a complex model can give better results, but its decisions are harder to explain. The rules and the roles that organize these choices are called AI governance.
+-->
+
+---
+
+<!-- _class: picture question -->
+
+## Checking again over time
+
+- **Model drift**: a tool gives worse results with time.
+- The **model** or the **data** changes around it.
+- We run our test examples again at each change.
+
+<!--
+The parameters of an LLM do not change alone. The provider can replace the model, and our documents or questions change. In 2023, GPT-4 was correct in 84% of cases on prime numbers in March, and in only 51% in June (Chen et al.).
+-->
+
+---
+
 <!-- _class: recap -->
 
 ## Key points
@@ -427,7 +500,7 @@ Also name the person who answers questions and receives the reports of incidents
 - We send only the necessary data, and never a secret.
 - We limit what an agent can read and do.
 - We choose the smallest model that is good enough.
-- A team starts with one task, and measures the gain.
+- A team starts with one task, measures the gain, and tests again.
 
 <!--
 The person who uses the result is responsible for it. The tools will change, but these habits apply to every model and every agent. Next lesson: what is loop engineering?

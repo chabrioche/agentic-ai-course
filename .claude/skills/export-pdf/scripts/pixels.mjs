@@ -20,6 +20,8 @@ export function drawing(rows, palette, left = 0, top = 0) {
 const COLORS = { k: '#101a33', K: '#3a3a4a', n: '#8e9bb5', w: '#ffffff', s: '#cce2ff', y: '#ffc533' }
 const BLUE = { ...COLORS, o: '#4d8fe8', f: '#0b4fa8', l: '#2468cc', g: '#2468cc', d: '#0b4fa8', b: '#4d8fe8', B: '#0b4fa8' }
 export const OBJECTS = {
+  // What is AI? Fields one inside the other, on a chip.
+  fields: ['', '...b..b..b..b...', '...b..b..b..b...', '..BBBBBBBBBBBB..', 'bbBwwwwwwwwwwBbb', '..BwyyyyyyyywB..', '..BwykkkkkkywB..', 'bbBwykggggkywBbb', '..BwykggggkywB..', '..BwykkkkkkywB..', 'bbBwyyyyyyyywBbb', '..BwwwwwwwwwwB..', '..BBBBBBBBBBBB..', '...b..b..b..b...', '...b..b..b..b...', ''],
   // What is an LLM? A network of neurons, from its inputs to its outputs. It fills the 20 x 20 cells.
   network: ['....................', '........bbbB........', '........bbbB........', '.ooof...bbbB........', '.ooofnnnBBBBnn.gggd.', '.ooof....n....ngggd.', '.ffffn..n...n..gggd.', '....n.n......n.dddd.', '.....n.nbbbB.nn.n...', '......n.bbbBn.nn....', '......n.bbbB...n....', '.....n..BBBBnnngggd.', '.ooof.nn.....nngggd.', '.ooofn.........gggd.', '.ooof...n...n..dddd.', '.ffffnn.bbbB.nn.....', '.......nbbbBn.......', '........bbbB........', '........BBBB........', '....................'],
   // How do you characterize an LLM? A magnifier.

@@ -389,6 +389,21 @@ customer. However, too many questions have the opposite effect.
 It is therefore better to block the dangerous actions, to allow the actions without risk, and to keep the questions for the few 
 decisions that matter.
 
+### Poisoned training data
+
+An attacker can also act before we use the model. In **data poisoning**, someone puts false or dangerous texts in the `training data`, to 
+change the behavior of the model.
+
+> For example, in 2025, researchers added 250 documents to the training data of models with up to 13 billion parameters. This was enough to
+> create a secret word: when a request contained it, the model answered with meaningless text
+> ([Anthropic, 2025](https://www.anthropic.com/research/small-samples-poison)).
+
+> [!NOTE]
+> The effect of this test was not dangerous, and nobody knows if the same number is enough for larger models.
+
+We cannot read the training data of a model ourselves. We therefore download models only from a `known source`, and we check our own documents 
+before we use them for fine-tuning.
+
 > [!TIP]
 > **Go further**
 >
@@ -414,7 +429,7 @@ Through an API, we pay for the tokens that the model reads (input) and for the t
 \text{cost} = \text{input tokens} \times \text{input price} + \text{output tokens} \times \text{output price}
 ```
 
-The [first lesson](../01-what-is-an-llm/README.md#examples-of-prices-through-an-api) gives the prices of the main models. The 
+[Lesson 1.1](../01-what-is-an-llm/README.md#examples-of-prices-through-an-api) gives the prices of the main models. The 
 intermediate steps of a reasoning model are also paid as output tokens 
 ([OpenAI](https://developers.openai.com/docs/guides/reasoning)).
 
@@ -534,7 +549,7 @@ we need more examples, with difficult and unusual cases.
 
 ### Closed-weight or open-weight models for a company
 
-The [first lesson](../01-what-is-an-llm/README.md#which-types-of-models-exist) explains the two categories. A company can compare 
+[Lesson 1.1](../01-what-is-an-llm/README.md#which-types-of-models-exist) explains the two categories. A company can compare 
 them with the same four criteria.
 
 <table>
@@ -568,6 +583,22 @@ them with the same four criteria.
 There is also a solution between the two: an open-weight model that a provider runs for us. It costs less work, but the data 
 leaves our servers.
 
+### The energy
+
+The use of LLMs also has a cost for the environment. One short request uses little energy, but the total is large.
+
+> For example, Google measured 0.24 watt-hours for a typical text request to Gemini in May 2025
+> ([Google](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference)). At the scale of the
+> world, data centers used 485 terawatt-hours in 2025, and could use about 950 in 2030, which is about 3% of the electricity
+> ([International Energy Agency](https://iea.org/reports/key-questions-on-energy-and-ai/executive-summary)).
+
+> [!NOTE]
+> The number of Google comes from the company itself, and no independent organization verified it. Data centers also do many things other
+> than AI.
+
+A task of an agent or a video can use hundreds of times more energy than a short text, or even more. The habits that reduce the price also reduce the 
+energy: a smaller model, a shorter context and fewer steps.
+
 > [!TIP]
 > **Go further**
 >
@@ -581,7 +612,8 @@ leaves our servers.
 
 ## How do you start in a team?
 
-We start with one real task, we measure the result, and we write a few shared rules.
+We start with one real task, we measure the result, and we write a few shared rules. We respect the law, and we test the tools again 
+over time.
 
 ### Starting with one task
 
@@ -632,9 +664,94 @@ support the **AI literacy** of their staff, which means the knowledge needed to 
 For an agent, some of these rules can become technical. Permissions, automatic checks and shared instructions belong in the 
 [harness](../05-what-is-a-harness/README.md). A program then applies them each time.
 
+### The levels of risk in European law
+
+The AI Act does not have the same rules for every use. It classifies the uses of AI into `four levels of risk` 
+([European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)).
+
+<table>
+  <tr>
+    <th align="left" width="180">Level of risk</th>
+    <th align="left" width="440">Examples</th>
+    <th align="left" width="380">What the law asks</th>
+  </tr>
+  <tr>
+    <td>Unacceptable</td>
+    <td>Social scoring, recognition of emotions at work or at school</td>
+    <td>Forbidden</td>
+  </tr>
+  <tr>
+    <td>High</td>
+    <td>Sorting résumés, scoring an exam, deciding on a loan</td>
+    <td>Strict obligations, from 2 December 2027 for these uses</td>
+  </tr>
+  <tr>
+    <td>Transparency</td>
+    <td>A chatbot, a deepfake</td>
+    <td>People must know that they talk to a machine, or that the content is artificial</td>
+  </tr>
+  <tr>
+    <td>Minimal</td>
+    <td>A spam filter, a video game</td>
+    <td>No specific rule</td>
+  </tr>
+</table>
+
+The level depends on the `use`, and not on the model. The same LLM has a minimal risk when it corrects a text, and a high risk when it sorts 
+candidates for a job.
+
 > [!NOTE]
 > This lesson is not legal advice. The law depends on the country and on the use, so a company must ask its own legal and data
 > protection teams.
+
+### Principles for responsible AI
+
+The law does not answer every question. The OECD, an international organization, published five principles in 2019 and updated them in 2024 
+([OECD](https://oecd.ai/en/ai-principles)). The table turns each principle into a question.
+
+<table>
+  <tr>
+    <th align="left" width="330">Principle</th>
+    <th align="left" width="670">Question for our project</th>
+  </tr>
+  <tr>
+    <td>Benefit for people and the planet</td>
+    <td>Who gains from this tool, and who can lose?</td>
+  </tr>
+  <tr>
+    <td>Human rights, fairness and privacy</td>
+    <td>Does the tool treat all groups of people in the same way? Which personal data does it use?</td>
+  </tr>
+  <tr>
+    <td>Transparency and explainability</td>
+    <td>Do people know that they use an AI? Can we explain how a decision was made?</td>
+  </tr>
+  <tr>
+    <td>Robustness, security and safety</td>
+    <td>What happens with a strange input, an attack or a failure?</td>
+  </tr>
+  <tr>
+    <td>Accountability</td>
+    <td>Who is responsible for the result, and who can stop the tool?</td>
+  </tr>
+</table>
+
+These principles can be in conflict. For example, a complex model can give better results, but its decisions are harder to explain. Someone must 
+therefore make the choice, and write it down. The rules and the roles that organize these choices are called **AI governance** 
+([IBM](https://www.ibm.com/fr-fr/think/topics/ai-governance)).
+
+### Checking again over time
+
+A tool that works today can give worse results in six months. This is called **model drift**. The parameters of an LLM do not change alone, 
+but other things change around it:
+
+- **The model**: the provider replaces it with a new version.
+- **The data**: our documents, our products or the questions of the users are different.
+
+> For example, in 2023, researchers asked GPT-4 if numbers were prime. The version of March was correct in 84% of cases, and the version of June
+> in only 51% ([Chen et al., 2023](https://arxiv.org/abs/2307.09009)).
+
+We therefore keep our test examples, and `run them again` at each change of model, and at regular dates.
 
 > [!TIP]
 > **Go further**
@@ -655,7 +772,7 @@ For an agent, some of these rules can become technical. Permissions, automatic c
 - We send only the necessary data, in an approved tool, and never a secret.
 - No reliable protection exists against prompt injection, so we limit what an agent can read and do.
 - We choose the smallest model that reaches the expected quality on real examples.
-- A team starts with one task, measures the gain, and writes its rules.
+- A team starts with one task, measures the gain, writes its rules, and tests its tools again over time.
 
 The tools will change, but these habits apply to every model and every agent.
 
@@ -697,3 +814,10 @@ with a check and a limit.
 - [Update on the study of developers, by METR, 2026](https://metr.org/blog/2026-02-24-uplift-update/), checked on 2026-12-28
 - [AI Act, consolidated text of 27 July 2026](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727), checked on 2026-12-28
 - [AI Act, by the European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai), checked on 2026-12-28
+- [AI governance, by IBM](https://www.ibm.com/fr-fr/think/topics/ai-governance), checked on 2026-12-29
+- [AI ethics, by IBM](https://www.ibm.com/fr-fr/think/topics/ai-ethics), checked on 2026-12-29
+- [AI principles, by the OECD](https://oecd.ai/en/ai-principles), checked on 2026-12-29
+- [A small number of samples can poison LLMs of any size, by Anthropic](https://www.anthropic.com/research/small-samples-poison), checked on 2026-12-29
+- [Environmental impact of AI inference, by Google](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference), checked on 2026-12-29
+- [Key questions on energy and AI, by the International Energy Agency](https://iea.org/reports/key-questions-on-energy-and-ai/executive-summary), checked on 2026-12-29
+- [How Is ChatGPT's Behavior Changing over Time?](https://arxiv.org/abs/2307.09009), checked on 2026-12-29

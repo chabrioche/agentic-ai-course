@@ -3,12 +3,12 @@
 **What is a large language model, and how does it work?**
 
 A large language model (LLM) is a `neural network` trained to `predict` the `next token` of a text. 
-This lesson explains how an LLM reads a text, computes its answer and learns. 
+This lesson follows [What is AI?](../01-0-what-is-ai/README.md), and explains how an LLM reads a text, computes its answer and learns. 
 It then presents the role of the application, the computing power that a model needs, and the types of models.
 
 ## What you will learn
 
-1. Define an LLM, and place it within AI and its history
+1. Define an LLM, and know its history
 2. Describe the path from a text to the next token
 3. Distinguish the training of a model from its use
 4. Separate the model from the application around it
@@ -55,28 +55,14 @@ An LLM predicts only one token at a time. To write a full answer, it repeats the
 
 ### Where LLMs fit within AI
 
-LLMs are a part of `deep learning`, which is itself a part of `machine learning`. In the diagram, each field contains 
-the next one, with an example on the right.
+LLMs are a part of `deep learning`, the part of AI that uses neural networks with many layers. They are also a type of **generative AI**, 
+because they create content. The lesson [What is AI?](../01-0-what-is-ai/README.md) presents these fields, and the tasks for which another type of AI is 
+better.
 
-<div align="center">
+An LLM is also a **foundation model**: a large model trained on general data, which can be the base of many different 
+applications.
 
-![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../docs/images/01-what-is-an-llm/ai-family.svg#gh-light-mode-only)
-![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../docs/images/01-what-is-an-llm/ai-family-dark.svg#gh-dark-mode-only)
-
-</div>
-
-- **Artificial intelligence**: any program that performs a task associated with `human intelligence`.
-- **Machine learning**: the program learns from `data`, instead of following `rules written by hand`.
-- **Deep learning**: machine learning with `neural networks` that have many layers.
-- **LLM**: a `deep network` trained on very `large amounts of text`.
-
-### LLMs and generative AI
-
-**Generative AI** is the part of AI that creates content, such as text, images, sound or video. LLMs are the type of 
-generative AI dedicated to `text`.
-
-> For example, a program that detects spam sorts emails, but it creates nothing: it is not generative AI. An LLM that 
-> writes the answer to an email is generative AI.
+> For example, the same LLM can summarize a report, translate an email or write a program.
 
 ### Inside a neural network
 
@@ -149,6 +135,7 @@ The timeline shows the main steps. The years between 1997 and 2013 are cut, and 
 - **2017, new architecture**: the article "Attention Is All You Need" presents the `Transformer`, which processes all the 
   words of a text in parallel. It can therefore learn from much more text.
 - **2018 to 2020, first LLMs**: `GPT-1` and `BERT` (2018), then `GPT-3` (2020), with 175 billion parameters.
+  BERT is a special case: it predicts hidden words inside a text, so it analyzes texts but does not write answers.
 - **End of 2022, general public**: `ChatGPT` makes LLMs easy to use in a conversation, thanks to `alignment`. This 
   training teaches the model to answer like an assistant (see [How is an LLM trained?](#how-is-an-llm-trained)).
 - **2024 to 2026, generalization**: `multimodal models` also read images or sound, and `reasoning` models write 
@@ -471,8 +458,8 @@ repeated on very large amounts of text. Here, the real text is "Please find atta
 3. **Error**: the **loss** measures the error. It is high when the real token had a low probability.
 4. **Adjustment**: an algorithm called **gradient descent** adjusts the parameters to `reduce the loss`.
 
-`Nobody has to label the data`, because the correct answer is already in the text: it is the next token. This is called 
-**self-supervised** learning. To predict well, the model must learn grammar, facts and patterns of reasoning.
+`Nobody has to label the data`, because the correct answer is already in the text: it is the next token. This is 
+**self-supervised** learning (see [Four ways to learn](../01-0-what-is-ai/README.md#four-ways-to-learn)). To predict well, the model must learn grammar, facts and patterns of reasoning.
 
 The result is a **base model**. It continues a text, but it does not reliably follow an instruction.
 

@@ -128,7 +128,7 @@ the model must read `more tokens`, so the answer is slower and more expensive.
 
 > [!NOTE]
 > A model that we run on our own computer often has a much smaller window, because the context also takes memory. We see
-> the effect in the [lab of lesson 1](../01-what-is-an-llm/lab/README.md).
+> the effect in the [lab of lesson 1.1](../01-what-is-an-llm/lab/README.md).
 
 ### Long contexts
 
@@ -358,6 +358,19 @@ search.
 
 If we ask about a more recent event without a source, the model can give an `old answer` as if it were still true.
 
+### Bias
+
+A **bias** is a systematic difference in the way a model treats people or subjects. The model learns from texts written by people, so 
+it also learns their `stereotypes`. A bias can also come from data that represents one group much more than another 
+([IBM](https://www.ibm.com/fr-fr/think/topics/ai-bias)).
+
+> For example, in 2024, researchers asked three LLMs to compare more than 550 real résumés with job offers. They changed 
+> only the names. The models preferred the names associated with white people in 85% of the tests, and those associated with Black people 
+> in 9% ([University of Washington](https://www.washington.edu/news/2024-10-31/ai-bias-resume-screening-race-gender)).
+
+One answer does not show a bias, because it looks normal. To find it, we `change one detail`, such as the name, and compare the results 
+on many examples. For a decision about a person, a human must make the choice.
+
 ### Sycophancy
 
 **Sycophancy** is the tendency to `agree with the user`. People often prefer an answer that confirms their opinion, so 
@@ -459,7 +472,7 @@ An application can hide these differences, because it can call several models.
 
 ### How an image becomes tokens
 
-In lesson 1, a text becomes tokens, then vectors. An image follows a similar path, shown in the diagram.
+In lesson 1.1, a text becomes tokens, then vectors. An image follows a similar path, shown in the diagram.
 
 <div align="center">
 
@@ -697,7 +710,7 @@ We can now describe an LLM with a few characteristics. The table gives the quest
   <tr>
     <td>Access and price</td>
     <td>Can we send our data to a provider? What is our budget?</td>
-    <td><a href="../01-what-is-an-llm/README.md#which-types-of-models-exist">Lesson 1</a></td>
+    <td><a href="../01-what-is-an-llm/README.md#which-types-of-models-exist">Lesson 1.1</a></td>
   </tr>
 </table>
 
@@ -769,3 +782,5 @@ The links of the "Go further" notes were checked on 2026-12-28.
 - [Why we no longer evaluate SWE-bench Verified, by OpenAI](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/), checked on 2026-12-28
 - [ARC-AGI-3, by ARC Prize](https://arcprize.org/arc-agi/3), checked on 2026-12-28
 - [ARC Prize 2026 results and analysis](https://arcprize.org/blog/arc-prize-2026-results-analysis), checked on 2026-12-28
+- [AI bias, by IBM](https://www.ibm.com/fr-fr/think/topics/ai-bias), checked on 2026-12-29
+- [Bias in the ranking of résumés, by the University of Washington](https://www.washington.edu/news/2024-10-31/ai-bias-resume-screening-race-gender), checked on 2026-12-29
