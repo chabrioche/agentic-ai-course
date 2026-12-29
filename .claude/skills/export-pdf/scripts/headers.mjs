@@ -93,6 +93,28 @@ const SCENES = {
         sit('dark', 60, 14, 0) + sit('helmet', 1050, 14, 2)
     },
   },
+  // The model of the computer reads the file on the board. The line that gives the answer is yellow.
+  '02-characteristics-of-an-llm/lab-header': {
+    title: 'Lab: How do you characterize an LLM?',
+    size: 63,
+    label: 'A computer reads a page on a board. One line of the page is highlighted in yellow. A black cat looks out of a mug, and a tabby cat with a hard hat sits on the right.',
+    css: '@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(200px)}}',
+    draw() {
+      const line = (y, width) => boxes('#aebbd2', [650, y, width, 10])
+      const chip = (x, y) => boxes(BLUES[3], [x, y, 60, 60]) + boxes(BLUES[1], [x + 20, y + 20, 20, 20]) +
+        boxes(BLUES[2], ...[10, 30].flatMap((at) => [[x + at + 5, y - 10, 10, 10], [x + at + 5, y + 60, 10, 10], [x - 10, y + at + 5, 10, 10], [x + 60, y + at + 5, 10, 10]]))
+      return boxes(SHADE, [0, 220, 200, 60], [80, 280, 160, 50], [1080, 190, 200, 80], [1020, 270, 140, 40]) +
+        desk +
+        // The page on its board
+        boxes(METAL, [610, 180, 260, 300], [650, 480, 20, 40], [810, 480, 20, 40]) + boxes(WHITE, [620, 190, 240, 280]) +
+        boxes(INK, [650, 215, 120, 20]) + line(260, 180) + line(285, 140) + boxes(YELLOW, [640, 310, 200, 30]) + boxes(INK, [650, 320, 160, 10]) +
+        line(355, 180) + line(380, 120) + line(405, 170) + line(430, 90) +
+        `<g opacity=".7" style="animation:scan 8s steps(20) infinite">${boxes(YELLOW, [610, 230, 260, 5])}</g>` +
+        // The computer
+        boxes(STEEL, [530, 330, 80, 5]) + boxes(INK, [330, 230, 210, 290]) + boxes(METAL, [340, 240, 190, 270]) + chip(405, 275) + boxes(INK, [350, 370, 170, 10], [350, 390, 170, 10]) + boxes(GREEN, [370, 440, 30, 20]) +
+        sit('kitten', 40, 11, 1, 520) + sit('helmet', 1050, 14, 0)
+    },
+  },
   // A small model runs on a computer that is not connected. The bar at the bottom of its screen is the context window.
   '01-what-is-an-llm/lab-header': {
     title: 'Lab: What is an LLM?',
