@@ -62,12 +62,12 @@ The definition has three parts. The goal is the result that the user wants. The 
 
 ## The same request, two results: the chatbot
 
-![Without tools, the model answers that it cannot read or modify the files. It offers to write a script. The conversation uses 258 tokens](../../../docs/images/04-what-is-an-agent/opencode-chatbot.svg)
+![Without tools, the model answers that it cannot read files or modify data. The conversation uses 307 tokens](../../../docs/images/04-what-is-an-agent/opencode-chatbot.svg)
 
 Without tools, the user must do the work.
 
 <!--
-A real session in OpenCode, without tools. The model says that it cannot read or modify the files, and offers to write a script. The request: "Read payments.txt, then update the status of the paid invoices in invoices.txt."
+A real session in OpenCode, without tools. The model says that it cannot read files or modify data. The request: "Read filters.txt, then update the status of the filtered signals in signals.txt."
 -->
 
 ---
@@ -82,7 +82,7 @@ A real session in OpenCode, without tools. The model says that it cannot read or
 - The **agent** reads the files and updates the list.
 
 <!--
-The request: "Read payments.txt, then update the status of the paid invoices in invoices.txt." The model is the same for both. The folder contains a list of invoices, and the payments received this week.
+The request: "Read filters.txt, then update the status of the filtered signals in signals.txt." The model is the same for both. The folder contains a list of recorded signals, and the filters applied this week. A low-pass filter keeps the low frequencies of a signal, and removes the high ones. A signal is raw before this step, and filtered after it.
 -->
 
 ---
@@ -99,7 +99,7 @@ Ask one question: who decides the next step?
 | Agent | The model, until the goal is reached |
 
 <!--
-The limit is not always clear, because most chatbots now have tools, such as a web search. A workflow is a program that calls an LLM in steps that are written in advance: every Monday, the program reads the invoices, and an LLM writes each reminder. The difference between workflows and agents comes from Anthropic.
+The limit is not always clear, because most chatbots now have tools, such as a web search. A workflow is a program that calls an LLM in steps that are written in advance: every Monday, the program reads the new recordings, and an LLM writes a summary. The difference between workflows and agents comes from Anthropic.
 -->
 
 ---
@@ -150,12 +150,12 @@ A model only reads and writes tokens, so the application runs the loop. The cont
 
 ## A real run, step by step: read, then edit
 
-![The agent reads payments.txt and invoices.txt, then changes the status of invoice F-101 from late to paid](../../../docs/images/04-what-is-an-agent/opencode-run-start.svg)
+![The agent reads filters.txt and signals.txt, then changes the status of signal S-101 from raw to filtered](../../../docs/images/04-what-is-an-agent/opencode-run-start.svg)
 
 The line with `-` is removed, and the line with `+` is added.
 
 <!--
-The request does not say which invoices are paid. The agent reads the payments, then the list of invoices, and changes the line of F-101.
+The request does not say which signals were filtered. The agent reads the filters, then the list of signals, and changes the line of S-101.
 -->
 
 ---
@@ -164,9 +164,9 @@ The request does not say which invoices are paid. The agent reads the payments, 
 
 ## A real run, step by step: edit, then answer
 
-![The agent changes the status of invoice F-103 from late to paid, then answers that both invoices are updated. The context has 1.8K tokens](../../../docs/images/04-what-is-an-agent/opencode-run-end.svg)
+![The agent changes the status of signal S-103 from raw to filtered, then answers that both signals are updated. The context has 1.8K tokens](../../../docs/images/04-what-is-an-agent/opencode-run-end.svg)
 
-The agent changes the second paid invoice, then answers. The loop stops.
+The agent changes the second filtered signal, then answers. The loop stops.
 
 <!--
 The number at the bottom is the size of the context at the end, about 1,800 tokens. The window of this model is set to 4,096 tokens here.
@@ -178,14 +178,14 @@ The number at the bottom is the size of the context at the end, about 1,800 toke
 
 | Step | Action chosen by the model | Result added to the context |
 | :--- | :--- | :--- |
-| 1 | Read `payments.txt` | The two payments |
-| 2 | Read `invoices.txt` | The three invoices |
-| 3 | Edit the line of F-101 | Changed, after approval |
-| 4 | Edit the line of F-103 | Changed, after approval |
+| 1 | Read `filters.txt` | The two filters |
+| 2 | Read `signals.txt` | The three signals |
+| 3 | Edit the line of S-101 | Changed, after approval |
+| 4 | Edit the line of S-103 | Changed, after approval |
 | 5 | No action: it answers | The loop stops |
 
 <!--
-Each step is one request to the model. The model finds the paid invoices in the first file, and chooses the lines to change in the second one.
+Each step is one request to the model. The model finds the filtered signals in the first file, and chooses the lines to change in the second one.
 -->
 
 ---
@@ -194,9 +194,9 @@ Each step is one request to the model. The model finds the paid invoices in the 
 
 ## The context grows at each step
 
-![Tokens that the model reads at each step. Step 1, read payments.txt: 1,272. Step 2, read invoices.txt: 1,376. Step 3, edit F-101: 1,516. Step 4, edit F-103: 1,631. Step 5, answer: 1,748. The first 1,272 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../../docs/images/04-what-is-an-agent/context-growth.svg)
+![Tokens that the model reads at each step. Step 1, read filters.txt: 1,308. Step 2, read signals.txt: 1,396. Step 3, edit S-101: 1,515. Step 4, edit S-103: 1,620. Step 5, answer: 1,723. The first 1,308 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../../docs/images/04-what-is-an-agent/context-growth.svg)
 
-The application sends everything again at each step. This run read 7,543 tokens in total.
+The application sends everything again at each step. This run read 7,562 tokens in total.
 
 <!--
 The model keeps nothing between two requests. Two consequences: cost, because the same text is read several times, and quality, because a long context can fill the context window and the model can use some parts of it less well. See the lesson on the characteristics of an LLM. Compaction replaces the oldest steps with a summary.
@@ -218,16 +218,17 @@ The limit is set by the developer. An approval is needed before an important act
 
 ---
 
-<!-- _class: diagram-slide -->
+<!-- _class: split -->
 
 ## Check the result
 
-![The agent updates F-101 only. After a second request, it reads the two files, then answers that the three invoices are paid](../../../docs/images/04-what-is-an-agent/opencode-false-answer.svg)
+![The agent wants to change a day in filters.txt. At the end of the session, it answers that the status of the filtered signals has been updated successfully](../../../docs/images/04-what-is-an-agent/opencode-false-answer.svg)
 
-The last message is false: F-103 was still `late` in the file.
+1. **The action**: the agent changes the wrong file.
+2. **The last message** is false: in `signals.txt`, the three signals were still `raw`.
 
 <!--
-The agent updated only one of the two paid invoices. We told it that one was missing. It read the files again, changed nothing, and answered that everything was correct. We must check the file, not only the last message. We sent the first request five times: the agent updated the two invoices once, only one invoice twice, and none twice. Five runs with a very small model are not a benchmark. A larger model makes fewer mistakes, but its result must be checked too.
+The agent changed filters.txt, the file that it only had to read, and it invented a filter on Sunday. We must check the files, not only the last message. We sent the first request five times: the agent updated the two signals once, only one signal twice, and none twice. Five runs with a very small model are not a benchmark. A larger model makes fewer mistakes, but its result must be checked too.
 -->
 
 ---
@@ -236,7 +237,7 @@ The agent updated only one of the two paid invoices. We told it that one was mis
 
 ## Several agents
 
-![The user gives a goal to a lead agent. The lead agent gives one part of the work to each of three agents: invoices, payments and contracts. Each agent has its own context, and returns only its result](../../../docs/images/04-what-is-an-agent/several-agents.svg)
+![The user gives a goal to a lead agent. The lead agent gives one part of the work to each of three agents: sound, vibration and temperature. Each agent has its own context, and returns only its result](../../../docs/images/04-what-is-an-agent/several-agents.svg)
 
 1. **Goal**: given to the lead agent.
 2. **Lead agent**: divides the work.
@@ -269,7 +270,7 @@ The model asks for a tool, and the application runs it.
 4. **Result**: added to the context.
 
 <!--
-A tool is a function that the application offers to the model. A tool call is a text with a fixed format, for example read with payments.txt. The application stays in control: it can refuse a call, change it, or ask the user first. An error is also useful, because the model can read it and try another action.
+A tool is a function that the application offers to the model. A tool call is a text with a fixed format, for example read with filters.txt. The application stays in control: it can refuse a call, change it, or ask the user first. An error is also useful, because the model can read it and try another action.
 -->
 
 ---
@@ -285,7 +286,7 @@ A tool is a function that the application offers to the model. A tool call is a 
 The model only sees this **description**, not how the tool is made.
 
 <!--
-This is the tool that changed the invoices, in a shorter form. In the images of the run, the old text is the line with a minus sign, and the new text is the line with a plus sign. A vague description leads to wrong choices. Each description uses tokens at each step.
+This is the tool that changed the signals, in a shorter form. In the images of the run, the old text is the line with a minus sign, and the new text is the line with a plus sign. A vague description leads to wrong choices. Each description uses tokens at each step.
 -->
 
 ---
@@ -294,7 +295,7 @@ This is the tool that changed the invoices, in a shorter form. In the images of 
 
 ## The Model Context Protocol
 
-![An application contains the model. It connects with MCP to three servers: a file server that reads documents, a calendar server that creates meetings, and an invoice server that searches invoices. The tools of the servers join the list of the model](../../../docs/images/04-what-is-an-agent/mcp.svg)
+![An application contains the model. It connects with MCP to three servers: a file server that reads documents, a calendar server that creates meetings, and a signal server that searches recordings. The tools of the servers join the list of the model](../../../docs/images/04-what-is-an-agent/mcp.svg)
 
 1. **Application**: it contains the model.
 2. **MCP**: the format of the messages.
@@ -326,7 +327,7 @@ Examples that cannot be undone: send an email, pay an invoice, delete data. The 
 
 ## Read access and write access: permission
 
-![OpenCode asks for permission to edit invoices.txt. The status of F-103 goes from late to paid. The choices are Allow once, Always allow and Reject](../../../docs/images/04-what-is-an-agent/opencode-permission.svg)
+![OpenCode asks for permission to edit signals.txt. The status of S-103 goes from raw to filtered. The choices are Allow once, Always allow and Reject](../../../docs/images/04-what-is-an-agent/opencode-permission.svg)
 
 We read the proposal, then we accept or reject the change.
 
@@ -388,13 +389,13 @@ Anthropic, OpenAI and Hugging Face give the same advice: start with the simplest
 
 | Task | Solution |
 | :--- | :--- |
-| List the invoices that are more than 30 days late | Script |
+| List the signals with a value above 5 V | Script |
 | Make a paragraph clearer | Chatbot |
 | Sort 1,000 emails into five categories | Workflow |
 | Find why a test fails, and correct the program | Agent |
 
 <!--
-A script needs no LLM when the rule is exact. We can also combine them: a script finds the late invoices, and an LLM writes a reminder for each customer.
+A script needs no LLM when the rule is exact. We can also combine them: a script finds the signals above 5 V, and an LLM writes a report for each one.
 -->
 
 ---
@@ -405,11 +406,11 @@ A script needs no LLM when the rule is exact. We can also combine them: a script
 
 ### Chatbot
 
-258 tokens in total. The user still has to do the work.
+307 tokens in total. The user still has to do the work.
 
 ### Agent
 
-7,832 tokens in total, about 30 times more. The work is finished.
+7,816 tokens in total, about 25 times more. The work is finished.
 
 <!--
 The same request, with the same model. An agent calls the model several times, with a context that grows. Anthropic measured on its own products about 4 times more tokens for an agent than for a chat, and about 15 times more for a system with several agents (2025).

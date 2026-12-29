@@ -1,15 +1,16 @@
-INCIDENTS OF THE ONLINE STORE, NOVEMBER
+INCIDENTS OF THE MEASUREMENT STATION, NOVEMBER
 Fictional document, written for this lab.
+The station records the vibrations of a bridge with several sensors.
 
-1. 2 November, 30 minutes. The store was slow. Cause: a network cable was damaged.
-2. 4 November, 60 minutes. Customers could not pay. Cause: a software update contained a bug.
-3. 7 November, 20 minutes. The search page was empty. Cause: a software update contained a bug.
-4. 9 November, 45 minutes. The store did not open. The team restarted the server, and the problem disappeared.
-5. 12 November, 90 minutes. The store did not open. Cause: a network cable was damaged.
-6. 13 November, 15 minutes. The prices were wrong. Cause: a person entered a wrong value.
-7. 16 November, 40 minutes. Customers could not log in. Cause: a software update contained a bug.
-8. 18 November, 10 minutes. The images did not appear. The problem disappeared before the team could look at it.
-9. 21 November, 25 minutes. The delivery dates were wrong. Cause: a person entered a wrong value.
-10. 24 November, 50 minutes. The store was slow. Cause: the network of the provider stopped.
-11. 27 November, 35 minutes. Customers could not pay. Cause: a software update contained a bug.
-12. 29 November, 20 minutes. The discount codes did not work. Cause: a person entered a wrong value.
+1. 2 November, 30 minutes. The signal was very noisy. Cause: a sensor cable was damaged.
+2. 4 November, 60 minutes. The signal was cut at +5 V. Cause: the gain of the amplifier was too high.
+3. 7 November, 20 minutes. The signal was cut at -5 V. Cause: the gain of the amplifier was too high.
+4. 9 November, 45 minutes. The signal was very weak. The problem disappeared before the team could look at it.
+5. 12 November, 90 minutes. The recorder received no signal. Cause: a sensor cable was damaged.
+6. 13 November, 15 minutes. The high frequencies were missing. Cause: a person entered a wrong sampling rate.
+7. 16 November, 40 minutes. The signal was cut at +5 V. Cause: the gain of the amplifier was too high.
+8. 18 November, 10 minutes. The signal was noisy. The team restarted the recorder, and the problem disappeared.
+9. 21 November, 25 minutes. The frequencies were wrong. Cause: a person entered a wrong sampling rate.
+10. 24 November, 50 minutes. The recording stopped. Cause: the power supply failed.
+11. 27 November, 35 minutes. The signal was cut at +5 V. Cause: the gain of the amplifier was too high.
+12. 29 November, 20 minutes. The high frequencies were missing. Cause: a person entered a wrong sampling rate.

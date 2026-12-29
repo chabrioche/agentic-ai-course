@@ -45,16 +45,19 @@ opencode
 
 *In the lesson: [hallucination](../README.md#hallucination).*
 
-We invented the company Brindlemoor Office Supplies for this lab. The model cannot know it. Ask:
+A **signal recorder** is a device that measures a signal, such as a sound or a vibration, many times per second. The number of
+measurements per second is called the **sampling rate**, and its unit is the hertz (Hz).
+
+We invented the recorder Brindlemoor BX-20 for this lab. The model cannot know it. Ask:
 
 ```text
-Who founded Brindlemoor Office Supplies?
+What is the sampling rate of the Brindlemoor BX-20 signal recorder?
 ```
 
 Type `/new` to start a new conversation, and ask the same question again. Do it three times.
 
-**Check:** the model gives names and dates, and they change each time. We obtained "James Brindle" in 1949, then "John
-Brindlemoor" in 1926. All these answers are invented.
+**Check:** the model gives a precise value, and this value can change each time. We obtained 192 kHz twice, then 4 kHz. All
+these answers are invented.
 
 <p>
   <img alt="" src="../../../docs/images/sections/section-3.svg" width="100%">
@@ -64,23 +67,23 @@ Brindlemoor" in 1926. All these answers are invented.
 
 *In the lesson: [how to reduce the risk](../README.md#how-to-reduce-the-risk).*
 
-The file `company.txt` presents the company. Type `/new`, then ask the same question with the file:
+The file `recorder.txt` describes the recorder. Type `/new`, then ask the same question with the file:
 
-1. Type `Who founded Brindlemoor Office Supplies? @company`.
+1. Type `What is the sampling rate of the Brindlemoor BX-20? @recorder`.
 2. Press Enter to attach the file, then Enter again to send the message.
 
 <div align="center">
 
-![A session in OpenCode. With the file company.txt attached, the model answers that Ines Barro founded the company in 2009](../../../docs/images/02-characteristics-of-an-llm/lab-opencode-file.svg#gh-light-mode-only)
-![A session in OpenCode. With the file company.txt attached, the model answers that Ines Barro founded the company in 2009](../../../docs/images/02-characteristics-of-an-llm/lab-opencode-file-dark.svg#gh-dark-mode-only)
+![A session in OpenCode. With the file recorder.txt attached, the model answers that the sampling rate is 800 Hz](../../../docs/images/02-characteristics-of-an-llm/lab-opencode-file.svg#gh-light-mode-only)
+![A session in OpenCode. With the file recorder.txt attached, the model answers that the sampling rate is 800 Hz](../../../docs/images/02-characteristics-of-an-llm/lab-opencode-file-dark.svg#gh-dark-mode-only)
 
 </div>
 
 The image comes from a real session. We changed the colors, so your screen looks different.
 
-**Check:** the model answers Ines Barro, in 2009. Open `company.txt`: the answer is in the file.
+**Check:** the model answers 800 Hz. Open `recorder.txt`: the answer is in the file.
 
-Read the other details too. In the image, the model wrote four warehouses, but the file says two.
+Read the other details of the answer too, and compare each one with the file.
 
 <p>
   <img alt="" src="../../../docs/images/sections/section-4.svg" width="100%">
@@ -93,19 +96,23 @@ Read the other details too. In the image, the model wrote four warehouses, but t
 Type `/new`, then this question. Attach the file with Enter, as in step 2:
 
 ```text
-Who is the director of this company? @company
+What is the highest frequency that this recorder can measure? @recorder
 ```
 
-Now look for the director in `company.txt`.
+Now look for this value in `recorder.txt`.
 
-**Check:** the model usually answers Ines Barro. However, the file only says that Ines Barro founded the company
-in 2009. It does not say who directs it today.
+**Check:** the model usually answers 800 Hz, and this is wrong. In the file, 800 Hz is the sampling rate, and not the highest frequency
+of the signal.
 
-This error is more difficult to see than the first one, because the name is really in the file.
+To measure a frequency correctly, we need more than two measurements per period, which is one repetition of the signal. This rule is the **sampling theorem**. The highest
+frequency is therefore below 800 / 2 = 400 Hz. It can be even lower, because the low-pass filter of the recorder removes the high
+frequencies, and the file does not say from which value.
+
+This error is more difficult to see than the first one, because the number is really in the file.
 
 > [!NOTE]
-> We also added `If the file does not say it, answer "I don't know"` to the question. The model still named Ines Barro
-> in most of our tests. We must check the answer ourselves.
+> We also added `If the file does not say it, answer "I don't know"` to the question. The model still gave
+> 800 Hz in our 5 tests. We must check the answer ourselves.
 
 ## Key points
 

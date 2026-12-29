@@ -1,26 +1,44 @@
-<svg shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 904 644" width="904" height="644" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" style="white-space:pre">
-<!-- The end of a real session of OpenCode, in the colors of the design. -->
-<title>OpenCode loads the skill meeting-minutes, then writes three parts: Decisions, Actions and Questions</title>
-<path fill="#8492b0" d="M0 0h904v644h-904z"/><path fill="#0d1117" d="M2 2h900v640h-900z"/><path fill="#101a33" d="M2 2h900v38h-900z"/>
+<svg shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 804" width="846" height="804" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" style="white-space:pre">
+<!-- A real session of OpenCode, in the colors of the design. Empty lines and the text field are removed. -->
+<title>OpenCode loads the skill signal-report, then writes three parts: Settings, Results and Problems</title>
+<g transform="translate(0 0)"><path fill="#8492b0" d="M0 0h846v804h-846z"/><path fill="#0d1117" d="M2 2h842v800h-842z"/><path fill="#101a33" d="M2 2h842v38h-842z"/>
 <g fill="#cfe1fb" transform="translate(16 9)"><path fill="#4d8fe8" d="M0 14h7v7h-7zM7 7h7v7h-7zM14 0h7v7h-7z"/><path fill="#8fb8f2" d="M7 14h7v7h-7zM14 7h7v7h-7z"/><path d="M14 14h7v7h-7z"/></g>
-<g font-family="Helvetica, Arial, sans-serif" font-size="15"><text x="50" y="26" fill="#ffffff" font-weight="700">OpenCode: minutes with the skill</text><text x="884" y="26" fill="#b8c2d6" text-anchor="end">Real session</text></g>
-<path fill="#18243f" d="M39.2 52h844.8v20h-844.8z"/><path fill="#a9ccff" d="M43.04 52h1.92v20h-1.92z"/>
-<path fill="#18243f" d="M39.2 72h844.8v20h-844.8z"/><path fill="#a9ccff" d="M43.04 72h1.92v20h-1.92z"/><text x="68" y="87" fill="#f0f6fc" textLength="432">Write the minutes of this meeting. @notes.txt</text>
-<path fill="#18243f" d="M39.2 92h844.8v20h-844.8z"/><path fill="#a9ccff" d="M43.04 92h1.92v20h-1.92z"/>
-<path fill="#18243f" d="M39.2 112h28.8v20h-28.8z"/><path fill="#6ea8ff" d="M68 112h57.6v20h-57.6z"/><path fill="#18243f" d="M125.6 112h758.4v20h-758.4z"/><path fill="#a9ccff" d="M43.04 112h1.92v20h-1.92z"/><text x="77.6" y="127" fill="#18243f" font-weight="700" textLength="38.4">file</text><text x="135.2" y="127" fill="#9aa7bf" textLength="86.4">notes.txt</text>
-<path fill="#18243f" d="M39.2 132h844.8v20h-844.8z"/><path fill="#a9ccff" d="M43.04 132h1.92v20h-1.92z"/>
-<text x="68" y="187" fill="#f0f6fc" textLength="76.8">− 1 tool</text>
-<path fill="#1f5fbf" d="M64 212h248v20h-248z"/><text x="68" y="227" fill="#f0f6fc" font-weight="700" textLength="240">→ Skill &quot;meeting-minutes&quot;</text>
-<text x="68" y="267" fill="#f0f6fc" textLength="547.2">Here are the meeting minutes based on the notes provided:</text>
-<text x="68" y="307" fill="#a9ccff" font-weight="700" textLength="96">Decisions:</text>
-<text x="68" y="347" fill="#a9ccff" textLength="19.2">1.</text><text x="96.8" y="347" fill="#f0f6fc" textLength="422.4">The new website design will be the blue one.</text>
-<text x="68" y="387" fill="#a9ccff" font-weight="700" textLength="76.8">Actions:</text>
-<text x="68" y="427" fill="#a9ccff" textLength="19.2">1.</text><text x="96.8" y="427" fill="#f0f6fc" textLength="729.6">Lina to write the page about prices, with a deadline of Friday, December 11.</text>
-<text x="68" y="447" fill="#a9ccff" textLength="19.2">2.</text><text x="96.8" y="447" fill="#f0f6fc" textLength="700.8">Marco to repair the contact form that does not work on phones (date TBD).</text>
-<text x="68" y="467" fill="#a9ccff" textLength="19.2">3.</text><text x="96.8" y="467" fill="#f0f6fc" textLength="633.6">Aisha to ask the legal team to review the page about private data.</text>
-<text x="68" y="487" fill="#a9ccff" textLength="19.2">4.</text><text x="96.8" y="487" fill="#f0f6fc" textLength="662.4">Aisha to discuss the budget for translating the website into Spanish.</text>
-<text x="68" y="527" fill="#a9ccff" font-weight="700" textLength="96">Questions:</text>
-<text x="68" y="567" fill="#a9ccff" textLength="19.2">1.</text><text x="96.8" y="567" fill="#f0f6fc" textLength="480">Who will be responsible for asking the legal team?</text>
-<text x="68" y="587" fill="#a9ccff" textLength="19.2">2.</text><text x="96.8" y="587" fill="#f0f6fc" textLength="537.6">When will Marco complete the repair of the contact form?</text>
-<text x="68" y="627" fill="#a9ccff" textLength="57.6">Office</text><text x="135.2" y="627" fill="#9aa7bf" textLength="307.2">· qwen3.5:2b · 48.4s · 9.6 tok/s</text>
+<g font-family="Helvetica, Arial, sans-serif" font-size="15"><text x="50" y="26" fill="#ffffff" font-weight="700">OpenCode: a report with the skill</text><text x="826" y="26" fill="#b8c2d6" text-anchor="end">Real session</text></g>
+<path fill="#18243f" d="M39.2 52h768v20h-768z"/><path fill="#6ea8ff" d="M43.04 52h1.92v20h-1.92z"/>
+<path fill="#18243f" d="M39.2 72h768v20h-768z"/><path fill="#6ea8ff" d="M43.04 72h1.92v20h-1.92z"/><text x="68" y="87" fill="#f0f6fc" textLength="460.8">Write the report of this measurement. @notes.txt</text>
+<path fill="#18243f" d="M39.2 92h768v20h-768z"/><path fill="#6ea8ff" d="M43.04 92h1.92v20h-1.92z"/>
+<path fill="#18243f" d="M39.2 112h28.8v20h-28.8z"/><path fill="#6ea8ff" d="M68 112h57.6v20h-57.6z"/><path fill="#18243f" d="M125.6 112h681.6v20h-681.6z"/><path fill="#6ea8ff" d="M43.04 112h1.92v20h-1.92z"/><text x="77.6" y="127" fill="#18243f" font-weight="700" textLength="38.4">file</text><text x="135.2" y="127" fill="#9aa7bf" textLength="86.4">notes.txt</text>
+<path fill="#18243f" d="M39.2 132h768v20h-768z"/><path fill="#6ea8ff" d="M43.04 132h1.92v20h-1.92z"/>
+
+<text x="68" y="187" fill="#f0f6fc" textLength="86.4">− 2 tools</text>
+
+<text x="68" y="227" fill="#9aa7bf" textLength="220.8">→ Skill &quot;signal-report&quot;</text>
+
+<text x="68" y="267" fill="#9aa7bf" textLength="220.8">→ Skill &quot;signal-report&quot;</text>
+
+<text x="68" y="307" fill="#f0f6fc" textLength="163.2">I have loaded the</text><text x="240.8" y="307" fill="#6ea8ff" textLength="124.8">signal-report</text><text x="375.2" y="307" fill="#f0f6fc" textLength="412.8">skill. Now I will write the report based on</text>
+<text x="68" y="327" fill="#f0f6fc" textLength="182.4">the notes provided.</text>
+
+<text x="68" y="367" fill="#6ea8ff" font-weight="700" textLength="86.4">Settings:</text>
+
+<text x="68" y="407" fill="#6ea8ff" textLength="9.6">-</text><text x="87.2" y="407" fill="#f0f6fc" textLength="297.6">Date: Monday, 7 December, 10:00</text>
+<text x="68" y="427" fill="#6ea8ff" textLength="9.6">-</text><text x="87.2" y="427" fill="#f0f6fc" textLength="288">Subject: Vibration of the pump</text>
+<text x="68" y="447" fill="#6ea8ff" textLength="9.6">-</text><text x="87.2" y="447" fill="#f0f6fc" textLength="211.2">Personnel: Lina, Marco</text>
+<text x="68" y="467" fill="#6ea8ff" textLength="9.6">-</text><text x="87.2" y="467" fill="#f0f6fc" textLength="326.4">Sampling rate: 1000 Hz (confirmed)</text>
+<text x="68" y="487" fill="#6ea8ff" textLength="9.6">-</text><text x="87.2" y="487" fill="#f0f6fc" textLength="192">Duration: 60 seconds</text>
+<text x="68" y="507" fill="#6ea8ff" textLength="9.6">-</text><text x="87.2" y="507" fill="#f0f6fc" textLength="259.2">Voltage range: -2 V to +2 V</text>
+
+<text x="68" y="547" fill="#6ea8ff" font-weight="700" textLength="76.8">Results:</text>
+
+<text x="68" y="587" fill="#6ea8ff" textLength="9.6">-</text><text x="87.2" y="587" fill="#f0f6fc" textLength="681.6">Signal is within expected voltage limits (-2 V to +2 V), no saturation.</text>
+<text x="68" y="607" fill="#6ea8ff" textLength="9.6">-</text><text x="87.2" y="607" fill="#f0f6fc" textLength="288">Strong peak at 50 Hz detected.</text>
+<text x="68" y="627" fill="#6ea8ff" textLength="9.6">-</text><text x="87.2" y="627" fill="#f0f6fc" textLength="288">Small peak at 120 Hz detected.</text>
+<text x="68" y="647" fill="#6ea8ff" textLength="9.6">-</text><text x="87.2" y="647" fill="#f0f6fc" textLength="460.8">Between 20 and 25 seconds, signal is very noisy.</text>
+
+<text x="68" y="687" fill="#6ea8ff" font-weight="700" textLength="86.4">Problems:</text>
+
+<text x="68" y="727" fill="#6ea8ff" textLength="9.6">-</text><text x="87.2" y="727" fill="#f0f6fc" textLength="672">Low-pass filter applied to remove high-frequency noise, but the cutoff</text>
+<text x="87.2" y="747" fill="#f0f6fc" textLength="345.6">frequency was not specified by Lina.</text>
+
+<text x="68" y="787" fill="#6ea8ff" textLength="57.6">Signal</text><text x="135.2" y="787" fill="#9aa7bf" textLength="316.8">· qwen3.5:2b · 19.2s · 22.0 tok/s</text></g>
 </svg>

@@ -24,16 +24,16 @@
     "chat": {
       "mode": "primary",
       "description": "Answers questions, without skills",
-      "system": "You are a helpful assistant for office work.",
+      "system": "You are a helpful assistant for a signal processing team.",
       "permissions": [{ "action": "*", "resource": "*", "effect": "deny" }]
     },
-    "office": {
+    "signal": {
       "mode": "primary",
       "description": "Answers questions, and can load the skill of the lab",
-      "system": "You are a helpful assistant for office work. If a skill matches the request, load it with the skill tool first, then follow its instructions.",
+      "system": "You are a helpful assistant for a signal processing team. If a skill matches the request, load it with the skill tool first, then follow its instructions.",
       "permissions": [
         { "action": "*", "resource": "*", "effect": "deny" },
-        { "action": "skill", "resource": "meeting-minutes", "effect": "allow" }
+        { "action": "skill", "resource": "signal-report", "effect": "allow" }
       ]
     }
   }

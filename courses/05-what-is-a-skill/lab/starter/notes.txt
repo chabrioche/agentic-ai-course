@@ -1,8 +1,8 @@
-Monday 7 December, 10:00. Product meeting. Present: Lina, Marco, Aisha.
+Monday 7 December, 10:00. Vibration of the pump. Present: Lina, Marco.
 
-We talked for a long time about the new website. Marco showed two designs. Everybody prefers the blue one, so we take the blue design.
-The page about prices is not ready. Lina writes it, she says Friday 11 December is possible.
-Aisha found that the contact form does not work on phones. Marco will repair it. He did not say when.
-Somebody must also ask the legal team to read the page about private data. We did not choose who.
-Aisha asked if we translate the website into Spanish. Nobody knows the budget. We talk about it next time.
-The launch of the website stays on 11 January.
+We put the sensor on the motor of the pump. Marco first chose a sampling rate of 200 Hz, but it was too low, so we used 1000 Hz.
+We recorded for 60 seconds. The voltage stays between -2 V and +2 V, so there is no saturation.
+There is a strong peak at 50 Hz. We also see a small peak at 120 Hz.
+Between 20 and 25 seconds, the signal is very noisy. Nobody knows why. Maybe somebody touched the cable.
+We applied a low-pass filter to remove the noise at high frequencies. Lina did not write its cutoff frequency.
+We talked for a long time about the next pump. We will measure it in January.

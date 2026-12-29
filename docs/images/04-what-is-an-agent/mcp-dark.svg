@@ -22,8 +22,8 @@
   <text x="949" y="206" font-size="36" font-weight="700">Calendar server</text>
   <text x="949" y="248">creates meetings</text>
   <rect class="box box-tool" x="764" y="302" width="370" height="120" fill="#e3e8f1"/>
-  <text x="949" y="356" font-size="36" font-weight="700">Invoice server</text>
-  <text x="949" y="398">searches invoices</text>
+  <text x="949" y="356" font-size="36" font-weight="700">Signal server</text>
+  <text x="949" y="398">searches recordings</text>
   <path class="line" d="M480 212H742" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(760 212) rotate(0)"/>
   <text x="650" y="194" font-weight="700">MCP</text>

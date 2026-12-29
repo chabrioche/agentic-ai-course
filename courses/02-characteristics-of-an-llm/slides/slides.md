@@ -52,7 +52,7 @@ The model uses two sources of information.
 | Precision | Approximate, without a source | The exact text is available |
 
 <!--
-The context window is the maximum amount of text that the model can use for one request. It is counted in tokens, and the answer also takes space in it. The text inside the window is called the context. For example, a model can explain what an invoice is from its parameters. It can only give the total of our invoice if the invoice is in the context window.
+The context window is the maximum amount of text that the model can use for one request. It is counted in tokens, and the answer also takes space in it. The text inside the window is called the context. For example, a model can explain from its parameters what a sampling rate is: the number of measurements of a signal per second. It can only give the sampling rate of our recording if this value is in the context window.
 -->
 
 ---
@@ -125,7 +125,7 @@ Each step is added to the context, even when the user writes nothing.
 3. **Request 3**: also the test results.
 
 <!--
-An agent is a model that uses tools, in several steps, to reach a goal: this is the subject of lesson 4. Our request: "Correct the date error in the invoice program". At each request, the model reads everything from the beginning. Pale blue comes from the developers and the user. Gray is produced during the work. In a typical session of Claude Code, the context contains 7,850 tokens before the user writes anything, and 22,225 at the end. The two requests of the user are only 85 of them. These values are an illustration from its documentation.
+An agent is a model that uses tools, in several steps, to reach a goal: this is the subject of lesson 4. Our request: "Correct the unit error in the program that filters the signal". At each request, the model reads everything from the beginning. Pale blue comes from the developers and the user. Gray is produced during the work. In a typical session of Claude Code, the context contains 7,850 tokens before the user writes anything, and 22,225 at the end. The two requests of the user are only 85 of them. These values are an illustration from its documentation.
 -->
 
 ---
@@ -148,7 +148,7 @@ A model cannot read more than its window. Three common solutions: stop, and star
 
 | Problem | Example |
 | :--- | :--- |
-| Missing | The request does not give the date format |
+| Missing | The request does not give the unit of the frequency |
 | Old | The file changed after the agent read it |
 | Contradictory | Two instructions ask for different languages |
 | False | An early answer contains an error |
@@ -187,7 +187,7 @@ For example, we ask for three articles about a precise subject. The model gives 
 
 ## Where the facts come from
 
-![Three cases enter the model. A fact in the context, such as a date in the contract, gives a usually correct answer. A fact that is frequent in training, such as the capital of Japan, also does. A rare or missing fact, such as the birthday of a colleague, brings a risk of hallucination](../../../docs/images/02-characteristics-of-an-llm/fact-sources.svg)
+![Three cases enter the model. A fact in the context, such as a value in the datasheet, gives a usually correct answer. A fact that is frequent in training, such as the unit of frequency, also does. A rare or missing fact, such as the birthday of a colleague, brings a risk of hallucination](../../../docs/images/02-characteristics-of-an-llm/fact-sources.svg)
 
 1. **In the context**: the most reliable.
 2. **Frequent**: a strong pattern.
@@ -316,7 +316,7 @@ December 2026. A modality is a type of data. An application can hide these diffe
 
 ## How an image becomes tokens
 
-![The image of an invoice is cut into patches, and each patch becomes a vector. The question becomes tokens, then vectors. All the vectors enter the same model](../../../docs/images/02-characteristics-of-an-llm/image-tokens.svg)
+![The image of a measurement report is cut into patches, and each patch becomes a vector. The question becomes tokens, then vectors. All the vectors enter the same model](../../../docs/images/02-characteristics-of-an-llm/image-tokens.svg)
 
 1. **Image**: a scan.
 2. **Patches**: small squares.
@@ -349,17 +349,17 @@ The number of patches is rounded up on each side. When an image is very large, t
 
 <!-- _class: diagram-slide -->
 
-## Example: a scanned invoice
+## Example: a scanned report
 
-![A scanned invoice contains 12 items at 115.00, and a total of 1,380.00 with a stain on the 3. The model extracts a total of 1,880.00. The check calculates 12 × 115.00 = 1,380.00, which is not equal to 1,880.00](../../../docs/images/02-characteristics-of-an-llm/invoice-check.svg)
+![A scanned report contains a period of 20 ms, and a frequency of 50 Hz with a stain on the 5. The model extracts a frequency of 80 Hz. The check calculates 1 / 20 ms = 50 Hz, which is not equal to 80 Hz](../../../docs/images/02-characteristics-of-an-llm/report-check.svg)
 
 1. **Scan**: a stain covers one digit.
 2. **Model**: writes the most likely text.
-3. **Fields**: the total is wrong.
+3. **Fields**: the frequency is wrong.
 4. **Check**: a program finds the error.
 
 <!--
-Nothing in the answer shows the error. The program calculates the total again, the two values are different, and a person looks at the invoice. Three types of errors are frequent: a character is misread, a line is missing, or a value is invented when the field is empty. A 2026 study on 2,000 images of receipts observed invented values, such as an invoice number (ReceiptBench).
+Nothing in the answer shows the error. The frequency is 1 divided by the period, which is the duration of one repetition of the signal. The program calculates it again, the two values are different, and a person looks at the report. Three types of errors are frequent: a character is misread, a line is missing, or a value is invented when the field is empty. A 2026 study on 2,000 images of receipts observed invented values, such as an invoice number (ReceiptBench).
 -->
 
 ---
@@ -467,7 +467,7 @@ Contamination: in February 2026, OpenAI stopped using SWE-bench Verified, becaus
 Then, test two or three models on **our own examples**.
 
 <!--
-The first rows remove the models that cannot do the task. For example, take 30 real invoices, including some difficult ones, and write the correct amounts by hand. Give the same request to each model, and count the errors. Choose the least expensive model that is good enough. Real documents can contain personal or confidential data: check that we have the right to send them to a provider. Access and price are in lesson 1.
+The first rows remove the models that cannot do the task. For example, take 30 real scanned reports, including some difficult ones, and write the correct frequencies by hand. Give the same request to each model, and count the errors. Choose the least expensive model that is good enough. Real documents can contain personal or confidential data: check that we have the right to send them to a provider. Access and price are in lesson 1.
 -->
 
 ---

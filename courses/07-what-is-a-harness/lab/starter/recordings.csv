@@ -1,0 +1,5 @@
+number,patient,signal,sampling_rate_hz,quality
+101,P-1,heart (ECG),500,good
+102,P-2,heart (ECG),250,noisy
+103,P-3,heart (ECG),500,good
+104,P-4,heart (ECG),250,saturated

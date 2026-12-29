@@ -18,7 +18,8 @@
 
 ## Goal
 
-An accountant keeps a list of unpaid invoices in a text file. You ask an LLM to update this list, first without tools, then with
+A team keeps a list of recorded signals in a text file. Some of them went through a low-pass filter, which keeps the low frequencies and
+removes the high ones. You ask an LLM to update this list, first without tools, then with
 tools. The model is the same, and it runs on your computer. Read the [lesson](../README.md) first.
 
 <p>
@@ -27,21 +28,22 @@ tools. The model is the same, and it runs on your computer. Read the [lesson](..
 
 ## Set up
 
-1. Download this repository, and open a terminal in the folder `courses/04-what-is-an-agent/lab/starter`.
-2. Download the model, then start OpenCode:
+1. Copy the folder `courses/04-what-is-an-agent/lab/starter` to your desktop, and name the copy `agent-lab`. The model is very
+   small, and it finds the files more easily in a folder with a short path.
+2. Open a terminal in `agent-lab`, download the model, then start OpenCode:
 
 ```bash
 ollama pull qwen3.5:2b
 opencode
 ```
 
-The folder contains two short files, `invoices.txt` and `payments.txt`. Open them in a text editor, and keep `invoices.txt` visible
+The folder contains two short files, `signals.txt` and `filters.txt`. Open them in a text editor, and keep `signals.txt` visible
 during the lab.
 
 **Check:** the line under the text field shows `Chat · qwen3.5:2b`.
 
 > [!WARNING]
-> Always start OpenCode from the `starter/` folder. Its file `opencode.json` allows only the models of your computer. In
+> Always start OpenCode from `agent-lab`. Its file `opencode.json` allows only the models of your computer. In
 > another folder, OpenCode can choose a model on the internet, and your text then leaves your computer.
 
 <p>
@@ -55,11 +57,11 @@ during the lab.
 `Chat` is a chatbot: it has no tools. Type this request:
 
 ```text
-Change the status of invoice F-102 to paid in the file invoices.txt.
+Change the status of signal S-102 to filtered in the file signals.txt.
 ```
 
-**Check:** the model explains how to change the file, or says that it cannot do it. In `invoices.txt`, the status of F-102 is
-still `late`.
+**Check:** the model explains how to change the file, or says that it cannot do it. In `signals.txt`, the status of S-102 is
+still `raw`, which means not filtered.
 
 <!-- page break -->
 
@@ -76,7 +78,7 @@ model, with two tools: read a file and edit a file. Send the same request again.
 
 Watch the actions, in this order:
 
-1. **Read**: the agent opens `invoices.txt`, because it does not know what the file contains.
+1. **Read**: the agent opens `signals.txt`, because it does not know what the file contains.
 2. **Ask**: the agent proposes a change, and OpenCode asks for your permission. The line with `-` is removed, and the line with
    `+` is added.
 3. **Edit**: read the two lines. If they are correct, choose `Allow once` and press Enter. Do not choose
@@ -84,12 +86,12 @@ Watch the actions, in this order:
 
 <div align="center">
 
-![OpenCode asks for permission to edit invoices.txt. The status of invoice F-102 goes from late to paid](../../../docs/images/04-what-is-an-agent/lab-opencode-permission.svg#gh-light-mode-only)
-![OpenCode asks for permission to edit invoices.txt. The status of invoice F-102 goes from late to paid](../../../docs/images/04-what-is-an-agent/lab-opencode-permission-dark.svg#gh-dark-mode-only)
+![OpenCode asks for permission to edit signals.txt. The status of signal S-102 goes from raw to filtered](../../../docs/images/04-what-is-an-agent/lab-opencode-permission.svg#gh-light-mode-only)
+![OpenCode asks for permission to edit signals.txt. The status of signal S-102 goes from raw to filtered](../../../docs/images/04-what-is-an-agent/lab-opencode-permission-dark.svg#gh-dark-mode-only)
 
 </div>
 
-**Check:** in `invoices.txt`, the status of F-102 is now `paid`. On our computer, without a graphics card, this took less than one
+**Check:** in `signals.txt`, the status of S-102 is now `filtered`. On our computer, without a graphics card, this took less than one
 minute.
 
 <!-- page break -->
@@ -102,25 +104,28 @@ minute.
 
 *In the lesson: [errors accumulate](../README.md#errors-accumulate).*
 
-This time, do not say which invoices are paid. The agent must find them in the other file. Type `/new`, then:
+This time, do not say which signal was filtered. The agent must find it in the other file.
+
+First, open `signals.txt` in your text editor, change the status of S-102 back to `raw`, and save the file. In OpenCode, type `/new`,
+then:
 
 ```text
-Read payments.txt, then update the status of the paid invoices in invoices.txt.
+Read filters.txt, then update the status of the filtered signal in signals.txt.
 ```
 
-The correct result: F-101 and F-103 become `paid`, and nothing else changes. Do these three checks:
+The correct result: S-103 becomes `filtered`, and nothing else changes. Do these two checks:
 
-1. **Before each permission**, compare the proposal with `payments.txt`. If it is wrong, choose `Reject` with the right arrow key.
+1. **Before the permission**, compare the proposal with `filters.txt`. If it is wrong, choose `Reject` with the right arrow key.
    The file does not change. Type `/new`, and send the request again.
-2. **When the agent stops**, read `invoices.txt`, and not only its last message.
-3. **If an invoice is still `late`**, send the precise request of step 2 with the number of this invoice.
+2. **When the agent stops**, read `signals.txt`, and not only the last message.
 
-**Check:** the agent reads two files before it proposes a change. We sent this request five times. The agent updated the two invoices
-once, only one invoice twice, and none twice. In one of these two last runs, it proposed a wrong change, which we rejected.
+**Check:** the agent reads two files before it proposes a change. We sent this request five times, and the result was correct each
+time.
 
 > [!NOTE]
-> This model is very small, so it often makes mistakes. In one test, it also wrote that all the invoices were up to date, but F-103 was
-> still `late` in the file. A larger model makes fewer mistakes, but its work must be checked too.
+> A longer task is harder for a small model. We added a second filter to `filters.txt`, for signal S-101, and sent the same request five
+> times, with "signals" instead of "signal". The agent updated the two signals only once. In one run, it also removed a line of
+> `signals.txt`. A larger model makes fewer mistakes, but its work must be checked too.
 
 > [!TIP]
 > **Go further**

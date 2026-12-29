@@ -17,7 +17,7 @@
 
 ## Goal
 
-A team wants the minutes of its meetings in the same format each time. The skill is ready: you use it in OpenCode, then you
+A team measures signals, and wants the report of each measurement in the same format. The skill is ready: you use it in OpenCode, then you
 change one line.
 
 Read the [lesson](../README.md) first.
@@ -50,15 +50,15 @@ opencode
 
 *In the lesson: [the same method each time](../README.md#the-same-method-each-time).*
 
-The file `notes.txt` contains the notes of a fictional meeting. In OpenCode:
+The file `notes.txt` contains the notes of a fictional measurement, the vibration of a pump. In OpenCode:
 
-1. Type `Write the minutes of this meeting. @notes`
+1. Type `Write the report of this measurement. @notes`
 2. Press Enter to attach the file, then Enter again to send the message.
 
 The answer takes about one minute without a graphics card.
 
 **Check:** look at the titles in the answer. The model chose them alone. We obtained a long text, with parts such as
-"Agenda", "Action Items" and "Next Steps".
+"Signal Analysis", "Observations & Conclusions" and "Recommendations".
 
 <!-- page break -->
 
@@ -71,25 +71,23 @@ The answer takes about one minute without a graphics card.
 *In the lesson: [from the request to the result](../README.md#from-the-request-to-the-result).*
 
 1. Type `/new` to start a new conversation.
-2. Press Shift+Tab. The line under the text field shows `Office`, an agent that can load the skill `meeting-minutes`.
+2. Press Shift+Tab. The line under the text field shows `Signal`, an agent that can load the skill `signal-report`.
 3. Send the same request as in step 1.
-4. Click on `+ 1 tool`, above the answer, to see what the model used.
+4. Click on `+ 1 tool` or `+ 2 tools`, above the answer, to see what the model used.
 
 <div align="center">
 
-![A session in OpenCode. The model loads the skill, then writes three parts: Decisions, Actions, Questions](../../../docs/images/05-what-is-a-skill/lab-opencode-skill.svg#gh-light-mode-only)
-![A session in OpenCode. The model loads the skill, then writes three parts: Decisions, Actions, Questions](../../../docs/images/05-what-is-a-skill/lab-opencode-skill-dark.svg#gh-dark-mode-only)
+![A session in OpenCode. The model loads the skill, then writes three parts: Settings, Results, Problems](../../../docs/images/05-what-is-a-skill/lab-opencode-skill.svg#gh-light-mode-only)
+![A session in OpenCode. The model loads the skill, then writes three parts: Settings, Results, Problems](../../../docs/images/05-what-is-a-skill/lab-opencode-skill-dark.svg#gh-dark-mode-only)
 
 </div>
 
-**Check:** you see `→ Skill "meeting-minutes"`, and the answer has three parts: Decisions, Actions, Questions. Sometimes, the
+**Check:** you see `→ Skill "signal-report"`, and the answer has three parts: Settings, Results, Problems. Sometimes, the
 model loads the skill twice.
 
 > [!NOTE]
-> The skill gives the format, but this small model still makes errors. In the image, it gives the legal task to Aisha. In
-> `notes.txt`, nobody was chosen.
-
-<!-- page break -->
+> The skill gives the format, but this small model still makes errors. In the image, the noise between 20 and 25
+> seconds is a result, and not a problem. In another test, the sampling rate was 200 Hz, but `notes.txt` says that the team used 1000 Hz.
 
 <p>
   <img alt="" src="../../../docs/images/sections/section-4.svg" width="100%">
@@ -99,16 +97,17 @@ model loads the skill twice.
 
 *In the lesson: [write clear instructions](../README.md#write-clear-instructions).*
 
-1. Open `skills/meeting-minutes/SKILL.md` in a text editor. This file is the whole skill.
-2. In instruction 2, delete `Decisions` and `Questions`. The line becomes:
+1. Open `skills/signal-report/SKILL.md` in a text editor. This file is the whole skill.
+2. In instruction 2, delete `Settings` and `Results`. The line becomes:
 
 ```text
-2. Write only these parts, in this order: Actions.
+2. Write only these parts, in this order: Problems.
 ```
 
 3. Save the file. In OpenCode, type `/new`, and send the same request again.
 
-**Check:** the answer now has one part, Actions. You did not change your request: the method is in the skill.
+**Check:** the parts Settings and Results are gone, and the answer starts with Problems. You did not change your request: the method is in
+the skill. This small model often puts some results under this title too, so we still read the answer.
 
 > [!TIP]
 > **Go further**

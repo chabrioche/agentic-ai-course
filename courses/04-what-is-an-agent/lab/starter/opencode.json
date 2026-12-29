@@ -29,7 +29,7 @@
     "agent": {
       "mode": "primary",
       "description": "Reads files, and asks before it changes one",
-      "system": "You are an agent that works on the files of the current folder. Use your tools to do the work. Read a file before you change it. When the work is done, answer in one short sentence.",
+      "system": "You are an agent that works on the files of the current folder. Use your tools to do the work. The path of a file is only its name, for example signals.txt. Read a file before you change it. When the work is done, answer in one short sentence.",
       "permissions": [
         { "action": "*", "resource": "*", "effect": "deny" },
         { "action": "read", "resource": "*", "effect": "allow" },

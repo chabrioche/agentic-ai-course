@@ -16,7 +16,7 @@ What is a skill, and why do we need one?
 Pierre Chabriel
 
 <!--
-The session defines a skill with one example from work, the minutes of a meeting. It then explains why skills are useful, how an agent chooses and loads them, how to write one, and which risks to check. It uses the context window (lesson 2), and agents and tools (lesson 4).
+The session defines a skill with one example from work, the report of a measurement. It then explains why skills are useful, how an agent chooses and loads them, how to write one, and which risks to check. It uses the context window (lesson 2), and agents and tools (lesson 4).
 -->
 
 ---
@@ -50,28 +50,28 @@ A **skill** is a folder that contains instructions for one type of task.
 The agent reads the instructions when it needs them, then follows them.
 
 <!--
-A skill does not change the model. The parameters stay the same, and the instructions are only text added to the context window. For example, a model already knows what the minutes of a meeting are, but it does not know how our team writes them.
+A skill does not change the model. The parameters stay the same, and the instructions are only text added to the context window. For example, a model already knows what a measurement report is, but it does not know how our team writes it.
 -->
 
 ---
 
-## An example: the minutes of a meeting
+## An example: the report of a measurement
 
 ```md
 ---
-name: meeting-minutes
-description: Writes the minutes of a meeting...
+name: signal-report
+description: Writes the report of a measurement...
 ---
 1. Read all the notes before you write.
-2. Write: Decisions, Actions, Questions.
-3. For each action, give one person and one date.
-4. Check that each name is in the notes.
+2. Write: Settings, Results, Problems.
+3. For each value, give the number and the unit.
+4. Check that each value is in the notes.
 ```
 
 This text file is a skill. We do not need to know how to program to write it.
 
 <!--
-The text is shorter here than in the lesson. Between the two lines of dashes: the name of the skill, and its description, which says what the skill does and when to use it. Under these lines: the instructions, with the steps, the format of the result, and a check. If a person or a date is missing, the complete skill says to write "to confirm" and not to guess. The format of the file is called Markdown.
+The text is shorter here than in the lesson. Between the two lines of dashes: the name of the skill, and its description, which says what the skill does and when to use it. Under these lines: the instructions, with the steps, the format of the result, and a check. If a value is missing, the complete skill says to write "to confirm" and not to guess. The format of the file is called Markdown.
 -->
 
 ---
@@ -80,13 +80,13 @@ The text is shorter here than in the lesson. Between the two lines of dashes: th
 
 ## The content of a skill
 
-![The folder of the skill meeting-minutes. The file SKILL.md contains a description, which says when to use the skill, and instructions, which say how to do the task. Three optional parts are next to it: scripts to run, references to read, and assets to copy](../../../docs/images/05-what-is-a-skill/skill-folder.svg)
+![The folder of the skill signal-report. The file SKILL.md contains a description, which says when to use the skill, and instructions, which say how to do the task. Three optional parts are next to it: scripts to run, references to read, and assets to copy](../../../docs/images/05-what-is-a-skill/skill-folder.svg)
 
 - Only the file `SKILL.md` is **required**.
 - The agent opens the other files only if it needs them.
 
 <!--
-1. Description: helps the agent to decide when to use the skill. 2. Instructions: the steps to follow. 3. Scripts: programs that the agent runs, for a step that must always be done in the same way. 4. References: longer documents. 5. Assets: files to use in the result, such as a template or a logo. For example, we can add the Word template of our team, and a script that checks the format of the dates.
+1. Description: helps the agent to decide when to use the skill. 2. Instructions: the steps to follow. 3. Scripts: programs that the agent runs, for a step that must always be done in the same way. 4. References: longer documents. 5. Assets: files to use in the result, such as a template or a logo. For example, we can add the Word template of our team, and a script that checks the units.
 -->
 
 ---
@@ -134,7 +134,7 @@ The results are more regular, a team can share the method, and the context stays
 
 ## The same method each time
 
-![Two rows. Without a skill, an agent receives the notes of three meetings and writes one long text, a list and a table. With a skill, it writes three documents with the same parts: decisions, actions and questions](../../../docs/images/05-what-is-a-skill/same-method.svg)
+![Two rows. Without a skill, an agent receives the notes of three measurements and writes one long text, a list and a table. With a skill, it writes three documents with the same parts: settings, results and problems](../../../docs/images/05-what-is-a-skill/same-method.svg)
 
 A skill makes the **method** regular, not each word.
 
@@ -151,7 +151,7 @@ A model keeps nothing between two conversations. Without a skill, we must explai
 - In a Git repository, each change can be **reviewed**.
 
 <!--
-A skill is a folder of files, so a team can store it like a program. For example, a new colleague asks the agent for the minutes of a meeting. They get the format of the team, even if they have never seen it before.
+A skill is a folder of files, so a team can store it like a program. For example, a new colleague asks the agent for the report of a measurement. They get the format of the team, even if they have never seen it before.
 -->
 
 ---
@@ -160,12 +160,12 @@ A skill is a folder of files, so a team can store it like a program. For example
 
 ## A smaller context
 
-![Two bars. All five skills loaded take 3,307 tokens. Loaded on demand, the names and descriptions take 170 tokens and the instructions of one skill take 932 tokens, for a total of 1,102](../../../docs/images/05-what-is-a-skill/context-size.svg)
+![Two bars. All the skills loaded: the instructions of the five skills fill the context. Loaded on demand: only the five short descriptions and the instructions of one skill are in the context](../../../docs/images/05-what-is-a-skill/context-size.svg)
 
 The agent loads the instructions **on demand**. This is called **progressive disclosure**.
 
 <!--
-The diagram uses the five skills of this repository. One long text with all our methods would take space in the context window, and most of it is not useful for the current task. On demand, the model reads three times fewer tokens, and the difference grows with the number of skills. The skill that is used here is clear-writing. We counted the tokens on 28 December 2026 with the o200k_base vocabulary of OpenAI. Another model can give slightly different numbers.
+The diagram uses five skills as an example. 1. Names and descriptions: always in the context, and short. 2. Instructions: only those of the skill that is used. One long text with all our methods would take space in the context window, and most of it is not useful for the current task. On demand, the model reads fewer tokens, and the difference grows with the number of skills.
 -->
 
 ---
@@ -218,7 +218,7 @@ The model compares our request with the descriptions of the skills.
 5. **Result**: follows the instructions.
 
 <!--
-The application gives the model the name and the description of each skill. The model sees that the request matches meeting-minutes, and asks for this skill. The application reads the file, and adds the instructions to the context. If the instructions mention another file, the agent opens it only when it reaches this step. Once loaded, the instructions usually stay in the context until the end of the conversation, so a skill must stay short.
+The application gives the model the name and the description of each skill. The model sees that the request matches signal-report, and asks for this skill. The application reads the file, and adds the instructions to the context. If the instructions mention another file, the agent opens it only when it reaches this step. Once loaded, the instructions usually stay in the context until the end of the conversation, so a skill must stay short.
 -->
 
 ---
@@ -229,18 +229,18 @@ The application gives the model the name and the description of each skill. The 
 
 ### Too vague
 
-“Helps with meetings.”
+“Helps with signals.”
 
-The model does not know if this includes minutes, an agenda or an invitation.
+The model does not know if this includes a report, a filter or the choice of a sensor.
 
 ### Precise
 
-“Writes the minutes of a meeting. Use when the user gives notes or a transcript.”
+“Writes the report of a measurement. Use when the user gives notes or asks for a report.”
 
 It says what the skill does, and when to use it.
 
 <!--
-When the model chooses, it has not read the instructions yet. A good description contains the words that people use in their requests, such as "minutes", "notes" or "transcript". The name matters too: since version 0.176.0, the command-line version of Codex gives the model only the names of the skills by default, without their descriptions. meeting-minutes is therefore a better name than team-helper.
+When the model chooses, it has not read the instructions yet. A good description contains the words that people use in their requests, such as "report", "notes" or "measurement". The name matters too: since version 0.176.0, the command-line version of Codex gives the model only the names of the skills by default, without their descriptions. signal-report is therefore a better name than team-helper.
 -->
 
 ---
@@ -256,7 +256,7 @@ When the model chooses, it has not read the instructions yet. A good description
 
 ### We call it by its name
 
-- For example, `/meeting-minutes` in Claude Code
+- For example, `/signal-report` in Claude Code
 - The skill is loaded, even if its description is not precise.
 
 <!--
@@ -277,7 +277,7 @@ Many agents let us block the first way. This is useful when a skill has an effec
 A tool gives the **ability** to act, and a skill gives the **method**.
 
 <!--
-Examples. Prompt: "Write the minutes of this meeting." Project rules: "Write all documents in English." Skill: how our team writes minutes. Tool: read a file, send an email. A tool can read our calendar, and the skill says which meetings need minutes, and where to save them. In Claude Code, the project rules are in CLAUDE.md, and many other agents use AGENTS.md. The lesson on the harness shows how these elements form one system.
+Examples. Prompt: "Write the report of this measurement." Project rules: "Write all documents in English." Skill: how our team writes reports. Tool: read a file, run a program. A tool can read a file with the values of a signal, and the skill says which values the report needs, and where to save it. In Claude Code, the project rules are in CLAUDE.md, and many other agents use AGENTS.md. The lesson on the harness shows how these elements form one system.
 -->
 
 ---
@@ -341,7 +341,7 @@ The rules are the same as for a text written for a colleague. "Use this template
 - Start with two or three different cases.
 
 <!--
-In the old conversation, the context already contains our explanations. In the check, find which instruction is missing, unclear or useless. Also test the description. "Can you clean up my notes from this morning's meeting?" must start meeting-minutes. "Invite the team to the next meeting" must not.
+In the old conversation, the context already contains our explanations. In the check, find which instruction is missing, unclear or useless. Also test the description. "Can you clean up my notes from this morning's measurement?" must start signal-report. "Which sensor do I need for the next measurement?" must not.
 -->
 
 ---
@@ -361,7 +361,7 @@ A skill guides the agent, but it does not control it.
 - For example: a permission, an automatic test, or the approval of a person
 
 <!--
-The model reads the instructions as text, then predicts its answer. "Never send the minutes to a customer" in a skill reduces the risk. If the agent has no tool to send emails, the risk disappears.
+The model reads the instructions as text, then predicts its answer. "Never send the report to a customer" in a skill reduces the risk. If the agent has no tool to send emails, the risk disappears.
 -->
 
 ---

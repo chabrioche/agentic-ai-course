@@ -83,7 +83,7 @@ The inner loop is the one of the lesson on agents: decide, act, observe. The out
 A new level does not replace the one before.
 
 <!--
-Example with invoices. Prompt: write a reminder for invoice F-102. Context: the invoice F-102, and not all the invoices. Harness: the agent reads the invoices, but cannot send an email. Loop: every Monday, it writes the reminders until each one passes the check. A loop with a vague request or a weak harness repeats the same errors faster. The limits between the levels are not official: some authors include the outer loop in the harness.
+Example with measurements. Prompt: write a report on signal S-102. Context: the signal S-102, and not all the signals. Harness: the agent reads the signals, but cannot delete one. Loop: every Monday, it writes the reports until each one passes the check. A loop with a vague request or a weak harness repeats the same errors faster. The limits between the levels are not official: some authors include the outer loop in the harness.
 -->
 
 ---
@@ -137,8 +137,8 @@ If one part is missing, the loop does not start, does not improve, or does not s
 | :--- | :--- |
 | A message | We ask, we read, we ask again |
 | A goal | Work until all the tests pass |
-| A time | Every Monday at 8:00, look for late invoices |
-| An event | A customer sends an email |
+| A time | Every Monday at 8:00, look for noisy signals |
+| An event | A new recording arrives |
 
 <!--
 A message: we explore, or we decide at each step. The person is the outer loop. A goal: we can describe the final result and check it. A time: the work comes back regularly. An event: the work arrives at any moment. We can combine them: each Monday starts a loop, and this loop works until its goal is reached. The four cases summarize the guide of Anthropic.
@@ -155,7 +155,7 @@ A message: we explore, or we decide at each step. The person is the outer loop. 
 | A person | The most reliable judgment | The loop waits |
 
 <!--
-This is the most important part, because it decides what the loop accepts. For the reminders: a program checks the amount, another model checks that the tone is polite, and a person approves before sending. Use a program each time it is possible. If we use a model, it should not be the one that did the work, in the same conversation.
+This is the most important part, because it decides what the loop accepts. For measurement reports: a program checks the sampling rate, another model checks that the text is clear, and a person approves before sending. Use a program each time it is possible. If we use a model, it should not be the one that did the work, in the same conversation.
 -->
 
 ---
@@ -203,12 +203,12 @@ A loop improves a result only if something recognizes a correct one.
 
 ## The request and its check
 
-![A real session of OpenCode. We ask for 30 words or less. The agent says that it rewrote the file in one sentence. The command wc then counts 38 words](../../../docs/images/08-loop-engineering/opencode-check.svg)
+![A real session of OpenCode. We ask for 30 words or less. The agent says that it rewrote the note. The command wc then counts 38 words](../../../docs/images/08-loop-engineering/opencode-check.svg)
 
 The agent presents its work as finished. The command counts **38 words**.
 
 <!--
-The file contains a payment reminder of 122 words. We ask for 30 words or less. The agent presents its work as finished, but the command wc counts 38 words. The command uses no model: for the same file, it always gives the same number. A real session with Qwen3.5 2B, a small model that runs on our own computer.
+The file note.txt describes the measurement of a vibration in 123 words. We ask for 30 words or less, with the sampling rate, which is the number of measurements per second, and the frequency of the peak. The agent presents its work as finished, but the command wc counts 38 words. The command uses no model: for the same file, it always gives the same number. A real session with Qwen3.5 2B, a small model that runs on our own computer.
 -->
 
 ---
@@ -217,12 +217,12 @@ The file contains a payment reminder of 122 words. We ask for 30 words or less. 
 
 ## The error goes back to the agent
 
-![The same session of OpenCode. We send the error to the agent. It rewrites the file again, and the command wc counts 23 words](../../../docs/images/08-loop-engineering/opencode-correction.svg)
+![The same session of OpenCode. We send the error to the agent. It rewrites the file again, and the command wc counts 28 words](../../../docs/images/08-loop-engineering/opencode-correction.svg)
 
-After one round, the file has **23 words**: the check passes.
+After one round, the file has **28 words**: the check passes.
 
 <!--
-This is one round of a loop. The file now has 23 words, and the check passes. Here, a person starts the command and carries the error. Loop engineering gives these two actions to a system. In another session with the same messages, the second text still had 34 words.
+This is one round of a loop. The file now has 28 words, and the check passes. The agent says "exactly 30 words", which is also wrong. Here, a person starts the command and carries the error. Loop engineering gives these two actions to a system. In another session with the same messages, the second text still had 44 words.
 -->
 
 ---
@@ -255,12 +255,12 @@ A study of 2026 on programming problems, by Banayeeanzade et al. The hints were 
 
 ## What the check does not see
 
-- The text passed, but "this week" became **"next week"**.
-- The name of the sender is also missing.
+- The first note said: "between 20 and 25 seconds, the signal is **very noisy**".
+- The short text passed, but it says **"no noise"**.
 - A loop optimizes what the check measures, and nothing else.
 
 <!--
-The command only counts words. A result that passes follows the tested rules. A person still reads it before it goes to a customer.
+The command only counts words. A result that passes follows the tested rules. A person still reads it before somebody uses it. The first note also asked not to use the noisy part for the calculations.
 -->
 
 ---
@@ -304,12 +304,12 @@ The command of the check is python -m pytest. The goal describes the final resul
 
 ## The loop in one request
 
-![A real session of OpenCode. One request gives the task, the check and a limit of 5 attempts. The agent counts 32 words, rewrites the file, then counts 19 words and stops](../../../docs/images/08-loop-engineering/opencode-loop.svg)
+![A real session of OpenCode. One request gives the task, the check and a limit of 5 attempts. The agent counts 32 words, rewrites the file, then counts 28 words and stops](../../../docs/images/08-loop-engineering/opencode-loop.svg)
 
 The agent runs the check itself, but **the model still decides** when to stop.
 
 <!--
-The request contains the task, the check and the limit. The agent finds 32 words, rewrites the file, then finds 19 words and stops. However, the model still decides when to run the check and when to stop. In another session, with a similar request for a new file, it tried to edit the file 15 times without running the check, and we stopped it. A reliable loop puts the check and the limit outside the model.
+The request contains the task, the check and the limit. The agent finds 32 words, rewrites the file, then finds 28 words and stops. However, the model still decides when to run the check and when to stop. In another session, with a similar request for a new file, it tried to edit the file 15 times without running the check, and we stopped it. A reliable loop puts the check and the limit outside the model.
 -->
 
 ---

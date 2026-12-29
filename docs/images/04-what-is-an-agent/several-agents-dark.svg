@@ -22,13 +22,13 @@
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(226 240) rotate(180)"/>
   <rect class="box box-main" x="794" y="2" width="340" height="120" fill="#8fb8f2"/>
   <text x="964" y="56" font-size="36" font-weight="700">Agent 1</text>
-  <text x="964" y="98">reads the invoices</text>
+  <text x="964" y="98">sound signal</text>
   <rect class="box box-main" x="794" y="152" width="340" height="120" fill="#8fb8f2"/>
   <text x="964" y="206" font-size="36" font-weight="700">Agent 2</text>
-  <text x="964" y="248">reads the payments</text>
+  <text x="964" y="248">vibration signal</text>
   <rect class="box box-main" x="794" y="302" width="340" height="120" fill="#8fb8f2"/>
   <text x="964" y="356" font-size="36" font-weight="700">Agent 3</text>
-  <text x="964" y="398">reads the contracts</text>
+  <text x="964" y="398">temperature signal</text>
   <path class="line" d="M664 212H772" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(646 212) rotate(180)"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(790 212) rotate(0)"/>

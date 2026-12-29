@@ -14,7 +14,7 @@
   <text x="177" y="110">of all the skills</text>
   <rect class="box box-you" x="2" y="252" width="350" height="150" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="177" y="316" font-size="36" font-weight="700">Request</text>
-  <text x="177" y="360">“Write the minutes.”</text>
+  <text x="177" y="360">“Write the report.”</text>
   <rect class="box box-main" x="452" y="2" width="240" height="400" fill="#8fb8f2"/>
   <text x="572" y="215" font-size="36" font-weight="700">Model</text>
   <path class="line" d="M352 77H434" fill="none" stroke="#101a33" stroke-width="4"/>
@@ -32,7 +32,7 @@
   <text x="782" y="154">loads</text>
   <rect class="box box-tool" x="872" y="252" width="262" height="150" fill="#e3e8f1"/>
   <text x="1003" y="316" font-size="36" font-weight="700">Result</text>
-  <text x="1003" y="360">the minutes</text>
+  <text x="1003" y="360">the report</text>
   <path class="line" d="M692 327H854" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(868 327) rotate(0)"/>
   <text x="778" y="312">writes</text>
