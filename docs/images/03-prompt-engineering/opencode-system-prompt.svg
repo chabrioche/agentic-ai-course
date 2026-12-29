@@ -1,0 +1,17 @@
+<svg shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 264" width="846" height="264" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" style="white-space:pre">
+<!-- A real session of OpenCode, in the colors of the design. Empty lines and the text field are removed. -->
+<title>The model answers in two sentences and asks for the order number, but it says that a refund is not possible</title>
+<path fill="#101a33" d="M0 0h846v264h-846z"/><path fill="#ffffff" d="M2 2h842v260h-842z"/><path fill="#101a33" d="M2 2h842v38h-842z"/>
+<g fill="#cfe1fb" transform="translate(16 9)"><path fill="#4d8fe8" d="M0 14h7v7h-7zM7 7h7v7h-7zM14 0h7v7h-7z"/><path fill="#8fb8f2" d="M7 14h7v7h-7zM14 7h7v7h-7z"/><path d="M14 14h7v7h-7z"/></g>
+<g font-family="Helvetica, Arial, sans-serif" font-size="15"><text x="50" y="26" fill="#ffffff" font-weight="700">OpenCode: an answer with a system prompt</text><text x="826" y="26" fill="#b8c2d6" text-anchor="end">Real session</text></g>
+<path fill="#eaf0f9" d="M39.2 52h768v20h-768z"/><path fill="#2468cc" d="M43.04 52h1.92v20h-1.92z"/>
+<path fill="#eaf0f9" d="M39.2 72h768v20h-768z"/><path fill="#2468cc" d="M43.04 72h1.92v20h-1.92z"/><text x="68" y="87" fill="#101a33" textLength="384">My parcel is 5 days late. What can I do?</text>
+<path fill="#eaf0f9" d="M39.2 92h768v20h-768z"/><path fill="#2468cc" d="M43.04 92h1.92v20h-1.92z"/>
+
+<text x="68" y="147" fill="#101a33" textLength="720">We understand your concern regarding the delay, but unfortunately we cannot</text>
+<text x="68" y="167" fill="#101a33" textLength="710.4">process a refund directly for shipping delays outside our control. To help</text>
+<text x="68" y="187" fill="#101a33" textLength="729.6">locate your package or update your delivery status, could you please provide</text>
+<text x="68" y="207" fill="#101a33" textLength="470.4">your order number so I can check on its location?</text>
+
+<text x="68" y="247" fill="#2468cc" textLength="48">Store</text><text x="125.6" y="247" fill="#5b6780" textLength="307.2">· qwen3.5:2b · 8.7s · 20.1 tok/s</text>
+</svg>

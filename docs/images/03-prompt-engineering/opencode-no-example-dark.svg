@@ -1,0 +1,26 @@
+<svg shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 444" width="846" height="444" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" style="white-space:pre">
+<!-- A real session of OpenCode, in the colors of the design. Empty lines and the text field are removed. -->
+<title>The model classifies the message in its own long format</title>
+<path fill="#8492b0" d="M0 0h846v444h-846z"/><path fill="#0d1117" d="M2 2h842v440h-842z"/><path fill="#101a33" d="M2 2h842v38h-842z"/>
+<g fill="#cfe1fb" transform="translate(16 9)"><path fill="#4d8fe8" d="M0 14h7v7h-7zM7 7h7v7h-7zM14 0h7v7h-7z"/><path fill="#8fb8f2" d="M7 14h7v7h-7zM14 7h7v7h-7z"/><path d="M14 14h7v7h-7z"/></g>
+<g font-family="Helvetica, Arial, sans-serif" font-size="15"><text x="50" y="26" fill="#ffffff" font-weight="700">OpenCode: a request without an example</text><text x="826" y="26" fill="#b8c2d6" text-anchor="end">Real session</text></g>
+<path fill="#18243f" d="M39.2 52h768v20h-768z"/><path fill="#6ea8ff" d="M43.04 52h1.92v20h-1.92z"/>
+<path fill="#18243f" d="M39.2 72h768v20h-768z"/><path fill="#6ea8ff" d="M43.04 72h1.92v20h-1.92z"/><text x="68" y="87" fill="#f0f6fc" textLength="700.8">Classify this customer message: &quot;The box was open and one cup is broken.&quot;</text>
+<path fill="#18243f" d="M39.2 92h768v20h-768z"/><path fill="#6ea8ff" d="M43.04 92h1.92v20h-1.92z"/>
+
+<text x="68" y="147" fill="#f0f6fc" textLength="700.8">Based on the context provided, here is the classification of the customer</text>
+<text x="68" y="167" fill="#f0f6fc" textLength="67.2">message</text><text x="144.8" y="167" fill="#6ea8ff" font-weight="700" textLength="393.6">&quot;The box was open and one cup is broken.&quot;</text><text x="538.4" y="167" fill="#f0f6fc" textLength="9.6">:</text>
+
+<text x="68" y="207" fill="#6ea8ff" font-weight="700" textLength="470.4">Classification: Product Complaint / Quality Issue</text>
+
+<text x="68" y="247" fill="#6ea8ff" textLength="9.6">-</text><text x="87.2" y="247" fill="#6ea8ff" font-weight="700" textLength="307.2">Primary Category: Quality/Defect</text>
+<text x="68" y="267" fill="#6ea8ff" textLength="9.6">-</text><text x="87.2" y="267" fill="#6ea8ff" font-weight="700" textLength="144">Specific Issue:</text><text x="240.8" y="267" fill="#f0f6fc" textLength="556.8">Damage or lack of integrity to the product (a broken cup).</text>
+<text x="68" y="287" fill="#6ea8ff" textLength="9.6">-</text><text x="87.2" y="287" fill="#6ea8ff" font-weight="700" textLength="153.6">Secondary Issue:</text><text x="250.4" y="287" fill="#f0f6fc" textLength="489.6">Packaging error (an open box suggests poor shipping</text>
+<text x="87.2" y="307" fill="#f0f6fc" textLength="115.2">protection).</text>
+<text x="68" y="327" fill="#6ea8ff" textLength="9.6">-</text><text x="87.2" y="327" fill="#6ea8ff" font-weight="700" textLength="307.2">Sentiment: Negative/Dissatisfied</text>
+
+<text x="68" y="367" fill="#f0f6fc" textLength="710.4">This message clearly indicates a failure in the product&#x27;s condition and/or</text>
+<text x="68" y="387" fill="#f0f6fc" textLength="672">the packaging process, which constitutes a standard quality complaint.</text>
+
+<text x="68" y="427" fill="#6ea8ff" textLength="86.4">Assistant</text><text x="164" y="427" fill="#9aa7bf" textLength="316.8">· qwen3.5:2b · 14.5s · 19.3 tok/s</text>
+</svg>
