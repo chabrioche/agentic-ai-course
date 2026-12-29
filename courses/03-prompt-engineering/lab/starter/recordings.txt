@@ -1,0 +1,9 @@
+Voice recordings of the week
+Fictional document, written for this course. Each recording lasts 30 seconds.
+
+1. Monday, room A. We hear a hum at 50 Hz under the voice. It comes from the power supply.
+2. Monday, room B. A whistle at 15 kHz is louder than the voice. The source is an old screen.
+3. Tuesday, room A. The voice is clear from start to end.
+4. Wednesday, outside. The wind makes a rumble at 30 Hz.
+5. Thursday, room B. There is a noise behind the voice. Nobody wrote its frequency.
+6. Friday, room A. A hiss at 12 kHz covers the voice. It comes from the amplifier.

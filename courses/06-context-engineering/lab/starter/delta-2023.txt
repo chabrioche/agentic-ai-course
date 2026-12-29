@@ -1,0 +1,11 @@
+MEASUREMENT SHEET, MICROPHONE DELTA, 2023
+Fictional document, written for this course.
+
+1. Use. The microphone Delta records the sound of an electric motor. It is fixed to the wall, 2 metres from the source. Do not move it between two recordings, because the level of the signal would change.
+2. Calibration. We calibrate the microphone with a pure tone of 1 kHz. A person repeats the calibration every 6 months, and after each repair. The last calibration was on 4 May 2023.
+3. Filter. A low-pass filter removes the frequencies above 3.5 kHz before the conversion to numbers. Do not remove this filter, because the high frequencies would create false low frequencies in the recording.
+4. Sampling. The sampling frequency is 8 kHz. Each sample uses 16 bits.
+5. Level. The largest value that the microphone can measure is 20 pascals. If the signal is larger, the recording is cut, and we must start again with a lower gain.
+6. Duration. One recording takes 60 seconds. Wait 10 seconds between two recordings.
+7. Noise. With no source, the noise must stay below 0.02 pascals. If the noise is higher, look for a hum at 50 Hz from the power supply.
+8. Files. Save each recording as a WAV file, with the date and the name of the microphone. Keep the files for 3 years.

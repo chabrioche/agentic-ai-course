@@ -2,14 +2,14 @@
   <rect class="back" x="-46" y="-46" width="1228" height="354" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
   <rect class="box box-you" x="2" y="2" width="220" height="170" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="112" y="79" font-size="36" font-weight="700">File</text>
-  <text x="112" y="121">12 incidents</text>
+  <text x="112" y="121">6 recordings</text>
   <circle class="box" cx="26" cy="8" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
   <text x="26" y="18">1</text>
   <path class="line" d="M222 87L268 87" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(286 87) rotate(0)"/>
   <rect class="box box-main" x="290" y="2" width="250" height="170" fill="#8fb8f2"/>
   <text x="415" y="79" font-size="36" font-weight="700">Request 1</text>
-  <text x="415" y="121">find each cause</text>
+  <text x="415" y="121">find each noise</text>
   <circle class="box" cx="314" cy="8" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
   <text x="314" y="18">2</text>
   <path class="line" d="M540 87L586 87" fill="none" stroke="#101a33" stroke-width="4"/>
