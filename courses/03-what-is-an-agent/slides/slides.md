@@ -21,7 +21,7 @@ The session compares an agent with a chatbot, then explains the loop and the too
 
 ---
 
-<!-- _class: picture books -->
+<!-- _class: picture down -->
 
 ## What you will learn
 
@@ -204,7 +204,7 @@ The model keeps nothing between two requests. Two consequences: cost, because th
 
 ---
 
-<!-- _class: picture question -->
+<!-- _class: picture side -->
 
 ## When the agent stops
 
@@ -355,7 +355,7 @@ When the steps are unknown, and when we can check the result.
 
 ---
 
-<!-- _class: picture books -->
+<!-- _class: picture down -->
 
 ## Tasks adapted to an agent
 

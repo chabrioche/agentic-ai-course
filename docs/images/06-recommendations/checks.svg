@@ -14,7 +14,7 @@
   <text x="330" y="42">2</text>
   <path class="line" d="M240 97H278" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(296 97) rotate(0)"/>
-  <rect class="box box-you" x="598" y="2" width="238" height="190" fill="#ffe08a"/>
+  <rect class="box box-you" x="598" y="2" width="238" height="190" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="717" y="82" font-size="36" font-weight="700">Review</text>
   <text x="717" y="124">by a person</text>
   <text x="717" y="166">who knows</text>

@@ -3,7 +3,7 @@
   <rect class="box" x="2" y="2" width="1132" height="458" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
   <text x="32" y="58" font-size="36" font-weight="700" text-anchor="start">Artificial intelligence</text>
   <text x="1104" y="56" text-anchor="end">chess programs</text>
-  <rect class="box box-you" x="38" y="90" width="1060" height="350" fill="#ffe08a"/>
+  <rect class="box box-you" x="38" y="90" width="1060" height="350" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="68" y="146" font-size="36" font-weight="700" text-anchor="start">Machine learning</text>
   <text x="1068" y="144" text-anchor="end">spam filters</text>
   <rect class="box box-tool" x="74" y="178" width="988" height="242" fill="#e3e8f1"/>

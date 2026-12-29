@@ -181,7 +181,7 @@ shows what the model receives at each request.
 3. **Request 3**: the application adds the action and the results of the tests. The model now reads `everything` from the 
    beginning.
 
-The yellow parts come from the developers and the user. The gray parts are produced during the work, and they quickly take most 
+The pale blue parts come from the developers and the user. The gray parts are produced during the work, and they quickly take most 
 of the space.
 
 > For example, the documentation of Claude Code, an agent for developers, describes a typical session. The context contains 7,850 

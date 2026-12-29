@@ -42,8 +42,8 @@ example of a report on incidents.
 
 <div align="center">
 
-![Four yellow boxes enter the model. Context: for the support team. Task: summarize the 12 incidents. Constraints: only facts from the file. Format: a table with 3 columns. The model produces a usable result](../../docs/images/06-recommendations/request-parts.svg#gh-light-mode-only)
-![Four yellow boxes enter the model. Context: for the support team. Task: summarize the 12 incidents. Constraints: only facts from the file. Format: a table with 3 columns. The model produces a usable result](../../docs/images/06-recommendations/request-parts-dark.svg#gh-dark-mode-only)
+![Four pale blue boxes enter the model. Context: for the support team. Task: summarize the 12 incidents. Constraints: only facts from the file. Format: a table with 3 columns. The model produces a usable result](../../docs/images/06-recommendations/request-parts.svg#gh-light-mode-only)
+![Four pale blue boxes enter the model. Context: for the support team. Task: summarize the 12 incidents. Constraints: only facts from the file. Format: a table with 3 columns. The model produces a usable result](../../docs/images/06-recommendations/request-parts-dark.svg#gh-dark-mode-only)
 
 </div>
 

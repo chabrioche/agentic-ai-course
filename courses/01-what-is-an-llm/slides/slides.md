@@ -21,7 +21,7 @@ The session follows the path of a text through the model: representation, comput
 
 ---
 
-<!-- _class: picture books -->
+<!-- _class: picture down -->
 
 ## What you will learn
 
@@ -70,7 +70,7 @@ An LLM predicts only one token at a time. The same three steps are repeated unti
 
 ---
 
-<!-- _class: picture question -->
+<!-- _class: picture side -->
 
 ## Where LLMs fit within AI
 
@@ -96,7 +96,7 @@ Deep learning is the part of AI that uses neural networks with many layers. The 
 4. **Next token**: one probability each.
 
 <!--
-Each line sends a number to the next layer, and multiplies it by its weight. Each neuron adds the numbers that it receives, and sends a result to the next layer. The thick lines contribute the most to "report". The model does not choose one path. It computes all the connections, and some of them count more than others. The diagram is simplified and its values are invented. In the diagrams of a process, yellow enters the model, blue is the model, and gray is what the model or the application produces.
+Each line sends a number to the next layer, and multiplies it by its weight. Each neuron adds the numbers that it receives, and sends a result to the next layer. The thick lines contribute the most to "report". The model does not choose one path. It computes all the connections, and some of them count more than others. The diagram is simplified and its values are invented. In the diagrams of a process, pale blue with an outline enters the model, darker blue is the model, and gray is what the model or the application produces.
 -->
 
 ---
@@ -118,7 +118,7 @@ The weights of the connections are parameters. The small network of the previous
 
 ---
 
-<!-- _class: picture night -->
+<!-- _class: picture up -->
 
 ## What LLMs do at work
 
@@ -373,7 +373,7 @@ Post-training teaches the model to behave like an assistant, from examples of go
 
 ---
 
-<!-- _class: picture night -->
+<!-- _class: picture up -->
 
 ## After training
 

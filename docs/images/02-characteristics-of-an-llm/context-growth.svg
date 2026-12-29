@@ -4,9 +4,9 @@
   <text x="22" y="30">1</text>
   <text x="54" y="32" font-size="36" font-weight="700" text-anchor="start">Request 1</text>
   <rect class="box" x="2" y="58" width="338" height="392" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
-  <rect class="box box-you" x="16" y="72" width="310" height="54" fill="#ffe08a"/>
+  <rect class="box box-you" x="16" y="72" width="310" height="54" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="171" y="109">Instructions</text>
-  <rect class="box box-you" x="16" y="134" width="310" height="54" fill="#ffe08a"/>
+  <rect class="box box-you" x="16" y="134" width="310" height="54" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="171" y="171">Your request</text>
   <text x="171" y="326.0">free space</text>
   <path class="line" d="M340 254H379" fill="none" stroke="#101a33" stroke-width="4"/>
@@ -15,9 +15,9 @@
   <text x="419" y="30">2</text>
   <text x="451" y="32" font-size="36" font-weight="700" text-anchor="start">Request 2</text>
   <rect class="box" x="399" y="58" width="338" height="392" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
-  <rect class="box box-you" x="413" y="72" width="310" height="54" fill="#ffe08a"/>
+  <rect class="box box-you" x="413" y="72" width="310" height="54" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="568" y="109">Instructions</text>
-  <rect class="box box-you" x="413" y="134" width="310" height="54" fill="#ffe08a"/>
+  <rect class="box box-you" x="413" y="134" width="310" height="54" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="568" y="171">Your request</text>
   <rect class="box box-tool" x="413" y="196" width="310" height="54" fill="#e3e8f1"/>
   <text x="568" y="233">“Read the file”</text>
@@ -30,9 +30,9 @@
   <text x="816" y="30">3</text>
   <text x="848" y="32" font-size="36" font-weight="700" text-anchor="start">Request 3</text>
   <rect class="box" x="796" y="58" width="338" height="392" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
-  <rect class="box box-you" x="810" y="72" width="310" height="54" fill="#ffe08a"/>
+  <rect class="box box-you" x="810" y="72" width="310" height="54" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="965" y="109">Instructions</text>
-  <rect class="box box-you" x="810" y="134" width="310" height="54" fill="#ffe08a"/>
+  <rect class="box box-you" x="810" y="134" width="310" height="54" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="965" y="171">Your request</text>
   <rect class="box box-tool" x="810" y="196" width="310" height="54" fill="#e3e8f1"/>
   <text x="965" y="233">“Read the file”</text>

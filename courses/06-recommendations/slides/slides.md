@@ -21,7 +21,7 @@ A capable model is not enough to get good results at work. The session follows t
 
 ---
 
-<!-- _class: picture books -->
+<!-- _class: picture down -->
 
 ## What you will learn
 
@@ -45,7 +45,7 @@ Give the model what a new colleague would need.
 
 ## The four parts of a request
 
-![Four yellow boxes enter the model. Context: for the support team. Task: summarize the 12 incidents. Constraints: only facts from the file. Format: a table with 3 columns. The model produces a usable result](../../../docs/images/06-recommendations/request-parts.svg)
+![Four pale blue boxes enter the model. Context: for the support team. Task: summarize the 12 incidents. Constraints: only facts from the file. Format: a table with 3 columns. The model produces a usable result](../../../docs/images/06-recommendations/request-parts.svg)
 
 1. **Context**: for whom, and why.
 2. **Task**: one precise action.
@@ -58,7 +58,7 @@ The text that we send to a model is called a prompt. The model cannot guess what
 
 ---
 
-<!-- _class: picture books -->
+<!-- _class: picture down -->
 
 ## The useful context
 
@@ -330,7 +330,7 @@ Prices of December 2026, from OpenAI and Anthropic. The calculation is simplifie
 
 ---
 
-<!-- _class: picture night -->
+<!-- _class: picture up -->
 
 ## How to reduce the cost
 
@@ -376,7 +376,7 @@ Lesson 1.1 explains the two categories. On our own servers, we pay for the hardw
 
 ---
 
-<!-- _class: picture night -->
+<!-- _class: picture up -->
 
 ## The energy
 
@@ -398,7 +398,7 @@ Start with one real task, measure the result, and write a few shared rules.
 
 ---
 
-<!-- _class: picture question -->
+<!-- _class: picture side -->
 
 ## Starting with one task
 
@@ -477,7 +477,7 @@ The OECD published these principles in 2019 and updated them in 2024. They can b
 
 ---
 
-<!-- _class: picture question -->
+<!-- _class: picture side -->
 
 ## Checking again over time
 

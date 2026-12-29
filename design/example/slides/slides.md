@@ -81,7 +81,7 @@ It can be a word, a part of a word or a symbol.
 
 ---
 
-<!-- _class: picture books -->
+<!-- _class: picture down -->
 
 ## A model learns from examples
 
@@ -100,7 +100,7 @@ It can be a word, a part of a word or a symbol.
 
 ---
 
-<!-- _class: picture night -->
+<!-- _class: picture up -->
 
 ## The context window is its whole world
 
@@ -196,7 +196,7 @@ What | is | a | token | ?
 
 ---
 
-<!-- _class: picture question -->
+<!-- _class: picture side -->
 
 ## Tokens have a cost
 

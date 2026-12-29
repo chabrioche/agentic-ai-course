@@ -4,15 +4,15 @@
     .diagram .back { fill: #0d1117; stroke: #56637f; }
     .diagram .box { fill: #18243f; stroke: #8492b0; }
     .diagram .box-main { fill: #1f5fbf; stroke: none; }
-    .diagram .box-you { fill: #7a5900; stroke: none; }
+    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
     .diagram .box-tool { fill: #3b4660; stroke: none; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
   <rect class="back" x="-46" y="-46" width="1228" height="496" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
-  <rect class="box box-you" x="2" y="2" width="350" height="150" fill="#ffe08a"/>
+  <rect class="box box-you" x="2" y="2" width="350" height="150" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="177" y="66" font-size="36" font-weight="700">Descriptions</text>
   <text x="177" y="110">of all the skills</text>
-  <rect class="box box-you" x="2" y="252" width="350" height="150" fill="#ffe08a"/>
+  <rect class="box box-you" x="2" y="252" width="350" height="150" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="177" y="316" font-size="36" font-weight="700">Request</text>
   <text x="177" y="360">“Write the minutes.”</text>
   <rect class="box box-main" x="452" y="2" width="240" height="400" fill="#8fb8f2"/>
@@ -21,7 +21,7 @@
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(448 77) rotate(0)"/>
   <path class="line" d="M352 327H434" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(448 327) rotate(0)"/>
-  <rect class="box box-you" x="872" y="2" width="262" height="150" fill="#ffe08a"/>
+  <rect class="box box-you" x="872" y="2" width="262" height="150" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="1003" y="82" font-size="36" font-weight="700">SKILL.md</text>
   <text x="1003" y="122">instructions</text>
   <path class="line" d="M692 47H854" fill="none" stroke="#101a33" stroke-width="4"/>

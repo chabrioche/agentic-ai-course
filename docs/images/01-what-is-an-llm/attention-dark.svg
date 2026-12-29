@@ -4,13 +4,13 @@
     .diagram .back { fill: #0d1117; stroke: #56637f; }
     .diagram .box { fill: #18243f; stroke: #8492b0; }
     .diagram .box-main { fill: #1f5fbf; stroke: none; }
-    .diagram .box-you { fill: #7a5900; stroke: none; }
+    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
     .diagram .box-tool { fill: #3b4660; stroke: none; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
   <rect class="back" x="-46" y="-46" width="1228" height="547" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
   <text x="70" y="284" font-size="36" font-weight="700">The</text>
-  <rect class="box box-you" x="150" y="230" width="170" height="84" fill="#ffe08a"/>
+  <rect class="box box-you" x="150" y="230" width="170" height="84" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="235" y="284" font-size="36" font-weight="700">report</text>
   <text x="390" y="284" font-size="36" font-weight="700">is</text>
   <text x="505" y="284" font-size="36" font-weight="700">late</text>

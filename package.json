@@ -9,9 +9,7 @@
   },
   "scripts": {
     "export": "node .claude/skills/export-pdf/scripts/export.mjs",
-    "scenes": "node .claude/skills/export-pdf/scripts/scenes.mjs",
-    "banner": "node .claude/skills/export-pdf/scripts/banner.mjs",
-    "headers": "node .claude/skills/export-pdf/scripts/headers.mjs",
+    "pictures": "node .claude/skills/export-pdf/scripts/pictures.mjs",
     "diagrams": "node .claude/skills/export-pdf/scripts/diagrams.mjs"
   },
   "devDependencies": {
