@@ -94,13 +94,6 @@ Each topic has its own folder in [`courses/`](courses), with the same content:
 All the lessons are ready. The first topic has two lessons: 1.0 presents AI, and 1.1 presents LLMs. Lessons 1.1 to 6 each have a lab,
 in the `lab/` folder of the lesson.
 
-## How the courses are made
-
-The courses are written with the help of [Claude Code](https://claude.com/product/claude-code). Its
-instructions are in this repository too, as a real example of a small harness: the rules are in
-[`CLAUDE.md`](CLAUDE.md), the skills in [`.claude/skills/`](.claude/skills), the models for
-lessons, slides and labs in [`templates/`](templates), and the visual style in [`design/`](design).
-
 ## License
 
 - **Lessons, slides, PDFs, images and other text**: [CC BY 4.0](LICENSE). You can share and adapt them, even for
