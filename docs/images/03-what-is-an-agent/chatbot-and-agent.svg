@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="335" viewBox="-48 -48 1232 574" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
   <rect class="back" x="-46" y="-46" width="1228" height="570" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
   <text x="2" y="34" text-anchor="start" font-size="36" font-weight="700">Chatbot</text>
-  <rect class="box box-you" x="2" y="56" width="250" height="110" fill="#ffe08a"/>
+  <rect class="box box-you" x="2" y="56" width="250" height="110" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="127" y="124" font-size="36" font-weight="700">Request</text>
   <path class="line" d="M252 111H370" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(388 111) rotate(0)"/>
@@ -13,7 +13,7 @@
   <text x="983" y="105" font-size="36" font-weight="700">Answer</text>
   <text x="983" y="147">no access to files</text>
   <text x="2" y="246" text-anchor="start" font-size="36" font-weight="700">Agent</text>
-  <rect class="box box-you" x="2" y="268" width="250" height="110" fill="#ffe08a"/>
+  <rect class="box box-you" x="2" y="268" width="250" height="110" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="127" y="336" font-size="36" font-weight="700">Request</text>
   <path class="line" d="M252 323H370" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(388 323) rotate(0)"/>

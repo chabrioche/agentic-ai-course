@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="272" viewBox="-48 -48 1232 466" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
   <rect class="back" x="-46" y="-46" width="1228" height="462" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
-  <rect class="box box-you" x="2" y="2" width="1132" height="366" fill="#ffe08a"/>
+  <rect class="box box-you" x="2" y="2" width="1132" height="366" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="568" y="52" font-size="36" font-weight="700">Our harness</text>
   <text x="568" y="92">rules, skills, permissions, checks</text>
   <rect class="box box-tool" x="90" y="112" width="956" height="236" fill="#e3e8f1"/>

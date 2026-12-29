@@ -21,7 +21,7 @@ The session defines AI and its fields, explains how a program learns from data, 
 
 ---
 
-<!-- _class: picture books -->
+<!-- _class: picture down -->
 
 ## What you will learn
 

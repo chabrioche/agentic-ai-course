@@ -4,7 +4,7 @@
     .diagram .back { fill: #0d1117; stroke: #56637f; }
     .diagram .box { fill: #18243f; stroke: #8492b0; }
     .diagram .box-main { fill: #1f5fbf; stroke: none; }
-    .diagram .box-you { fill: #7a5900; stroke: none; }
+    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
     .diagram .box-tool { fill: #3b4660; stroke: none; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
@@ -12,9 +12,9 @@
   <path class="line" d="M230 140L480 100M230 140L480 180M230 140L480 260M230 140L480 340M230 140L480 420M230 220L480 100M230 220L480 260M230 220L480 340M230 220L480 420M230 300L480 100M230 300L480 340M230 300L480 420M230 380L480 100M230 380L480 180M230 380L480 260M230 380L480 420M480 100L700 100M480 100L700 180M480 100L700 260M480 100L700 340M480 100L700 420M480 180L700 100M480 180L700 260M480 180L700 340M480 180L700 420M480 260L700 100M480 260L700 340M480 260L700 420M480 340L700 100M480 340L700 180M480 340L700 340M480 340L700 420M480 420L700 100M480 420L700 180M480 420L700 260M480 420L700 340M480 420L700 420M700 100L900 180M700 100L900 260M700 100L900 340M700 180L900 260M700 180L900 340M700 260L900 260M700 260L900 340M700 340L900 180M700 340L900 260M700 340L900 340M700 420L900 180M700 420L900 260M700 420L900 340" fill="none" stroke="#101a33" stroke-width="2" opacity="0.25"/>
   <path class="line" d="M230 220L480 180M230 300L480 180M230 300L480 260M230 380L480 340M480 180L700 180M480 260L700 180M480 260L700 260M480 340L700 260M700 180L900 180M700 260L900 180" fill="none" stroke="#101a33" stroke-width="6"/>
   <circle class="box" cx="230" cy="140" r="24" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
-  <circle class="box box-you" cx="230" cy="220" r="24" fill="#ffe08a"/>
-  <circle class="box box-you" cx="230" cy="300" r="24" fill="#ffe08a"/>
-  <circle class="box box-you" cx="230" cy="380" r="24" fill="#ffe08a"/>
+  <circle class="box box-you" cx="230" cy="220" r="24" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <circle class="box box-you" cx="230" cy="300" r="24" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <circle class="box box-you" cx="230" cy="380" r="24" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <circle class="box" cx="480" cy="100" r="24" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
   <circle class="box box-main" cx="480" cy="180" r="24" fill="#8fb8f2"/>
   <circle class="box box-main" cx="480" cy="260" r="24" fill="#8fb8f2"/>

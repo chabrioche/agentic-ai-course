@@ -4,12 +4,12 @@
     .diagram .back { fill: #0d1117; stroke: #56637f; }
     .diagram .box { fill: #18243f; stroke: #8492b0; }
     .diagram .box-main { fill: #1f5fbf; stroke: none; }
-    .diagram .box-you { fill: #7a5900; stroke: none; }
+    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
     .diagram .box-tool { fill: #3b4660; stroke: none; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
   <rect class="back" x="-46" y="-46" width="1228" height="522" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
-  <rect class="box box-you" x="22" y="2" width="520" height="110" fill="#ffe08a"/>
+  <rect class="box box-you" x="22" y="2" width="520" height="110" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="282" y="66" font-size="36" font-weight="700">Does an exact rule exist?</text>
   <path class="line" d="M542 57H720" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(738 57) rotate(0)"/>
@@ -22,7 +22,7 @@
   <path class="line" d="M282 112V138" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(282 156) rotate(90)"/>
   <text x="312" y="145" text-anchor="start">no</text>
-  <rect class="box box-you" x="22" y="160" width="520" height="110" fill="#ffe08a"/>
+  <rect class="box box-you" x="22" y="160" width="520" height="110" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="282" y="224" font-size="36" font-weight="700">Is it a table or images?</text>
   <path class="line" d="M542 215H720" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(738 215) rotate(0)"/>
@@ -35,7 +35,7 @@
   <path class="line" d="M282 270V296" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(282 314) rotate(90)"/>
   <text x="312" y="303" text-anchor="start">no</text>
-  <rect class="box box-you" x="22" y="318" width="520" height="110" fill="#ffe08a"/>
+  <rect class="box box-you" x="22" y="318" width="520" height="110" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="282" y="382" font-size="36" font-weight="700">Is it text?</text>
   <path class="line" d="M542 373H720" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(738 373) rotate(0)"/>

@@ -4,13 +4,13 @@
     .diagram .back { fill: #0d1117; stroke: #56637f; }
     .diagram .box { fill: #18243f; stroke: #8492b0; }
     .diagram .box-main { fill: #1f5fbf; stroke: none; }
-    .diagram .box-you { fill: #7a5900; stroke: none; }
+    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
     .diagram .box-tool { fill: #3b4660; stroke: none; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
   <rect class="back" x="-46" y="-46" width="1228" height="538" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
   <text x="2" y="34" text-anchor="start" font-size="36" font-weight="700">First request</text>
-  <rect class="box box-you" x="2" y="56" width="470" height="80" fill="#ffe08a"/>
+  <rect class="box box-you" x="2" y="56" width="470" height="80" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="30" y="106" text-anchor="start">The meeting is on Monday.</text>
   <path class="line" d="M472 96H542" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(560 96) rotate(0)"/>
@@ -24,7 +24,7 @@
   <rect class="box" x="504" y="188" width="340" height="60" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
   <text x="674" y="228" font-weight="700">keeps nothing</text>
   <text x="2" y="256" text-anchor="start" font-size="36" font-weight="700">Second request</text>
-  <rect class="box box-you" x="2" y="278" width="470" height="166" fill="#ffe08a"/>
+  <rect class="box box-you" x="2" y="278" width="470" height="166" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="30" y="328" text-anchor="start">The meeting is on Monday.</text>
   <text x="30" y="372" text-anchor="start">Noted.</text>
   <text x="30" y="416" text-anchor="start" font-weight="700">When is the meeting?</text>

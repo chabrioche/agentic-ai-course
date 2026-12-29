@@ -21,7 +21,7 @@ The session defines loop engineering, presents the parts of a loop, then shows i
 
 ---
 
-<!-- _class: picture books -->
+<!-- _class: picture down -->
 
 ## What you will learn
 
@@ -250,7 +250,7 @@ A study of 2026 on programming problems, by Banayeeanzade et al. The hints were 
 
 ---
 
-<!-- _class: picture question -->
+<!-- _class: picture side -->
 
 ## What the check does not see
 
@@ -394,7 +394,7 @@ A loop continues at night and on weekends, even if there is nothing to do. Set a
 
 ---
 
-<!-- _class: picture night -->
+<!-- _class: picture up -->
 
 ## We can lose the understanding
 

@@ -279,8 +279,8 @@ section.quiz li::before {
 }
 
 section.quiz li:has(> strong) {
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--blue);
+  border-color: var(--blue);
   color: var(--page);
 }
 
@@ -320,8 +320,7 @@ section.terminal h2 {
 
 section.terminal pre {
   --blue: #80ccff;
-  --green: #aceebb;
-  --yellow: #fae17d;
+  --string: #cfe1fb;
   --muted: #b1bac4;
   background: none;
   border: 0;
@@ -340,7 +339,7 @@ section.terminal::after {
   color: var(--page);
 }
 
-/* A picture on the left third, chosen with a second class: night, books or question */
+/* A picture on the left third, chosen with a second class: up, down or side */
 section.picture {
   font-size: 27px;
   background: var(--page) left / auto 100% no-repeat;

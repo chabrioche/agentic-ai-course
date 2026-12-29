@@ -1,0 +1,88 @@
+// Draw every picture of the design: the backgrounds of the slides, the covers of the booklets, the strips between
+// sections, the headers of the lessons and labs, and the pictures of the main README.
+//   npm run pictures
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join, relative, resolve } from 'node:path'
+import { DEFAULT_DESIGN, designFolder, lessonNumber, ROOT } from './design.mjs'
+import { gradient, NIGHT, ON_PAPER, PAPER, picture, QUIET, rect, rise } from './gradients.mjs'
+import { LETTERS } from './letters.mjs'
+
+const night = (width, height, options, label) => picture(width, height, rect(0, 0, width, height, NIGHT) + gradient({ width, height, ...options }), label)
+
+// An opening keeps its left side empty for the title. The colors come from another side each time.
+const opening = (seed, shape) => night(1280, 720, { x: 800, width: 480, seed, shape })
+const panel = (seed, shape) => night(420, 720, { width: 440, cell: 40, seed, shape })
+
+const BACKGROUNDS = {
+  icon: picture(30, 30, [[0, 20, 6], [10, 20, 5], [20, 20, 4], [10, 10, 4], [20, 10, 3], [20, 0, 2]].map(([x, y, color]) => rect(x, y, 10, 10, ON_PAPER[color])).join('')),
+  title: night(1280, 720, { seed: 3, shape: (u, v) => rise(v, 0.42 + 0.2 * (1 - u), 1.05) }),
+  'section-1': opening(5, (u, v) => rise(u * 0.75 + v * 0.45, 0.2, 1.15)),
+  'section-2': opening(8, (u, v) => rise(u * 0.75 + (1 - v) * 0.45, 0.2, 1.15)),
+  'section-3': night(1280, 720, { x: 640, width: 640, seed: 13, shape: (u, v) => rise(v, 0.25 + 0.8 * (1 - u), 1.05 + 0.4 * (1 - u)) }),
+  'section-4': opening(21, (u) => rise(u, 0.05, 1.05)),
+  statement: picture(1280, 720, rect(0, 0, 1280, 720, QUIET[0]) + gradient({ width: 1280, height: 720, colors: QUIET, seed: 4, noise: 0.2, shape: (u, v) => rise(u * 0.5 + v * 0.6, 0.35, 1.05) })),
+  activity: picture(1280, 720, rect(0, 0, 1280, 720, '#eef4fc') + rect(960, 0, 320, 720, NIGHT) + gradient({ x: 960, width: 320, height: 720, seed: 6, shape: (u, v) => rise(v, 0.15, 1.05) })),
+  recap: picture(1280, 720, rect(0, 0, 1280, 720, PAPER) + gradient({ y: 560, width: 1280, height: 160, colors: ON_PAPER, seed: 9, shape: (u, v) => rise(v * 0.8 + u * 0.35, 0.1, 1.1) })),
+  'panel-up': panel(2, (u, v) => rise(v, 0.15, 1.05)),
+  'panel-down': panel(7, (u, v) => rise(1 - v, 0.15, 1.05)),
+  'panel-side': panel(11, (u, v) => rise((1 - u) * 0.6 + v * 0.6, 0.2, 1.15)),
+  'cover-lesson': night(1280, 1110, { height: 1120, seed: 3, shape: (u, v) => rise(v, 0.55 + 0.15 * (1 - u), 1.02) }),
+  'cover-lab': night(1280, 1110, { height: 1120, seed: 17, shape: (u, v) => rise(v, 0.55 + 0.4 * Math.abs(u - 0.5), 1.02) }),
+}
+
+// Lessons share these strips, in this order. They are thin, because they only separate two sections.
+const STRIP_SHAPES = [
+  (u) => u, (u) => 1 - u, (u) => 1 - Math.abs(2 * u - 1), (u) => Math.abs(2 * u - 1),
+  (u) => Math.min(1, u * 1.5), (u) => Math.min(1, (1 - u) * 1.5), (u) => 1 - Math.abs(3 * u - 1) / 2, (u) => 1 - Math.abs(3 * u - 2) / 2,
+]
+const strip = (shape, seed, height = 40) => night(1280, height, { cell: 20, seed, noise: 0.1, shape: (u) => 0.05 + 0.85 * Math.max(0, shape(u)) })
+
+function letters(text, x, baseline, size) {
+  let at = 0
+  const paths = [...text].map((letter) => {
+    if (!LETTERS[letter]) throw new Error(`No outline for "${letter}" in letters.mjs`)
+    const [width, outline] = LETTERS[letter]
+    const path = outline && `<path transform="translate(${Math.round(at * 10) / 10} 0)" d="${outline}"/>`
+    at += width - 3
+    return path
+  })
+  const scale = Math.min(size, 1140 / at)
+  return `<g fill="${PAPER}" shape-rendering="auto" transform="translate(${x} ${baseline}) scale(${scale.toFixed(3)})">${paths.join('')}</g>`
+}
+
+// The colors of a header rise at another place for each lesson: `peak` goes from 0 (left) to 1 (right).
+function header(title, peak, seed, size = 1.1, height = 360) {
+  const shape = (u, v) => rise(v, 0.5 + 0.35 * Math.abs(u - peak), 1.05)
+  const content = rect(0, 0, 1280, height, NIGHT) + gradient({ width: 1280, height, cell: 20, seed, shape }) + letters(title, 60, 140, size)
+  return picture(1280, height, content, title)
+}
+
+// The number of a lesson, in the table of the main README
+const number = (text, seed) =>
+  picture(160, 160, rect(0, 0, 160, 160, NIGHT) + gradient({ width: 160, height: 160, cell: 20, seed, shape: (u, v) => rise(v * 0.8 + u * 0.3, 0.55, 1.1) }) + letters(text, 18, 78, 0.8), `Lesson ${text}`)
+
+function write(folder, pictures) {
+  mkdirSync(folder, { recursive: true })
+  for (const [name, content] of Object.entries(pictures)) writeFileSync(join(folder, `${name}.svg`), content)
+  console.log(`Wrote ${Object.keys(pictures).length} pictures in ${relative(ROOT, folder)}`)
+}
+
+write(join(designFolder(DEFAULT_DESIGN), 'backgrounds'), BACKGROUNDS)
+write(join(ROOT, 'docs/images/sections'), Object.fromEntries(STRIP_SHAPES.map((shape, i) => [`section-${i + 1}`, strip(shape, i + 1)])))
+
+const readme = { banner: header('Agentic AI Course', 0.85, 3, 1.3, 400), footer: strip((u) => 1 - Math.abs(2 * u - 1), 12, 60) }
+const topics = readdirSync(join(ROOT, 'courses')).filter((name) => existsSync(join(ROOT, 'courses', name, 'README.md'))).sort()
+topics.forEach((topic, i) => {
+  const lesson = lessonNumber(topic)
+  readme[`lesson-${lesson.replace('.', '-')}`] = number(lesson, i + 1)
+  // The title and the file of a header come from the first line of the lesson or of the lab.
+  for (const [name, isLab] of [['README.md', false], ['lab/README.md', true]]) {
+    const source = join(ROOT, 'courses', topic, name)
+    const [, title, file] = (existsSync(source) && readFileSync(source, 'utf8').match(/^<h1><img alt="([^"]+)" src="([^"]+)"/)) || []
+    if (!title) continue
+    const peak = topics.length > 1 ? i / (topics.length - 1) : 0.5
+    writeFileSync(resolve(dirname(source), file), header(title, isLab ? 1 - peak : peak, i * 2 + (isLab ? 2 : 1)))
+    console.log(`Wrote the header "${title}"`)
+  }
+})
+write(join(ROOT, 'docs/images/readme'), readme)

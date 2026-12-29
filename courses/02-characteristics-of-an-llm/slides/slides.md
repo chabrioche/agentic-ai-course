@@ -21,7 +21,7 @@ Two LLMs can work in the same way, but give very different results on the same t
 
 ---
 
-<!-- _class: picture books -->
+<!-- _class: picture down -->
 
 ## What you will learn
 
@@ -125,7 +125,7 @@ Each step is added to the context, even when the user writes nothing.
 3. **Request 3**: also the test results.
 
 <!--
-An agent is a model that uses tools, in several steps, to reach a goal: this is the subject of the next lesson. Our request: "Correct the date error in the invoice program". At each request, the model reads everything from the beginning. Yellow comes from the developers and the user. Gray is produced during the work. In a typical session of Claude Code, the context contains 7,850 tokens before the user writes anything, and 22,225 at the end. The two requests of the user are only 85 of them. These values are an illustration from its documentation.
+An agent is a model that uses tools, in several steps, to reach a goal: this is the subject of the next lesson. Our request: "Correct the date error in the invoice program". At each request, the model reads everything from the beginning. Pale blue comes from the developers and the user. Gray is produced during the work. In a typical session of Claude Code, the context contains 7,850 tokens before the user writes anything, and 22,225 at the end. The two requests of the user are only 85 of them. These values are an illustration from its documentation.
 -->
 
 ---
@@ -214,7 +214,7 @@ Two models of OpenAI, on difficult factual questions. They give almost the same 
 
 ---
 
-<!-- _class: picture night -->
+<!-- _class: picture up -->
 
 ## Knowledge cutoff
 
@@ -257,7 +257,7 @@ People often prefer an answer that confirms their opinion, so training on human 
 
 ---
 
-<!-- _class: picture question -->
+<!-- _class: picture side -->
 
 ## Unreliable explanations
 

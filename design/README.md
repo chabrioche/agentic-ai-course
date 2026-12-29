@@ -5,7 +5,7 @@ their colors, fonts and pictures from it.
 
 | Design | Style |
 | --- | --- |
-| [`pixel/`](pixel) | A pixel cat in a small frame, thin lines, dark blue and white. The default design |
+| [`pixel/`](pixel) | Blue pixel gradients, thin lines, dark blue and white. The default design |
 
 A design contains:
 
@@ -22,7 +22,7 @@ with every design.
 ## Pictures
 
 Use only the pictures of the design. They come with the `picture` layout, the openings of parts, the covers and the
-strips between the sections of a lesson. The characters and objects are described in `pixel/README.md`.
+strips between the sections of a lesson. They are gradients only: see `pixel/README.md`.
 
 ## Diagrams
 
@@ -43,7 +43,7 @@ Rules:
   `design/pixel/diagrams-dark.css`. Run it after each change in a diagram.
 - Use the classes `box`, `line` and `arrow`. For color, add `box-main` for the model or the main part,
   `box-you` for people and inputs, and `box-tool` for tools and results.
-  In a process, keep these meanings in every diagram: yellow enters the model, blue is the model, and gray is
+  In a process, keep these meanings in every diagram: pale blue with an outline enters the model, darker blue is the model, and gray is
   what the model or the application produces.
 - Draw it 1136 wide and at most 470 high, plus a margin of 48 on each side, inside the frame. Text is at least 28, and
   names of boxes are 36. Then set the `width` of the file to 720 and its `height` to match, so that it
@@ -64,7 +64,8 @@ Rules:
   mode. Do not use `prefers-color-scheme` or `<picture>`: they can follow the computer instead of the theme
   chosen on GitHub ([discussion](https://github.com/orgs/community/discussions/210983)).
 - In slides, use only the light version, without the `#` part.
-- Draw boxes with square corners. A box with a color has no border. A white box has a border of 4, or 3 for a small box.
+- Draw boxes with square corners. A `box-you` box has a blue border of 4, and a white box a gray border of 4, or 3 for a small box. The other boxes have
+  no border.
 - Use at most 5 boxes, and 1 to 6 words in each. Label an arrow when its meaning is not obvious.
 - To show a program in a terminal, use a still image of a real session, in the colors of the design, with a light and a dark
   version. Example: [`lab-opencode-tokens.svg`](../docs/images/01-what-is-an-llm/lab-opencode-tokens.svg). Do not add
@@ -100,7 +101,7 @@ when the LaTeX has a mistake.
 
 A lesson becomes `handout.pdf` and a lab becomes `lab/lab.pdf`. Both are A4 booklets: a full cover, then
 one column of text. A lesson also has a contents page after the cover, and the name of the current part at the top of each
-page. Both covers are dark blue, and the cover of a lab has a band of blues at the bottom.
+page. Both covers are dark blue, with a gradient at the bottom.
 
 The export builds the booklet from the headings of [`templates/lesson.md`](../templates/lesson.md) and
 [`templates/lab.md`](../templates/lab.md), so keep their exact words:
@@ -145,7 +146,7 @@ change the words. The result is in the `example/slides.pdf` file of each design.
 | `compare` | Put two things side by side | `##` title, then twice: `###` name and one list or paragraph |
 | `steps` | Show a process | `##` title, then a numbered list of 3 or 4 steps |
 | `split` | Comment on code or a diagram | `##` title, then exactly two blocks |
-| `picture night`, `picture books` or `picture question` | Add a picture to a text or a table | `##` title, then up to 5 bullets or a small table |
+| `picture up`, `picture down` or `picture side` | Add a picture to a text or a table | `##` title, then up to 5 bullets or a small table |
 | `diagram-slide` | Show how parts work together | `##` title, one diagram, then a list that explains each part, in 2 columns |
 | `number` | Make a number memorable | `#` number of 1 to 4 characters, then its meaning |
 | `quiz` | Ask the room | `##` question, then a numbered list of 2 to 4 answers |
@@ -165,7 +166,7 @@ question, then the same list with the right answer in `**bold**`.
 
 ### Openings of parts
 
-Each part opens on a different picture. The export chooses them in order and starts again after the
+Each part opens on a different gradient. The export chooses them in order and starts again after the
 fourth. To choose one, write `<!-- _class: section scene-3 -->`.
 
 ### Position in the presentation

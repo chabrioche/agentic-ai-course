@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="281" viewBox="-48 -48 1232 480" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
   <rect class="back" x="-46" y="-46" width="1228" height="476" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
   <text x="2" y="88" text-anchor="start" font-size="36" font-weight="700">Rules</text>
-  <rect class="box box-you" x="200" y="4" width="330" height="148" fill="#ffe08a"/>
+  <rect class="box box-you" x="200" y="4" width="330" height="148" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="365" y="69" font-size="36" font-weight="700">A person</text>
   <text x="365" y="111">writes the rules</text>
   <path class="line" d="M530 78H580" fill="none" stroke="#101a33" stroke-width="4"/>
@@ -16,7 +16,7 @@
   <text x="1048" y="93">spam or</text>
   <text x="1048" y="129">normal</text>
   <text x="2" y="318" text-anchor="start" font-size="36" font-weight="700">Learning</text>
-  <rect class="box box-you" x="200" y="234" width="330" height="148" fill="#ffe08a"/>
+  <rect class="box box-you" x="200" y="234" width="330" height="148" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="365" y="299" font-size="36" font-weight="700">Examples</text>
   <text x="365" y="341">emails already sorted</text>
   <path class="line" d="M530 308H580" fill="none" stroke="#101a33" stroke-width="4"/>

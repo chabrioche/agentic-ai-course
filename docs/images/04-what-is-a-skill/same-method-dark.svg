@@ -4,13 +4,13 @@
     .diagram .back { fill: #0d1117; stroke: #56637f; }
     .diagram .box { fill: #18243f; stroke: #8492b0; }
     .diagram .box-main { fill: #1f5fbf; stroke: none; }
-    .diagram .box-you { fill: #7a5900; stroke: none; }
+    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
     .diagram .box-tool { fill: #3b4660; stroke: none; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
   <rect class="back" x="-46" y="-46" width="1228" height="554" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
   <text x="2" y="34" text-anchor="start" font-size="36" font-weight="700">Without a skill</text>
-  <rect class="box box-you" x="2" y="58" width="230" height="144" fill="#ffe08a"/>
+  <rect class="box box-you" x="2" y="58" width="230" height="144" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="117" y="140">Notes</text>
   <path class="line" d="M232 130H292" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(306 130) rotate(0)"/>
@@ -26,9 +26,9 @@
   <rect class="box box-tool" x="962" y="58" width="172" height="144" fill="#e3e8f1"/>
   <text x="1048" y="140">A table</text>
   <text x="2" y="292" text-anchor="start" font-size="36" font-weight="700">With a skill</text>
-  <rect class="box box-you" x="2" y="316" width="230" height="66" fill="#ffe08a"/>
+  <rect class="box box-you" x="2" y="316" width="230" height="66" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="117" y="359">Notes</text>
-  <rect class="box box-you" x="2" y="394" width="230" height="66" fill="#ffe08a"/>
+  <rect class="box box-you" x="2" y="394" width="230" height="66" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="117" y="437" font-weight="700">Skill</text>
   <path class="line" d="M232 388H292" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(306 388) rotate(0)"/>

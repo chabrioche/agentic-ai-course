@@ -21,7 +21,7 @@ The session defines a skill with one example from work, the minutes of a meeting
 
 ---
 
-<!-- _class: picture books -->
+<!-- _class: picture down -->
 
 ## What you will learn
 
@@ -91,7 +91,7 @@ The text is shorter here than in the lesson. Between the two lines of dashes: th
 
 ---
 
-<!-- _class: picture night -->
+<!-- _class: picture up -->
 
 ## A skill of this repository
 
@@ -290,7 +290,7 @@ Start from real work, then test the skill on real cases.
 
 ---
 
-<!-- _class: picture question -->
+<!-- _class: picture side -->
 
 ## When to write a skill
 

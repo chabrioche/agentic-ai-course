@@ -4,12 +4,12 @@
     .diagram .back { fill: #0d1117; stroke: #56637f; }
     .diagram .box { fill: #18243f; stroke: #8492b0; }
     .diagram .box-main { fill: #1f5fbf; stroke: none; }
-    .diagram .box-you { fill: #7a5900; stroke: none; }
+    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
     .diagram .box-tool { fill: #3b4660; stroke: none; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
   <rect class="back" x="-46" y="-46" width="1228" height="552" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
-  <rect class="box box-you" x="2" y="2" width="1132" height="456" fill="#ffe08a"/>
+  <rect class="box box-you" x="2" y="2" width="1132" height="456" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="32" y="52" font-size="36" font-weight="700" text-anchor="start">Harness</text>
   <text x="32" y="90" text-anchor="start">rules, permissions, memory and tests</text>
   <rect class="box box-tool" x="56" y="116" width="1024" height="318" fill="#e3e8f1"/>

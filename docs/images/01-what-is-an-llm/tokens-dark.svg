@@ -4,7 +4,7 @@
     .diagram .back { fill: #0d1117; stroke: #56637f; }
     .diagram .box { fill: #18243f; stroke: #8492b0; }
     .diagram .box-main { fill: #1f5fbf; stroke: none; }
-    .diagram .box-you { fill: #7a5900; stroke: none; }
+    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
     .diagram .box-tool { fill: #3b4660; stroke: none; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
@@ -21,7 +21,7 @@
   <circle class="box" cx="24" cy="376" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
   <text x="24" y="386">4</text>
   <text x="60" y="388" font-size="36" font-weight="700" text-anchor="start">Vectors</text>
-  <rect class="box box-you" x="300" y="12" width="834" height="80" fill="#ffe08a"/>
+  <rect class="box box-you" x="300" y="12" width="834" height="80" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="717" y="64" font-size="36" font-weight="700">unbelievable</text>
   <rect class="box" x="300" y="120" width="260" height="80" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
   <text x="430" y="172" font-size="36" font-weight="700">un</text>

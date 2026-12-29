@@ -112,7 +112,7 @@ h1 + p {
 
 /* The author, under the question */
 .author {
-  color: #ffc533;
+  color: #8fb8f2;
   font-size: 12pt;
   margin: 0 0 8mm;
 }
@@ -320,14 +320,14 @@ summary {
 
 /* A box to tick when a step of the lab works */
 .check {
-  border: 1.5pt solid var(--green);
+  border: 1.5pt solid var(--blue);
   margin: 12pt 0;
   padding: 7pt 10pt 7pt 30pt;
   position: relative;
 }
 
 .check::before {
-  border: 1.5pt solid var(--green);
+  border: 1.5pt solid var(--blue);
   content: '';
   height: 8pt;
   left: 10pt;
@@ -337,7 +337,7 @@ summary {
 }
 
 .check > strong:first-child {
-  color: var(--green);
+  color: var(--blue);
 }
 
 .blank {
@@ -415,7 +415,7 @@ li {
 .cover .label,
 .cover li::marker,
 .cover a {
-  color: #ffc533;
+  color: #8fb8f2;
 }
 
 .cover code {

@@ -21,7 +21,7 @@ The session defines the harness, presents its parts, explains why it is importan
 
 ---
 
-<!-- _class: picture books -->
+<!-- _class: picture down -->
 
 ## What you will learn
 
@@ -277,7 +277,7 @@ Each session starts with an empty context. Anthropic observed two failures: the 
 
 ---
 
-<!-- _class: picture night -->
+<!-- _class: picture up -->
 
 ## Rules shared by a team
 
@@ -391,7 +391,7 @@ In step 2, the agent also searches for sources. A pull request is a proposed cha
 
 ---
 
-<!-- _class: picture question -->
+<!-- _class: picture side -->
 
 ## What this harness does not do
 

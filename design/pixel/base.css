@@ -36,10 +36,6 @@
   --page: #ffffff;
   --blue: #0b4fa8;
   --blue-tint: #eef4fc;
-  --green: #2f6b3c;
-  --green-tint: #e9f3ea;
-  --yellow: #8a5200;
-  --yellow-tint: #fff4d6;
   --ink: #101a33;
   --muted: #5a6680;
   --line: #d5dbe5;
@@ -48,7 +44,7 @@
   --box: #ffffff;
   --box-line: #a9b5ca;
   --box-main: #8fb8f2;
-  --box-you: #ffe08a;
+  --box-you: #dceafe;
   --box-tool: #e3e8f1;
   --label-font: 'Plex Sans', Arial, sans-serif;
   --title-font: 'Inter', Arial, sans-serif;
@@ -119,12 +115,12 @@ pre code {
 }
 
 .hljs-string {
-  color: var(--green);
+  color: var(--string, #2468cc);
 }
 
 .hljs-number,
 .hljs-literal {
-  color: var(--yellow);
+  color: var(--blue);
 }
 
 table {
@@ -152,7 +148,7 @@ blockquote {
   padding-left: 1em;
 }
 
-/* Blue explains, green shows, yellow warns. */
+/* Blue explains, an outline shows an example, dark blue on gray warns. The title of each note says which one it is. */
 .markdown-alert {
   --tone: var(--blue);
   background: var(--blue-tint);
@@ -161,14 +157,18 @@ blockquote {
 }
 
 .markdown-alert-tip {
-  --tone: var(--green);
-  background: var(--green-tint);
+  --tone: var(--blue);
+  background: var(--page);
+  border-left-color: var(--box-main);
+  outline: 1px solid var(--box-main);
+  outline-offset: -1px;
 }
 
 .markdown-alert-warning,
 .markdown-alert-caution {
-  --tone: var(--yellow);
-  background: var(--yellow-tint);
+  --tone: var(--ink);
+  background: var(--box-tool);
+  border-left-color: var(--ink);
 }
 
 .markdown-alert > * {
@@ -247,8 +247,13 @@ blockquote {
   stroke: none;
 }
 
-.diagram :is(.box-main, .box-you, .box-tool) {
+.diagram :is(.box-main, .box-tool) {
   stroke: none;
+}
+
+/* What enters the model has an outline, so that it differs from the model without another color. */
+.diagram .box-you {
+  stroke: var(--blue);
 }
 
 .diagram text {

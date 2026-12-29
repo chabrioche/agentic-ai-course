@@ -39,9 +39,10 @@ Commit the PDF together with its source.
 
 ## Pictures
 
-`npm run scenes` draws the scenes of the slides, the covers and the strips between sections. `npm run diagrams` writes
-the dark version of the diagrams, and `npm run banner` draws the pictures of the main README. Run one of them only after
-a change in its drawings. The rules are in `design/pixel/README.md`.
+`npm run pictures` draws every gradient: the backgrounds of the slides, the covers, the strips between sections, the headers
+of the lessons and labs, and the pictures of the main README. Run it after a change in `gradients.mjs` or `pictures.mjs`, or
+when a lesson is added or renamed. `npm run diagrams` writes the dark version of the diagrams. Run it after a change in a
+diagram. The rules are in `design/pixel/README.md`.
 
 ## If it fails
 

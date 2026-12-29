@@ -22,11 +22,11 @@ section::after {
 }
 
 footer {
-  background: url('backgrounds/icon.svg') left center / 26px no-repeat;
+  background: url('backgrounds/icon.svg') left center / 18px no-repeat;
   bottom: 8px;
   left: 56px;
   line-height: 28px;
-  padding-left: 38px;
+  padding-left: 30px;
 }
 
 section::after {
@@ -47,7 +47,7 @@ section[data-part]::before {
 }
 
 section.section[data-part]::before {
-  color: #ffc533;
+  color: #8fb8f2;
   content: 'Part ' attr(data-number);
   display: block;
   font-family: var(--code-font);
@@ -76,7 +76,7 @@ section.title :is(h1, p) {
 }
 
 section.title p + p {
-  color: #ffc533;
+  color: #8fb8f2;
 }
 
 section.title h1 {
@@ -138,16 +138,16 @@ section.picture {
   background-repeat: no-repeat;
 }
 
-section.night {
-  background-image: url('backgrounds/night.svg'), linear-gradient(var(--line), var(--line));
+section.up {
+  background-image: url('backgrounds/panel-up.svg'), linear-gradient(var(--line), var(--line));
 }
 
-section.books {
-  background-image: url('backgrounds/books.svg'), linear-gradient(var(--line), var(--line));
+section.down {
+  background-image: url('backgrounds/panel-down.svg'), linear-gradient(var(--line), var(--line));
 }
 
-section.question {
-  background-image: url('backgrounds/question.svg'), linear-gradient(var(--line), var(--line));
+section.side {
+  background-image: url('backgrounds/panel-side.svg'), linear-gradient(var(--line), var(--line));
 }
 
 section.picture footer {
@@ -171,8 +171,7 @@ section.terminal {
 
 section.terminal pre {
   --blue: #80b8ff;
-  --green: #a5d63f;
-  --yellow: #cfe1fb;
+  --string: #cfe1fb;
 }
 
 section.compare h3 {
@@ -187,7 +186,7 @@ section.quiz li {
   border: 1px solid var(--ink);
 }
 
-/* Steps are tiles that go from pale yellow to orange. */
+/* Steps are tiles that go from pale blue to blue. */
 section.steps ol {
   gap: 0;
 }

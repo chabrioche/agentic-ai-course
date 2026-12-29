@@ -90,8 +90,8 @@ computes `all the connections`, and some of them count more than others.
 > The diagram is simplified, and its values are invented. The real structure of an LLM is explained in
 > [How does the model compute the next token?](#how-does-the-model-compute-the-next-token)
 >
-> The diagrams that show a process use the same colors in the whole lesson: yellow for what enters the model, blue for 
-> the model, and gray for what the model or the application produces.
+> The diagrams that show a process use the same colors in the whole lesson: pale blue with an outline for what enters the
+> model, darker blue for the model, and gray for what the model or the application produces.
 
 ### Why "Large" Language Models
 
