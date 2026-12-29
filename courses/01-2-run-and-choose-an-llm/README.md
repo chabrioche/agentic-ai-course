@@ -3,7 +3,7 @@
 **What do you need to run an LLM, and how do you choose one?**
 
 An LLM is a file of `parameters`. To use it, we need an `application` and a computer that is powerful enough. 
-This lesson follows [What is an LLM?](../01-what-is-an-llm/README.md), and presents these two needs. 
+This lesson follows [What is an LLM?](../01-1-what-is-an-llm/README.md), and presents these two needs. 
 It then compares the types of models, and what they cost.
 
 ## What you will learn
@@ -17,7 +17,7 @@ It then compares the types of models, and what they cost.
 
 This lesson uses the words `token`, `parameter`, `training` and `inference`, which are defined in the previous lesson:
 
-- [What is an LLM?](../01-what-is-an-llm/README.md)
+- [What is an LLM?](../01-1-what-is-an-llm/README.md)
 
 > [!WARNING]
 > The names and the prices of the models are from December 2026, and they change often. The **principles** stay valid longer.

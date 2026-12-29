@@ -1,5 +1,5 @@
 // What the slides, the handout and the pictures share.
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import puppeteer from 'puppeteer-core'
@@ -15,13 +15,11 @@ export function designFolder(design) {
   return folder
 }
 
-// "02-topic" is lesson 2. When a lesson has an introduction in "01-0-topic", they are lessons 1.0 and 1.1,
-// and "01-2-topic" is lesson 1.2.
+// "02-topic" is lesson 2, and "01-2-topic" is lesson 1.2.
 export function lessonNumber(topic) {
   const [, main, part] = topic.match(/^(\d+)(?:-(\d+))?-/) ?? []
   if (!main) return topic
-  const hasIntroduction = readdirSync(join(ROOT, 'courses')).some((name) => name.startsWith(`${main}-0-`))
-  return part ? `${+main}.${+part}` : hasIntroduction ? `${+main}.1` : `${+main}`
+  return part ? `${+main}.${+part}` : `${+main}`
 }
 
 // Fonts and backgrounds go inside the CSS, so they load wherever the temporary HTML file is.

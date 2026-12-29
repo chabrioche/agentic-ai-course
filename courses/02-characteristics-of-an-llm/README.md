@@ -18,7 +18,7 @@ This lesson presents the characteristics that explain these differences: the `co
 
 Read this lesson first:
 
-- [What is an LLM?](../01-what-is-an-llm/README.md)
+- [What is an LLM?](../01-1-what-is-an-llm/README.md)
 - [Run and choose an LLM](../01-2-run-and-choose-an-llm/README.md)
 
 <p>
@@ -597,7 +597,7 @@ A model can be strong in one capability and weak in another. An agent needs all 
 ### Reasoning models and effort
 
 A reasoning model writes intermediate steps before its answer (see 
-[What this changes in practice](../01-what-is-an-llm/README.md#what-this-changes-in-practice)). Many recent models have a 
+[What this changes in practice](../01-1-what-is-an-llm/README.md#what-this-changes-in-practice)). Many recent models have a 
 setting, often called the **effort**, which changes `how many tokens` the model uses for these steps.
 
 <div align="center">

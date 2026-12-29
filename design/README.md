@@ -48,7 +48,7 @@ Rules:
 - Draw it 1136 wide and at most 470 high, plus a margin of 48 on each side, inside the frame. Text is at least 28, and
   names of boxes are 36. Then set the `width` of the file to 720 and its `height` to match, so that it
   is easy to read on GitHub. All the diagrams have this width. A timeline needs more room: draw it 1480 wide, with text of
-  34 ([example](../docs/images/01-what-is-an-llm/history.svg)).
+  34 ([example](../docs/images/01-1-what-is-an-llm/history.svg)).
 - In a lesson or a lab, center it on GitHub. Keep the empty lines around the image:
 
   ```md
@@ -82,7 +82,7 @@ Rules:
 On GitHub, a small Markdown table does not fill the page. In a lesson or a lab, write it in HTML, with a `width` on each
 `<th>` and a total of 1000. Use `align="left"` for text and `align="center"` for numbers, on each `<th>`, and on each `<td>` that
 is centered. Inside a cell, write `<code>` and `<a>`, because Markdown does not work there. Slides keep Markdown tables.
-Example: [lesson 1](../courses/01-what-is-an-llm/README.md).
+Example: [lesson 1](../courses/01-1-what-is-an-llm/README.md).
 
 ## Formulas
 
@@ -194,7 +194,7 @@ the CSS variables and the `@theme` lines. Then export with it:
 
 ```bash
 npm run export -- --example --design my-design
-npm run export -- 01-what-is-an-llm --design my-design
+npm run export -- 01-1-what-is-an-llm --design my-design
 ```
 
 To make it the default, change `DEFAULT_DESIGN` in `.claude/skills/export-pdf/scripts/design.mjs`.

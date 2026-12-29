@@ -24,7 +24,7 @@ measurement reports stay there. You test this with a small [open-weight model](.
 - **Ollama** downloads a model and runs it on your computer.
 - **OpenCode** is a coding agent for the terminal. It shows how many tokens a conversation uses.
 
-Read [lesson 1.1](../../01-what-is-an-llm/README.md) and [lesson 1.2](../README.md) first. Each step of this lab links to the
+Read [lesson 1.1](../../01-1-what-is-an-llm/README.md) and [lesson 1.2](../README.md) first. Each step of this lab links to the
 part that explains what you observe.
 
 You only need three ideas about signals:
@@ -101,7 +101,7 @@ starts with `Q4`: the parameters are stored in about 4 bits.
 
 ## Step 2: change the temperature
 
-*In lesson 1.1: [from scores to probabilities](../../01-what-is-an-llm/README.md#from-scores-to-probabilities).*
+*In lesson 1.1: [from scores to probabilities](../../01-1-what-is-an-llm/README.md#from-scores-to-probabilities).*
 
 In the same conversation, set the temperature to 0. The command `/clear` removes the previous messages, so that each
 test starts from the same point.
@@ -131,7 +131,7 @@ previous answers.
 
 ## Step 3: count the tokens
 
-*In lesson 1.1: [tokenization](../../01-what-is-an-llm/README.md#tokenization). In lesson 1.2: [why it is difficult on a PC](../README.md#why-it-is-difficult-on-a-pc).*
+*In lesson 1.1: [tokenization](../../01-1-what-is-an-llm/README.md#tokenization). In lesson 1.2: [why it is difficult on a PC](../README.md#why-it-is-difficult-on-a-pc).*
 
 Ollama can display the number of tokens after each answer:
 
@@ -306,7 +306,7 @@ message.
 > [!TIP]
 > **Go further**
 >
-> - Compare with a [base model](../../01-what-is-an-llm/README.md#pre-training), which had no post-training. Run `ollama run qwen2.5:0.5b-base`
+> - Compare with a [base model](../../01-1-what-is-an-llm/README.md#pre-training), which had no post-training. Run `ollama run qwen2.5:0.5b-base`
 >   (398 MB), and ask `What is the capital of France?` It continues the text, and it does not always stop. Press Ctrl+C to
 >   interrupt it. This model is also smaller, so the training is not the only difference.
 > - Open `Modelfile`, change `num_ctx` to `4096`, and create the model again. Change the `context` value in

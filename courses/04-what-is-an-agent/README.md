@@ -22,7 +22,7 @@ It ends with the tasks for which an agent is useful, and its limits.
 
 Read these lessons first:
 
-- [What is an LLM?](../01-what-is-an-llm/README.md)
+- [What is an LLM?](../01-1-what-is-an-llm/README.md)
 - [How do you characterize an LLM?](../02-characteristics-of-an-llm/README.md)
 - [What is prompt engineering?](../03-prompt-engineering/README.md)
 

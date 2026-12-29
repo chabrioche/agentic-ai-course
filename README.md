@@ -45,7 +45,7 @@ This repository gathers learning materials to help you:
   </tr>
   <tr>
     <td width="80"><img alt="Lesson 1.1" src="docs/images/readme/lesson-1-1.svg" width="80"></td>
-    <td><b><a href="courses/01-what-is-an-llm/README.md">What is an LLM?</a></b></td>
+    <td><b><a href="courses/01-1-what-is-an-llm/README.md">What is an LLM?</a></b></td>
     <td>What is a large language model, and how does it work?</td>
   </tr>
   <tr>
