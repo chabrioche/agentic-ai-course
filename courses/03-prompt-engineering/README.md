@@ -43,7 +43,8 @@ principles, then we `test` it and correct it. A survey of these techniques calls
 
 ### From a vague request to a clear one
 
-An online store had 12 incidents in November. The support team wants a summary of them. The table compares two requests for this same work.
+A team made 6 voice recordings, and wrote a note about the noise in each one. In signal processing, a **noise** is a signal that we do not want. The team wants a
+summary of the notes. The table compares two requests for this same work.
 
 <table>
   <tr>
@@ -54,22 +55,22 @@ An online store had 12 incidents in November. The support team wants a summary o
   <tr>
     <td>Context</td>
     <td>None</td>
-    <td>“The support team meets tomorrow, to decide which problem to correct first.”</td>
+    <td>“The team meets tomorrow, to decide which noise to remove first.”</td>
   </tr>
   <tr>
     <td>Task</td>
     <td>“Summarize this file.”</td>
-    <td>“Summarize the 12 incidents of the attached file, and group them by cause.”</td>
+    <td>“Summarize the 6 recordings of the attached file.”</td>
   </tr>
   <tr>
     <td>Constraints</td>
     <td>None</td>
-    <td>“Use only the file. If a cause is not written, answer <code>unknown</code>.”</td>
+    <td>“Use only the file. If a value is not written, answer <code>unknown</code>.”</td>
   </tr>
   <tr>
     <td>Format</td>
     <td>None</td>
-    <td>“A table with 3 columns: cause, number of incidents, total duration.”</td>
+    <td>“A table with 3 columns: number, noise, frequency.”</td>
   </tr>
 </table>
 
@@ -96,12 +97,12 @@ format. The model cannot guess what we do not write.
 
 ### The four parts of a request
 
-The diagram shows the four parts of a complete request, with the example of the incidents.
+The diagram shows the four parts of a complete request, with the example of the recordings.
 
 <div align="center">
 
-![Four pale blue boxes enter the model. Context: for the support team. Task: summarize the 12 incidents. Constraints: only facts from the file. Format: a table with 3 columns. The model produces a usable result](../../docs/images/03-prompt-engineering/request-parts.svg#gh-light-mode-only)
-![Four pale blue boxes enter the model. Context: for the support team. Task: summarize the 12 incidents. Constraints: only facts from the file. Format: a table with 3 columns. The model produces a usable result](../../docs/images/03-prompt-engineering/request-parts-dark.svg#gh-dark-mode-only)
+![Four pale blue boxes enter the model. Context: for the recording team. Task: summarize the 6 recordings. Constraints: only facts from the file. Format: a table with 3 columns. The model produces a usable result](../../docs/images/03-prompt-engineering/request-parts.svg#gh-light-mode-only)
+![Four pale blue boxes enter the model. Context: for the recording team. Task: summarize the 6 recordings. Constraints: only facts from the file. Format: a table with 3 columns. The model produces a usable result](../../docs/images/03-prompt-engineering/request-parts-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -135,11 +136,11 @@ and ends`. We can use titles, or tags such as `<document>` and `</document>`.
 
 ```text
 <document>
-1. 2 November, 30 minutes. The store was slow. Cause: a network cable was damaged.
+1. Monday, room A. We hear a hum at 50 Hz under the voice. It comes from the power supply.
 ...
 </document>
 
-Group the incidents of the document by cause.
+Make a table of the noises of the document, with their frequency.
 ```
 
 The order matters too. With long documents, Anthropic recommends placing the documents first and the question at the end. In its tests,
@@ -168,35 +169,46 @@ We add examples when the format or the style is difficult to describe. The model
 
 ### A request without an example
 
-The store wants to sort the messages of its customers. We ask the model to classify one message, without any other information.
+The team wants a short label for each note: the type of noise, and its position compared with the voice. The **frequency** is the number of vibrations per
+second, in hertz (Hz). The diagram shows where the noises are.
 
 <div align="center">
 
-![A real session of OpenCode. We ask the model to classify a customer message. It answers with a long list: product complaint, quality issue, packaging error, sentiment](../../docs/images/03-prompt-engineering/opencode-no-example.svg#gh-light-mode-only)
-![A real session of OpenCode. We ask the model to classify a customer message. It answers with a long list: product complaint, quality issue, packaging error, sentiment](../../docs/images/03-prompt-engineering/opencode-no-example-dark.svg#gh-dark-mode-only)
+![The frequencies, from low to high. A rumble at 30 Hz and a hum at 50 Hz are below the voice. The voice goes from 100 Hz to 8 kHz. A hiss at 12 kHz and a whistle at 15 kHz are above it](../../docs/images/03-prompt-engineering/noise-and-voice.svg#gh-light-mode-only)
+![The frequencies, from low to high. A rumble at 30 Hz and a hum at 50 Hz are below the voice. The voice goes from 100 Hz to 8 kHz. A hiss at 12 kHz and a whistle at 15 kHz are above it](../../docs/images/03-prompt-engineering/noise-and-voice-dark.svg#gh-dark-mode-only)
 
 </div>
 
-The answer is reasonable, but a program cannot use it. The model invented its own categories, and they can change with the next message.
+This position is useful, because a simple filter can remove what is below or above the voice. We ask the model to classify one note, without any other
+information.
+
+<div align="center">
+
+![A real session of OpenCode. We ask the model to classify a note about a voice recording. It answers with a long text: a category, a subject, a specific issue, an interpretation](../../docs/images/03-prompt-engineering/opencode-no-example.svg#gh-light-mode-only)
+![A real session of OpenCode. We ask the model to classify a note about a voice recording. It answers with a long text: a category, a subject, a specific issue, an interpretation](../../docs/images/03-prompt-engineering/opencode-no-example-dark.svg#gh-dark-mode-only)
+
+</div>
+
+The answer is reasonable, but a program cannot use it. The model invented its own categories, and they can change with the next note.
 
 A request without an example is called **zero-shot**.
 
 ### The same request with examples
 
-We now show four messages with the expected answer, then the message to classify.
+We now show four notes with the expected answer, then the note to classify.
 
 <div align="center">
 
-![The same model receives four customer messages with their answer, such as delivery, urgent. For the last message, it answers: damage, urgent](../../docs/images/03-prompt-engineering/opencode-examples.svg#gh-light-mode-only)
-![The same model receives four customer messages with their answer, such as delivery, urgent. For the last message, it answers: damage, urgent](../../docs/images/03-prompt-engineering/opencode-examples-dark.svg#gh-dark-mode-only)
+![The same model receives four notes with their answer, such as hum, low frequency. For the last note, it answers: hiss, high frequency](../../docs/images/03-prompt-engineering/opencode-examples.svg#gh-light-mode-only)
+![The same model receives four notes with their answer, such as hum, low frequency. For the last note, it answers: hiss, high frequency](../../docs/images/03-prompt-engineering/opencode-examples-dark.svg#gh-dark-mode-only)
 
 </div>
 
-The model answers `damage, urgent`. We never explained the list of categories or the format. The model found them in the examples. A request
+The model answers `hiss, high frequency`. We never explained the list of categories or the format. The model found them in the examples. A request
 with a few examples is called **few-shot**.
 
-> For example, we sent this request 8 times. The model used our two words each time, but it gave `damage, urgent` only 5 times. Twice it wrote
-> `damage, normal`, and once `product, urgent`. Examples give the format. They do not guarantee the right answer, above all with a small model.
+> For example, we sent this request 8 times, and the model answered `hiss, high frequency` 8 times. This note looks like the examples. With a note that is
+> more different, the same prompt fails more often: the [last part](#testing-on-real-cases) of this lesson shows it.
 
 The parameters of the model do not change. The model uses the examples during this request, and nothing stays for the next one.
 
@@ -250,28 +262,29 @@ If the two texts are in conflict, providers train their models to give priority 
 ([Wallace et al., 2024](https://arxiv.org/pdf/2404.13208)). OpenAI calls it the "developer message" in its recent documentation
 ([OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering)).
 
-### An example with a store
+### An example with an exercise
 
-A customer writes: "My parcel is 5 days late. What can I do?" We add a system prompt with four instructions:
+A student asks: "The highest frequency of my signal is 4 kHz. Which sampling frequency do I need?" The **sampling frequency** is the number of times per second that
+we measure the signal. It must be more than two times the highest frequency, so more than 8 kHz here. This rule is the Nyquist-Shannon theorem. We add a system prompt with four instructions:
 
 ```text
-You answer the customers of an online store. Write two short sentences.
-Ask for the order number. Never promise a refund.
+You help students with signal processing exercises. Write two short sentences.
+Give the rule to use. Never give the final value.
 ```
 
 This is the answer in OpenCode:
 
 <div align="center">
 
-![A real session of OpenCode with the system prompt. The model answers in two sentences: the store cannot process a refund for this delay, and the customer must give the order number](../../docs/images/03-prompt-engineering/opencode-system-prompt.svg#gh-light-mode-only)
-![A real session of OpenCode with the system prompt. The model answers in two sentences: the store cannot process a refund for this delay, and the customer must give the order number](../../docs/images/03-prompt-engineering/opencode-system-prompt-dark.svg#gh-dark-mode-only)
+![A real session of OpenCode with the system prompt. The model gives the rule in two sentences, but it also gives the final value, 8 kHz](../../docs/images/03-prompt-engineering/opencode-system-prompt.svg#gh-light-mode-only)
+![A real session of OpenCode with the system prompt. The model gives the rule in two sentences, but it also gives the final value, 8 kHz](../../docs/images/03-prompt-engineering/opencode-system-prompt-dark.svg#gh-dark-mode-only)
 
 </div>
 
-The answer has two sentences, and it asks for the order number. The model followed these instructions, although the customer did not see them.
+The answer has two sentences, and it gives the rule. The model followed these instructions, although the student did not see them.
 
-However, one point is wrong. We wrote "Never promise a refund", and the model told the customer that a refund is `not possible`. The store never
-said this. A complete rule is therefore better: "If the customer asks for a refund, answer that a person will study the request."
+However, the model also gave the value, `8 kHz`. We wrote "Never give the final value", and it did not respect this instruction. We sent the question 8 times, and the value was in the 8 answers. An instruction
+guides the model, but it does not block an answer. If the value must stay hidden, the application must check the answer before the student sees it.
 
 ### What to write in it
 
@@ -285,12 +298,12 @@ We put in the system prompt what does not change from one message to the next. T
   </tr>
   <tr>
     <td>Role</td>
-    <td>“You answer the customers of an online store.”</td>
+    <td>“You help students with signal processing exercises.”</td>
     <td>System prompt</td>
   </tr>
   <tr>
     <td>Permanent rule</td>
-    <td>“Never promise a refund.”</td>
+    <td>“Give the rule before the calculation.”</td>
     <td>System prompt</td>
   </tr>
   <tr>
@@ -300,12 +313,12 @@ We put in the system prompt what does not change from one message to the next. T
   </tr>
   <tr>
     <td>Current question</td>
-    <td>“My parcel is late.”</td>
+    <td>“Which sampling frequency do I need?”</td>
     <td>User prompt</td>
   </tr>
   <tr>
     <td>Current document</td>
-    <td>The delivery note of this parcel</td>
+    <td>The text of this exercise</td>
     <td>User prompt</td>
   </tr>
 </table>
@@ -339,22 +352,22 @@ When a task has several parts, we can make one request for each part. We can the
 
 ### One request for each step
 
-Our summary of the incidents contains two different tasks: find the cause of each incident, then write the report. The diagram
+Our summary of the recordings contains two different tasks: find the noise of each recording, then write the report. The diagram
 separates them.
 
 <div align="center">
 
-![Four boxes in a line. The file with 12 incidents goes to request 1, which finds each cause. A person checks the causes. Request 2 then writes the report. The errors of the first step stop at the check](../../docs/images/03-prompt-engineering/split-task.svg#gh-light-mode-only)
-![Four boxes in a line. The file with 12 incidents goes to request 1, which finds each cause. A person checks the causes. Request 2 then writes the report. The errors of the first step stop at the check](../../docs/images/03-prompt-engineering/split-task-dark.svg#gh-dark-mode-only)
+![Four boxes in a line. The file with 6 recordings goes to request 1, which finds each noise. A person checks the noises. Request 2 then writes the report. The errors of the first step stop at the check](../../docs/images/03-prompt-engineering/split-task.svg#gh-light-mode-only)
+![Four boxes in a line. The file with 6 recordings goes to request 1, which finds each noise. A person checks the noises. Request 2 then writes the report. The errors of the first step stop at the check](../../docs/images/03-prompt-engineering/split-task-dark.svg#gh-dark-mode-only)
 
 </div>
 
-1. **File**: the list of the 12 incidents.
-2. **Request 1**: "For each incident, give its number and its cause."
-3. **Check**: a person compares the causes with the file, and corrects them.
-4. **Request 2**: "Write the report from this list of causes."
+1. **File**: the notes about the 6 recordings.
+2. **Request 1**: "For each recording, give its number, its noise and the frequency."
+3. **Check**: a person compares the noises with the file, and corrects them.
+4. **Request 2**: "Write the report from this list of noises."
 
-This method is called **prompt chaining**. With one large request, an error in a cause is hidden inside a well-written report. With two requests, we see
+This method is called **prompt chaining**. With one large request, an error in a frequency is hidden inside a well-written report. With two requests, we see
 it `before` the report exists.
 
 ### When one request is enough
@@ -392,13 +405,13 @@ We try the prompt on several real cases, we change one thing, then we try again.
 
 The first result is rarely perfect. We can then improve the request in a precise way:
 
-1. **Name the problem**: "the durations are missing" is more useful than "do better".
+1. **Name the problem**: "the frequencies are missing" is more useful than "do better".
 2. **Correct the request**: add the missing information, constraint or example.
 3. **Start a new conversation** when the discussion becomes long or confused. The old mistakes stay in the context, and the
    model continues to read them.
 4. **Save what works**: the lesson [What is a skill?](../05-what-is-a-skill/README.md) explains how to keep a method that we use often.
 
-This is enough for a request that we use once. A prompt that runs every day, for example to sort the messages of the store, needs a real test.
+This is enough for a request that we use once. A prompt that runs every day, for example to sort the notes of all the recordings, needs a real test.
 
 ### Testing on real cases
 
@@ -419,8 +432,9 @@ The diagram shows the test of a prompt.
 We change `one thing at a time`. If we change the examples and the format together, we do not know which change helped. We also test all the cases again,
 because a correction for one case can create an error in another one.
 
-> For example, version 1 sorts 14 messages out of 20 correctly. We add an example of a payment problem, and version 2 sorts 17. This change stays.
-> These numbers are an illustration.
+> For example, we tested our prompt with the note "We hear only the speaker, without any problem", 8 times. Version 1 gave the right label 6 times, often with
+> other words around it. It also invented `loud, high volume` and `voice, normal frequency`. In version 2, we added one line: "If the voice has no problem, answer:
+> no noise". The answer was exactly `no noise` 8 times. The change stays, if the other notes still give the right answer.
 
 ### A prompt depends on its model
 
@@ -459,11 +473,13 @@ We therefore `run the test again` when the model changes, and we remove the inst
 - If a task fails in one request, we divide it, and we check each step.
 - We test a prompt on real cases, change one thing at a time, and test again when the model changes.
 
+To practise, do the [lab](lab/README.md): improve a request step by step, to sort the noises of voice recordings.
+
 The next lesson, [What is an agent?](../04-what-is-an-agent/README.md), explains how a model uses tools to reach a goal.
 
 ## Sources
 
-All the links were checked on 2026-12-29. The images and the numbers about our sessions come from OpenCode 2.6.7, on the same day.
+All the links were checked on 2026-12-29. The images and the numbers about our sessions come from OpenCode 2.7.0, on the same day.
 
 - [The Prompt Report, by Schulhoff et al.](https://arxiv.org/pdf/2406.06608v5), checked on 2026-12-29
 - [Prompting best practices, by Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct), checked on 2026-12-29

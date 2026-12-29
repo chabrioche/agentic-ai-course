@@ -78,7 +78,7 @@ The table compares the two methods.
   <tr>
     <td>Example</td>
     <td>“Answer in one short sentence.”</td>
-    <td>Give the contract of 2026, and not the one of 2023</td>
+    <td>Give the measurement sheet of 2026, and not the one of 2023</td>
   </tr>
 </table>
 
@@ -119,24 +119,27 @@ We put what the next step needs, and what the model cannot guess. For each docum
 
 ### An example with too much information
 
-An online store has five contracts with its suppliers. Two of them are with Delta: an old contract of 2023, and the current one of 2026. The
-notice period went from 90 to 30 days. The contracts are fictional.
+A laboratory has four microphones, and five measurement sheets. The microphone Delta has two of them: an old sheet of 2023, and the current one of 2026. The
+documents are fictional.
 
-We attach the five files in OpenCode, and we ask for the notice period of Delta. The model is Qwen3.5 2B, a small model on our own computer:
+We look for the **sampling frequency** of Delta: the number of times per second that we measure the signal. It went from 8 to 32 kHz, so from 8,000 to
+32,000 measurements per second. With the wrong value, all the frequencies that we calculate are false.
+
+We attach the five files in OpenCode, and we ask for this value. The model is Qwen3.5 2B, a small model on our own computer:
 
 <div align="center">
 
-![A real session of OpenCode with five contracts attached. The question is about Delta. The model answers 15 days, from the contract with Orion. The context has 1.9K tokens](../../docs/images/06-context-engineering/opencode-all-files.svg#gh-light-mode-only)
-![A real session of OpenCode with five contracts attached. The question is about Delta. The model answers 15 days, from the contract with Orion. The context has 1.9K tokens](../../docs/images/06-context-engineering/opencode-all-files-dark.svg#gh-dark-mode-only)
+![A real session of OpenCode with five sheets attached. The question is about Delta. The model answers 8 kHz, the value of the old sheet. The context has 1.9K tokens](../../docs/images/06-context-engineering/opencode-all-files.svg#gh-light-mode-only)
+![A real session of OpenCode with five sheets attached. The question is about Delta. The model answers 8 kHz, the value of the old sheet. The context has 1.9K tokens](../../docs/images/06-context-engineering/opencode-all-files-dark.svg#gh-dark-mode-only)
 
 </div>
 
-The answer is false: the model took the number of another supplier, Orion. We then attach only the current contract:
+The answer is false: the model took the value of the old sheet. We then attach only the current sheet:
 
 <div align="center">
 
-![The same question with one contract attached. The model answers that the notice period is 30 days. The context has about 520 tokens](../../docs/images/06-context-engineering/opencode-one-file.svg#gh-light-mode-only)
-![The same question with one contract attached. The model answers that the notice period is 30 days. The context has about 520 tokens](../../docs/images/06-context-engineering/opencode-one-file-dark.svg#gh-dark-mode-only)
+![The same question with one sheet attached. The model answers that the sampling frequency is 32 kHz. The context has about 540 tokens](../../docs/images/06-context-engineering/opencode-one-file.svg#gh-light-mode-only)
+![The same question with one sheet attached. The model answers that the sampling frequency is 32 kHz. The context has about 540 tokens](../../docs/images/06-context-engineering/opencode-one-file-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -149,19 +152,18 @@ The answer is correct, and the context is more than three times smaller. The mod
     <th align="center" width="270">Tokens</th>
   </tr>
   <tr>
-    <td>The five contracts</td>
-    <td align="center">2 out of 8</td>
-    <td align="center">about 1,850</td>
+    <td>The five sheets</td>
+    <td align="center">0 out of 8</td>
+    <td align="center">about 2,000</td>
   </tr>
   <tr>
-    <td>The contract of 2026</td>
+    <td>The sheet of 2026</td>
     <td align="center">8 out of 8</td>
-    <td align="center">about 520</td>
+    <td align="center">about 540</td>
   </tr>
 </table>
 
-With the five contracts, the model gave the value of the old contract three times, and the value of another supplier twice. Once, it gave the two values without
-choosing. Nothing in our question said that the contract of 2023 was finished.
+With the five sheets, the model gave only the old value 6 times. Twice, it gave several values without choosing. Nothing in our question said that the sheet of 2023 was no longer valid.
 
 > [!NOTE]
 > Eight sessions with a very small model are not a benchmark. A larger model makes fewer errors with five short files. The same problem
@@ -214,19 +216,19 @@ no useful signal. The table shows a level between the two.
 <table>
   <tr>
     <th align="left" width="200">Level</th>
-    <th align="left" width="800">Instruction for the agent of the store</th>
+    <th align="left" width="800">Instruction for the agent of the laboratory</th>
   </tr>
   <tr>
     <td>Too general</td>
-    <td>“Manage the contracts well.”</td>
+    <td>“Manage the sheets well.”</td>
   </tr>
   <tr>
     <td>Too detailed</td>
-    <td>“If the supplier is Delta and the year is 2026, answer 30. If the supplier is Nova...”</td>
+    <td>“If the microphone is Delta and the year is 2026, answer 32. If the microphone is Nova...”</td>
   </tr>
   <tr>
     <td>Useful</td>
-    <td>“Use the most recent contract of the supplier. Name the file in your answer. If two contracts have the same year, ask.”</td>
+    <td>“Use the most recent sheet of the microphone. Name the file in your answer. If two sheets have the same year, ask.”</td>
   </tr>
 </table>
 
@@ -269,7 +271,7 @@ The diagram compares the two solutions.
 2. **Names of the files**: the model receives a short list, and chooses.
 3. **One file**: a tool reads it, and only this text enters the context.
 
-A `reference` is a short text that tells where the information is: the name of a file, a link or the number of an invoice. It costs a few tokens, and the agent can
+A `reference` is a short text that tells where the information is: the name of a file, a link or the number of a recording. It costs a few tokens, and the agent can
 open it at any moment. The lesson on skills shows the same principle, called
 [progressive disclosure](../05-what-is-a-skill/README.md#a-smaller-context).
 
@@ -300,8 +302,8 @@ Each solution has a weakness. The table helps to choose.
   </tr>
   <tr>
     <td>Example</td>
-    <td>“Write each amount with its currency.”</td>
-    <td>The contracts, the emails, the invoices</td>
+    <td>“Write each value with its unit.”</td>
+    <td>The sheets, the recordings, the reports</td>
   </tr>
 </table>
 
@@ -310,12 +312,15 @@ Most agents combine the two. For example, Claude Code reads the rules file of th
 
 ### Help the agent to find the right file
 
-On demand, the agent chooses from the names that it sees. We gave our question to an agent that could list and read the five contracts itself. It
-opened two files, and it answered with the 90 days of `delta-2023.txt`. Loading on demand reduces the context, but it `does not choose the right version` for us.
+On demand, the agent chooses from the names that it sees. We gave our question 8 times to an agent that could list and read the files itself. It gave the current value 5 times, and the
+old value of `delta-2023.txt` 3 times. The context has about 1,400 tokens instead of 2,000. Loading on demand reduces the context, but it `does not always choose the
+right version` for us.
+
+We then renamed the two files of Delta, `delta-2023-old.txt` and `delta-2026-current.txt`. The agent gave the current value 8 times out of 8.
 
 Three habits help:
 
-- **Clear names**: `delta-2026-current.txt` says more than `contract-final-v2.txt`.
+- **Clear names**: `delta-2026-current.txt` says more than `sheet-final-v2.txt`.
 - **One place for old files**: a folder `archive/`, with a rule that forbids its use.
 - **A short index**: one file that lists the documents, with one line for each.
 
@@ -374,8 +379,8 @@ Lesson 2 explains the summary, called [compaction](../02-characteristics-of-an-l
 
 ### Clearing the old results
 
-An agent reads many files, and it needs each one only for a few steps. The application can replace an old result with a short note, such as "contract read, notice
-period: 30 days".
+An agent reads many files, and it needs each one only for a few steps. The application can replace an old result with a short note, such as "sheet read, sampling
+frequency: 32 kHz".
 
 <div align="center">
 
@@ -399,17 +404,17 @@ A summary must keep what the agent cannot find again. Before a compaction, we ca
 
 - the goal and the rules that the user gave during the conversation;
 - the decisions, with their reason;
-- the exact values, such as an amount, a date or the name of a file;
+- the exact values, such as a frequency, a date or the name of a file;
 - what remains to do.
 
-> For example, "We talked about the notice periods" is a useless summary. "Delta: 30 days, from `delta-2026.txt`. Still to do: Nova" lets the work continue.
+> For example, "We talked about the sampling frequencies" is a useless summary. "Delta: 32 kHz, from `delta-2026.txt`. Still to do: Nova" lets the work continue.
 
 ### Using a subagent
 
 A subagent does one part of the task in its own context, and returns only its result.
 
-> For example, one agent must compare the notice periods of 40 contracts. A subagent reads the contracts, and returns a table of 40 lines. The main agent
-> never sees the text of the contracts.
+> For example, one agent must compare the sampling frequencies of 40 microphones. A subagent reads the sheets, and returns a table of 40 lines. The main agent
+> never sees the text of the sheets.
 
 According to Anthropic, a subagent can use tens of thousands of tokens, and often returns a summary of 1,000 to 2,000
 ([Anthropic, 2025](https://anthropic.com/engineering/effective-context-engineering-for-ai-agents)). The main context stays small, but the `total cost` does not
@@ -420,7 +425,7 @@ become smaller. The main agent also cannot see an error in the reading.
 We should not remove everything that failed. The developers of the agent Manus keep the failed actions in the context, because the model then
 avoids the same action ([Ji, 2025](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus)).
 
-However, a false fact is dangerous, because the next steps use it. We therefore keep "this command failed", and we remove or correct "the notice period is 90 days".
+However, a false fact is dangerous, because the next steps use it. We therefore keep "this command failed", and we remove or correct "the sampling frequency is 8 kHz".
 
 > [!TIP]
 > **Go further**
@@ -453,16 +458,16 @@ A **session** is one conversation with the agent. A new session starts with an e
 
 ### What a good note contains
 
-A note must be clear for a reader who saw nothing of the conversation. Here is the progress file of an agent that reviews our contracts:
+A note must be clear for a reader who saw nothing of the conversation. Here is the progress file of an agent that reads our measurement sheets:
 
 ```markdown
-# Review of the notice periods
+# Review of the sampling frequencies
 
-Rule: use only the most recent contract of each supplier.
+Rule: use only the most recent sheet of each microphone.
 
 Done
-- Delta: 30 days (delta-2026.txt)
-- Atlas: 45 days (atlas-2026.txt)
+- Delta: 32 kHz (delta-2026.txt)
+- Atlas: 16 kHz (atlas-2026.txt)
 
 To do
 - Nova, Orion
@@ -575,11 +580,13 @@ cases](../03-prompt-engineering/README.md#testing-on-real-cases), before and aft
 - We clear old results, summarize, use a subagent or start again, before the window is full.
 - Important facts go in a file, with their source. When an answer is wrong, we first look at what the model read.
 
+To practise, do the [lab](lab/README.md): ask the same question with different files, and compare the answers.
+
 The next lesson, [What is a harness?](../07-what-is-a-harness/README.md), presents the software that does a large part of this work for us.
 
 ## Sources
 
-All the links were checked on 2026-12-29. The images and the numbers about our sessions come from OpenCode 2.6.7, on the same day.
+All the links were checked on 2026-12-29. The images and the numbers about our sessions come from OpenCode 2.7.0, on the same day.
 
 - [Effective context engineering for AI agents, by Anthropic](https://anthropic.com/engineering/effective-context-engineering-for-ai-agents), checked on 2026-12-29
 - [Context engineering, by Simon Willison](https://simonwillison.net/2025/Jun/27/context-engineering/), checked on 2026-12-29
