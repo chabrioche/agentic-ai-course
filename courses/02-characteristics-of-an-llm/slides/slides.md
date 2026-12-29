@@ -125,7 +125,7 @@ Each step is added to the context, even when the user writes nothing.
 3. **Request 3**: also the test results.
 
 <!--
-An agent is a model that uses tools, in several steps, to reach a goal: this is the subject of the next lesson. Our request: "Correct the date error in the invoice program". At each request, the model reads everything from the beginning. Pale blue comes from the developers and the user. Gray is produced during the work. In a typical session of Claude Code, the context contains 7,850 tokens before the user writes anything, and 22,225 at the end. The two requests of the user are only 85 of them. These values are an illustration from its documentation.
+An agent is a model that uses tools, in several steps, to reach a goal: this is the subject of lesson 4. Our request: "Correct the date error in the invoice program". At each request, the model reads everything from the beginning. Pale blue comes from the developers and the user. Gray is produced during the work. In a typical session of Claude Code, the context contains 7,850 tokens before the user writes anything, and 22,225 at the end. The two requests of the user are only 85 of them. These values are an illustration from its documentation.
 -->
 
 ---
@@ -483,5 +483,5 @@ The first rows remove the models that cannot do the task. For example, take 30 r
 - Choose a model with tests on our own examples.
 
 <!--
-Next lesson: what is an agent? It explains how a model uses tools to reach a goal.
+Next lesson: what is prompt engineering? It explains how to write a request that gives a good result.
 -->

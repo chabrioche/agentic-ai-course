@@ -161,7 +161,7 @@ all the available text.
 ## What happens in the context when you talk to an agent?
 
 An **agent** is a model that uses tools, in several steps, to reach a goal. The application adds each step to the 
-context, so the context grows even when the user writes nothing. The lesson [What is an agent?](../03-what-is-an-agent/README.md) 
+context, so the context grows even when the user writes nothing. The lesson [What is an agent?](../04-what-is-an-agent/README.md) 
 explains how an agent works. Here, we only look at its context.
 
 ### The context grows at each step
@@ -217,7 +217,7 @@ A summary `loses details`. If an exact value or a rule is only in the conversati
 
 > [!NOTE]
 > We can keep an important rule in the instructions of the project, or in a file that the agent reads again. The lesson
-> [What is a harness?](../05-what-is-a-harness/README.md) explains how.
+> [What is a harness?](../07-what-is-a-harness/README.md) explains how.
 
 ### What can go wrong in the context
 
@@ -260,13 +260,12 @@ The model rarely stops to ask. It usually `fills the gap` with a likely assumpti
 > correct themselves afterward.
 
 Two habits follow from this. First, give all the important details `at the beginning`. Then, if a conversation goes 
-in a wrong direction, `start a new one` with a complete request, instead of adding corrections.
+in a wrong direction, `start a new one` with a complete request, instead of adding corrections. The lesson 
+[What is context engineering?](../06-context-engineering/README.md) gives a complete method to choose what enters the context.
 
 > [!TIP]
 > **Go further**
 >
-> - [Effective context engineering for AI agents, by Anthropic](https://anthropic.com/engineering/effective-context-engineering-for-ai-agents): how developers choose what enters the
->   context, with compaction, notes and files read only when they are needed.
 > - [Explore the context window, by Claude Code](https://code.claude.com/docs/en/context-window): an animation that fills the window step by step, during an
 >   example session.
 
@@ -402,7 +401,7 @@ No method removes hallucinations completely. Four habits reduce them
 3. **Ask for quotes**: the model must give the exact sentence that supports each statement. We can then find it in the document.
 4. **Verify** the figures, the references, the legal points and the recent facts in an independent source.
 
-The lesson [Recommendations](../06-recommendations/README.md) presents the methods to check a result at work.
+The lesson [Recommendations](../09-recommendations/README.md) presents the methods to check a result at work.
 
 > [!TIP]
 > **Go further**
@@ -721,7 +720,7 @@ The first rows remove the models that cannot do the task. Then, we test the two 
 
 > [!WARNING]
 > Real documents can contain personal or confidential data. Before we send them to a provider, we must check that we have the 
-> right to do it. The lesson [Recommendations](../06-recommendations/README.md) explains how to protect data.
+> right to do it. The lesson [Recommendations](../09-recommendations/README.md) explains how to protect data.
 
 > [!TIP]
 > **Go further**
@@ -745,7 +744,7 @@ The first rows remove the models that cannot do the task. Then, we test the two 
 
 To practise, do the [lab](lab/README.md): see a small model invent an answer, then give it a file to read.
 
-The next lesson, [What is an agent?](../03-what-is-an-agent/README.md), explains how a model uses tools to reach a goal.
+The next lesson, [What is prompt engineering?](../03-prompt-engineering/README.md), explains how to write a request that gives a good result.
 
 ## Sources
 

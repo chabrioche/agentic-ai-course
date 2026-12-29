@@ -55,28 +55,38 @@ This repository gathers learning materials to help you:
   </tr>
   <tr>
     <td width="80"><img alt="Lesson 3" src="docs/images/readme/lesson-3.svg" width="80"></td>
-    <td><b><a href="courses/03-what-is-an-agent/README.md">What is an agent?</a></b></td>
-    <td>What is an agent, and how is it different from a chatbot?</td>
+    <td><b><a href="courses/03-prompt-engineering/README.md">What is prompt engineering?</a></b></td>
+    <td>What is prompt engineering, and how do you write a prompt that works?</td>
   </tr>
   <tr>
     <td width="80"><img alt="Lesson 4" src="docs/images/readme/lesson-4.svg" width="80"></td>
-    <td><b><a href="courses/04-what-is-a-skill/README.md">What is a skill?</a></b></td>
-    <td>What is a skill, and why do we need one?</td>
+    <td><b><a href="courses/04-what-is-an-agent/README.md">What is an agent?</a></b></td>
+    <td>What is an agent, and how is it different from a chatbot?</td>
   </tr>
   <tr>
     <td width="80"><img alt="Lesson 5" src="docs/images/readme/lesson-5.svg" width="80"></td>
-    <td><b><a href="courses/05-what-is-a-harness/README.md">What is a harness?</a></b></td>
-    <td>What is a harness, and why is it important to set one up?</td>
+    <td><b><a href="courses/05-what-is-a-skill/README.md">What is a skill?</a></b></td>
+    <td>What is a skill, and why do we need one?</td>
   </tr>
   <tr>
     <td width="80"><img alt="Lesson 6" src="docs/images/readme/lesson-6.svg" width="80"></td>
-    <td><b><a href="courses/06-recommendations/README.md">Recommendations</a></b></td>
-    <td>Which habits help you to use LLMs and agents well at work?</td>
+    <td><b><a href="courses/06-context-engineering/README.md">What is context engineering?</a></b></td>
+    <td>What is context engineering, and how do you choose what an agent reads?</td>
   </tr>
   <tr>
     <td width="80"><img alt="Lesson 7" src="docs/images/readme/lesson-7.svg" width="80"></td>
-    <td><b><a href="courses/07-loop-engineering/README.md">What is loop engineering?</a></b></td>
+    <td><b><a href="courses/07-what-is-a-harness/README.md">What is a harness?</a></b></td>
+    <td>What is a harness, and why is it important to set one up?</td>
+  </tr>
+  <tr>
+    <td width="80"><img alt="Lesson 8" src="docs/images/readme/lesson-8.svg" width="80"></td>
+    <td><b><a href="courses/08-loop-engineering/README.md">What is loop engineering?</a></b></td>
     <td>What is loop engineering, and when is it useful?</td>
+  </tr>
+  <tr>
+    <td width="80"><img alt="Lesson 9" src="docs/images/readme/lesson-9.svg" width="80"></td>
+    <td><b><a href="courses/09-recommendations/README.md">Recommendations</a></b></td>
+    <td>Which habits help you to use LLMs and agents well at work?</td>
   </tr>
 </table>
 
@@ -91,8 +101,8 @@ Each topic has its own folder in [`courses/`](courses), with the same content:
 - **`lab/`**: hands-on work, with instructions (also as a PDF), files to start from, and a solution when the
   lab needs one.
 
-All the lessons are ready. The first topic has two lessons: 1.0 presents AI, and 1.1 presents LLMs. Lessons 1.1 to 6 each have a lab,
-in the `lab/` folder of the lesson.
+All the lessons are ready. The first topic has two lessons: 1.0 presents AI, and 1.1 presents LLMs. Lessons 1.1, 2, 4, 5, 7 and 9
+each have a lab, in the `lab/` folder of the lesson.
 
 ## License
 
