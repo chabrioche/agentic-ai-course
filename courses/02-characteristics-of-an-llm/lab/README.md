@@ -23,7 +23,7 @@ Everything happens in OpenCode: you type a question, and you look at the answer.
 
 ## Set up
 
-1. Install Ollama and OpenCode, as in the [lab of lesson 1](../../01-what-is-an-llm/lab/README.md#set-up).
+1. Install Ollama and OpenCode, as in the [lab of lesson 1.1](../../01-what-is-an-llm/lab/README.md#set-up).
 2. Open a terminal in the folder `courses/02-characteristics-of-an-llm/lab/starter`.
 3. Download the model (2.7 GB), then start OpenCode:
 

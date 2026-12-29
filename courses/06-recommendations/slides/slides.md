@@ -295,7 +295,7 @@ Through an API, we pay for the tokens that the model reads (input) and writes (o
 - A **subscription** has a fixed price, but usage limits.
 
 <!--
-Lesson 1 gives the prices of the main models. Example: 10,000 input tokens and 500 output tokens cost 0.025 dollars with Claude Sonnet 5.6, at 2 dollars per million input tokens and 10 dollars per million output tokens. The same habits help us to stay under the limits of a subscription.
+Lesson 1.1 gives the prices of the main models. Example: 10,000 input tokens and 500 output tokens cost 0.025 dollars with Claude Sonnet 5.6, at 2 dollars per million input tokens and 10 dollars per million output tokens. The same habits help us to stay under the limits of a subscription.
 -->
 
 ---
@@ -371,7 +371,7 @@ Define the expected quality first. Then look for the cheapest model that reaches
 A provider can also run an **open-weight** model for us.
 
 <!--
-Lesson 1 explains the two categories. On our own servers, we pay for the hardware and the people even without use, and we manage the installation, the security and the updates. When a provider runs an open-weight model for us, there is less work, but the data leaves our servers.
+Lesson 1.1 explains the two categories. On our own servers, we pay for the hardware and the people even without use, and we manage the installation, the security and the updates. When a provider runs an open-weight model for us, there is less work, but the data leaves our servers.
 -->
 
 ---

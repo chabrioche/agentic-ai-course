@@ -26,7 +26,7 @@ on your computer, and you apply two habits of the [lesson](../README.md): write 
 
 ## Set up
 
-1. Install Ollama and OpenCode, as in the [first lab](../../01-what-is-an-llm/lab/README.md#set-up).
+1. Install Ollama and OpenCode, as in the [lab of lesson 1.1](../../01-what-is-an-llm/lab/README.md#set-up).
 2. Download this repository, and open a terminal in the folder `courses/06-recommendations/lab/starter`.
 3. Download the model (2.7 GB), then start OpenCode:
 

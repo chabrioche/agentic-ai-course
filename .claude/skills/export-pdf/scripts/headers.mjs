@@ -35,6 +35,31 @@ const desk = boxes(BLUES[3], [0, 520, 1280, 20]) + boxes('#083f88', [0, 540, 128
 const token = (x, color, line) => boxes(color, [x, 410, 70, 60]) + boxes(line, [x + 10, 430, 50, 10], [x + 10, 450, 30, 10])
 
 const SCENES = {
+  // Three generations of AI on one desk: a chess program, a machine that sorts the mail, and a network of neurons.
+  '01-0-what-is-ai/header': {
+    title: 'What is AI?',
+    label: 'Three machines stand on a desk, from the oldest to the newest. The first one shows a chessboard, the second one sorts yellow and gray letters, and the third one shows a neural network. A black cat and a tabby cat with a hard hat watch them.',
+    css: '@keyframes think{0%,100%{opacity:1}50%{opacity:.4}}@keyframes move{0%,40%{transform:translate(0,0)}50%,90%{transform:translate(40px,-40px)}}@keyframes left{0%{transform:translate(0,0)}100%{transform:translate(0,120px)}}',
+    draw() {
+      const machine = (x, y, w, color, edge) => boxes(color, [x, y, w, 520 - y]) + boxes(edge, [x + w - 20, y, 20, 520 - y], [x, 500, w, 20]) + boxes(INK, [x + 20, y + 20, w - 50, 180])
+      const board = Array.from({ length: 16 }, (_, i) => [i % 4, Math.floor(i / 4)]).filter(([a, b]) => (a + b) % 2).map(([a, b]) => [330 + a * 40, 330 + b * 40, 40, 40])
+      const letter = (x, y, color, line, late) => `<g style="animation:left 4s steps(12) ${-late}s infinite">${boxes(color, [x, y, 50, 30])}${boxes(line, [x + 10, y + 10, 30, 5])}</g>`
+      const columns = [[820, [270, 330]], [870, [250, 300, 350]], [930, [250, 300, 350]], [980, [300]]]
+      const links = columns.slice(1).flatMap(([x, ys], i) => columns[i][1].flatMap((from) => ys.map((to) => `M${columns[i][0]} ${from}L${x} ${to}`)))
+      const neurons = columns.map(([x, ys], i) => `<g style="animation:think 4s steps(4) ${i * 0.5 - 4}s infinite">${boxes([YELLOW, BLUES[1], BLUES[1], WHITE][i], ...ys.map((y) => [x - 10, y - 10, 20, 20]))}</g>`)
+      return boxes(SHADE, [1090, 0, 190, 100], [1170, 100, 110, 90], [60, 200, 140, 60], [120, 260, 130, 60], [560, 190, 120, 50]) +
+        // The rules: a chessboard
+        machine(300, 300, 230, STEEL, METAL) + boxes('#a9c6f5', [330, 330, 160, 160]) + boxes(BLUES[3], ...board) +
+        boxes(WHITE, [380, 340, 20, 20], [370, 360, 40, 10]) + `<g style="animation:move 8s step-end infinite">${boxes(YELLOW, [380, 420, 20, 20], [370, 440, 40, 10])}</g>` +
+        // The examples: letters that fall into two boxes
+        machine(550, 250, 210, BLUES[2], BLUES[3]) + letter(585, 275, YELLOW, GOLD, 0) + letter(655, 275, '#aebbd2', STEEL, 2) +
+        boxes(YELLOW, [580, 440, 60, 10]) + boxes('#aebbd2', [650, 440, 60, 10]) + boxes(METAL, [580, 460, 60, 30], [650, 460, 60, 30]) +
+        // The network
+        machine(780, 200, 250, BLUES[3], BLUES[4]) + `<path d="${links.join('')}" fill="none" stroke="#4a5f92" stroke-width="3" shape-rendering="auto"/>` + neurons.join('') +
+        boxes(YELLOW, [800, 430, 20, 10]) + boxes(BLUES[1], [830, 430, 20, 10], [860, 430, 20, 10]) +
+        desk + sit('dark', 70, 14, 0) + sit('helmet', 1060, 13, 2)
+    },
+  },
   // Tokens enter the model, and the next token comes out. The colors are the ones of the diagrams.
   '01-what-is-an-llm/header': {
     title: 'What is an LLM?',

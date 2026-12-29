@@ -39,6 +39,11 @@ This repository gathers learning materials to help you:
     <th align="left" width="680">The question it answers</th>
   </tr>
   <tr>
+    <td width="80"><img alt="" src="docs/images/readme/fields.svg" width="80"></td>
+    <td><b><a href="courses/01-0-what-is-ai/README.md">What is AI?</a></b></td>
+    <td>What is artificial intelligence, and where do LLMs fit within it?</td>
+  </tr>
+  <tr>
     <td width="80"><img alt="" src="docs/images/readme/network.svg" width="80"></td>
     <td><b><a href="courses/01-what-is-an-llm/README.md">What is an LLM?</a></b></td>
     <td>What is a large language model, and how does it work?</td>
@@ -86,7 +91,8 @@ Each topic has its own folder in [`courses/`](courses), with the same content:
 - **`lab/`**: hands-on work, with instructions (also as a PDF), files to start from, and a solution when the
   lab needs one.
 
-All the lessons are ready. Lessons 1 to 6 each have a lab, in the `lab/` folder of the lesson.
+All the lessons are ready. The first topic has two lessons: 1.0 presents AI, and 1.1 presents LLMs. Lessons 1.1 to 6 each have a lab,
+in the `lab/` folder of the lesson.
 
 ## How the courses are made
 

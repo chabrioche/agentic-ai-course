@@ -11,7 +11,7 @@
   <tr>
     <td>20 min, plus the download</td>
     <td>Beginner, no code to write</td>
-    <td>OpenCode and Ollama, installed in the <a href="../../01-what-is-an-llm/lab/README.md#set-up">first lab</a>. A computer
+    <td>OpenCode and Ollama, installed in the <a href="../../01-what-is-an-llm/lab/README.md#set-up">lab of lesson 1.1</a>. A computer
       with 8 GB of memory, and 3 GB of free disk space</td>
   </tr>
 </table>

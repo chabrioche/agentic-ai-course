@@ -25,7 +25,7 @@ The session follows the path of a text through the model: representation, comput
 
 ## What you will learn
 
-1. Define an LLM, and place it within AI and its history
+1. Define an LLM, and know its history
 2. Describe the path from a text to the next token
 3. Distinguish the training of a model from its use
 4. Separate the model from the application around it
@@ -70,64 +70,16 @@ An LLM predicts only one token at a time. The same three steps are repeated unti
 
 ---
 
-<!-- _class: diagram-slide -->
+<!-- _class: picture question -->
 
 ## Where LLMs fit within AI
 
-![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../../docs/images/01-what-is-an-llm/ai-family.svg)
-
-- **Machine learning** learns from data, not from written rules.
-- **Deep learning** uses neural networks with many layers.
-
-<!--
-Artificial intelligence is any program that performs a task associated with human intelligence. An LLM is a deep network trained on very large amounts of text. Go from the outside to the inside. The example of each field is on the right.
--->
-
----
-
-## How a program learns from data
-
-| Method | What the program receives |
-| :--- | :--- |
-| **Supervised** | Examples with the correct answer |
-| **Unsupervised** | Data without labels, to find groups |
-| **Self-supervised** | Data that contains its own answer |
-| **Reinforcement** | A reward or a penalty |
+- LLMs are a part of **deep learning**.
+- They are a type of **generative AI**: they create content.
+- A **foundation model** is the base of many applications.
 
 <!--
-Examples: emails marked spam or normal; groups of customers with similar purchases; a text, where the answer is the next token; a program that learns to win a game. The correct answer of an example is called a label. The training of an LLM combines several of them: self-supervised learning first, then examples of good answers, and often reinforcement learning.
--->
-
----
-
-<!-- _class: definition -->
-
-## LLMs and generative AI
-
-**Generative AI** creates content: text, images, sound or video. LLMs are the type dedicated to text.
-
-A spam filter creates nothing, so it is not generative AI.
-
-<!--
-A program that detects spam sorts emails. An LLM that writes the answer to an email is generative AI. An LLM is also a foundation model: a large model trained on general data, which can be the base of many applications. Images are often created by a diffusion model, which starts from random noise and removes a part of it at each step.
--->
-
----
-
-<!-- _class: compare -->
-
-## Narrow AI and general AI
-
-### Narrow AI
-
-It does **one type of task**, such as playing chess.
-
-### General AI (AGI)
-
-The idea of a system that does **most intellectual tasks** as well as a person.
-
-<!--
-An LLM is between the two: it works on many subjects, but it still fails on tasks that are simple for a person. Researchers do not agree on one definition of AGI, so they do not agree on how close we are (Morris et al., 2023). When a company announces AGI, look at its definition first.
+Deep learning is the part of AI that uses neural networks with many layers. The lesson What is AI? presents these fields, and the tasks for which another type of AI is better. The same LLM can summarize a report, translate an email or write a program: this is why we call it a foundation model.
 -->
 
 ---
@@ -176,38 +128,6 @@ The weights of the connections are parameters. The small network of the previous
 
 <!--
 In engineering professions, the model writes from what it learned during training. The application runs the tests and sends the errors back to the model.
--->
-
----
-
-## When another type of AI is better
-
-| Task | Type of AI often used |
-| :--- | :--- |
-| Find an unusual payment | Machine learning |
-| Predict when a machine will fail | Machine learning |
-| Recognize a defect on a photo | Neural network for images |
-| Summarize the reports of the technicians | LLM |
-
-<!--
-Many uses of AI in companies existed before LLMs. For numbers in a table, a small machine learning model is often faster and cheaper than an LLM, and easier to test. We can combine them: one model detects the problem, and an LLM writes the message to the technician.
--->
-
----
-
-## A short history of AI
-
-| Date | What happened |
-| :--- | :--- |
-| 1950 | Alan Turing asks if a machine can think |
-| 1955 | First use of the term “artificial intelligence” |
-| 1958 | The perceptron, an early neural network |
-| 1997 | Deep Blue beats the chess champion |
-| 2012 | AlexNet: deep learning classifies photos |
-| 2016 | AlphaGo beats the Go champion |
-
-<!--
-Two ideas alternate: write the rules by hand, or learn from data. The term comes from the proposal of John McCarthy and three other researchers for the summer project at Dartmouth College, in 1956. The perceptron is by Frank Rosenblatt. In 1969, a book by Minsky and Papert criticizes it, and interest in neural networks falls. Deep Blue, by IBM, does not learn: it calculates 200 million positions per second. AlphaGo learned from human games, then by playing against itself. In 2012, two things had changed: more data, and GPUs.
 -->
 
 ---

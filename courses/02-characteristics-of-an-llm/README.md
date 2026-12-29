@@ -128,7 +128,7 @@ the model must read `more tokens`, so the answer is slower and more expensive.
 
 > [!NOTE]
 > A model that we run on our own computer often has a much smaller window, because the context also takes memory. We see
-> the effect in the [lab of lesson 1](../01-what-is-an-llm/lab/README.md).
+> the effect in the [lab of lesson 1.1](../01-what-is-an-llm/lab/README.md).
 
 ### Long contexts
 
@@ -472,7 +472,7 @@ An application can hide these differences, because it can call several models.
 
 ### How an image becomes tokens
 
-In lesson 1, a text becomes tokens, then vectors. An image follows a similar path, shown in the diagram.
+In lesson 1.1, a text becomes tokens, then vectors. An image follows a similar path, shown in the diagram.
 
 <div align="center">
 
@@ -710,7 +710,7 @@ We can now describe an LLM with a few characteristics. The table gives the quest
   <tr>
     <td>Access and price</td>
     <td>Can we send our data to a provider? What is our budget?</td>
-    <td><a href="../01-what-is-an-llm/README.md#which-types-of-models-exist">Lesson 1</a></td>
+    <td><a href="../01-what-is-an-llm/README.md#which-types-of-models-exist">Lesson 1.1</a></td>
   </tr>
 </table>
 
