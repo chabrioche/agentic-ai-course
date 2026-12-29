@@ -68,7 +68,7 @@ Rules:
   no border.
 - Use at most 5 boxes, and 1 to 6 words in each. Label an arrow when its meaning is not obvious.
 - To show a program in a terminal, use a still image of a real session, in the colors of the design, with a light and a dark
-  version. Example: [`lab-opencode-tokens.svg`](../docs/images/01-what-is-an-llm/lab-opencode-tokens.svg). Do not add
+  version. Example: [`lab-opencode-tokens.svg`](../docs/images/01-2-run-and-choose-an-llm/lab-opencode-tokens.svg). Do not add
   `class="diagram"` to it.
 - Do not use an `id`, because two diagrams on the same page would share it.
 - Number the parts with small circles, and explain each number in a list under the diagram. A reader must

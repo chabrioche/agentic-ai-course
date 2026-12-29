@@ -28,15 +28,15 @@
   <circle class="box box-tool" cx="900" cy="180" r="24" fill="#e3e8f1"/>
   <circle class="box" cx="900" cy="260" r="24" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
   <circle class="box" cx="900" cy="340" r="24" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
-  <text x="190" y="150" text-anchor="end">Please</text>
-  <text x="190" y="230" text-anchor="end">find</text>
-  <text x="190" y="310" text-anchor="end">attached</text>
+  <text x="190" y="150" text-anchor="end">The</text>
+  <text x="190" y="230" text-anchor="end">filter</text>
+  <text x="190" y="310" text-anchor="end">removes</text>
   <text x="190" y="390" text-anchor="end">the</text>
-  <text x="942" y="190" text-anchor="start" font-weight="700">report</text>
+  <text x="942" y="190" text-anchor="start" font-weight="700">noise</text>
   <text x="1134" y="190" text-anchor="end" font-weight="700">67%</text>
-  <text x="942" y="270" text-anchor="start">file</text>
+  <text x="942" y="270" text-anchor="start">echo</text>
   <text x="1134" y="270" text-anchor="end">24%</text>
-  <text x="942" y="350" text-anchor="start">invoice</text>
+  <text x="942" y="350" text-anchor="start">peak</text>
   <text x="1134" y="350" text-anchor="end">9%</text>
   <text x="130" y="34" font-weight="700">Text</text>
   <circle class="box" cx="65" cy="24" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>

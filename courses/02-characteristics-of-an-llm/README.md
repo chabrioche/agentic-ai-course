@@ -19,6 +19,7 @@ This lesson presents the characteristics that explain these differences: the `co
 Read this lesson first:
 
 - [What is an LLM?](../01-what-is-an-llm/README.md)
+- [Run and choose an LLM](../01-2-run-and-choose-an-llm/README.md)
 
 <p>
   <img alt="" src="../../docs/images/sections/section-1.svg" width="100%">
@@ -79,7 +80,7 @@ The question of the user is only one part of what the model reads. The diagram s
 1. **Instructions**: text written by the developers of the application, often called the **system prompt**. The user 
    usually does not see it.
 2. **Earlier messages**: the conversation so far, `sent again` with each request 
-   (see [A model without memory](../01-what-is-an-llm/README.md#a-model-without-memory)).
+   (see [A model without memory](../01-2-run-and-choose-an-llm/README.md#a-model-without-memory)).
 3. **Documents**: files added by the user, or results found by a tool.
 4. **Question**: the last message of the user.
 5. **Model**: it reads all of this text to compute each token of its answer.
@@ -128,7 +129,7 @@ the model must read `more tokens`, so the answer is slower and more expensive.
 
 > [!NOTE]
 > A model that we run on our own computer often has a much smaller window, because the context also takes memory. We see
-> the effect in the [lab of lesson 1.1](../01-what-is-an-llm/lab/README.md).
+> the effect in the [lab of lesson 1.2](../01-2-run-and-choose-an-llm/lab/README.md).
 
 ### Long contexts
 
@@ -709,7 +710,7 @@ We can now describe an LLM with a few characteristics. The table gives the quest
   <tr>
     <td>Access and price</td>
     <td>Can we send our data to a provider? What is our budget?</td>
-    <td><a href="../01-what-is-an-llm/README.md#which-types-of-models-exist">Lesson 1.1</a></td>
+    <td><a href="../01-2-run-and-choose-an-llm/README.md#which-types-of-models-exist">Lesson 1.2</a></td>
   </tr>
 </table>
 

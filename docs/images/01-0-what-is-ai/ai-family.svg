@@ -5,10 +5,10 @@
   <text x="1104" y="56" text-anchor="end">chess programs</text>
   <rect class="box box-you" x="38" y="90" width="1060" height="350" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="68" y="146" font-size="36" font-weight="700" text-anchor="start">Machine learning</text>
-  <text x="1068" y="144" text-anchor="end">spam filters</text>
+  <text x="1068" y="144" text-anchor="end">fault detection</text>
   <rect class="box box-tool" x="74" y="178" width="988" height="242" fill="#e3e8f1"/>
   <text x="104" y="234" font-size="36" font-weight="700" text-anchor="start">Deep learning</text>
-  <text x="1032" y="232" text-anchor="end">face recognition</text>
+  <text x="1032" y="232" text-anchor="end">speech recognition</text>
   <rect class="box box-main" x="110" y="266" width="916" height="134" fill="#8fb8f2"/>
   <text x="140" y="346" font-size="36" font-weight="700" text-anchor="start">Large language models</text>
   <text x="996" y="344" text-anchor="end">GPT, Claude, Gemini, Mistral</text>

@@ -1,0 +1,26 @@
+VIBRATION REPORT OF PUMP 4
+Fictional document, written for this lab.
+
+1. Summary
+The team measured the vibration of pump 4 on 6 October, because an operator heard an unusual sound. The measurement shows a strong vibration at 25 Hz, which is the rotation speed of the pump. Its level is 6.8 mm/s, compared with 2.1 mm/s in April. The most probable cause is a rotating part that is not balanced. The team recommends three actions: balance the rotating part, replace the cable of the sensor, and measure the pump again after the repair.
+
+2. Measurement
+A sensor on the bearing of the pump measured the vibration for 60 seconds. The sampling rate was 1,000 Hz, so the system recorded 1,000 values per second, and 60,000 values in total. With this rate, the recording can show frequencies up to 500 Hz. This is enough for the pump, because its important frequencies are below 100 Hz. The pump was running at its normal speed of 1,500 turns per minute, which is 25 turns per second. The temperature of the bearing was 48 degrees.
+
+3. Noise
+The raw signal is difficult to read, because it contains a lot of noise. The team found two sources. The first source is the electrical network, which adds a constant hum at 50 Hz. The cable of the sensor is old, and it passes next to a power cable. The second source is the sensor itself, which adds a weak random noise at all frequencies. Above 100 Hz, the signal contains almost only noise.
+
+4. Filters
+A filter keeps some frequencies and reduces the others. The team tested two filters on the same recording. The first one is a moving average: it replaces each value by the average of 5 values. It is fast to calculate, but it left 30% of the noise. The second one is a low-pass filter with a limit of 100 Hz. It keeps the frequencies below 100 Hz, and it left only 8% of the noise. The team prefers the second one, because it removes more noise and keeps the vibration of the pump. No filter was used for the hum at 50 Hz, because a new cable should remove it.
+
+5. Results
+After the filter, three frequencies are visible. The strongest one is at 25 Hz, with a level of 6.8 mm/s. The second one is the hum at 50 Hz, with a level of 1.2 mm/s. The third one is at 75 Hz, with a level of 0.9 mm/s. In April, the level at 25 Hz was 2.1 mm/s, and the level at 75 Hz was the same as today. The change is therefore only at the rotation speed of the pump.
+
+6. Comparison with the other pumps
+The team measured pumps 1, 2 and 3 on the same day, with the same sensor. Their levels at 25 Hz are 1.9, 2.3 and 2.0 mm/s. The hum at 50 Hz is present in the four recordings, which confirms that it comes from the cable and not from pump 4. Marta Lindqvist keeps the recordings for two years.
+
+7. Risks
+The main risk is damage to the bearing. The team uses a limit of 7.1 mm/s, and the pump must stop above this level. With 6.8 mm/s, the pump is very close to the limit. If the level increases as fast as during the summer, it reaches the limit in about two weeks. A second risk is a wrong measurement, if the sensor is not fixed well. Oskar Benali checked the sensor before and after the recording, and it did not move.
+
+8. Recommendations
+First, balance the rotating part before 17 October. This work takes four hours, and the pump must be stopped. Second, replace the cable of the sensor, and keep it away from the power cable. The new cable costs 85 euros. Third, measure pump 4 again one day after the repair, with the same sampling rate and the same filter. The level at 25 Hz should then be below 2.5 mm/s. The team will give the result in the next report, planned for 3 November.
