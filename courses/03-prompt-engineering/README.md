@@ -473,9 +473,7 @@ We therefore `run the test again` when the model changes, and we remove the inst
 - If a task fails in one request, we divide it, and we check each step.
 - We test a prompt on real cases, change one thing at a time, and test again when the model changes.
 
-To practise, do the [lab](lab/README.md): improve a request step by step, to sort the noises of voice recordings.
-
-The next lesson, [What is an agent?](../04-what-is-an-agent/README.md), explains how a model uses tools to reach a goal.
+To practise, do the [lab](lab/README.md). The next lesson, [What is an agent?](../04-what-is-an-agent/README.md), explains how a model uses tools to reach a goal.
 
 ## Sources
 
