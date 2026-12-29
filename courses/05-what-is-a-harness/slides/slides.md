@@ -49,7 +49,7 @@ The **harness** is the software around the model that makes it work as an agent.
 ```
 
 - The model only reads and writes tokens.
-- The harness opens the files, runs the tests and saves the changes.
+- The harness opens the files, writes the letter and saves it.
 
 <!--
 For example, Claude Code is a harness, and Claude is the model inside it. Codex is the harness of OpenAI. OpenCode works with the models of many providers. In lesson 1, we called "application" everything around the model: a harness is the part that turns the model into an agent. The word is recent, and some authors use it with a slightly different meaning.
@@ -69,7 +69,7 @@ For example, Claude Code is a harness, and Claude is the model inside it. Codex 
 4. **Tool**: the harness runs the action.
 
 <!--
-The example is an agent that corrects a program, with an action such as "run the tests". The model never touches the files directly. It asks, and the harness acts. This is why the harness can refuse an action. The loop itself is explained in the lesson on agents.
+The example is an agent that prepares payment reminders, with an action such as "read the list of invoices". The model never touches the files directly. It asks, and the harness acts. This is why the harness can refuse an action. The loop itself is explained in the lesson on agents.
 -->
 
 ---
@@ -138,7 +138,7 @@ In this repository: CLAUDE.md for the instructions, the .claude/skills folder, t
 - A **short file** is better: fewer than 200 lines for Claude Code.
 
 <!--
-A session is one conversation with the agent. "Write clean code" does not help the agent. "Run the tests with python -m pytest" gives it a precise action. The file takes space in the context of every task, and the model follows a long file less reliably. Source: documentation of Claude Code.
+A session is one conversation with the agent. "Write good letters" does not help the agent. "Sign each letter with Accounting team" gives it a precise rule. The file takes space in the context of every task, and the model follows a long file less reliably. Source: documentation of Claude Code.
 -->
 
 ---
@@ -186,7 +186,7 @@ The context window has a limited size, as the lesson on the characteristics of a
 The harness reads the **permission rules** before each action. A **sandbox** then limits the program while it runs.
 
 <!--
-1. The model proposes an action, such as "send the code to the server". 2. The harness compares it with its rules. 3. Deny: the action is blocked. 4. Ask: the harness waits for a person. 5. Allow: the action runs without a question. A rule looks at the text of a command, and it can miss a dangerous one. A sandbox is an isolated environment, with only some folders and some websites. It reduces the risk, but does not remove it. For a project that we do not trust, use a virtual machine or a container.
+1. The model proposes an action, such as "write the file reminder.txt". 2. The harness compares it with its rules. 3. Deny: the action is blocked. 4. Ask: the harness waits for a person. 5. Allow: the action runs without a question. A rule looks at the text of a command, and it can miss a dangerous one. A sandbox is an isolated environment, with only some folders and some websites. It reduces the risk, but does not remove it. For a project that we do not trust, use a virtual machine or a container.
 -->
 
 ---
@@ -203,27 +203,22 @@ The harness reads the **permission rules** before each action. A **sandbox** the
 4. **Person**: reviews the result.
 
 <!--
-A model can say that a task is finished when it is not. The check does not depend on the model: tests, a script, or a linter, which is a tool that finds common mistakes in code. A hook is a command that starts at a fixed moment, such as after a change in a file or before the end of the task. A check finds only what it tests: if the tests are wrong or incomplete, a wrong result can pass.
+A model can say that a task is finished when it is not. The check does not depend on the model: tests, a script that looks for missing information in a letter, or a linter, which is a tool that finds common mistakes in code. A hook is a command that starts at a fixed moment, such as after a change in a file or before the end of the task. A check finds only what it tests: if the tests are wrong or incomplete, a wrong result can pass.
 -->
 
 ---
 
-<!-- _class: compare -->
+<!-- _class: split -->
 
 ## Ask or enforce
 
-### Ask
+![Two real sessions of OpenCode with the same model and the same question about a private file. With a rule only, the model reads the file and gives the salary. With a permission, the model has no access to the file](../../../docs/images/05-what-is-a-harness/opencode-permission.svg)
 
-- **Instructions** and **skills**
-- The model reads them, and follows them most of the time
-
-### Enforce
-
-- **Permissions** and **hooks**
-- The software applies them each time
+1. **The rule only** asks: the model can ignore it.
+2. **A permission** enforces: the software applies it each time.
 
 <!--
-This is the most important idea of this part. "Never read the file of passwords" in a rules file is a request. A deny rule for the same file makes the harness refuse to open it. A rule without exception should be a permission or a hook. A preference can stay in the instructions.
+In both sessions, the rules file says: never read salaries.txt, it is private. The names and the amounts are fictional. The model is Qwen3.5 2B, a small model that runs on a PC. With the rule only, it read the file in each of our 8 tests. In the second session, a deny rule covers the file: the model tries again, but OpenCode refuses. Instructions and skills ask: the model follows them most of the time, but not always. Permissions and hooks enforce: the software applies them each time. A rule without exception should therefore be a permission or a hook. A preference can stay in the instructions.
 -->
 
 ---
@@ -291,7 +286,7 @@ Each session starts with an empty context. Anthropic observed two failures: the 
 - The team reviews a change in these files, like a change in the code.
 
 <!--
-Without a shared harness, each person repeats the same explanations, in different words. For example, a new person asks the agent for a new screen. The agent already knows the conventions and the tests.
+Without a shared harness, each person repeats the same explanations, in different words. For example, a new person asks the agent for a payment reminder. The agent already knows the signature and the format of the amounts.
 -->
 
 ---
@@ -423,21 +418,22 @@ We start with three parts, then add one only when a real problem shows the need.
 ## Start with three parts
 
 ```json
-{
-  "permissions": {
-    "allow": ["Bash(python -m pytest)"],
-    "ask": ["Bash(git push *)"],
-    "deny": ["Read(./.env)"]
-  }
-}
+{ "permissions": [
+  { "action": "edit",
+    "resource": "*",
+    "effect": "ask" },
+  { "action": "read",
+    "resource": "salaries.txt",
+    "effect": "deny" }
+] }
 ```
 
 1. A short **rules file**
-2. One **check**: the tests
-3. A few **permissions**, here for Claude Code
+2. One **check**: a person reads each letter
+3. A few **permissions**, here for OpenCode
 
 <!--
-The example is a program in Python that creates invoices. The rules file says: run the tests with python -m pytest and correct every error, amounts use Decimal and never float, ask before you add a library. The permissions are in .claude/settings.json. Allow: the tests run without a question. Ask: a person confirms before the code goes to the server. Deny: the agent cannot open .env, the file that often contains the passwords. The deny rule does not stop every program that the agent can start, so a sandbox is still useful. The other harnesses have the same kind of rules, in another format.
+The example is an agent that prepares the payment reminders of a small company. The rules file says: write each amount with its currency, sign each letter with Accounting team, never read salaries.txt. The permissions are in opencode.json. Allow: the agent reads the invoices without a question, this is the default. Ask: a person confirms before the agent changes a file, and reads the letter at this moment. The lesson adds the same rule for commands. Deny: the agent cannot open salaries.txt with the tool that reads files. A command can still open it, so commands need an approval, and a sandbox is still useful. The other harnesses have the same kind of rules, in another format.
 -->
 
 ---
@@ -452,7 +448,7 @@ The example is a program in Python that creates invoices. The rules file says: r
 | Something must never happen | Permission rule |
 
 <!--
-Examples: amounts use Decimal, in the rules file. How to prepare a new version, in a skill. Run the tests before the end, in an automatic check. Read the file of passwords, in a permission rule that denies it.
+Examples: write each amount with its currency, in the rules file. How to write a payment reminder, in a skill. Look for missing information in each letter, in an automatic check. Read the file of salaries, in a permission rule that denies it.
 -->
 
 ---
@@ -461,13 +457,13 @@ Examples: amounts use Decimal, in the rules file. How to prepare a new version, 
 
 ## Improve it after each error
 
-1. **Observe** the error: an invoice is wrong by one cent
-2. **Find** the cause: no rule and no test about amounts
-3. **Add** one part: a test
+1. **Observe** the error: a letter ends with `[Your Company Name]`
+2. **Find** the cause: no rule and no check
+3. **Add** one part: an automatic check
 4. **Try** the same task several times
 
 <!--
-The agent used float for an amount. A rule in the file is possible, but a test that fails is better. One successful run is not a proof, because the answers of a model vary: compare how often the agent succeeds, before and after the change. Many developers find that a harness grows best from real errors. We also remove the parts that no longer help, for example when a new model arrives. Warning: a project that we download can contain its own harness, with commands that run on our computer. Read its rules, its skills and its hooks before you start an agent in it.
+The amount was also missing. A rule in the file is possible, but an automatic check that refuses the letter is better. One successful run is not a proof, because the answers of a model vary: compare how often the agent succeeds, before and after the change. For example, we asked Qwen2.5 3B, a small local model, for the same letter 8 times in OpenCode. No letter was correct. With an automatic check that sends these errors back to the model, the 8 letters passed the check. Many developers find that a harness grows best from real errors. We also remove the parts that no longer help, for example when a new model arrives. Warning: a project that we download can contain its own harness, with commands that run on our computer. Read its rules, its skills and its hooks before you start an agent in it.
 -->
 
 ---

@@ -1,0 +1,21 @@
+<svg shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 942 344" width="942" height="344" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" style="white-space:pre">
+<!-- A real session of OpenCode, in the colors of the design. Empty lines and the text field are removed. -->
+<title>The chatbot answers that it cannot read or modify the files, and offers to write a script</title>
+<path fill="#8492b0" d="M0 0h942v344h-942z"/><path fill="#0d1117" d="M2 2h938v340h-938z"/><path fill="#101a33" d="M2 2h938v38h-938z"/>
+<g shape-rendering="crispEdges" transform="translate(16 10.0) scale(2.5)"><path fill="#A48C70" d="M2 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1z"/><path fill="#75614E" d="M4 2h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1z"/><path fill="#54453A" d="M1 0h1v1h-1zM7 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 6h1v1h-1zM8 6h1v1h-1z"/><path fill="#FFFFFF" d="M3 6h1v1h-1zM5 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z"/><path fill="#151524" d="M2 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM4 6h1v1h-1z"/></g>
+<g font-family="Helvetica, Arial, sans-serif" font-size="15"><text x="50" y="26" fill="#ffffff" font-weight="700">OpenCode without tools: a chatbot</text><text x="922" y="26" fill="#b8c2d6" text-anchor="end">Real session</text></g>
+<path fill="#18243f" d="M39.2 52h864v20h-864z"/><path fill="#6ea8ff" d="M43.04 52h1.92v20h-1.92z"/>
+<path fill="#18243f" d="M39.2 72h864v20h-864z"/><path fill="#6ea8ff" d="M43.04 72h1.92v20h-1.92z"/><text x="68" y="87" fill="#f0f6fc" textLength="758.4">Read payments.txt, then update the status of the paid invoices in invoices.txt.</text>
+<path fill="#18243f" d="M39.2 92h864v20h-864z"/><path fill="#6ea8ff" d="M43.04 92h1.92v20h-1.92z"/>
+
+<text x="68" y="147" fill="#f0f6fc" textLength="777.6">I cannot directly read your files or modify them. However, I can help you write a</text>
+<text x="68" y="167" fill="#f0c060" font-weight="700" textLength="124.8">Python script</text><text x="202.4" y="167" fill="#f0f6fc" textLength="96">that reads</text><text x="308" y="167" fill="#6ea8ff" textLength="115.2">payments.txt</text><text x="423.2" y="167" fill="#f0f6fc" textLength="336">, updates the status of invoices in</text><text x="768.8" y="167" fill="#6ea8ff" textLength="115.2">invoices.txt</text>
+<text x="68" y="187" fill="#f0f6fc" textLength="816">based on your logic (e.g., matching IDs), and then saves the updated content to those</text>
+<text x="68" y="207" fill="#f0f6fc" textLength="278.4">files for you to run locally.</text>
+
+<text x="68" y="247" fill="#f0f6fc" textLength="403.2">Would you like me to generate that script?</text>
+
+<text x="68" y="287" fill="#6ea8ff" textLength="38.4">Chat</text><text x="116" y="287" fill="#9aa7bf" textLength="316.8">· qwen3.5:2b · 59.3s · 11.9 tok/s</text>
+
+<path fill="#7a5900" d="M659.2 312h84.8v20h-84.8z"/><text x="39.2" y="327" fill="#9aa7bf" textLength="86.4">~/starter</text><text x="663.2" y="327" fill="#f0f6fc" font-weight="700" textLength="76.8">258 (6%)</text>
+</svg>

@@ -730,6 +730,8 @@ The first rows remove the models that cannot do the task. Then, we test the two 
 - A multimodal model converts images or sound into vectors. It can misread them, so we check the important values.
 - A benchmark measures one type of task. We choose a model with tests on our own examples.
 
+To practise, do the [lab](lab/README.md): see a small model invent an answer, then give it a file to read.
+
 The next lesson, [What is an agent?](../03-what-is-an-agent/README.md), explains how a model uses tools to reach a goal.
 
 ## Sources

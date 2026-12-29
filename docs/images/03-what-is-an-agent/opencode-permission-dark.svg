@@ -1,0 +1,29 @@
+<svg shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 942 504" width="942" height="504" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" style="white-space:pre">
+<!-- A real session of OpenCode, in the colors of the design. Empty lines and the text field are removed. -->
+<title>OpenCode asks for permission to edit invoices.txt. The status of F-103 goes from late to paid. The choices are Allow once, Always allow and Reject</title>
+<path fill="#8492b0" d="M0 0h942v504h-942z"/><path fill="#0d1117" d="M2 2h938v500h-938z"/><path fill="#101a33" d="M2 2h938v38h-938z"/>
+<g shape-rendering="crispEdges" transform="translate(16 10.0) scale(2.5)"><path fill="#A48C70" d="M2 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1z"/><path fill="#75614E" d="M4 2h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1z"/><path fill="#54453A" d="M1 0h1v1h-1zM7 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 6h1v1h-1zM8 6h1v1h-1z"/><path fill="#FFFFFF" d="M3 6h1v1h-1zM5 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z"/><path fill="#151524" d="M2 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM4 6h1v1h-1z"/></g>
+<g font-family="Helvetica, Arial, sans-serif" font-size="15"><text x="50" y="26" fill="#ffffff" font-weight="700">OpenCode: the agent asks for permission</text><text x="922" y="26" fill="#b8c2d6" text-anchor="end">Real session</text></g>
+<path fill="#18243f" d="M39.2 52h864v20h-864z"/><path fill="#f0c060" d="M43.04 52h1.92v20h-1.92z"/>
+<path fill="#18243f" d="M39.2 72h864v20h-864z"/><path fill="#f0c060" d="M43.04 72h1.92v20h-1.92z"/><text x="68" y="87" fill="#f0f6fc" textLength="758.4">Read payments.txt, then update the status of the paid invoices in invoices.txt.</text>
+<path fill="#18243f" d="M39.2 92h864v20h-864z"/><path fill="#f0c060" d="M43.04 92h1.92v20h-1.92z"/>
+
+<text x="68" y="147" fill="#9aa7bf" textLength="86.4">+ 2 reads</text>
+<path fill="#18243f" d="M39.2 152h864v20h-864z"/><path fill="#0d1117" d="M43.04 152h1.92v20h-1.92z"/>
+<path fill="#18243f" d="M39.2 172h864v20h-864z"/><path fill="#0d1117" d="M43.04 172h1.92v20h-1.92z"/><text x="68" y="187" fill="#f0c060" textLength="182.4">← Edit invoices.txt</text>
+<path fill="#18243f" d="M39.2 192h864v20h-864z"/><path fill="#0d1117" d="M43.04 192h1.92v20h-1.92z"/>
+
+<path fill="#18243f" d="M39.2 232h864v20h-864z"/><path fill="#3b4660" d="M43.04 232h1.92v20h-1.92z"/>
+<path fill="#18243f" d="M39.2 252h864v20h-864z"/><path fill="#3b4660" d="M43.04 252h1.92v20h-1.92z"/><text x="68" y="267" fill="#f0c060" textLength="9.6">△</text><text x="87.2" y="267" fill="#f0f6fc" textLength="182.4">Permission required</text>
+<path fill="#18243f" d="M39.2 272h864v20h-864z"/><path fill="#3b4660" d="M43.04 272h1.92v20h-1.92z"/><text x="87.2" y="287" fill="#9aa7bf" textLength="9.6">→</text><text x="106.4" y="287" fill="#f0f6fc" textLength="163.2">Edit invoices.txt</text>
+<path fill="#18243f" d="M39.2 292h864v20h-864z"/><path fill="#3b4660" d="M43.04 292h1.92v20h-1.92z"/>
+<path fill="#18243f" d="M39.2 312h864v20h-864z"/><path fill="#3b4660" d="M43.04 312h1.92v20h-1.92z"/><text x="68" y="327" fill="#9aa7bf" textLength="9.6">1</text><text x="106.4" y="327" fill="#f0f6fc" textLength="144">Unpaid invoices</text>
+<path fill="#18243f" d="M39.2 332h864v20h-864z"/><path fill="#3b4660" d="M43.04 332h1.92v20h-1.92z"/><text x="68" y="347" fill="#9aa7bf" textLength="9.6">2</text>
+<path fill="#18243f" d="M39.2 352h864v20h-864z"/><path fill="#3b4660" d="M43.04 352h1.92v20h-1.92z"/><text x="68" y="367" fill="#9aa7bf" textLength="9.6">3</text><text x="106.4" y="367" fill="#f0f6fc" textLength="422.4">F-101, Atelier Morel, 1200 EUR, status: late</text>
+<path fill="#18243f" d="M39.2 372h864v20h-864z"/><path fill="#3b4660" d="M43.04 372h1.92v20h-1.92z"/><text x="68" y="387" fill="#9aa7bf" textLength="9.6">4</text><text x="106.4" y="387" fill="#f0f6fc" textLength="403.2">F-102, Bois et Fils, 850 EUR, status: paid</text>
+<path fill="#18243f" d="M39.2 392h67.2v20h-67.2z"/><path fill="#3b4660" d="M106.4 392h768v20h-768z"/><path fill="#18243f" d="M874.4 392h28.8v20h-28.8z"/><path fill="#3b4660" d="M43.04 392h1.92v20h-1.92z"/><text x="68" y="407" fill="#9aa7bf" textLength="9.6">5</text><text x="87.2" y="407" fill="#f0c060" textLength="9.6">-</text><text x="106.4" y="407" fill="#f0f6fc" textLength="432">F-103, Norda Textiles, 2300 EUR, status: late</text>
+<path fill="#18243f" d="M39.2 412h19.2v20h-19.2z"/><path fill="#3b4660" d="M58.4 412h816v20h-816z"/><path fill="#18243f" d="M874.4 412h28.8v20h-28.8z"/><path fill="#3b4660" d="M43.04 412h1.92v20h-1.92z"/><text x="68" y="427" fill="#9aa7bf" textLength="9.6">5</text><text x="87.2" y="427" fill="#f0c060" textLength="9.6">+</text><text x="106.4" y="427" fill="#f0f6fc" textLength="432">F-103, Norda Textiles, 2300 EUR, status: paid</text>
+<path fill="#18243f" d="M39.2 432h864v20h-864z"/><path fill="#3b4660" d="M43.04 432h1.92v20h-1.92z"/>
+<path fill="#18243f" d="M39.2 452h28.8v20h-28.8z"/><path fill="#3b4660" d="M68 452h115.2v20h-115.2z"/><path fill="#18243f" d="M183.2 452h720v20h-720z"/><path fill="#3b4660" d="M43.04 452h1.92v20h-1.92z"/><text x="77.6" y="467" fill="#f0f6fc" textLength="96">Allow once</text><text x="202.4" y="467" fill="#f0f6fc" textLength="115.2">Always allow</text><text x="346.4" y="467" fill="#f0f6fc" textLength="57.6">Reject</text>
+<path fill="#18243f" d="M39.2 472h864v20h-864z"/><path fill="#3b4660" d="M43.04 472h1.92v20h-1.92z"/>
+</svg>

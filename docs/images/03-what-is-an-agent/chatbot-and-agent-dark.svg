@@ -20,7 +20,7 @@
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(828 111) rotate(0)"/>
   <rect class="box box-tool" x="832" y="56" width="302" height="110" fill="#e3e8f1"/>
   <text x="983" y="105" font-size="36" font-weight="700">Answer</text>
-  <text x="983" y="147">asks for the data</text>
+  <text x="983" y="147">no access to files</text>
   <text x="2" y="246" text-anchor="start" font-size="36" font-weight="700">Agent</text>
   <rect class="box box-you" x="2" y="268" width="250" height="110" fill="#ffe08a"/>
   <text x="127" y="336" font-size="36" font-weight="700">Request</text>
@@ -32,7 +32,7 @@
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(828 323) rotate(0)"/>
   <rect class="box box-tool" x="832" y="268" width="302" height="110" fill="#e3e8f1"/>
   <text x="983" y="317" font-size="36" font-weight="700">Result</text>
-  <text x="983" y="359">reminders.txt</text>
+  <text x="983" y="359">updated file</text>
   <rect class="box" x="392" y="416" width="300" height="60" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
   <text x="542" y="456" font-weight="700">Tools: files</text>
   <path class="line" d="M482 378V396" fill="none" stroke="#101a33" stroke-width="4"/>

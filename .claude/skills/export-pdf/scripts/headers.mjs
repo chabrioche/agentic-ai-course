@@ -93,6 +93,28 @@ const SCENES = {
         sit('dark', 60, 14, 0) + sit('helmet', 1050, 14, 2)
     },
   },
+  // The model of the computer reads the file on the board. The line that gives the answer is yellow.
+  '02-characteristics-of-an-llm/lab-header': {
+    title: 'Lab: How do you characterize an LLM?',
+    size: 63,
+    label: 'A computer reads a page on a board. One line of the page is highlighted in yellow. A black cat looks out of a mug, and a tabby cat with a hard hat sits on the right.',
+    css: '@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(200px)}}',
+    draw() {
+      const line = (y, width) => boxes('#aebbd2', [650, y, width, 10])
+      const chip = (x, y) => boxes(BLUES[3], [x, y, 60, 60]) + boxes(BLUES[1], [x + 20, y + 20, 20, 20]) +
+        boxes(BLUES[2], ...[10, 30].flatMap((at) => [[x + at + 5, y - 10, 10, 10], [x + at + 5, y + 60, 10, 10], [x - 10, y + at + 5, 10, 10], [x + 60, y + at + 5, 10, 10]]))
+      return boxes(SHADE, [0, 220, 200, 60], [80, 280, 160, 50], [1080, 190, 200, 80], [1020, 270, 140, 40]) +
+        desk +
+        // The page on its board
+        boxes(METAL, [610, 180, 260, 300], [650, 480, 20, 40], [810, 480, 20, 40]) + boxes(WHITE, [620, 190, 240, 280]) +
+        boxes(INK, [650, 215, 120, 20]) + line(260, 180) + line(285, 140) + boxes(YELLOW, [640, 310, 200, 30]) + boxes(INK, [650, 320, 160, 10]) +
+        line(355, 180) + line(380, 120) + line(405, 170) + line(430, 90) +
+        `<g opacity=".7" style="animation:scan 8s steps(20) infinite">${boxes(YELLOW, [610, 230, 260, 5])}</g>` +
+        // The computer
+        boxes(STEEL, [530, 330, 80, 5]) + boxes(INK, [330, 230, 210, 290]) + boxes(METAL, [340, 240, 190, 270]) + chip(405, 275) + boxes(INK, [350, 370, 170, 10], [350, 390, 170, 10]) + boxes(GREEN, [370, 440, 30, 20]) +
+        sit('kitten', 40, 11, 1, 520) + sit('helmet', 1050, 14, 0)
+    },
+  },
   // A small model runs on a computer that is not connected. The bar at the bottom of its screen is the context window.
   '01-what-is-an-llm/lab-header': {
     title: 'Lab: What is an LLM?',
@@ -151,6 +173,28 @@ const SCENES = {
         desk + sit('kitten', 40, 11, 1, 520) + sit('helmet', 540, 15, 0)
     },
   },
+  // An agent asks before it changes a file: the document waits at the barrier, and the black cat opens it.
+  '03-what-is-an-agent/lab-header': {
+    title: 'Lab: What is an agent?',
+    label: 'A document with one yellow line waits in front of a striped barrier. A black cat sits in a booth and opens the barrier. A folder stands on the other side, next to a tabby cat with a hard hat.',
+    css: '@keyframes lift{0%,45%{transform:rotate(0deg)}60%,90%{transform:rotate(-60deg)}100%{transform:rotate(0deg)}}@keyframes ask{0%,45%{opacity:1}50%,95%{opacity:0}100%{opacity:1}}',
+    draw() {
+      const stripes = Array.from({ length: 8 }, (_, i) => boxes(i % 2 ? WHITE : YELLOW, [530 + i * 40, 380, 40, 30]))
+      return boxes(SHADE, [1090, 0, 190, 100], [1170, 100, 110, 90], [560, 200, 120, 60], [620, 260, 150, 60]) +
+        // The document, with the line that changes
+        boxes('#a9c6f5', [100, 240, 200, 280]) + boxes(WHITE, [80, 220, 200, 300]) +
+        boxes(BLUES[2], [110, 260, 90, 10], [110, 300, 140, 10], [110, 420, 140, 10], [110, 460, 110, 10]) + boxes(YELLOW, [100, 340, 160, 50]) + boxes(INK, [110, 360, 120, 10]) +
+        // The booth
+        boxes(BLUES[4], [340, 200, 200, 20]) + boxes(BLUES[3], [350, 220, 180, 300]) + boxes('#a9c6f5', [370, 240, 140, 160]) + boxes(BLUES[4], [360, 400, 160, 20]) +
+        sit('kitten', 385, 10, 1, 400) + boxes(BLUES[2], [380, 440, 120, 60]) +
+        // The barrier
+        boxes(METAL, [530, 370, 50, 150]) + boxes(INK, [530, 370, 50, 10]) + `<g style="animation:ask 10s step-end infinite">${boxes(YELLOW, [540, 340, 30, 30])}</g>` +
+        `<g style="transform-origin:550px 395px;animation:lift 10s steps(6) infinite">${stripes.join('')}</g>` + boxes(STEEL, [540, 385, 20, 20]) +
+        // The folder
+        boxes(GOLD, [890, 400, 60, 20], [890, 420, 170, 100]) + boxes(WHITE, [900, 410, 130, 60]) + boxes(YELLOW, [890, 440, 170, 80]) +
+        desk + sit('helmet', 1080, 12, 2)
+    },
+  },
   // One skill among many: a card comes out of its drawer when the task needs it. The other drawers stay closed.
   '04-what-is-a-skill/header': {
     title: 'What is a skill?',
@@ -175,6 +219,32 @@ const SCENES = {
         lines.map((y) => boxes(WHITE, [800, y, 30, 30]) + boxes(GOLD, [850, y + 10, y % 80 ? 120 : 90, 10])).join('') +
         lines.map((y, i) => `<g style="animation:step${i} 8s step-end infinite">${boxes(LEAF, [800, y, 30, 30]) + boxes(WHITE, [805, y + 15, 5, 5], [810, y + 20, 5, 5], [815, y + 15, 5, 5], [820, y + 10, 5, 5])}</g>`).join('') +
         sit('dark', 40, 13, 0) + sit('helmet', 1040, 14, 2)
+    },
+  },
+  // The same method twice: two pages of notes in disorder become two minutes with the same three parts.
+  '04-what-is-a-skill/lab-header': {
+    title: 'Lab: What is a skill?',
+    label: 'Two pages of notes in disorder lie on the left. A yellow instruction card is pinned above a printer, and the printer gives two documents with the same three parts. A black cat looks out of a mug, and a tabby cat with a hard hat sits on the right.',
+    css: '@keyframes lamp{0%,100%{opacity:1}50%{opacity:.3}}',
+    draw() {
+      // The two documents come out one after the other, then stay until the end of the loop.
+      this.css += [20, 50].map((start, i) => `@keyframes print${i}{0%{opacity:0}${start}%{opacity:1}}`).join('')
+      const notes = (x, y, lines) => boxes(STEEL, [x + 10, y + 10, 110, 150]) + boxes(WHITE, [x, y, 110, 150]) + lines.map(([dx, dy, w, color]) => boxes(color, [x + dx, y + dy, w, 10])).join('')
+      const minutes = (x, i) =>
+        `<g style="animation:print${i} 10s step-end infinite">${boxes(STEEL, [x + 10, 330, 120, 190]) + boxes(WHITE, [x, 320, 120, 200]) +
+          [[340, BLUES[2], 80, 50], [400, GOLD, 70, 80], [460, LEAF, 60, 40]].map(([y, color, a, b]) => boxes(color, [x + 10, y, 40, 10]) + boxes(STEEL, [x + 10, y + 20, a, 5], [x + 10, y + 30, b, 5])).join('')}</g>`
+      return boxes(SHADE, [1130, 60, 150, 50], [1170, 40, 70, 20], [180, 230, 130, 50], [210, 210, 60, 20]) + desk +
+        // The notes, without order
+        notes(260, 370, [[10, 20, 60, BLUES[2]], [40, 50, 50, GOLD], [20, 80, 80, STEEL], [60, 110, 40, LEAF]]) +
+        notes(350, 350, [[50, 20, 40, LEAF], [10, 40, 70, STEEL], [30, 80, 60, BLUES[2]], [10, 120, 50, GOLD]]) +
+        // The card of the skill, above the printer
+        boxes(INK, [510, 190, 180, 150]) + boxes(YELLOW, [520, 200, 160, 130]) + boxes(GOLD, [540, 215, 80, 15]) +
+        [250, 275, 300].map((y) => boxes(WHITE, [540, y, 15, 15]) + boxes(GOLD, [565, y + 5, 90, 5])).join('') +
+        // The printer
+        boxes(INK, [490, 340, 220, 180]) + boxes(BLUES[3], [500, 350, 200, 160]) + boxes(BLUES[2], [500, 350, 200, 20]) + boxes(INK, [530, 430, 140, 30]) + boxes(WHITE, [545, 440, 110, 20]) +
+        `<g style="animation:lamp 3s step-end infinite">${boxes(GREEN, [660, 390, 20, 10])}</g>` + boxes(LEAF, [630, 390, 20, 10]) +
+        minutes(750, 0) + minutes(890, 1) +
+        sit('kitten', 40, 11, 1, 520) + sit('helmet', 1050, 13, 0)
     },
   },
   // The model alone is a box. The frame around it holds the parts of the harness: rules, tools, permissions and checks.
@@ -216,6 +286,36 @@ const SCENES = {
     },
   },
   // The four habits of the lesson, on a board: a request, a check, a protection and a cost. Each one is ticked in its turn.
+  '05-what-is-a-harness/lab-header': {
+    title: 'Lab: What is a harness?',
+    size: 110,
+    label: 'A blue machine writes a letter. The letter goes through a gate on a moving belt, comes back once for a correction, then reaches a tray. A black cat sits beside a closed safe, and a tabby cat with a hard hat watches the tray.',
+    css: '@keyframes letter{0%,12%{transform:translateX(0)}24%,40%{transform:translateX(150px)}52%,64%{transform:translateX(0)}76%,86%{transform:translateX(150px)}98%,100%{transform:translateX(330px)}}@keyframes wrong{0%{opacity:1}58%,100%{opacity:0}}@keyframes stop{0%{opacity:0}24%{opacity:1}42%,100%{opacity:0}}@keyframes pass{0%{opacity:0}76%,100%{opacity:1}}@keyframes think{0%,100%{opacity:1}30%,80%{opacity:.5}}',
+    draw() {
+      const loop = (name, content, steps = 'step-end') => `<g style="animation:${name} 12s ${steps} infinite">${content}</g>`
+      const check = (x, y) => boxes(LEAF, [x, y + 20, 10, 10], [x + 10, y + 30, 10, 10], [x + 20, y + 20, 10, 10], [x + 30, y + 10, 10, 10], [x + 40, y, 10, 10])
+      const neurons = [[360, 310], [360, 350], [400, 290], [400, 330], [400, 370], [440, 330]]
+      return boxes(SHADE, [40, 200, 180, 70], [150, 170, 110, 60], [1020, 180, 210, 70], [1090, 240, 130, 60]) + desk +
+        // The belt
+        boxes(INK, [300, 460, 700, 50]) + boxes(METAL, [300, 460, 700, 10]) + boxes(STEEL, ...[320, 420, 520, 620, 720, 820, 940].map((x) => [x, 480, 20, 20])) +
+        // The model, which writes the letter
+        boxes(BLUES[3], [340, 260, 140, 200]) + boxes(BLUES[2], [340, 260, 140, 10]) + boxes(BLUES[4], [470, 270, 10, 190], [340, 450, 140, 10]) +
+        boxes(INK, [350, 280, 120, 120]) + boxes(YELLOW, [360, 420, 20, 10]) + boxes(BLUES[1], [390, 420, 20, 10], [420, 420, 20, 10]) +
+        neurons.map(([x, y], i) => boxes(METAL, [x, y, 20, 20]) + `<g style="animation:think 4s steps(4) ${(i % 3) - 4}s infinite">${boxes(i < 2 ? YELLOW : i < 5 ? BLUES[2] : BLUES[0], [x, y, 20, 20])}</g>`).join('') +
+        // The tray with the letters that passed the check
+        boxes(WHITE, [840, 420, 100, 10], [850, 400, 100, 10]) + boxes(BLUES[1], [840, 430, 100, 10], [850, 410, 100, 10]) + boxes(GOLD, [820, 440, 150, 20]) + boxes(YELLOW, [820, 440, 150, 10]) +
+        // The letter: its yellow line is the mistake
+        loop('letter', boxes(WHITE, [500, 360, 80, 100]) + boxes(BLUES[3], [510, 370, 30, 10]) + boxes(STEEL, [510, 390, 60, 10], [510, 430, 40, 10]) + boxes(LEAF, [510, 410, 50, 10]) + loop('wrong', boxes(YELLOW, [510, 410, 50, 10])), 'steps(6)') +
+        // The gate, which checks each letter
+        boxes(METAL, [620, 240, 180, 90], [620, 330, 20, 130], [780, 330, 20, 130]) + boxes(STEEL, [620, 240, 180, 10], [620, 330, 10, 130], [780, 330, 10, 130]) +
+        boxes(INK, [640, 260, 140, 60]) + boxes(STEEL, [690, 280, 40, 20]) +
+        loop('stop', boxes(INK, [680, 270, 60, 40]) + boxes(YELLOW, [700, 270, 20, 20], [700, 300, 20, 10])) +
+        loop('pass', boxes(INK, [680, 270, 60, 40]) + check(690, 270)) +
+        // The safe, which stays closed
+        boxes(BLUES[4], [40, 380, 130, 140]) + boxes(BLUES[3], [50, 390, 110, 120]) + boxes(BLUES[2], [50, 390, 110, 10]) + boxes(METAL, [80, 430, 40, 40]) + boxes(YELLOW, [90, 440, 20, 20]) + boxes(METAL, [140, 420, 10, 60]) +
+        sit('dark', 160, 10, 1) + sit('helmet', 1040, 14, 0)
+    },
+  },
   '06-recommendations/header': {
     title: 'Recommendations',
     label: 'A board shows four lines with a speech bubble, a magnifier, a padlock and coins. A green tick appears on each line in turn. A black cat looks at the board, and a tabby cat stretches on the right.',

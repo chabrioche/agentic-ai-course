@@ -86,7 +86,7 @@ Each topic has its own folder in [`courses/`](courses), with the same content:
 - **`lab/`**: hands-on work, with instructions (also as a PDF), files to start from, and a solution when the
   lab needs one.
 
-The seven lessons are ready. Only the first one has a [lab](courses/01-what-is-an-llm/lab/README.md) for now.
+All the lessons are ready. Lessons 1 to 6 each have a lab, in the `lab/` folder of the lesson.
 
 ## How the courses are made
 
