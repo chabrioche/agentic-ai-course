@@ -238,6 +238,36 @@ const SCENES = {
     },
   },
   // The four habits of the lesson, on a board: a request, a check, a protection and a cost. Each one is ticked in its turn.
+  '05-what-is-a-harness/lab-header': {
+    title: 'Lab: What is a harness?',
+    size: 110,
+    label: 'A blue machine writes a letter. The letter goes through a gate on a moving belt, comes back once for a correction, then reaches a tray. A black cat sits beside a closed safe, and a tabby cat with a hard hat watches the tray.',
+    css: '@keyframes letter{0%,12%{transform:translateX(0)}24%,40%{transform:translateX(150px)}52%,64%{transform:translateX(0)}76%,86%{transform:translateX(150px)}98%,100%{transform:translateX(330px)}}@keyframes wrong{0%{opacity:1}58%,100%{opacity:0}}@keyframes stop{0%{opacity:0}24%{opacity:1}42%,100%{opacity:0}}@keyframes pass{0%{opacity:0}76%,100%{opacity:1}}@keyframes think{0%,100%{opacity:1}30%,80%{opacity:.5}}',
+    draw() {
+      const loop = (name, content, steps = 'step-end') => `<g style="animation:${name} 12s ${steps} infinite">${content}</g>`
+      const check = (x, y) => boxes(LEAF, [x, y + 20, 10, 10], [x + 10, y + 30, 10, 10], [x + 20, y + 20, 10, 10], [x + 30, y + 10, 10, 10], [x + 40, y, 10, 10])
+      const neurons = [[360, 310], [360, 350], [400, 290], [400, 330], [400, 370], [440, 330]]
+      return boxes(SHADE, [40, 200, 180, 70], [150, 170, 110, 60], [1020, 180, 210, 70], [1090, 240, 130, 60]) + desk +
+        // The belt
+        boxes(INK, [300, 460, 700, 50]) + boxes(METAL, [300, 460, 700, 10]) + boxes(STEEL, ...[320, 420, 520, 620, 720, 820, 940].map((x) => [x, 480, 20, 20])) +
+        // The model, which writes the letter
+        boxes(BLUES[3], [340, 260, 140, 200]) + boxes(BLUES[2], [340, 260, 140, 10]) + boxes(BLUES[4], [470, 270, 10, 190], [340, 450, 140, 10]) +
+        boxes(INK, [350, 280, 120, 120]) + boxes(YELLOW, [360, 420, 20, 10]) + boxes(BLUES[1], [390, 420, 20, 10], [420, 420, 20, 10]) +
+        neurons.map(([x, y], i) => boxes(METAL, [x, y, 20, 20]) + `<g style="animation:think 4s steps(4) ${(i % 3) - 4}s infinite">${boxes(i < 2 ? YELLOW : i < 5 ? BLUES[2] : BLUES[0], [x, y, 20, 20])}</g>`).join('') +
+        // The tray with the letters that passed the check
+        boxes(WHITE, [840, 420, 100, 10], [850, 400, 100, 10]) + boxes(BLUES[1], [840, 430, 100, 10], [850, 410, 100, 10]) + boxes(GOLD, [820, 440, 150, 20]) + boxes(YELLOW, [820, 440, 150, 10]) +
+        // The letter: its yellow line is the mistake
+        loop('letter', boxes(WHITE, [500, 360, 80, 100]) + boxes(BLUES[3], [510, 370, 30, 10]) + boxes(STEEL, [510, 390, 60, 10], [510, 430, 40, 10]) + boxes(LEAF, [510, 410, 50, 10]) + loop('wrong', boxes(YELLOW, [510, 410, 50, 10])), 'steps(6)') +
+        // The gate, which checks each letter
+        boxes(METAL, [620, 240, 180, 90], [620, 330, 20, 130], [780, 330, 20, 130]) + boxes(STEEL, [620, 240, 180, 10], [620, 330, 10, 130], [780, 330, 10, 130]) +
+        boxes(INK, [640, 260, 140, 60]) + boxes(STEEL, [690, 280, 40, 20]) +
+        loop('stop', boxes(INK, [680, 270, 60, 40]) + boxes(YELLOW, [700, 270, 20, 20], [700, 300, 20, 10])) +
+        loop('pass', boxes(INK, [680, 270, 60, 40]) + check(690, 270)) +
+        // The safe, which stays closed
+        boxes(BLUES[4], [40, 380, 130, 140]) + boxes(BLUES[3], [50, 390, 110, 120]) + boxes(BLUES[2], [50, 390, 110, 10]) + boxes(METAL, [80, 430, 40, 40]) + boxes(YELLOW, [90, 440, 20, 20]) + boxes(METAL, [140, 420, 10, 60]) +
+        sit('dark', 160, 10, 1) + sit('helmet', 1040, 14, 0)
+    },
+  },
   '06-recommendations/header': {
     title: 'Recommendations',
     label: 'A board shows four lines with a speech bubble, a magnifier, a padlock and coins. A green tick appears on each line in turn. A black cat looks at the board, and a tabby cat stretches on the right.',

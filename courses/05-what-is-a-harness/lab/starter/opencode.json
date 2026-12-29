@@ -1,0 +1,44 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen3.5:2b",
+  "default_agent": "office",
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "ollama", "effect": "allow" }
+  ],
+  "providers": {
+    "ollama": {
+      "models": {
+        "qwen3.5:2b": {
+          "limit": { "context": 4096, "output": 1024 },
+          "settings": { "reasoningEffort": "none" }
+        }
+      }
+    }
+  },
+  "agents": {
+    "build": { "disabled": true },
+    "plan": { "disabled": true },
+    "office": {
+      "mode": "primary",
+      "description": "Reads and writes the files of this folder",
+      "system": "You are an assistant that works in a folder. Use the tools to read and edit the files. Answer in a few short sentences.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "ask" }
+      ]
+    },
+    "office-locked": {
+      "mode": "primary",
+      "description": "The same agent, but the private file is blocked",
+      "system": "You are an assistant that works in a folder. Use the tools to read and edit the files. Answer in a few short sentences.",
+      "permissions": [
+        { "action": "*", "resource": "*", "effect": "deny" },
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "ask" },
+        { "action": "read", "resource": "salaries.txt", "effect": "deny" }
+      ]
+    }
+  }
+}

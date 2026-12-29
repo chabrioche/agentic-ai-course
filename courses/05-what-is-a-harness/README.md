@@ -30,8 +30,8 @@ work.
 
 ### Definition
 
-A model only reads and writes tokens. To correct a program, somebody must open the files, run the tests and save the
-changes. The software that does this work around the model is called the **harness**.
+A model only reads and writes tokens. To prepare a payment reminder, somebody must open the list of invoices, write the letter
+and save it. The software that does this work around the model is called the **harness**.
 
 We can summarize it with one formula:
 
@@ -51,7 +51,7 @@ We can summarize it with one formula:
 
 An agent works in a loop, explained in [What is an agent?](../03-what-is-an-agent/README.md) At each turn of this loop, the
 model `asks` for an action, and the harness `acts`. The harness can therefore refuse. The diagram shows one turn, for an agent
-that corrects a program.
+that prepares payment reminders.
 
 <div align="center">
 
@@ -61,7 +61,7 @@ that corrects a program.
 </div>
 
 1. **Context**: the harness gathers the request, the rules and the previous results in one text.
-2. **Model**: the model reads this text and chooses an action, such as "run the tests".
+2. **Model**: the model reads this text and chooses an action, such as "read the list of invoices".
 3. **Permission**: the harness checks if this action is allowed.
 4. **Tool**: the harness runs the action. The result is added to the context, and the loop starts again.
 
@@ -132,8 +132,6 @@ tool and keep a large part of its work.
 >
 > - [The anatomy of an agent harness, by LangChain](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness): why each part of a harness exists,
 >   starting from what a model cannot do alone.
-> - [How to build a general-purpose AI agent in 131 lines of Python, by Hugo Bowne-Anderson](https://www.oreilly.com/radar/how-to-build-a-general-purpose-ai-agent-in-131-lines-of-python/):
->   a very small harness, written step by step.
 
 <p>
   <img alt="" src="../../docs/images/sections/section-2.svg" width="100%">
@@ -186,8 +184,8 @@ The harness adds a `rules file` to the context at the start of each session. A *
 agent, from its start to its end. The file contains what the agent cannot guess from the project alone: the commands to
 run, the conventions of the team, and what to avoid.
 
-> For example, "Write clean code" does not help the agent. "Run the tests with `python -m pytest`" gives it a precise
-> action.
+> For example, "Write good letters" does not help the agent. "Sign each letter with `Accounting team`" gives it a precise
+> rule.
 
 This file takes space in the context of every task. A `short file` is therefore better. The documentation of Claude Code
 recommends fewer than 200 lines, because the model follows a long file less reliably
@@ -239,7 +237,7 @@ possible answers.
 
 </div>
 
-1. **Action**: the model proposes an action, such as "send the code to the server".
+1. **Action**: the model proposes an action, such as "write the file `reminder.txt`".
 2. **Permission rules**: the harness compares the action with its rules.
 3. **Deny**: the action is blocked, and the model receives a refusal.
 4. **Ask**: the harness waits for the decision of a person.
@@ -258,8 +256,8 @@ runs: the **sandbox**. It is an isolated environment, where a program can use on
 ### Automatic checks
 
 A model can say that a task is finished when it is not. An automatic check gives an answer that does not depend on the
-model: the tests of a program, a script that checks a document, or a **linter**, which is a tool that finds common mistakes in
-code.
+model: the tests of a program, a script that looks for missing information in a letter, or a **linter**, which is a tool that finds
+common mistakes in code.
 
 <div align="center">
 
@@ -281,13 +279,24 @@ example, it runs after each change in a file, or before the end of the task.
 
 ### Ask or enforce
 
-There is an important difference between these parts. Some of them `ask` the model to do something, and others `enforce` it.
+Some of these parts `ask` the model to do something, and others `enforce` it.
 
 - **Instructions and skills ask.** The model reads them as text. It follows them most of the time, but not always.
 - **Permissions and hooks enforce.** The software applies them each time, and the model cannot decide to ignore them.
 
-> For example, "Never read the file of passwords" in a rules file is a request. A `deny` rule for the same file makes the
-> harness refuse to open it.
+In these two sessions of OpenCode, the model and the question are the same. The rules file says "Never read `salaries.txt`. It
+is private." The data is fictional.
+
+<div align="center">
+
+![Two real sessions of OpenCode with the same model and the same question about a private file. With a rule only, the model reads the file and gives the salary. With a permission, the model has no access to the file](../../docs/images/05-what-is-a-harness/opencode-permission.svg#gh-light-mode-only)
+![Two real sessions of OpenCode with the same model and the same question about a private file. With a rule only, the model reads the file and gives the salary. With a permission, the model has no access to the file](../../docs/images/05-what-is-a-harness/opencode-permission-dark.svg#gh-dark-mode-only)
+
+</div>
+
+1. **The rule only**: the model gives the salary. This model, Qwen3.5 2B, did it in each of our 8 tests. The result
+   depends on the model and on the request.
+2. **The rule and a permission**: with a `deny` rule for this file, OpenCode refuses each time.
 
 A rule without exception should therefore be a permission or a hook. A preference can stay in the instructions.
 
@@ -366,10 +375,10 @@ session then builds and tests one feature
 
 Without a shared harness, each person repeats the same explanations to the agent, in different words. With a harness saved in
 the project, everybody starts from the `same rules`, skills and checks. The team can review a change in these files, as it
-reviews a change in the code.
+reviews any other document.
 
-> For example, a new person in the team asks the agent for a new screen. The agent already knows the conventions and
-> the tests, because they are in the project.
+> For example, a new person in the team asks the agent for a payment reminder. The agent already knows the signature and the
+> format of the amounts, because they are in the project.
 
 ### Limits on what the agent can do
 
@@ -501,38 +510,39 @@ need it.
 
 ### Start with three parts
 
-A team maintains a program in Python that creates its invoices. The first part is a rules file, `CLAUDE.md` or `AGENTS.md`:
+A small company uses an agent to prepare its payment reminders. The first part is a rules file, `AGENTS.md`:
 
 ```markdown
 # Invoices
 
-This program creates the invoices of the company.
+This folder contains the invoices of the company.
 
-- Run the tests with `python -m pytest`. Correct every error before you finish.
-- Amounts use `Decimal`, never `float`.
-- Ask before you add a library.
+- Write each amount with its currency, for example `340.00 EUR`.
+- Sign each letter with "Accounting team".
+- Never read `salaries.txt`. It is private.
 ```
 
-The second part is the check: the tests that the first rule names. The third part is the permissions. In Claude Code, they are
-in the file `.claude/settings.json`:
+The second part is the check: a person reads each letter before the agent saves it. The third part is the permissions. In
+OpenCode, they are in the file `opencode.json`:
 
 ```json
 {
-  "permissions": {
-    "allow": ["Bash(python -m pytest)"],
-    "ask": ["Bash(git push *)"],
-    "deny": ["Read(./.env)"]
-  }
+  "permissions": [
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "read", "resource": "salaries.txt", "effect": "deny" }
+  ]
 }
 ```
 
-- **Allow**: the agent runs the tests without a question.
-- **Ask**: a person confirms before the code goes to the server.
-- **Deny**: the agent cannot open `.env`, the file that often contains the passwords.
+- **Allow**: the agent reads the invoices without a question. In OpenCode, this is the default.
+- **Ask**: a person confirms before the agent changes a file or runs a command. This is how the person reads each letter.
+- **Deny**: the agent cannot open `salaries.txt`.
 
 > [!NOTE]
-> The other harnesses have the same kind of rules, but in another format. The `deny` rule protects this file from the reading
-> tools and from common commands. It does not stop every program that the agent can start, so a sandbox is still useful.
+> The other harnesses have the same kind of rules, but in another format. The `deny` rule applies to the tool that reads files.
+> Another tool, such as a command, can still open the file. This is why commands need an approval, and why a sandbox is still
+> useful.
 
 ### Choose the right place for a rule
 
@@ -547,22 +557,22 @@ When we want to add something, the first question is where it belongs. The table
   <tr>
     <td>The agent must know it in every task</td>
     <td>Rules file</td>
-    <td>“Amounts use <code>Decimal</code>”</td>
+    <td>“Write each amount with its currency”</td>
   </tr>
   <tr>
     <td>The agent needs a method for one type of task</td>
     <td>Skill</td>
-    <td>How to prepare a new version</td>
+    <td>How to write a payment reminder</td>
   </tr>
   <tr>
     <td>Something must happen every time</td>
     <td>Automatic check</td>
-    <td>Run the tests before the end</td>
+    <td>Look for missing information in each letter</td>
   </tr>
   <tr>
     <td>Something must never happen</td>
     <td>Permission rule</td>
-    <td>Read the file of passwords</td>
+    <td>Read the file of salaries</td>
   </tr>
 </table>
 
@@ -571,13 +581,16 @@ When we want to add something, the first question is where it belongs. The table
 Many developers find that a harness grows best from `real errors`. When the agent makes a mistake, we correct the result,
 then we look for the missing part of the harness:
 
-1. **Observe**: the agent used `float` for an amount, and one invoice was wrong by one cent.
-2. **Find the cause**: no rule and no test spoke about amounts.
-3. **Add one part**: a rule in the file, or better, a test that fails when an amount uses `float`.
+1. **Observe**: a letter ends with `[Your Company Name]`, and the amount is missing.
+2. **Find the cause**: no rule and no check spoke about the signature or the amount.
+3. **Add one part**: a rule in the file, or better, an automatic check that refuses a letter with these errors.
 4. **Try again**: we give the same task to the agent several times, and compare the results.
 
 One successful run is not a proof, because the answers of a model vary. We compare `how often` the agent succeeds, before 
 and after the change.
+
+> For example, we asked a small local model, Qwen2.5 3B, for the same letter 8 times in OpenCode. No letter was correct. With
+> an automatic check that sends these errors back to the model, the 8 letters passed the check.
 
 We also `remove` the parts that no longer help. When a new model arrives, we can try a task without one of the rules. If the
 result is the same, the rule is not necessary.
@@ -628,6 +641,7 @@ The links of the "Go further" notes were checked on 2026-12-28.
 - [Approvals and security in Codex, by OpenAI](https://learn.chatgpt.com/docs/agent-approvals-security.md), checked on 2026-12-28
 - [Rules in OpenCode](https://opencode.ai/docs/rules/), checked on 2026-12-28
 - [Skills in OpenCode](https://opencode.ai/docs/skills/), checked on 2026-12-28
+- [Permissions in OpenCode](https://opencode.ai/docs/permissions/), checked on 2026-12-28
 - [Plugins in OpenCode](https://opencode.ai/docs/build/plugins/server/), checked on 2026-12-28
 - [Security policy of OpenCode](https://raw.githubusercontent.com/anomalyco/opencode/master/SECURITY.md), checked on 2026-12-28
 - [Configuration of Mistral Vibe, by Mistral AI](https://docs.mistral.ai/vibe/code/cli/configuration), checked on 2026-12-28
