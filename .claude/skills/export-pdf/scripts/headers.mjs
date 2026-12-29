@@ -199,6 +199,32 @@ const SCENES = {
         sit('dark', 40, 13, 0) + sit('helmet', 1040, 14, 2)
     },
   },
+  // The same method twice: two pages of notes in disorder become two minutes with the same three parts.
+  '04-what-is-a-skill/lab-header': {
+    title: 'Lab: What is a skill?',
+    label: 'Two pages of notes in disorder lie on the left. A yellow instruction card is pinned above a printer, and the printer gives two documents with the same three parts. A black cat looks out of a mug, and a tabby cat with a hard hat sits on the right.',
+    css: '@keyframes lamp{0%,100%{opacity:1}50%{opacity:.3}}',
+    draw() {
+      // The two documents come out one after the other, then stay until the end of the loop.
+      this.css += [20, 50].map((start, i) => `@keyframes print${i}{0%{opacity:0}${start}%{opacity:1}}`).join('')
+      const notes = (x, y, lines) => boxes(STEEL, [x + 10, y + 10, 110, 150]) + boxes(WHITE, [x, y, 110, 150]) + lines.map(([dx, dy, w, color]) => boxes(color, [x + dx, y + dy, w, 10])).join('')
+      const minutes = (x, i) =>
+        `<g style="animation:print${i} 10s step-end infinite">${boxes(STEEL, [x + 10, 330, 120, 190]) + boxes(WHITE, [x, 320, 120, 200]) +
+          [[340, BLUES[2], 80, 50], [400, GOLD, 70, 80], [460, LEAF, 60, 40]].map(([y, color, a, b]) => boxes(color, [x + 10, y, 40, 10]) + boxes(STEEL, [x + 10, y + 20, a, 5], [x + 10, y + 30, b, 5])).join('')}</g>`
+      return boxes(SHADE, [1130, 60, 150, 50], [1170, 40, 70, 20], [180, 230, 130, 50], [210, 210, 60, 20]) + desk +
+        // The notes, without order
+        notes(260, 370, [[10, 20, 60, BLUES[2]], [40, 50, 50, GOLD], [20, 80, 80, STEEL], [60, 110, 40, LEAF]]) +
+        notes(350, 350, [[50, 20, 40, LEAF], [10, 40, 70, STEEL], [30, 80, 60, BLUES[2]], [10, 120, 50, GOLD]]) +
+        // The card of the skill, above the printer
+        boxes(INK, [510, 190, 180, 150]) + boxes(YELLOW, [520, 200, 160, 130]) + boxes(GOLD, [540, 215, 80, 15]) +
+        [250, 275, 300].map((y) => boxes(WHITE, [540, y, 15, 15]) + boxes(GOLD, [565, y + 5, 90, 5])).join('') +
+        // The printer
+        boxes(INK, [490, 340, 220, 180]) + boxes(BLUES[3], [500, 350, 200, 160]) + boxes(BLUES[2], [500, 350, 200, 20]) + boxes(INK, [530, 430, 140, 30]) + boxes(WHITE, [545, 440, 110, 20]) +
+        `<g style="animation:lamp 3s step-end infinite">${boxes(GREEN, [660, 390, 20, 10])}</g>` + boxes(LEAF, [630, 390, 20, 10]) +
+        minutes(750, 0) + minutes(890, 1) +
+        sit('kitten', 40, 11, 1, 520) + sit('helmet', 1050, 13, 0)
+    },
+  },
   // The model alone is a box. The frame around it holds the parts of the harness: rules, tools, permissions and checks.
   '05-what-is-a-harness/header': {
     title: 'What is a harness?',
