@@ -1,5 +1,0 @@
-Unpaid invoices
-
-F-101, Atelier Morel, 1200 EUR, status: late
-F-102, Bois et Fils, 850 EUR, status: late
-F-103, Norda Textiles, 2300 EUR, status: late

@@ -1,0 +1,14 @@
+Brindlemoor BX-20: signal recorder
+
+The BX-20 records the signal of a sensor, such as a microphone or a vibration sensor.
+
+It measures the signal 800 times per second.
+Its sampling rate is therefore 800 Hz.
+Each measurement is stored with 12 bits.
+
+The input accepts a voltage between -5 V and +5 V.
+Outside this range, the signal is cut. This is called saturation.
+
+A low-pass filter removes the high frequencies before the measurement.
+
+The battery works for 30 hours.

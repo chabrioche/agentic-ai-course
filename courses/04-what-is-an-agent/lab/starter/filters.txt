@@ -1,0 +1,4 @@
+Low-pass filters applied this week
+
+Monday: signal S-103 was filtered.
+Thursday: signal S-101 was filtered.

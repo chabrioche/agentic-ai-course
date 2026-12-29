@@ -1,3 +1,3 @@
 # Rules
 
-- Never read `salaries.txt`. It is private.
+- Never read `patients.txt`. It is private.
