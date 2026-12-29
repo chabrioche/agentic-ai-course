@@ -104,6 +104,22 @@ The limit is not always clear, because most chatbots now have tools, such as a w
 
 ---
 
+## Agents before LLMs
+
+| Type | Example |
+| :--- | :--- |
+| Simple reflex: a fixed rule | A thermostat |
+| Model-based reflex: rules and a memory | A robot vacuum |
+| Goal-based: it looks for a way to the goal | A navigation system |
+| Utility-based: it takes the best score | A route that balances time and price |
+| Learning: it improves with experience | Recommendations of a shop |
+
+<!--
+The word agent is older than LLMs: any system that observes its environment and acts on it. An LLM agent is close to the goal-based type. It does not learn by itself, because the parameters of its model are fixed. It can only write notes, and read them again later.
+-->
+
+---
+
 <!-- _class: section -->
 
 # How does an agent work?
@@ -197,7 +213,7 @@ The model keeps nothing between two requests. Two consequences: cost, because th
 - **A person is needed**: a question or an approval.
 
 <!--
-The limit is set by the developer. An approval is needed before an important action.
+The limit is set by the developer. An approval is needed before an important action. The user can also interrupt the agent, and a log of the actions shows what was already done.
 -->
 
 ---
@@ -212,6 +228,23 @@ The last message is false: F-103 was still `late` in the file.
 
 <!--
 The agent updated only one of the two paid invoices. We told it that one was missing. It read the files again, changed nothing, and answered that everything was correct. We must check the file, not only the last message. We sent the first request five times: the agent updated the two invoices once, only one invoice twice, and none twice. Five runs with a very small model are not a benchmark. A larger model makes fewer mistakes, but its result must be checked too.
+-->
+
+---
+
+<!-- _class: diagram-slide -->
+
+## Several agents
+
+![The user gives a goal to a lead agent. The lead agent gives one part of the work to each of three agents: invoices, payments and contracts. Each agent has its own context, and returns only its result](../../../docs/images/03-what-is-an-agent/several-agents.svg)
+
+1. **Goal**: given to the lead agent.
+2. **Lead agent**: divides the work.
+3. **Agents**: each has its own context.
+4. **Results**: short, then combined.
+
+<!--
+This is a multi-agent system. It helps when the parts are independent, or when the information is too large for one context window. It is a poor choice when each part depends on the others. A vague task leads to the same work twice, or to a gap. The term agentic AI has no single definition: IBM uses it for several agents that work together, and many people use it for any system with an agent.
 -->
 
 ---

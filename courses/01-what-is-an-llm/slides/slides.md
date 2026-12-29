@@ -85,6 +85,21 @@ Artificial intelligence is any program that performs a task associated with huma
 
 ---
 
+## How a program learns from data
+
+| Method | What the program receives |
+| :--- | :--- |
+| **Supervised** | Examples with the correct answer |
+| **Unsupervised** | Data without labels, to find groups |
+| **Self-supervised** | Data that contains its own answer |
+| **Reinforcement** | A reward or a penalty |
+
+<!--
+Examples: emails marked spam or normal; groups of customers with similar purchases; a text, where the answer is the next token; a program that learns to win a game. The correct answer of an example is called a label. The training of an LLM combines several of them: self-supervised learning first, then examples of good answers, and often reinforcement learning.
+-->
+
+---
+
 <!-- _class: definition -->
 
 ## LLMs and generative AI
@@ -94,7 +109,25 @@ Artificial intelligence is any program that performs a task associated with huma
 A spam filter creates nothing, so it is not generative AI.
 
 <!--
-A program that detects spam sorts emails. An LLM that writes the answer to an email is generative AI.
+A program that detects spam sorts emails. An LLM that writes the answer to an email is generative AI. An LLM is also a foundation model: a large model trained on general data, which can be the base of many applications. Images are often created by a diffusion model, which starts from random noise and removes a part of it at each step.
+-->
+
+---
+
+<!-- _class: compare -->
+
+## Narrow AI and general AI
+
+### Narrow AI
+
+It does **one type of task**, such as playing chess.
+
+### General AI (AGI)
+
+The idea of a system that does **most intellectual tasks** as well as a person.
+
+<!--
+An LLM is between the two: it works on many subjects, but it still fails on tasks that are simple for a person. Researchers do not agree on one definition of AGI, so they do not agree on how close we are (Morris et al., 2023). When a company announces AGI, look at its definition first.
 -->
 
 ---
@@ -147,6 +180,38 @@ In engineering professions, the model writes from what it learned during trainin
 
 ---
 
+## When another type of AI is better
+
+| Task | Type of AI often used |
+| :--- | :--- |
+| Find an unusual payment | Machine learning |
+| Predict when a machine will fail | Machine learning |
+| Recognize a defect on a photo | Neural network for images |
+| Summarize the reports of the technicians | LLM |
+
+<!--
+Many uses of AI in companies existed before LLMs. For numbers in a table, a small machine learning model is often faster and cheaper than an LLM, and easier to test. We can combine them: one model detects the problem, and an LLM writes the message to the technician.
+-->
+
+---
+
+## A short history of AI
+
+| Date | What happened |
+| :--- | :--- |
+| 1950 | Alan Turing asks if a machine can think |
+| 1955 | First use of the term “artificial intelligence” |
+| 1958 | The perceptron, an early neural network |
+| 1997 | Deep Blue beats the chess champion |
+| 2012 | AlexNet: deep learning classifies photos |
+| 2016 | AlphaGo beats the Go champion |
+
+<!--
+Two ideas alternate: write the rules by hand, or learn from data. The term comes from the proposal of John McCarthy and three other researchers for the summer project at Dartmouth College, in 1956. The perceptron is by Frank Rosenblatt. In 1969, a book by Minsky and Papert criticizes it, and interest in neural networks falls. Deep Blue, by IBM, does not learn: it calculates 200 million positions per second. AlphaGo learned from human games, then by playing against itself. In 2012, two things had changed: more data, and GPUs.
+-->
+
+---
+
 <!-- _class: diagram-slide -->
 
 ## A short history of LLMs
@@ -157,7 +222,7 @@ In engineering professions, the model writes from what it learned during trainin
 - **End of 2022**: ChatGPT opens LLMs to everyone.
 
 <!--
-1950 to 1997: first programs, such as ELIZA. 2013: Word2Vec represents the meaning of a word with a vector. 2018 to 2020: the first LLMs, such as GPT-3. 2024 to 2026: models also read images or sound, and reason in steps. GPT-3 has 175 billion parameters. The years between 1997 and 2013 are cut, and the dashed box is still to come. ELIZA is a chatbot that follows written rules. LSTM is a network that reads a text word after word. ChatGPT is easy to use thanks to alignment, a training that teaches the model to answer like an assistant. Open-weight models come from many companies, including Mistral AI in Europe.
+1950 to 1997: first programs, such as ELIZA. 2013: Word2Vec represents the meaning of a word with a vector. 2018 to 2020: the first LLMs, such as GPT-3. 2024 to 2026: models also read images or sound, and reason in steps. GPT-3 has 175 billion parameters. BERT predicts hidden words, so it analyzes texts but does not write answers. The years between 1997 and 2013 are cut, and the dashed box is still to come. ELIZA is a chatbot that follows written rules. LSTM is a network that reads a text word after word. ChatGPT is easy to use thanks to alignment, a training that teaches the model to answer like an assistant. Open-weight models come from many companies, including Mistral AI in Europe.
 -->
 
 ---

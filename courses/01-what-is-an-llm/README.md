@@ -27,7 +27,7 @@ It then presents the role of the application, the computing power that a model n
 ## What is an LLM?
 
 An LLM is a program that writes text by predicting what comes next. This section defines it, shows its place within AI, 
-looks inside it, then gives its history.
+looks inside it, then gives the history of AI and of LLMs.
 
 ### Definition
 
@@ -70,6 +70,42 @@ the next one, with an example on the right.
 - **Deep learning**: machine learning with `neural networks` that have many layers.
 - **LLM**: a `deep network` trained on very `large amounts of text`.
 
+### How a program learns from data
+
+In machine learning, there are four main ways to learn. The difference is the information that the program receives.
+
+<table>
+  <tr>
+    <th align="left" width="190">Method</th>
+    <th align="left" width="430">What the program receives</th>
+    <th align="left" width="380">Example</th>
+  </tr>
+  <tr>
+    <td>Supervised</td>
+    <td>Examples with the correct answer, called a <b>label</b></td>
+    <td>Emails marked “spam” or “normal”</td>
+  </tr>
+  <tr>
+    <td>Unsupervised</td>
+    <td>Data without labels. It looks for groups or patterns</td>
+    <td>Groups of customers with similar purchases</td>
+  </tr>
+  <tr>
+    <td>Self-supervised</td>
+    <td>Data without labels. The data itself contains the answer</td>
+    <td>A text, where the answer is the next token</td>
+  </tr>
+  <tr>
+    <td>Reinforcement</td>
+    <td>A reward or a penalty after its actions</td>
+    <td>A program that learns to win a game</td>
+  </tr>
+</table>
+
+The training of an LLM combines several of them. It starts with self-supervised learning on a very large amount of text. 
+Then come examples of good answers, which is supervised learning, and often reinforcement learning. The part 
+[How is an LLM trained?](#how-is-an-llm-trained) explains these stages.
+
 ### LLMs and generative AI
 
 **Generative AI** is the part of AI that creates content, such as text, images, sound or video. LLMs are the type of 
@@ -77,6 +113,25 @@ generative AI dedicated to `text`.
 
 > For example, a program that detects spam sorts emails, but it creates nothing: it is not generative AI. An LLM that 
 > writes the answer to an email is generative AI.
+
+An LLM is also a **foundation model**: a large model trained on general data, which can be the base of many different 
+applications.
+
+Images are often created by another type of network, called a **diffusion model**. It starts from random noise, and removes 
+a part of the noise at each step, until an image appears ([Ho et al., 2020](https://arxiv.org/abs/2006.11239)).
+
+### Narrow AI and general AI
+
+**Narrow AI** does one type of task, such as playing chess. **Artificial general intelligence** (AGI) is the idea of a system 
+that can do most intellectual tasks as well as a person.
+
+An LLM is between the two. It works on many subjects, but it still fails on tasks that are simple for a person. Researchers do not 
+agree on one definition of AGI, so they do not agree on how close we are 
+([Morris et al., 2023](https://arxiv.org/html/2311.02462v3)).
+
+> [!NOTE]
+> When a company announces AGI, we first look at its definition. The same model can be "general" with one definition, and
+> not with another.
 
 ### Inside a neural network
 
@@ -128,6 +183,85 @@ application, it can also use `tools` to check its own work and correct it.
 The role of the application is explained in 
 [What is the difference between a model and an application?](#what-is-the-difference-between-a-model-and-an-application)
 
+### When another type of AI is better
+
+An LLM is not the best solution for every problem. Many uses of AI in companies existed before LLMs, and do not need one 
+([IBM](https://www.ibm.com/fr-fr/think/topics/artificial-intelligence)). The table gives four tasks in a factory.
+
+<table>
+  <tr>
+    <th align="left" width="330">Task</th>
+    <th align="left" width="330">Type of AI often used</th>
+    <th align="left" width="340">Why</th>
+  </tr>
+  <tr>
+    <td>Find an unusual payment</td>
+    <td>Machine learning, on past payments</td>
+    <td>The data is a table of numbers, not a text</td>
+  </tr>
+  <tr>
+    <td>Predict when a machine will fail</td>
+    <td>Machine learning, on the data of sensors</td>
+    <td>The program looks for a change in the measurements</td>
+  </tr>
+  <tr>
+    <td>Recognize a defect on a photo</td>
+    <td>A neural network trained on images</td>
+    <td>The task is always the same</td>
+  </tr>
+  <tr>
+    <td>Summarize the reports of the technicians</td>
+    <td>LLM</td>
+    <td>The input and the output are texts</td>
+  </tr>
+</table>
+
+For numbers in a table, a small machine learning model is often faster and cheaper than an LLM, and easier to test. We can also combine 
+them: one model detects the problem, and an LLM writes the message to the technician.
+
+### A short history of AI
+
+AI is much older than LLMs. Its history alternates between two ideas: write the rules by hand, or learn from data. The table gives 
+seven dates.
+
+<table>
+  <tr>
+    <th align="left" width="130">Date</th>
+    <th align="left" width="870">What happened</th>
+  </tr>
+  <tr>
+    <td>1950</td>
+    <td>Alan Turing asks if a machine can think. He proposes a test: can a person distinguish the answers of a machine from those of a human?</td>
+  </tr>
+  <tr>
+    <td>1955</td>
+    <td>John McCarthy and three other researchers use the term <code>artificial intelligence</code>, in the proposal for a summer project at Dartmouth College. The project of 1956 opens the field.</td>
+  </tr>
+  <tr>
+    <td>1958</td>
+    <td>Frank Rosenblatt presents the <code>perceptron</code>, an early neural network. It learns to tell if a card is marked on the left or on the right.</td>
+  </tr>
+  <tr>
+    <td>1969</td>
+    <td>The book <i>Perceptrons</i>, by Marvin Minsky and Seymour Papert, criticizes this approach. Interest in neural networks falls.</td>
+  </tr>
+  <tr>
+    <td>1997</td>
+    <td><code>Deep Blue</code>, by IBM, beats the chess champion Garry Kasparov. It does not learn from data: it calculates 200 million positions per second.</td>
+  </tr>
+  <tr>
+    <td>2012</td>
+    <td>A deep neural network, later called <code>AlexNet</code>, classifies photos into 1,000 categories, with far fewer errors than the earlier methods.</td>
+  </tr>
+  <tr>
+    <td>2016</td>
+    <td><code>AlphaGo</code>, by Google DeepMind, beats the Go champion Lee Sedol. It learned from human games, then by playing against itself.</td>
+  </tr>
+</table>
+
+The networks of 2012 used old ideas. Two things had changed: much more data, and GPUs to calculate faster 
+(see [Why does an LLM need so much computing power?](#why-does-an-llm-need-so-much-computing-power)).
+
 ### A short history of LLMs
 
 LLMs in the modern sense have existed since `2017-2018`, with the **Transformer** architecture and the first large 
@@ -149,6 +283,7 @@ The timeline shows the main steps. The years between 1997 and 2013 are cut, and 
 - **2017, new architecture**: the article "Attention Is All You Need" presents the `Transformer`, which processes all the 
   words of a text in parallel. It can therefore learn from much more text.
 - **2018 to 2020, first LLMs**: `GPT-1` and `BERT` (2018), then `GPT-3` (2020), with 175 billion parameters.
+  BERT is a special case: it predicts hidden words inside a text, so it analyzes texts but does not write answers.
 - **End of 2022, general public**: `ChatGPT` makes LLMs easy to use in a conversation, thanks to `alignment`. This 
   training teaches the model to answer like an assistant (see [How is an LLM trained?](#how-is-an-llm-trained)).
 - **2024 to 2026, generalization**: `multimodal models` also read images or sound, and `reasoning` models write 
@@ -471,7 +606,7 @@ repeated on very large amounts of text. Here, the real text is "Please find atta
 3. **Error**: the **loss** measures the error. It is high when the real token had a low probability.
 4. **Adjustment**: an algorithm called **gradient descent** adjusts the parameters to `reduce the loss`.
 
-`Nobody has to label the data`, because the correct answer is already in the text: it is the next token. This is called 
+`Nobody has to label the data`, because the correct answer is already in the text: it is the next token. This is 
 **self-supervised** learning. To predict well, the model must learn grammar, facts and patterns of reasoning.
 
 The result is a **base model**. It continues a text, but it does not reliably follow an instruction.
@@ -1006,3 +1141,14 @@ The links of the "Go further" notes were checked on 2026-12-28.
 - [Memory for Llama 3.1, by Hugging Face](https://huggingface.co/blog/llama31), checked on 2026-12-28
 - [Sizes of Qwen2.5, by Ollama](https://ollama.com/library/qwen2.5/tags), checked on 2026-12-28
 - [DGX B300 user guide, by NVIDIA](https://docs.nvidia.com/dgx/dgxb300-user-guide/introduction-to-dgxb300.html), checked on 2026-12-28
+- [Artificial intelligence, by IBM](https://www.ibm.com/fr-fr/think/topics/artificial-intelligence), checked on 2026-12-29
+- [Machine learning, by IBM](https://www.ibm.com/fr-fr/think/topics/machine-learning), checked on 2026-12-29
+- [Generative AI, by IBM](https://www.ibm.com/fr-fr/think/topics/generative-ai), checked on 2026-12-29
+- [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239), checked on 2026-12-29
+- [Levels of AGI, by Google DeepMind](https://arxiv.org/html/2311.02462v3), checked on 2026-12-29
+- [Origin of the term "artificial intelligence", by Language Log](https://languagelog.ldc.upenn.edu/nll/?p=61238), checked on 2026-12-29
+- [The 1956 project, by Dartmouth College](https://home.dartmouth.edu/about/artificial-intelligence-ai-coined-dartmouth), checked on 2026-12-29
+- [The perceptron, by Cornell University](https://psychology.cornell.edu/news/professors-perceptron-paved-way-ai-60-years-too-soon), checked on 2026-12-29
+- [Deep Blue, by IBM](https://ibm.com/history/deep-blue), checked on 2026-12-29
+- [ImageNet Classification with Deep Convolutional Neural Networks](https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks), checked on 2026-12-29
+- [AlphaGo, by Google DeepMind](https://deepmind.google/research/breakthroughs/alphago/), checked on 2026-12-29

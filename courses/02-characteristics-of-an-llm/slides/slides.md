@@ -228,6 +228,21 @@ Dates given by the providers: March 2026 for Gemini 4 Neon, June 2026 for GPT-6.
 
 ---
 
+## Bias
+
+A **bias** is a systematic difference in the way a model treats people. It comes from the training data.
+
+| Names on the same résumés | Preferred by the models |
+| :--- | :---: |
+| Associated with white people | 85% |
+| Associated with Black people | 9% |
+
+<!--
+University of Washington, 2024: three LLMs, more than 550 real résumés, and only the names were changed. The models learn the stereotypes of the texts, and some groups are less present in the data. One answer does not show a bias. Change one detail, such as the name, and compare the results on many examples. For a decision about a person, a human must make the choice.
+-->
+
+---
+
 <!-- _class: definition -->
 
 ## Sycophancy
