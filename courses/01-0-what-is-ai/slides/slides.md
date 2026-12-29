@@ -46,7 +46,7 @@ AI contains several fields, one inside the other. LLMs are one of the smallest.
 
 **Artificial intelligence** is any program that performs a task associated with human intelligence.
 
-Examples: playing chess, recognizing a face, translating a text.
+Examples: playing chess, recognizing a voice, translating a text.
 
 <!--
 The definition describes the task, and not the method. A program that follows rules written by a person can be AI, even if it learns nothing.
@@ -75,10 +75,10 @@ Artificial intelligence is any program that performs a task associated with huma
 
 **Generative AI** creates content: text, images, sound or video. LLMs are the type dedicated to text.
 
-A spam filter creates nothing, so it is not generative AI.
+A program that detects a fault in a motor creates nothing, so it is not generative AI.
 
 <!--
-A program that detects spam sorts emails. An LLM that writes the answer to an email is generative AI. Images are often created by a diffusion model, which starts from random noise and removes a part of it at each step.
+A program that detects a fault only sorts recordings. An LLM that writes the report about this fault is generative AI. Images are often created by a diffusion model, which starts from random noise and removes a part of it at each step.
 -->
 
 ---
@@ -113,13 +113,13 @@ An algorithm adjusts a model with examples. We then test it on new examples.
 
 ## Rules or learning
 
-![Two ways to make a spam filter. Rules: a person writes the rules, the program applies them, and an email is spam or normal. Learning: examples of emails with their label enter the training, which produces a model, and the model sorts a new email](../../../docs/images/01-0-what-is-ai/rules-or-learning.svg)
+![Two ways to detect a fault in a motor. Rules: a person writes the rules, the program applies them, and a recording shows a fault or is normal. Learning: examples of recordings with their label enter the training, which produces a model, and the model sorts a new recording](../../../docs/images/01-0-what-is-ai/rules-or-learning.svg)
 
 - **Rules**: written by a person.
 - **Learning**: the behavior comes from the data.
 
 <!--
-Example of a rule: if the email contains "free money", it is spam. We can read each rule, but there are always new cases. Learning is useful when nobody can write all the rules. The model depends on its examples: if they contain errors, the model learns the errors.
+The program receives the signal of a sensor: a quantity that changes over time, here the vibration of the motor. Example of a rule: if the vibration is above 7 mm/s, there is a fault. We can read each rule, but some faults do not follow it. Learning is useful when nobody can write all the rules. The model depends on its examples: if they contain errors, the model learns the errors.
 -->
 
 ---
@@ -134,7 +134,7 @@ Example of a rule: if the email contains "free money", it is spam. We can read e
 | **Reinforcement** | A reward or a penalty |
 
 <!--
-Examples: emails marked spam or normal; groups of customers with similar purchases; a text, where the answer is the next token; a program that learns to win a game. The correct answer of an example is called a label. The training of an LLM combines several of them: self-supervised learning first, then examples of good answers, and often reinforcement learning.
+Examples: vibrations marked fault or normal; groups of recordings that look similar; a text, where the answer is the next token; a program that learns to win a game. The correct answer of an example is called a label. The training of an LLM combines several of them: self-supervised learning first, then examples of good answers, and often reinforcement learning.
 -->
 
 ---
@@ -151,7 +151,7 @@ Examples: emails marked spam or normal; groups of customers with similar purchas
 4. **Use**: on real cases.
 
 <!--
-A good result on known examples proves nothing. Using the model is called inference. When a model learns its examples by heart, it succeeds in training and fails on new cases: this is overfitting. Example: all the spam emails of the training contain the word invoice, so the model classifies every invoice as spam.
+A good result on known examples proves nothing. Using the model is called inference. When a model learns its examples by heart, it succeeds in training and fails on new cases: this is overfitting. Example: all the faults of the training were recorded with the same sensor, which adds a constant hum. The model learns the hum, and then finds a fault in every recording of this sensor.
 -->
 
 ---
@@ -168,13 +168,13 @@ The type depends on the data and on the result that we need.
 
 | Task | Type of AI often used |
 | :--- | :--- |
-| Find an unusual payment | Machine learning |
+| Remove a constant hum from a recording | None: a classic filter |
 | Predict when a machine will fail | Machine learning |
 | Recognize a defect on a photo | Neural network for images |
 | Summarize the reports of the technicians | LLM |
 
 <!--
-Many uses of AI in companies existed before LLMs. For numbers in a table, a small machine learning model is often faster and cheaper than an LLM, and easier to test. We can combine them: one model detects the problem, and an LLM writes the message to the technician.
+Many uses of AI in companies existed before LLMs. We know the frequency of the hum, its number of vibrations per second, so an exact method exists. For numbers, a small machine learning model is often faster and cheaper than an LLM, and easier to test. We can combine them: one model detects the problem, and an LLM writes the message to the technician.
 -->
 
 ---
@@ -183,14 +183,14 @@ Many uses of AI in companies existed before LLMs. For numbers in a table, a smal
 
 ## Three questions to choose
 
-![Three questions in order. Does an exact rule exist? If yes, a program with rules. If no: is the data a table or images? If yes, a specialized model. If no: is the data a text? If yes, an LLM](../../../docs/images/01-0-what-is-ai/choose-type.svg)
+![Three questions in order. Does an exact rule exist? If yes, a program with rules. If no: is the data numbers or images? If yes, a specialized model. If no: is the data a text? If yes, an LLM](../../../docs/images/01-0-what-is-ai/choose-type.svg)
 
 1. **An exact rule**: a normal program.
-2. **A table or images**: a specialized model.
+2. **Numbers or images**: a specialized model.
 3. **Text**: an LLM.
 
 <!--
-A normal program is cheaper, faster and always gives the same result: for example, the list of the invoices that are more than 30 days late. Without examples to train a specialized model, we can try an LLM that reads images.
+A normal program is cheaper, faster and always gives the same result: for example, an alarm when the temperature of a motor is above 80 degrees. Numbers can be a table or a signal. Without examples to train a specialized model, we can try an LLM that reads images.
 -->
 
 ---

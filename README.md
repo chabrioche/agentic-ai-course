@@ -45,8 +45,13 @@ This repository gathers learning materials to help you:
   </tr>
   <tr>
     <td width="80"><img alt="Lesson 1.1" src="docs/images/readme/lesson-1-1.svg" width="80"></td>
-    <td><b><a href="courses/01-what-is-an-llm/README.md">What is an LLM?</a></b></td>
+    <td><b><a href="courses/01-1-what-is-an-llm/README.md">What is an LLM?</a></b></td>
     <td>What is a large language model, and how does it work?</td>
+  </tr>
+  <tr>
+    <td width="80"><img alt="Lesson 1.2" src="docs/images/readme/lesson-1-2.svg" width="80"></td>
+    <td><b><a href="courses/01-2-run-and-choose-an-llm/README.md">Run and choose an LLM</a></b></td>
+    <td>What do you need to run an LLM, and how do you choose one?</td>
   </tr>
   <tr>
     <td width="80"><img alt="Lesson 2" src="docs/images/readme/lesson-2.svg" width="80"></td>
@@ -101,8 +106,8 @@ Each topic has its own folder in [`courses/`](courses), with the same content:
 - **`lab/`**: hands-on work, with instructions (also as a PDF), files to start from, and a solution when the
   lab needs one.
 
-All the lessons are ready. The first topic has two lessons: 1.0 presents AI, and 1.1 presents LLMs. Lessons 1.1, 2, 4, 5, 7 and 9
-each have a lab, in the `lab/` folder of the lesson.
+All the lessons are ready. The first topic has three lessons: 1.0 presents AI, 1.1 explains how an LLM works, and 1.2 explains
+how to run and choose one. Lessons 1.2, 2, 4, 5, 7 and 9 each have a lab, in the `lab/` folder of the lesson.
 
 ## License
 

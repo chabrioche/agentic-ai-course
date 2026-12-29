@@ -28,7 +28,7 @@ Read the [lesson](../README.md) first.
 
 ## Set up
 
-1. Install Ollama and OpenCode, as in the [lab of lesson 1.1](../../01-what-is-an-llm/lab/README.md#set-up).
+1. Install Ollama and OpenCode, as in the [lab of lesson 1.2](../../01-2-run-and-choose-an-llm/lab/README.md#set-up).
 2. Open a terminal in the folder `courses/05-what-is-a-skill/lab/starter`.
 3. Download the model (2.7 GB), then start OpenCode:
 

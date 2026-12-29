@@ -6,7 +6,8 @@ Claude helps the author write lessons, slides, PDF handouts, code examples and l
 ## Structure
 
 - `courses/NN-topic/`: one folder per topic, numbered in the order of the course.
-  `01-0-what-is-ai` is lesson 1.0, and `01-what-is-an-llm` is lesson 1.1.
+  `01-0-what-is-ai` is lesson 1.0, `01-1-what-is-an-llm` is lesson 1.1, and
+  `01-2-run-and-choose-an-llm` is lesson 1.2.
   - `README.md`: the lesson. It is the source of truth for the other materials.
   - `slides/slides.md`: Marp source. `slides/slides.pdf` is generated from it.
   - `handout.pdf`: generated from the lesson's `README.md`.
@@ -63,5 +64,5 @@ from environment variables. Use only images that we made or have the right to sh
 
 ## Exporting
 
-Run `npm install` once, then `npm run export -- 01-what-is-an-llm`. Never edit a PDF by hand: change
+Run `npm install` once, then `npm run export -- 01-1-what-is-an-llm`. Never edit a PDF by hand: change
 its Markdown source and export again.

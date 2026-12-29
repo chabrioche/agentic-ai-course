@@ -349,7 +349,7 @@ Through an API, we pay for the tokens that the model reads (input) and for the t
 \text{cost} = \text{input tokens} \times \text{input price} + \text{output tokens} \times \text{output price}
 ```
 
-[Lesson 1.1](../01-what-is-an-llm/README.md#examples-of-prices-through-an-api) gives the prices of the main models. The 
+[Lesson 1.2](../01-2-run-and-choose-an-llm/README.md#examples-of-prices-through-an-api) gives the prices of the main models. The 
 intermediate steps of a reasoning model are also paid as output tokens 
 ([OpenAI](https://developers.openai.com/docs/guides/reasoning)).
 
@@ -469,7 +469,7 @@ we need more examples, with difficult and unusual cases.
 
 ### Closed-weight or open-weight models for a company
 
-[Lesson 1.1](../01-what-is-an-llm/README.md#which-types-of-models-exist) explains the two categories. A company can compare 
+[Lesson 1.2](../01-2-run-and-choose-an-llm/README.md#which-types-of-models-exist) explains the two categories. A company can compare 
 them with the same four criteria.
 
 <table>

@@ -71,7 +71,9 @@ write(join(designFolder(DEFAULT_DESIGN), 'backgrounds'), BACKGROUNDS)
 write(join(ROOT, 'docs/images/sections'), Object.fromEntries(STRIP_SHAPES.map((shape, i) => [`section-${i + 1}`, strip(shape, i + 1)])))
 
 const readme = { banner: header('Agentic AI Course', 0.85, 3, 1.3, 400), footer: strip((u) => 1 - Math.abs(2 * u - 1), 12, 60) }
-const topics = readdirSync(join(ROOT, 'courses')).filter((name) => existsSync(join(ROOT, 'courses', name, 'README.md'))).sort()
+// In the order of the lessons: 1.0, 1.1, 1.2, 2, 3...
+const topics = readdirSync(join(ROOT, 'courses')).filter((name) => existsSync(join(ROOT, 'courses', name, 'README.md')))
+  .sort((a, b) => lessonNumber(a) - lessonNumber(b))
 topics.forEach((topic, i) => {
   const lesson = lessonNumber(topic)
   readme[`lesson-${lesson.replace('.', '-')}`] = number(lesson, i + 1)

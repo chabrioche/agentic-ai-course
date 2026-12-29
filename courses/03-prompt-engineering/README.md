@@ -20,7 +20,7 @@ text, how to add examples and permanent rules, and how to test the result.
 
 Read these lessons first:
 
-- [What is an LLM?](../01-what-is-an-llm/README.md)
+- [What is an LLM?](../01-1-what-is-an-llm/README.md)
 - [How do you characterize an LLM?](../02-characteristics-of-an-llm/README.md)
 
 <p>
