@@ -146,7 +146,7 @@ In machine learning, there are four main ways to learn. The difference is the in
 
 The training of an LLM combines several of them. It starts with self-supervised learning on a very large amount of text. 
 Then come examples of good answers, which is supervised learning, and often reinforcement learning. The next lesson explains these stages in
-[How is an LLM trained?](../01-what-is-an-llm/README.md#how-is-an-llm-trained)
+[How is an LLM trained?](../01-1-what-is-an-llm/README.md#how-is-an-llm-trained)
 
 ### Training, test and use
 
@@ -288,7 +288,7 @@ seven dates.
 The networks of 2012 used old ideas. Two things had changed: much more data, and GPUs to calculate faster 
 (see [CPU and GPU](../01-2-run-and-choose-an-llm/README.md#cpu-and-gpu)).
 
-The next step is the LLM. The next lesson gives [its history](../01-what-is-an-llm/README.md#a-short-history-of-llms), from 2017 to today.
+The next step is the LLM. The next lesson gives [its history](../01-1-what-is-an-llm/README.md#a-short-history-of-llms), from 2017 to today.
 
 > [!TIP]
 > **Go further**
@@ -308,7 +308,7 @@ The next step is the LLM. The next lesson gives [its history](../01-what-is-an-l
 - For an exact rule, numbers or images, another solution is often better than an LLM.
 - The main ideas are old. Data and computing power made them useful.
 
-The next lesson, [What is an LLM?](../01-what-is-an-llm/README.md), explains how a large language model works.
+The next lesson, [What is an LLM?](../01-1-what-is-an-llm/README.md), explains how a large language model works.
 
 ## Sources
 

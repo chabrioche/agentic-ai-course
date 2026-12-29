@@ -86,7 +86,7 @@ Deep learning is the part of AI that uses neural networks with many layers. The 
 
 ## Inside a neural network
 
-![A small neural network. The words "The filter removes the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: noise 67%, echo 24%, peak 9%. Thick lines show the strongest connections](../../../docs/images/01-what-is-an-llm/neural-network.svg)
+![A small neural network. The words "The filter removes the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: noise 67%, echo 24%, peak 9%. Thick lines show the strongest connections](../../../docs/images/01-1-what-is-an-llm/neural-network.svg)
 
 1. **Text**: tokens enter as numbers.
 2. **Connections**: each one has a **weight**.
@@ -134,7 +134,7 @@ In engineering professions, the model writes from what it learned during trainin
 
 ## A short history of LLMs
 
-![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../../docs/images/01-what-is-an-llm/history.svg)
+![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../../docs/images/01-1-what-is-an-llm/history.svg)
 
 - **2017**: the Transformer reads all the words in parallel.
 - **End of 2022**: ChatGPT opens LLMs to everyone.
@@ -173,7 +173,7 @@ The text is cut into tokens, and each token becomes a list of numbers.
 
 ## From text to numbers
 
-![The word demodulation is cut into three tokens: dem, od and ulation. Each token becomes a number, then a vector](../../../docs/images/01-what-is-an-llm/tokens.svg)
+![The word demodulation is cut into three tokens: dem, od and ulation. Each token becomes a number, then a vector](../../../docs/images/01-1-what-is-an-llm/tokens.svg)
 
 1. **Text**: one word.
 2. **Tokens**: three pieces.
@@ -204,7 +204,7 @@ The list contains whole words, but also parts of words, so the model can represe
 
 ## Embeddings
 
-![Map of nine words. The parts of a signal noise, echo and peak are in one area, the actions filter, record and measure in another, and the fruits banana, apple and orange in a third. A short line links noise and echo, and a long dashed line links noise and banana](../../../docs/images/01-what-is-an-llm/embeddings.svg)
+![Map of nine words. The parts of a signal noise, echo and peak are in one area, the actions filter, record and measure in another, and the fruits banana, apple and orange in a third. A short line links noise and echo, and a long dashed line links noise and banana](../../../docs/images/01-1-what-is-an-llm/embeddings.svg)
 
 An **embedding** is the vector of a token. Tokens used in similar sentences get similar vectors.
 
@@ -226,7 +226,7 @@ Many layers combine the information of the text. The last one gives a probabilit
 
 ## The Transformer architecture
 
-![Tokens become vectors, pass through many layers made of attention and a feed-forward network, and give probabilities](../../../docs/images/01-what-is-an-llm/transformer.svg)
+![Tokens become vectors, pass through many layers made of attention and a feed-forward network, and give probabilities](../../../docs/images/01-1-what-is-an-llm/transformer.svg)
 
 1. **Vectors**: one per token.
 2. **Attention**: tokens share information.
@@ -244,7 +244,7 @@ In attention, each vector receives information from the previous tokens. The fee
 
 ## Attention
 
-![In the sentence The signal is noisy, so it, a strong link goes from it back to signal, and weak links go to the other words](../../../docs/images/01-what-is-an-llm/attention.svg)
+![In the sentence The signal is noisy, so it, a strong link goes from it back to signal, and weak links go to the other words](../../../docs/images/01-1-what-is-an-llm/attention.svg)
 
 **Attention** computes how much each token should use the previous ones. Here, “it” uses “signal” a lot.
 
@@ -278,7 +278,7 @@ The last layer gives one score to each token of the vocabulary. In the formula, 
 
 ## Generation
 
-![The model reads the text, gives a probability to each token, and one is chosen. The new token joins the text and the loop starts again](../../../docs/images/01-what-is-an-llm/writing-loop.svg)
+![The model reads the text, gives a probability to each token, and one is chosen. The new token joins the text and the loop starts again](../../../docs/images/01-1-what-is-an-llm/writing-loop.svg)
 
 1. **Text**: all the text so far.
 2. **Model**: one score per token.
@@ -315,7 +315,7 @@ Pre-training teaches the model to predict text. Post-training turns it into an a
 
 ## The two stages of training
 
-![Pre-training turns raw text into a base model, which continues a text. Post-training uses examples and feedback to produce an assistant, which follows instructions](../../../docs/images/01-what-is-an-llm/training.svg)
+![Pre-training turns raw text into a base model, which continues a text. Post-training uses examples and feedback to produce an assistant, which follows instructions](../../../docs/images/01-1-what-is-an-llm/training.svg)
 
 1. **Raw text**: web, books and code.
 2. **Base model**: it continues a text.
@@ -332,7 +332,7 @@ The feedback is made of examples of good answers, and rankings of several answer
 
 ## Pre-training
 
-![Loop of pre-training. The text The filter removes the enters the model. The model gives only 5% to the token noise. The loss compares this answer with the real next token, noise. An arrow goes back to the model and adjusts its parameters, so that noise gets more than 5% next time](../../../docs/images/01-what-is-an-llm/pre-training-loop.svg)
+![Loop of pre-training. The text The filter removes the enters the model. The model gives only 5% to the token noise. The loss compares this answer with the real next token, noise. An arrow goes back to the model and adjusts its parameters, so that noise gets more than 5% next time](../../../docs/images/01-1-what-is-an-llm/pre-training-loop.svg)
 
 1. **Text**: the beginning of a real text.
 2. **Prediction**: “noise” gets only 5%.

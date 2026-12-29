@@ -9,9 +9,9 @@ Run from the root of the repository:
 
 ```bash
 npm install                                            # first time only
-npm run export -- 01-what-is-an-llm                    # lesson, slides and lab
-npm run export -- 01-what-is-an-llm --only handout     # or: --only slides, --only lab
-npm run export -- 01-what-is-an-llm --out /tmp/preview # write somewhere else
+npm run export -- 01-1-what-is-an-llm                    # lesson, slides and lab
+npm run export -- 01-1-what-is-an-llm --only handout     # or: --only slides, --only lab
+npm run export -- 01-1-what-is-an-llm --out /tmp/preview # write somewhere else
 npm run export -- --example --design pixel             # every layout, in one design
 ```
 

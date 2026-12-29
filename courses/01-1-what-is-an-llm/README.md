@@ -1,4 +1,4 @@
-<h1><img alt="What is an LLM?" src="../../docs/images/01-what-is-an-llm/header.svg" width="100%"></h1>
+<h1><img alt="What is an LLM?" src="../../docs/images/01-1-what-is-an-llm/header.svg" width="100%"></h1>
 
 **What is a large language model, and how does it work?**
 
@@ -76,8 +76,8 @@ The diagram shows a very small network that predicts the token after "The filter
 
 <div align="center">
 
-![A small neural network. The words "The filter removes the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: noise 67%, echo 24%, peak 9%. Thick lines show the strongest connections](../../docs/images/01-what-is-an-llm/neural-network.svg#gh-light-mode-only)
-![A small neural network. The words "The filter removes the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: noise 67%, echo 24%, peak 9%. Thick lines show the strongest connections](../../docs/images/01-what-is-an-llm/neural-network-dark.svg#gh-dark-mode-only)
+![A small neural network. The words "The filter removes the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: noise 67%, echo 24%, peak 9%. Thick lines show the strongest connections](../../docs/images/01-1-what-is-an-llm/neural-network.svg#gh-light-mode-only)
+![A small neural network. The words "The filter removes the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: noise 67%, echo 24%, peak 9%. Thick lines show the strongest connections](../../docs/images/01-1-what-is-an-llm/neural-network-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -135,8 +135,8 @@ The timeline shows the main steps. The years between 1997 and 2013 are cut, and 
 
 <div align="center">
 
-![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-what-is-an-llm/history.svg#gh-light-mode-only)
-![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-what-is-an-llm/history-dark.svg#gh-dark-mode-only)
+![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-1-what-is-an-llm/history.svg#gh-light-mode-only)
+![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-1-what-is-an-llm/history-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -219,8 +219,8 @@ The diagram shows the four steps for one word.
 
 <div align="center">
 
-![The word demodulation is cut into three tokens: dem, od and ulation. Each token becomes a number, then a vector](../../docs/images/01-what-is-an-llm/tokens.svg#gh-light-mode-only)
-![The word demodulation is cut into three tokens: dem, od and ulation. Each token becomes a number, then a vector](../../docs/images/01-what-is-an-llm/tokens-dark.svg#gh-dark-mode-only)
+![The word demodulation is cut into three tokens: dem, od and ulation. Each token becomes a number, then a vector](../../docs/images/01-1-what-is-an-llm/tokens.svg#gh-light-mode-only)
+![The word demodulation is cut into three tokens: dem, od and ulation. Each token becomes a number, then a vector](../../docs/images/01-1-what-is-an-llm/tokens-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -260,8 +260,8 @@ We can see each vector as a point on a map. The diagram shows nine words on this
 
 <div align="center">
 
-![Map of nine words. The parts of a signal noise, echo and peak are in one area, the actions filter, record and measure in another, and the fruits banana, apple and orange in a third. A short line links noise and echo, and a long dashed line links noise and banana](../../docs/images/01-what-is-an-llm/embeddings.svg#gh-light-mode-only)
-![Map of nine words. The parts of a signal noise, echo and peak are in one area, the actions filter, record and measure in another, and the fruits banana, apple and orange in a third. A short line links noise and echo, and a long dashed line links noise and banana](../../docs/images/01-what-is-an-llm/embeddings-dark.svg#gh-dark-mode-only)
+![Map of nine words. The parts of a signal noise, echo and peak are in one area, the actions filter, record and measure in another, and the fruits banana, apple and orange in a third. A short line links noise and echo, and a long dashed line links noise and banana](../../docs/images/01-1-what-is-an-llm/embeddings.svg#gh-light-mode-only)
+![Map of nine words. The parts of a signal noise, echo and peak are in one area, the actions filter, record and measure in another, and the fruits banana, apple and orange in a third. A short line links noise and echo, and a long dashed line links noise and banana](../../docs/images/01-1-what-is-an-llm/embeddings-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -299,8 +299,8 @@ Most LLMs use the same architecture, called the **Transformer**. Researchers at 
 
 <div align="center">
 
-![The vectors pass through many layers, made of attention and a feed-forward network. Softmax then gives the probabilities](../../docs/images/01-what-is-an-llm/transformer.svg#gh-light-mode-only)
-![The vectors pass through many layers, made of attention and a feed-forward network. Softmax then gives the probabilities](../../docs/images/01-what-is-an-llm/transformer-dark.svg#gh-dark-mode-only)
+![The vectors pass through many layers, made of attention and a feed-forward network. Softmax then gives the probabilities](../../docs/images/01-1-what-is-an-llm/transformer.svg#gh-light-mode-only)
+![The vectors pass through many layers, made of attention and a feed-forward network. Softmax then gives the probabilities](../../docs/images/01-1-what-is-an-llm/transformer-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -321,8 +321,8 @@ noisy, so it needs a filter".
 
 <div align="center">
 
-![In the sentence "The signal is noisy, so it", a strong link goes from "it" back to "signal", and weak links go to the other words](../../docs/images/01-what-is-an-llm/attention.svg#gh-light-mode-only)
-![In the sentence "The signal is noisy, so it", a strong link goes from "it" back to "signal", and weak links go to the other words](../../docs/images/01-what-is-an-llm/attention-dark.svg#gh-dark-mode-only)
+![In the sentence "The signal is noisy, so it", a strong link goes from "it" back to "signal", and weak links go to the other words](../../docs/images/01-1-what-is-an-llm/attention.svg#gh-light-mode-only)
+![In the sentence "The signal is noisy, so it", a strong link goes from "it" back to "signal", and weak links go to the other words](../../docs/images/01-1-what-is-an-llm/attention-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -385,8 +385,8 @@ text to predict the next token. This process is called **autoregressive** genera
 
 <div align="center">
 
-![The model reads the text, gives a probability to each token, and one is chosen. The new token joins the text and the loop starts again](../../docs/images/01-what-is-an-llm/writing-loop.svg#gh-light-mode-only)
-![The model reads the text, gives a probability to each token, and one is chosen. The new token joins the text and the loop starts again](../../docs/images/01-what-is-an-llm/writing-loop-dark.svg#gh-dark-mode-only)
+![The model reads the text, gives a probability to each token, and one is chosen. The new token joins the text and the loop starts again](../../docs/images/01-1-what-is-an-llm/writing-loop.svg#gh-light-mode-only)
+![The model reads the text, gives a probability to each token, and one is chosen. The new token joins the text and the loop starts again](../../docs/images/01-1-what-is-an-llm/writing-loop-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -447,8 +447,8 @@ The diagram shows the two stages, and what each one produces.
 
 <div align="center">
 
-![Pre-training turns raw text into a base model, which continues a text. Post-training uses examples and feedback to produce an assistant, which follows instructions](../../docs/images/01-what-is-an-llm/training.svg#gh-light-mode-only)
-![Pre-training turns raw text into a base model, which continues a text. Post-training uses examples and feedback to produce an assistant, which follows instructions](../../docs/images/01-what-is-an-llm/training-dark.svg#gh-dark-mode-only)
+![Pre-training turns raw text into a base model, which continues a text. Post-training uses examples and feedback to produce an assistant, which follows instructions](../../docs/images/01-1-what-is-an-llm/training.svg#gh-light-mode-only)
+![Pre-training turns raw text into a base model, which continues a text. Post-training uses examples and feedback to produce an assistant, which follows instructions](../../docs/images/01-1-what-is-an-llm/training-dark.svg#gh-dark-mode-only)
 
 </div>
 
@@ -464,8 +464,8 @@ repeated on very large amounts of text. Here, the real text is "The filter remov
 
 <div align="center">
 
-![Loop of pre-training. The text The filter removes the enters the model. The model gives only 5% to the token noise. The loss compares this answer with the real next token, noise. An arrow goes back to the model and adjusts its parameters, so that noise gets more than 5% next time](../../docs/images/01-what-is-an-llm/pre-training-loop.svg#gh-light-mode-only)
-![Loop of pre-training. The text The filter removes the enters the model. The model gives only 5% to the token noise. The loss compares this answer with the real next token, noise. An arrow goes back to the model and adjusts its parameters, so that noise gets more than 5% next time](../../docs/images/01-what-is-an-llm/pre-training-loop-dark.svg#gh-dark-mode-only)
+![Loop of pre-training. The text The filter removes the enters the model. The model gives only 5% to the token noise. The loss compares this answer with the real next token, noise. An arrow goes back to the model and adjusts its parameters, so that noise gets more than 5% next time](../../docs/images/01-1-what-is-an-llm/pre-training-loop.svg#gh-light-mode-only)
+![Loop of pre-training. The text The filter removes the enters the model. The model gives only 5% to the token noise. The loss compares this answer with the real next token, noise. An arrow goes back to the model and adjusts its parameters, so that noise gets more than 5% next time](../../docs/images/01-1-what-is-an-llm/pre-training-loop-dark.svg#gh-dark-mode-only)
 
 </div>
 

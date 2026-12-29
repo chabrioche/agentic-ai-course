@@ -12,7 +12,7 @@ A model does not read words. It reads **tokens**: small pieces of text, often sh
 
 ## Before you start
 
-Read [the first topic](../../courses/01-what-is-an-llm/README.md).
+Read [the first topic](../../courses/01-1-what-is-an-llm/README.md).
 
 ## What does a model see?
 
