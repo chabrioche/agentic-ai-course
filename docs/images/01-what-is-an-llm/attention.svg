@@ -2,16 +2,16 @@
   <rect class="back" x="-46" y="-46" width="1228" height="547" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
   <text x="70" y="284" font-size="36" font-weight="700">The</text>
   <rect class="box box-you" x="150" y="230" width="170" height="84" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
-  <text x="235" y="284" font-size="36" font-weight="700">report</text>
+  <text x="235" y="284" font-size="36" font-weight="700">signal</text>
   <text x="390" y="284" font-size="36" font-weight="700">is</text>
-  <text x="505" y="284" font-size="36" font-weight="700">late</text>
-  <text x="685" y="284" font-size="36" font-weight="700">because</text>
+  <text x="505" y="284" font-size="36" font-weight="700">noisy,</text>
+  <text x="685" y="284" font-size="36" font-weight="700">so</text>
   <rect class="box box-main" x="830" y="230" width="100" height="84" fill="#8fb8f2"/>
   <text x="880" y="284" font-size="36" font-weight="700">it</text>
   <text x="1040" y="284">needs ...</text>
   <path class="line" d="M880 230C880 20 235 20 235 206" fill="none" stroke="#101a33" stroke-width="7"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(235 228) rotate(90)"/>
-  <text x="568" y="48">strong link: “it” means “report”</text>
+  <text x="568" y="48">strong link: “it” means “signal”</text>
   <path class="line" d="M880 316C880 430 70 430 70 306" fill="none" stroke="#101a33" stroke-width="2" stroke-dasharray="4 8"/>
   <path class="line" d="M880 316C880 430 390 430 390 306" fill="none" stroke="#101a33" stroke-width="2" stroke-dasharray="4 8"/>
   <path class="line" d="M880 316C880 400 505 400 505 306" fill="none" stroke="#101a33" stroke-width="2" stroke-dasharray="4 8"/>

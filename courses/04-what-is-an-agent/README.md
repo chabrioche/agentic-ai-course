@@ -177,7 +177,7 @@ the model.
 
 ### The loop
 
-A model only reads and writes tokens (see [lesson 1.1](../01-what-is-an-llm/README.md#what-is-the-difference-between-a-model-and-an-application)).
+A model only reads and writes tokens (see [lesson 1.2](../01-2-run-and-choose-an-llm/README.md#what-is-the-difference-between-a-model-and-an-application)).
 The application around it therefore runs the loop.
 
 <div align="center">

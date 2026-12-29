@@ -1,4 +1,4 @@
-<h1><img alt="Lab: What is an LLM?" src="../../../docs/images/01-what-is-an-llm/lab-header.svg" width="100%"></h1>
+<h1><img alt="Lab: Run and choose an LLM" src="../../../docs/images/01-2-run-and-choose-an-llm/lab-header.svg" width="100%"></h1>
 
 **Ask questions to a small LLM on your own computer, and observe how it works.**
 
@@ -18,13 +18,21 @@
 
 ## Goal
 
-A company wants to know if a model can run on its own computers, so that its documents stay there. You test this with a
-small [open-weight model](../README.md#closed--and-open-weight-models), in two applications:
+A company measures the vibration of its machines. It wants to know if a model can run on its own computers, so that its 
+measurement reports stay there. You test this with a small [open-weight model](../README.md#closed--and-open-weight-models), in two applications:
 
 - **Ollama** downloads a model and runs it on your computer.
 - **OpenCode** is a coding agent for the terminal. It shows how many tokens a conversation uses.
 
-Read the [lesson](../README.md) first. Each step of this lab links to the part that explains what you observe.
+Read [lesson 1.1](../../01-what-is-an-llm/README.md) and [lesson 1.2](../README.md) first. Each step of this lab links to the
+part that explains what you observe.
+
+You only need three ideas about signals:
+
+- A **signal** is a quantity that changes over time, such as a sound or a vibration. Its **frequency** is the number of
+  vibrations per second, in hertz (Hz).
+- The **sampling rate** is the number of values that we record per second.
+- **Noise** is the part of the signal that we do not want. A **filter** reduces some frequencies, for example to remove noise.
 
 <p>
   <img alt="" src="../../../docs/images/sections/section-1.svg" width="100%">
@@ -35,7 +43,7 @@ Read the [lesson](../README.md) first. Each step of this lab links to the part t
 1. Install [Ollama](https://ollama.com/download), then open it.
 2. Install OpenCode with the instructions for your system on [opencode.ai/docs](https://opencode.ai/docs/). If you
    already have Node.js, this command works too: `npm install -g @opencode/cli`.
-3. Download this repository, and open a terminal in the folder `courses/01-what-is-an-llm/lab/starter`.
+3. Download this repository, and open a terminal in the folder `courses/01-2-run-and-choose-an-llm/lab/starter`.
 4. Download the model, then create the two versions used in this lab:
 
 ```bash
@@ -60,7 +68,7 @@ versions use the same file, with different settings.
 
 ## Step 1: ask your first questions
 
-*In the lesson: [the role of each part](../README.md#the-role-of-each-part) and
+*In lesson 1.2: [the role of each part](../README.md#the-role-of-each-part) and
 [the memory that a model needs](../README.md#the-memory-that-a-model-needs).*
 
 Start a conversation with the model:
@@ -72,8 +80,10 @@ ollama run course-llm
 Ollama is the application, and Qwen2.5 is the model. Ask three questions about a subject that you know well. For example:
 
 ```text
-What is a neural network? Answer in two sentences.
+What is a low-pass filter? Answer in two sentences.
 ```
+
+A low-pass filter keeps the low frequencies and reduces the high ones. Compare this definition with the answer.
 
 Then turn off your internet connection, and ask another question. Turn it on again, and type `/show info` to see the
 characteristics of the model.
@@ -91,7 +101,7 @@ starts with `Q4`: the parameters are stored in about 4 bits.
 
 ## Step 2: change the temperature
 
-*In the lesson: [from scores to probabilities](../README.md#from-scores-to-probabilities).*
+*In lesson 1.1: [from scores to probabilities](../../01-what-is-an-llm/README.md#from-scores-to-probabilities).*
 
 In the same conversation, set the temperature to 0. The command `/clear` removes the previous messages, so that each
 test starts from the same point.
@@ -99,13 +109,13 @@ test starts from the same point.
 ```text
 /set parameter temperature 0
 /clear
-Suggest a name for a coffee shop. Answer with the name only.
+Suggest a name for a noise filter. Answer with the name only.
 ```
 
 Repeat the last two lines three times. Then type `/set parameter temperature 1.5`, and do the same.
 
-**Check:** the answers are the same, or almost, at temperature 0, and they vary at 1.5. We obtained "The Beanista" three
-times at 0, then "Mocha's Roastery", "Mocha Delight" and "Cup of Joy Coffee" at 1.5.
+**Check:** the answers are the same, or almost, at temperature 0, and they vary at 1.5. We obtained "NoiseXpert" three
+times at 0, then "NoiseX Shield", "SoundGuard" and "DigitalEchoFilter" at 1.5.
 
 <details>
 <summary>Hint</summary>
@@ -115,15 +125,13 @@ previous answers.
 
 </details>
 
-<!-- page break -->
-
 <p>
   <img alt="" src="../../../docs/images/sections/section-4.svg" width="100%">
 </p>
 
 ## Step 3: count the tokens
 
-*In the lesson: [tokenization](../README.md#tokenization) and [why it is difficult on a PC](../README.md#why-it-is-difficult-on-a-pc).*
+*In lesson 1.1: [tokenization](../../01-what-is-an-llm/README.md#tokenization). In lesson 1.2: [why it is difficult on a PC](../README.md#why-it-is-difficult-on-a-pc).*
 
 Ollama can display the number of tokens after each answer:
 
@@ -131,7 +139,7 @@ Ollama can display the number of tokens after each answer:
 /set parameter temperature 0
 /set verbose
 /clear
-The report is late because it needs a signature.
+The signal is noisy, so it needs a filter.
 ```
 
 Three lines are important:
@@ -142,7 +150,7 @@ Three lines are important:
 
 Type `/clear`, then send the same sentence in another language. Compare the two numbers of tokens that the model reads.
 
-**Check:** the two numbers are different. We obtained 39 tokens in English and 43 in French, at about 16 tokens per second
+**Check:** the two numbers are different. We obtained 40 tokens in English and 43 in French, at about 20 tokens per second
 without a graphics card.
 
 <details>
@@ -155,26 +163,28 @@ messages. They are the same in both tests.
 
 </details>
 
+<!-- page break -->
+
 <p>
   <img alt="" src="../../../docs/images/sections/section-5.svg" width="100%">
 </p>
 
 ## Step 4: test the memory
 
-*In the lesson: [a model without memory](../README.md#a-model-without-memory).*
+*In lesson 1.2: [a model without memory](../README.md#a-model-without-memory).*
 
-Keep the token counter on. Send the two messages of the example in the lesson, one after the other:
+Keep the token counter on. Send these two messages, one after the other, as in the example of the lesson:
 
 ```text
 /clear
-The meeting is on Monday.
-When is the meeting?
+The main frequency of my recording is 25 Hz.
+What is the main frequency of my recording?
 ```
 
 Look at the `prompt eval count` of each answer. Then type `/clear`, and ask only the second question again.
 
 **Check:** the second message makes the model read more tokens, because Ollama sends the whole conversation again. We
-obtained 35 tokens, then 66. After `/clear`, the model reads 34 tokens and does not know the day.
+obtained 41 tokens, then 157. After `/clear`, the model reads 38 tokens and does not know the frequency.
 
 Type `/bye` to leave Ollama.
 
@@ -184,7 +194,7 @@ Type `/bye` to leave Ollama.
 
 ## Step 5: watch the context window
 
-*In the next lesson: [what is a context window?](../../02-characteristics-of-an-llm/README.md#what-is-a-context-window)*
+*In lesson 2: [what is a context window?](../../02-characteristics-of-an-llm/README.md#what-is-a-context-window)*
 
 The **context window** is the text that the model can read at one time. Its size is limited, and counted in tokens. For
 `course-llm`, we set it to 8,192 tokens.
@@ -199,8 +209,9 @@ The line under the text field must show `Chat · course-llm:latest`. Then do thr
 
 1. **A short question.** Ask `What is a token in a language model? Answer in one sentence.` The number of tokens and the
    percentage of the window appear at the bottom of the screen.
-2. **A question with a document.** Type `@quarterly`, and press Enter to attach the file `quarterly.txt`, a fictional
-   report of about 650 words. In the same message, ask `Which ticket tool does the team prefer, and why?`
+2. **A question with a document.** Type `@vibration`, and press Enter to attach the file `vibration.txt`, a fictional
+   report of about 700 words on the vibration of a pump. In the same message, ask `Which filter does the team prefer, and
+   why?`
 3. **The same short question, with an agent.** Type `/new` to start a new conversation, and press Shift+Tab until the line
    shows `Build`. Ask the first question again. The answer can take one minute.
 
@@ -208,14 +219,14 @@ The image shows the second test on our computer. The number of tokens is highlig
 
 <div align="center">
 
-![A session in OpenCode. With the report, the conversation uses 1,200 tokens, 15% of the window](../../../docs/images/01-what-is-an-llm/lab-opencode-tokens.svg#gh-light-mode-only)
-![A session in OpenCode. With the report, the conversation uses 1,200 tokens, 15% of the window](../../../docs/images/01-what-is-an-llm/lab-opencode-tokens-dark.svg#gh-dark-mode-only)
+![A session in OpenCode. With the report, the conversation uses 1,200 tokens, 15% of the window](../../../docs/images/01-2-run-and-choose-an-llm/lab-opencode-tokens.svg#gh-light-mode-only)
+![A session in OpenCode. With the report, the conversation uses 1,200 tokens, 15% of the window](../../../docs/images/01-2-run-and-choose-an-llm/lab-opencode-tokens-dark.svg#gh-dark-mode-only)
 
 </div>
 
 > [!NOTE]
 > The image comes from a real session. We changed the colors, so your screen looks different.
-> The answer of the model contradicts itself: only its second choice, the first ticket tool, is correct.
+> Here, the answer is correct: the report prefers the low-pass filter.
 
 `Build` is the coding agent of OpenCode. With each request, it sends long instructions and the description of its tools.
 `Chat` is a simple agent that we made for this lab, without tools.
@@ -228,7 +239,7 @@ The image shows the second test on our computer. The number of tokens is highlig
   </tr>
   <tr>
     <td>1. Chat, short question</td>
-    <td align="center">201 tokens, 2%</td>
+    <td align="center">195 tokens, 2%</td>
     <td></td>
   </tr>
   <tr>
@@ -258,12 +269,12 @@ Use the second version of the model, with a window of only 2,048 tokens. In Open
 
 1. Type `/new`, and press Shift+Tab until the line shows `Chat`.
 2. Type `/models`, and choose `course-llm-small:latest`.
-3. Send these four messages, one after the other. For the second and the third, attach the report with `@quarterly`:
+3. Send these four messages, one after the other. For the second and the third, attach the report with `@vibration`:
 
 ```text
 My name is Lina.
-@quarterly.txt What was the budget of the quarter?
-@quarterly.txt What is the main risk?
+@vibration.txt What was the sampling rate?
+@vibration.txt What is the main risk?
 What is my name?
 ```
 
@@ -272,21 +283,22 @@ shows the difference.
 
 <div align="center">
 
-![In the large window, the name and two reports fit, with free space. In the small window, only the last report fits. The name and the first report are left out](../../../docs/images/01-what-is-an-llm/lab-context-window.svg#gh-light-mode-only)
-![In the large window, the name and two reports fit, with free space. In the small window, only the last report fits. The name and the first report are left out](../../../docs/images/01-what-is-an-llm/lab-context-window-dark.svg#gh-dark-mode-only)
+![In the large window, the name and two reports fit, with free space. In the small window, only the last report fits. The name and the first report are left out](../../../docs/images/01-2-run-and-choose-an-llm/lab-context-window.svg#gh-light-mode-only)
+![In the large window, the name and two reports fit, with free space. In the small window, only the last report fits. The name and the first report are left out](../../../docs/images/01-2-run-and-choose-an-llm/lab-context-window-dark.svg#gh-dark-mode-only)
 
 </div>
 
 1. **Large window**: all the messages fit, so the model can read the name.
 2. **Small window**: the messages do not fit. Ollama leaves out the oldest ones, and does not show a warning.
 
-**Check:** the small version does not find the name, and the large version finds it. With the small version, we saw 9%, 55%,
-101%, then 51%: the percentage falls when Ollama leaves out the oldest messages.
+**Check:** the small version does not find the name, and the large version finds it. With the small version, we saw 9%, 57%,
+59%, then 60%. The third message adds a whole report, but the percentage stays almost the same, because Ollama leaves out the
+oldest messages.
 
 <details>
 <summary>Hint</summary>
 
-Attach the file with Enter, and do not only type its name. OpenCode then displays `file quarterly.txt` under your
+Attach the file with Enter, and do not only type its name. OpenCode then displays `file vibration.txt` under your
 message.
 
 </details>
@@ -294,7 +306,7 @@ message.
 > [!TIP]
 > **Go further**
 >
-> - Compare with a [base model](../README.md#pre-training), which had no post-training. Run `ollama run qwen2.5:0.5b-base`
+> - Compare with a [base model](../../01-what-is-an-llm/README.md#pre-training), which had no post-training. Run `ollama run qwen2.5:0.5b-base`
 >   (398 MB), and ask `What is the capital of France?` It continues the text, and it does not always stop. Press Ctrl+C to
 >   interrupt it. This model is also smaller, so the training is not the only difference.
 > - Open `Modelfile`, change `num_ctx` to `4096`, and create the model again. Change the `context` value in

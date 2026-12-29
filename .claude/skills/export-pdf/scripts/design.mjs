@@ -15,7 +15,8 @@ export function designFolder(design) {
   return folder
 }
 
-// "02-topic" is lesson 2. When a lesson has an introduction in "01-0-topic", they are lessons 1.0 and 1.1.
+// "02-topic" is lesson 2. When a lesson has an introduction in "01-0-topic", they are lessons 1.0 and 1.1,
+// and "01-2-topic" is lesson 1.2.
 export function lessonNumber(topic) {
   const [, main, part] = topic.match(/^(\d+)(?:-(\d+))?-/) ?? []
   if (!main) return topic

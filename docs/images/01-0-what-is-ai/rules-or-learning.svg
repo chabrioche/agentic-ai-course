@@ -13,12 +13,12 @@
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(958 78) rotate(0)"/>
   <rect class="box box-tool" x="962" y="4" width="172" height="148" fill="#e3e8f1"/>
   <text x="1048" y="51" font-size="36" font-weight="700">Result</text>
-  <text x="1048" y="93">spam or</text>
+  <text x="1048" y="93">fault or</text>
   <text x="1048" y="129">normal</text>
   <text x="2" y="318" text-anchor="start" font-size="36" font-weight="700">Learning</text>
   <rect class="box box-you" x="200" y="234" width="330" height="148" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="365" y="299" font-size="36" font-weight="700">Examples</text>
-  <text x="365" y="341">emails already sorted</text>
+  <text x="365" y="341">recordings with labels</text>
   <path class="line" d="M530 308H580" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(598 308) rotate(0)"/>
   <rect class="box box-main" x="602" y="234" width="300" height="148" fill="#8fb8f2"/>
@@ -28,6 +28,6 @@
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(958 308) rotate(0)"/>
   <rect class="box box-tool" x="962" y="234" width="172" height="148" fill="#e3e8f1"/>
   <text x="1048" y="281" font-size="36" font-weight="700">Result</text>
-  <text x="1048" y="323">spam or</text>
+  <text x="1048" y="323">fault or</text>
   <text x="1048" y="359">normal</text>
 </svg>

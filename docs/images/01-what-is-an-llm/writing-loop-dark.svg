@@ -11,8 +11,8 @@
   <rect class="back" x="-46" y="-46" width="1228" height="482" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
   <rect class="box box-you" x="2" y="20" width="300" height="170" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
   <text x="152" y="76" font-size="36" font-weight="700">Text</text>
-  <text x="152" y="118">“Please find</text>
-  <text x="152" y="160">attached the”</text>
+  <text x="152" y="118">“The filter</text>
+  <text x="152" y="160">removes the”</text>
   <path class="line" d="M302 105H372" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(390 105) rotate(0)"/>
   <rect class="box box-main" x="394" y="20" width="250" height="170" fill="#8fb8f2"/>
@@ -22,15 +22,15 @@
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(732 105) rotate(0)"/>
   <rect class="box box-tool" x="736" y="20" width="398" height="170" fill="#e3e8f1"/>
   <text x="955" y="232" text-anchor="start">probabilities</text>
-  <text x="764" y="68" text-anchor="start">report</text>
+  <text x="764" y="68" text-anchor="start">noise</text>
   <rect class="arrow" x="890" y="48" width="170" height="22"/>
-  <text x="764" y="113" text-anchor="start">file</text>
+  <text x="764" y="113" text-anchor="start">echo</text>
   <rect class="arrow" x="890" y="93" width="90" height="22"/>
-  <text x="764" y="158" text-anchor="start">invoice</text>
+  <text x="764" y="158" text-anchor="start">peak</text>
   <rect class="arrow" x="890" y="138" width="60" height="22"/>
   <path class="line" d="M935 190V300Q935 322 913 322H174Q152 322 152 300V210" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(152 192) rotate(-90)"/>
-  <text x="560" y="304">“report” is added to the text</text>
+  <text x="560" y="304">“noise” is added to the text</text>
   <text x="544" y="366">One pass for each token</text>
   <circle class="box" cx="32" cy="50" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
   <text x="32" y="60">1</text>

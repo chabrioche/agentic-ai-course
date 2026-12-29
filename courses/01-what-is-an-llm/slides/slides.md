@@ -16,7 +16,7 @@ What is a large language model, and how does it work?
 Pierre Chabriel
 
 <!--
-The session follows the path of a text through the model: representation, computation, training. It then presents the application around the model, the computing power that a model needs, and the types of models.
+The session follows the path of a text through the model: representation, computation, training. The next session presents the application around the model, the computing power that a model needs, and the types of models.
 -->
 
 ---
@@ -26,11 +26,9 @@ The session follows the path of a text through the model: representation, comput
 ## What you will learn
 
 1. Define an LLM, and know its history
-2. Describe the path from a text to the next token
-3. Distinguish the training of a model from its use
-4. Separate the model from the application around it
-5. Explain why an LLM needs a GPU and a lot of memory
-6. Compare the types of models
+2. Explain how a text becomes numbers
+3. Describe the path from these numbers to the next token
+4. Distinguish the training of a model from its use
 
 ---
 
@@ -48,10 +46,10 @@ An LLM (large language model) is a program that predicts the next piece of a tex
 
 - This piece is called a **token**: a word or a part of a word.
 - The model gives a **probability** to every possible token.
-- After “Please find attached the”, “report” is likely, “banana” is not.
+- After “The filter removes the”, “noise” is likely, “banana” is not.
 
 <!--
-It learned to do this from very large amounts of text. An LLM is a function: it takes a sequence of tokens, and returns a probability for every token that could come next. The definition is short, but the rest of the session depends on it.
+It learned to do this from very large amounts of text. An LLM is a function: it takes a sequence of tokens, and returns a probability for every token that could come next. Many examples come from signal processing. A signal is a quantity that changes over time, such as a sound or the vibration of a machine. Noise is the part of a signal that we do not want. A filter keeps a part of a signal, and reduces the rest. The definition is short, but the rest of the session depends on it.
 -->
 
 ---
@@ -60,8 +58,8 @@ It learned to do this from very large amounts of text. An LLM is a function: it 
 
 ## From one token to a full answer
 
-1. **Read** all the text: “Please find attached the”
-2. **Choose** the next token: “report”
+1. **Read** all the text: “The filter removes the”
+2. **Choose** the next token: “noise”
 3. **Add** it to the text, then start again
 
 <!--
@@ -79,7 +77,7 @@ An LLM predicts only one token at a time. The same three steps are repeated unti
 - A **foundation model** is the base of many applications.
 
 <!--
-Deep learning is the part of AI that uses neural networks with many layers. The lesson What is AI? presents these fields, and the tasks for which another type of AI is better. The same LLM can summarize a report, translate an email or write a program: this is why we call it a foundation model.
+Deep learning is the part of AI that uses neural networks with many layers. The lesson What is AI? presents these fields, and the tasks for which another type of AI is better. The same LLM can summarize a measurement report, translate it or write a program: this is why we call it a foundation model.
 -->
 
 ---
@@ -88,7 +86,7 @@ Deep learning is the part of AI that uses neural networks with many layers. The 
 
 ## Inside a neural network
 
-![A small neural network. The words "Please find attached the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: report 67%, file 24%, invoice 9%. Thick lines show the strongest connections](../../../docs/images/01-what-is-an-llm/neural-network.svg)
+![A small neural network. The words "The filter removes the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: noise 67%, echo 24%, peak 9%. Thick lines show the strongest connections](../../../docs/images/01-what-is-an-llm/neural-network.svg)
 
 1. **Text**: tokens enter as numbers.
 2. **Connections**: each one has a **weight**.
@@ -96,7 +94,7 @@ Deep learning is the part of AI that uses neural networks with many layers. The 
 4. **Next token**: one probability each.
 
 <!--
-Each line sends a number to the next layer, and multiplies it by its weight. Each neuron adds the numbers that it receives, and sends a result to the next layer. The thick lines contribute the most to "report". The model does not choose one path. It computes all the connections, and some of them count more than others. The diagram is simplified and its values are invented. In the diagrams of a process, pale blue with an outline enters the model, darker blue is the model, and gray is what the model or the application produces.
+Each line sends a number to the next layer, and multiplies it by its weight. Each neuron adds the numbers that it receives, and sends a result to the next layer. The thick lines contribute the most to "noise". The model does not choose one path. It computes all the connections, and some of them count more than others. A simple digital filter does the same calculation: it multiplies each measurement by a weight, then adds the results. For example, it replaces 4, 8 and 6 by their average, with a weight of 1/3 for each, and the result is 6. An engineer often chooses the weights of a filter, but an LLM learns its weights from data. A neuron also applies one more function to its result. The diagram is simplified and its values are invented. In the diagrams of a process, pale blue with an outline enters the model, darker blue is the model, and gray is what the model or the application produces.
 -->
 
 ---
@@ -124,7 +122,7 @@ The weights of the connections are parameters. The small network of the previous
 
 - An LLM can write **technical content**.
 - With an application, it can use **tools** to check its work.
-- For example, it writes a program, reads the errors of the tests, then corrects it.
+- For example, it writes a program that filters a signal, reads the errors of the tests, then corrects it.
 
 <!--
 In engineering professions, the model writes from what it learned during training. The application runs the tests and sends the errors back to the model.
@@ -175,7 +173,7 @@ The text is cut into tokens, and each token becomes a list of numbers.
 
 ## From text to numbers
 
-![The word unbelievable is cut into three tokens: un, bel and ievable. Each token becomes a number, then a vector](../../../docs/images/01-what-is-an-llm/tokens.svg)
+![The word demodulation is cut into three tokens: dem, od and ulation. Each token becomes a number, then a vector](../../../docs/images/01-what-is-an-llm/tokens.svg)
 
 1. **Text**: one word.
 2. **Tokens**: three pieces.
@@ -183,7 +181,7 @@ The text is cut into tokens, and each token becomes a list of numbers.
 4. **Vectors**: lists of numbers.
 
 <!--
-Each token is replaced by its position in a fixed list. This number has no meaning in itself. It is then replaced by a vector, and the model computes with these vectors. The tokens and numbers are real, from the o200k_base vocabulary of OpenAI. The values of the vectors are invented.
+Demodulation is the recovery of a message from a radio signal. Each token is replaced by its position in a fixed list. This number has no meaning in itself. It is then replaced by a vector, and the model computes with these vectors. The tokens and numbers are real, from the o200k_base vocabulary of OpenAI. The values of the vectors are invented.
 -->
 
 ---
@@ -206,12 +204,12 @@ The list contains whole words, but also parts of words, so the model can represe
 
 ## Embeddings
 
-![Map of nine words. The documents report, file and invoice are in one area, the actions send, write and read in another, and the fruits banana, apple and orange in a third. A short line links report and file, and a long dashed line links report and banana](../../../docs/images/01-what-is-an-llm/embeddings.svg)
+![Map of nine words. The parts of a signal noise, echo and peak are in one area, the actions filter, record and measure in another, and the fruits banana, apple and orange in a third. A short line links noise and echo, and a long dashed line links noise and banana](../../../docs/images/01-what-is-an-llm/embeddings.svg)
 
 An **embedding** is the vector of a token. Tokens used in similar sentences get similar vectors.
 
 <!--
-The model learns the values during training. 1. Close points: "report" and "file" are used in similar sentences. 2. Distant points: "report" and "banana" are rarely used in the same way. The positions are invented, and the map has only two dimensions. In Llama 3, a vector has 4,096 values in the 8B model and 16,384 in the 405B model. The model also receives the position of each token, because the order of the words changes the meaning of a sentence.
+The model learns the values during training. 1. Close points: "noise" and "echo" are used in similar sentences. 2. Distant points: "noise" and "banana" are rarely used in the same way. The positions are invented, and the map has only two dimensions. In Llama 3, a vector has 4,096 values in the 8B model and 16,384 in the 405B model. The model also receives the position of each token, because the order of the words changes the meaning of a sentence.
 -->
 
 ---
@@ -246,12 +244,12 @@ In attention, each vector receives information from the previous tokens. The fee
 
 ## Attention
 
-![In the sentence The report is late because it, a strong link goes from it back to report, and weak links go to the other words](../../../docs/images/01-what-is-an-llm/attention.svg)
+![In the sentence The signal is noisy, so it, a strong link goes from it back to signal, and weak links go to the other words](../../../docs/images/01-what-is-an-llm/attention.svg)
 
-**Attention** computes how much each token should use the previous ones. Here, “it” uses “report” a lot.
+**Attention** computes how much each token should use the previous ones. Here, “it” uses “signal” a lot.
 
 <!--
-1. The model processes "it". Alone, this word does not say what it refers to. 2. Strong link: the model adds the information of "report" to "it". 3. Weak links: it uses the other previous words very little. Simplified: a layer computes many sets of links at the same time, called attention heads. Llama 3 8B has 32 per layer, and their role is often difficult to interpret. The words after it are not used, because the model must predict them.
+1. The model processes "it". Alone, this word does not say what it refers to. 2. Strong link: the model adds the information of "signal" to "it". 3. Weak links: it uses the other previous words very little. Simplified: a layer computes many sets of links at the same time, called attention heads. Llama 3 8B has 32 per layer, and their role is often difficult to interpret. The words after it are not used, because the model must predict them.
 -->
 
 ---
@@ -264,7 +262,7 @@ In attention, each vector receives information from the previous tokens. The fee
 p_i = \frac{\exp(\text{score}_i / T)}{\sum_j \exp(\text{score}_j / T)}
 ```
 
-| Temperature | “report”, score 3 | “file”, score 2 | “invoice”, score 1 |
+| Temperature | “noise”, score 3 | “echo”, score 2 | “peak”, score 1 |
 | :--- | :---: | :---: | :---: |
 | 0.5: more stable answers | 87% | 12% | 2% |
 | 1 | 67% | 24% | 9% |
@@ -284,11 +282,11 @@ The last layer gives one score to each token of the vocabulary. In the formula, 
 
 1. **Text**: all the text so far.
 2. **Model**: one score per token.
-3. **Probabilities**: “report” is first.
+3. **Probabilities**: “noise” is first.
 4. **Addition**: one token is drawn, then added.
 
 <!--
-Softmax converts the scores into probabilities. Drawing a token is called sampling. The loop starts again, until a special end token. This is autoregressive generation: each output becomes a part of the next input.
+Softmax converts the scores into probabilities. Drawing a token is called sampling. In signal processing, this word has another meaning: we measure a signal at regular intervals, for example 1,000 times per second. The loop starts again, until a special end token. This is autoregressive generation: each output becomes a part of the next input.
 -->
 
 ---
@@ -334,15 +332,15 @@ The feedback is made of examples of good answers, and rankings of several answer
 
 ## Pre-training
 
-![Loop of pre-training. The text Please find attached the enters the model. The model gives only 5% to the token report. The loss compares this answer with the real next token, report. An arrow goes back to the model and adjusts its parameters, so that report gets more than 5% next time](../../../docs/images/01-what-is-an-llm/pre-training-loop.svg)
+![Loop of pre-training. The text The filter removes the enters the model. The model gives only 5% to the token noise. The loss compares this answer with the real next token, noise. An arrow goes back to the model and adjusts its parameters, so that noise gets more than 5% next time](../../../docs/images/01-what-is-an-llm/pre-training-loop.svg)
 
 1. **Text**: the beginning of a real text.
-2. **Prediction**: “report” gets only 5%.
+2. **Prediction**: “noise” gets only 5%.
 3. **Error**: measured by the **loss**.
 4. **Adjustment**: by **gradient descent**.
 
 <!--
-The loss is high when the real token had a low probability. Gradient descent is an algorithm that adjusts the parameters to reduce the loss. The real text is "Please find attached the report". The value of 5% is invented. The steps are repeated on very large amounts of text.
+The loss is high when the real token had a low probability. Gradient descent is an algorithm that adjusts the parameters to reduce the loss. The real text is "The filter removes the noise". The value of 5% is invented. The steps are repeated on very large amounts of text.
 -->
 
 ---
@@ -387,256 +385,16 @@ Inference does not change the parameters. However, a provider may still store co
 
 ---
 
-<!-- _class: section -->
-
-# What is the difference between a model and an application?
-
-A model only reads and writes tokens. An application calls it, and adds the rest.
-
----
-
-<!-- _class: diagram-slide -->
-
-## The role of each part
-
-![The application surrounds the model and adds memory and tools](../../../docs/images/01-what-is-an-llm/model-and-app.svg)
-
-1. **User**: writes to the application.
-2. **Model**: reads and writes tokens.
-3. **Memory**: text saved for later.
-4. **Tools**: functions, such as a web search.
-
-<!--
-The application adds the memory to the text sent to the model when it is useful. The model asks for a tool, the application runs it and adds the result to the text. ChatGPT is not a model. It is an application that calls a model.
--->
-
----
-
-<!-- _class: diagram-slide -->
-
-## A model without memory
-
-![Two requests of one conversation. In the first request, the model receives: the meeting is on Monday, and answers: noted. The model then keeps nothing. In the second request, it receives the first message, its own answer and the new question: when is the meeting? It answers: on Monday](../../../docs/images/01-what-is-an-llm/no-memory.svg)
-
-The model is **stateless**: it keeps nothing between two requests. The application sends the old messages again.
-
-<!--
-1. First request: the model receives the first message, and answers. 2. Between the requests: it keeps nothing, not even its own answer. 3. Second request: the application sends the old messages, with the new question at the end. Source: Claude documentation. An application can change its model without changing its interface, so the user does not always know which model answers.
--->
-
----
-
-<!-- _class: section -->
-
-# Why does an LLM need so much computing power?
-
-It does billions of calculations for each token, with billions of parameters.
-
----
-
-<!-- _class: diagram-slide -->
-
-## CPU and GPU
-
-![A CPU and a GPU side by side. The CPU has a few large squares: a few powerful cores, for different tasks, very fast. The GPU has many small squares: thousands of small cores, for the same calculation, many times](../../../docs/images/01-what-is-an-llm/cpu-and-gpu.svg)
-
-The **CPU** runs the system and the applications. The **GPU** was first made to draw images.
-
-<!--
-CPU: central processing unit. GPU: graphics processing unit. A core is a unit that calculates at the same time as the others. The color of each pixel is a small calculation, and the GPU does a very large number of them at the same time. For example, the Intel Core Ultra 7 270K Plus has 24 cores, and the GeForce RTX 5090 has 21,760. We cannot compare these numbers directly, because a core of a GPU is much simpler. A GPU does not replace the CPU: the CPU runs the program, and gives the large calculations to the GPU.
--->
-
----
-
-## Why LLMs use GPUs
-
-A neural network repeats the same calculation: **multiply** by a weight, then **add**.
-
-- A GPU does thousands of these calculations at the same time.
-- **For training**, one GPU is not enough: Llama 3 405B used up to 16,000.
-- **For inference**, the model must answer many users quickly.
-
-<!--
-In one layer, most of these calculations do not depend on each other. This is why everyone talks about GPUs. GPUs are not the only solution: some companies design chips only for AI, such as the TPU of Google. The principle is the same. Source: Llama 3 paper.
--->
-
----
-
-## The calculations behind one answer
-
-For each new token, the model does about **two operations per parameter**.
-
-- A model with 8 billion parameters: 16 billion operations for one token.
-- An answer of 500 tokens: about 8,000 billion operations.
-
-<!--
-The two operations are one multiplication and one addition. The model must also read the question. Source: How to Scale Your Model.
--->
-
----
-
-## The memory that a model needs
-
-| Model | Parameters | In 16 bits | In 4 bits | On a PC with 16 GB |
-| :--- | :---: | :---: | :---: | :--- |
-| Qwen2.5 1.5B | 1.5 billion | 3 GB | 1 GB | Yes |
-| Llama 3.1 8B | 8 billion | 16 GB | 4 GB | Only in 4 bits |
-| Llama 3.1 70B | 70 billion | 140 GB | 35 GB | No |
-| Llama 3.1 405B | 405 billion | 810 GB | 203 GB | No |
-
-**Quantization** stores each parameter with fewer bits. The model is smaller, but it can lose some quality.
-
-<!--
-Before the first token, all the parameters must be loaded in memory. Memory = number of parameters × size of one parameter. 16 bits are 2 bytes, and 4 bits are 0.5 byte. The real need is higher, because the model also stores calculations about the text of the conversation, and the system uses memory too. Sources: Hugging Face and Ollama.
--->
-
----
-
-<!-- _class: diagram-slide -->
-
-## Why it is difficult on a PC
-
-![The path of the parameters for each token. On a PC, a thin arrow goes from the memory to the CPU, at 50 to 90 GB per second. On a graphics card, a thick arrow goes from the memory to the GPU, at 1,792 GB per second](../../../docs/images/01-what-is-an-llm/memory-speed.svg)
-
-1. **Memory**: contains all the parameters.
-2. **Transfer**: happens again for each token.
-3. **Processor**: calculates the next token.
-
-<!--
-Two limits: the size of the memory, and its speed. On a PC, the processor often waits for the memory. The graphics card is the RTX 5090, with 32 GB of memory. Maximum speed = speed of the memory divided by the size of the model. Llama 3.1 8B in 4 bits takes 4 GB: at most 12 to 22 tokens per second on the PC, and 448 on the graphics card. These are calculated maximums, not measurements.
-The largest models run on servers with several GPUs. The files of DeepSeek-V4-Pro take 865 GB. A DGX B300 server has 8 GPUs and 2,300 GB of GPU memory. Some models, called mixture of experts, use only a part of their parameters for each token, but all the parameters must be in memory.
-In the lab, we run Qwen2.5 1.5B on a PC, without a graphics card.
--->
-
----
-
-<!-- _class: section -->
-
-# Which types of models exist?
-
-We can compare them by access to their parameters, and by their level of capability.
-
----
-
-<!-- _class: compare -->
-
-## Closed- and open-weight models
-
-### Closed-weight models
-
-- The parameters stay with the provider.
-- We use the model through an application or an **API**.
-- Examples: GPT, Claude
-
-### Open-weight models
-
-- We can download the parameters.
-- We can run the model on our own hardware, and train it on our data (**fine-tuning**).
-- Examples: DeepSeek, Qwen, Mistral
-
-<!--
-An API is a service that our programs can call. A closed-weight model runs on the hardware of the provider. For open-weight models, the original training data is not always provided. They are less well-known to the general public, but increasingly used in development and automation.
--->
-
----
-
-<!-- _class: diagram-slide -->
-
-## Closed- and open-weight models: examples of providers
-
-![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../../docs/images/01-what-is-an-llm/open-and-closed.svg)
-
-- Each open-weight model has its own **license**.
-- Open-weight does not mean small.
-
-<!--
-Some licenses limit commercial use: read the license before you use a model in a company. Gemma 4 E2B can run on a laptop, but DeepSeek-V4-Pro has 1.6 trillion parameters and needs very expensive hardware. Examples of providers by their main language models, in December 2026. This classification can change with each new model. Models, CPUs and GPUs are increasingly optimized, so running a model ourselves becomes easier.
--->
-
----
-
-<!-- _class: diagram-slide -->
-
-## Low-tier, mid-tier and frontier models
-
-![Comparison of three tiers. Low-tier: sorts an email, in one step, with low computing power. Mid-tier: fixes a bug in a program, in several steps, with medium computing power. Frontier: builds a whole application, in many steps, with high computing power](../../../docs/images/01-what-is-an-llm/model-tiers.svg)
-
-**Autonomy** is the ability to complete a task in many steps without help.
-
-<!--
-Low-tier: fast, with little computing power, for simple tasks. Mid-tier: greater autonomy, for example for the daily tasks of a developer. Frontier: the most capable and the most autonomous models, which need the most computing power. The number of dots and the length of the bars are only an illustration. Mid-tier models are not always at the top of benchmarks, which are standard tests used to compare models. These tiers are not an official standard, and they depend on the point of view. A frontier model of today can be a mid-tier model next year.
--->
-
----
-
-<!-- _class: compare -->
-
-## How we pay for computing power
-
-### Through an API
-
-- We pay a **price per token**.
-- The provider runs the model.
-
-### On our own servers
-
-- We pay for the **hardware**, the electricity and the people.
-- We pay even when nobody uses the model.
-
-<!--
-Closed-weight models always run on the hardware of a provider. An open-weight model can also be used through an API. On our own servers, we run an open-weight model, so there is no price per token. Many low-tier models can run on small-scale hardware. Mid-tier ones need very expensive hardware.
--->
-
----
-
-## Examples of prices through an API
-
-| Tier | OpenAI | Input / output ($/Mtk) | Anthropic | Input / output ($/Mtk) |
-| :--- | :--- | :---: | :--- | :---: |
-| Low | GPT-6 Luna | 0.10$ / 0.50$ | Claude Haiku 5.5 | 0.10$ / 0.50$ |
-| Mid | GPT-6.1 Terra | 1$ / 5$ | Claude Sonnet 5.6 | 2$ / 10$ |
-| Frontier | GPT-6.2 Sol | 2$ / 10$ | Claude Opus 5.6 | 4$ / 20$ |
-| Frontier+ | GPT-6.3 Astra | 8$ / 40$ | Claude Fable 5.2 | 8$ / 40$ |
-
-$/Mtk: dollars per million tokens, in December 2026. These prices are **only an indication**, to give an idea of how much AI costs.
-
-<!--
-The tokens that the model writes (output) cost more than the tokens that it reads (input). Frontier+ models are made for the hardest and longest tasks. This classification depends on the point of view: Claude Opus and Claude Fable can also share one tier. In the same tier, prices can be different from one provider to another. The higher the tier, the higher the price, because the model needs more computing power. Some models cost more for very long requests.
-Sources: price pages of OpenAI and Anthropic, checked on 2026-12-28.
--->
-
----
-
-## Examples of prices through an API: open-weight models
-
-| Tier | Open-weight model | Provider | Input ($/Mtk) | Output ($/Mtk) |
-| :--- | :--- | :--- | :---: | :---: |
-| Low | Mistral 5 Flash | Mistral AI (France) | 0.21$ | 0.60$ |
-| Low | DeepSeek-V4.1-Flash | DeepSeek (China) | 0.30$ | 1.20$ |
-| Low | GLM-5.4 | Z.ai (China) | 1.40$ | 4.40$ |
-| Mid | Kimi K3.1 Pro | Moonshot AI (China) | 2$ | 10$ |
-| Frontier | None in December 2026 | – | – | – |
-
-The tier comes from an independent index of capability. No open-weight model reaches the **frontier** level.
-
-<!--
-Each price is for the API of the provider that created the model. Another company can run the same model at a different price. DeepSeek costs half as much outside peak hours. On our own servers, there is no price per token. The tier comes from the index of Artificial Analysis, in December 2026. Each model has the tier of the closed-weight model with the closest score. Mistral 5 Flash and GLM-5.4 score 37, and DeepSeek-V4.1-Flash 40: the closest is Claude Haiku 5.5, with 34. Kimi K3.1 Pro scores 43: the closest is GPT-6.1 Terra, with 47. The frontier models score from 54 to 65.
-Sources: price pages of the four providers, checked on 2026-12-28.
--->
-
----
-
 <!-- _class: recap -->
 
 ## Key points
 
 - An LLM writes one token at a time, from probabilities.
+- Text becomes tokens, then vectors.
 - Attention combines the information of the text.
 - Pre-training predicts text. Post-training makes an assistant.
-- Memory and tools come from the application.
-- A GPU does many calculations at the same time, with a fast memory.
-- A higher tier brings more autonomy, but needs more computing power.
+- After training, the parameters are fixed.
 
 <!--
-Next lesson: how do you characterize an LLM? It explains the context window and the limits of LLMs.
+The model draws each token, so the same question can receive different answers. Next lesson: run and choose an LLM. It presents the application around the model, the computing power that a model needs, and the types of models.
 -->

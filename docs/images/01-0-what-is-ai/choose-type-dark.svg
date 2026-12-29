@@ -23,7 +23,7 @@
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(282 156) rotate(90)"/>
   <text x="312" y="145" text-anchor="start">no</text>
   <rect class="box box-you" x="22" y="160" width="520" height="110" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
-  <text x="282" y="224" font-size="36" font-weight="700">Is it a table or images?</text>
+  <text x="282" y="224" font-size="36" font-weight="700">Is it numbers or images?</text>
   <path class="line" d="M542 215H720" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(738 215) rotate(0)"/>
   <rect class="box box-main" x="742" y="160" width="392" height="110" fill="#8fb8f2"/>
