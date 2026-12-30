@@ -573,26 +573,30 @@ Anthropic measured on its own products that an agent uses about 4 times more tok
 
 ### Errors accumulate
 
-An agent uses the result of each step in the next one, so one early error can make the whole result wrong. If the steps are independent, and if no error is
-corrected, the probability that all of them are correct is:
+An agent uses the result of each step in the next one, so one early error can make the whole result wrong. The more steps a task has, the higher the risk.
+
+> For example, an agent does each step correctly 95% of the time. For a task of 2 steps, both are correct in 0.95 × 0.95 = 90% of cases. For 10 steps, we
+> multiply 0.95 ten times, and the result is only 60%.
+
+The diagram shows 100 tasks for each length. How many finish with no error?
+
+<div align="center">
+
+![Bars for 100 tasks. With 1 error in 100 steps, 90 tasks have no error when a task has 10 steps, 82 with 20 steps and 61 with 50 steps. With 1 error in 20 steps: 60, 36 and 8 tasks](../../docs/images/04-what-is-an-agent/errors-accumulate.svg#gh-light-mode-only)
+![Bars for 100 tasks. With 1 error in 100 steps, 90 tasks have no error when a task has 10 steps, 82 with 20 steps and 61 with 50 steps. With 1 error in 20 steps: 60, 36 and 8 tasks](../../docs/images/04-what-is-an-agent/errors-accumulate-dark.svg#gh-dark-mode-only)
+
+**Figure 8.** Results of 100 tasks, for two agents. Each bar is 100 tasks of the same length. With 50 steps, agent (a) finishes 61 tasks with no error, and agent (b) only 8.
+
+</div>
+
+The general rule is a power, where *p* is the probability that one step is correct, and *n* is the number of steps:
 
 ```math
 P(\text{all correct}) = p^{n}
 ```
 
-Here, *p* is the probability that one step is correct, and *n* is the number of steps. The percentages are rounded.
-
-<div align="center">
-
-![Two curves show the probability that all the steps are correct. With 99% for each step: 90% after 10 steps, 82% after 20 and 61% after 50. With 95% for each step: 60%, 36% and 8%](../../docs/images/04-what-is-an-agent/errors-accumulate.svg#gh-light-mode-only)
-![Two curves show the probability that all the steps are correct. With 99% for each step: 90% after 10 steps, 82% after 20 and 61% after 50. With 95% for each step: 60%, 36% and 8%](../../docs/images/04-what-is-an-agent/errors-accumulate-dark.svg#gh-dark-mode-only)
-
-**Figure 8.** Probability that all the steps are correct. A small difference at each step becomes a large one after 50 steps.
-
-</div>
-
-This calculation is a simplified model. A real agent can `observe an error and correct it`, if a tool shows the error. This is why tests and
-checks are so important in a loop.
+This calculation is a simplified model: it supposes that the steps are independent, and that no error is corrected.
+A real agent can `observe an error and correct it`, if a tool shows the error. This is why tests and checks are so important in a loop.
 
 ### How long can an agent work alone?
 

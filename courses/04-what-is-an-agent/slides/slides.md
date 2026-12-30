@@ -422,14 +422,14 @@ This is a simplified model, and the percentages are rounded. A real agent can ob
 
 <!-- _class: diagram-slide -->
 
-## Errors accumulate: two examples
+## Errors accumulate: 100 tasks, two agents
 
-![Two curves show the probability that all the steps are correct. With 99% for each step: 90% after 10 steps, 82% after 20 and 61% after 50. With 95% for each step: 60%, 36% and 8%](../../../docs/images/04-what-is-an-agent/errors-accumulate.svg)
+![Bars for 100 tasks. With 1 error in 100 steps, 90 tasks have no error when a task has 10 steps, 82 with 20 steps and 61 with 50 steps. With 1 error in 20 steps: 60, 36 and 8 tasks](../../../docs/images/04-what-is-an-agent/errors-accumulate.svg)
 
 A small difference for one step becomes a large difference after 50 steps.
 
 <!--
-With 99% for each step, all the steps are correct in 90% of cases after 10 steps, 82% after 20 and 61% after 50. With 95%: 60%, 36% and 8%.
+Each bar is 100 tasks of the same length. Blue: the tasks with no error. Agent (a) is correct 99% of the time at each step: with 10 steps, 0.99 multiplied ten times gives 90%. Agent (b) is correct 95% of the time: 60 tasks with 10 steps, and only 8 with 50 steps. The model supposes that no error is corrected.
 -->
 
 ---
