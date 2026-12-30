@@ -13,6 +13,11 @@
 
 <!-- TODO: the situation, if possible from work, and the result to reach. -->
 
+## Notions used in this lab
+
+<!-- TODO: one notion of signal processing, and one of another field (mathematics, RTL, physics...). For each one: a
+definition in simple words, a formula or a small diagram, and one example with numbers. -->
+
 ## Set up
 
 <!-- TODO: exact commands to run in starter/, and how to see that the set-up works. -->

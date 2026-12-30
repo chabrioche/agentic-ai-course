@@ -257,8 +257,8 @@ of GPU memory ([NVIDIA](https://docs.nvidia.com/dgx/dgxb300-user-guide/introduct
 > token. DeepSeek-V4-Pro uses 49 billion of its 1.6 trillion parameters. The model is then faster, but all the parameters must
 > still be in memory.
 
-A small model can run on a PC, without a graphics card. In the [lab](lab/README.md), we run Qwen2.5 1.5B, the smallest
-of these four models. It is much less capable than the models of ChatGPT or Claude.
+A small model can run on a PC, without a graphics card. In the [lab](lab/README.md), we run two models of this size.
+They are much less capable than the models of ChatGPT or Claude.
 
 > [!TIP]
 > **Go further**

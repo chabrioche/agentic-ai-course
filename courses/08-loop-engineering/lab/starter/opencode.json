@@ -1,0 +1,75 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen3.5:2b",
+  "default_agent": "writer",
+  "policies": [
+    {
+      "action": "provider.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "provider.use",
+      "resource": "ollama",
+      "effect": "allow"
+    }
+  ],
+  "providers": {
+    "ollama": {
+      "models": {
+        "qwen3.5:2b": {
+          "limit": {
+            "context": 8192,
+            "output": 1024
+          },
+          "settings": {
+            "reasoningEffort": "none"
+          }
+        }
+      }
+    }
+  },
+  "agents": {
+    "build": {
+      "disabled": true
+    },
+    "plan": {
+      "disabled": true
+    },
+    "writer": {
+      "mode": "primary",
+      "description": "Reads and writes files, and can count words",
+      "system": "You are an assistant that works in the current folder. Use the tools to read and write its files, with only the name of the file as the path. Answer in one short sentence.",
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "allow"
+        },
+        {
+          "action": "bash",
+          "resource": "wc *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "wc *",
+          "effect": "allow"
+        }
+      ]
+    }
+  },
+  "compaction": {
+    "auto": false
+  }
+}

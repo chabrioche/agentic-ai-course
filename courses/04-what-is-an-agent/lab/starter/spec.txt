@@ -1,0 +1,7 @@
+Clock divider of the sensor board
+
+The clock clk has a frequency of 256 Hz.
+The output slow_clk must have a frequency of 1 Hz.
+
+Rule: the frequency of slow_clk is the frequency of clk divided by 2^WIDTH.
+The counter therefore needs 8 bits: WIDTH = 8.

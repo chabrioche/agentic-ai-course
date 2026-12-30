@@ -1,0 +1,68 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen3.5:2b",
+  "default_agent": "chat",
+  "policies": [
+    {
+      "action": "provider.use",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "provider.use",
+      "resource": "ollama",
+      "effect": "allow"
+    }
+  ],
+  "providers": {
+    "ollama": {
+      "models": {
+        "qwen3.5:2b": {
+          "limit": {
+            "context": 4096,
+            "output": 1024
+          },
+          "settings": {
+            "reasoningEffort": "none",
+            "temperature": 0
+          }
+        }
+      }
+    }
+  },
+  "compaction": {
+    "auto": false
+  },
+  "agents": {
+    "build": {
+      "disabled": true
+    },
+    "plan": {
+      "disabled": true
+    },
+    "chat": {
+      "mode": "primary",
+      "description": "Answers questions, without tools",
+      "system": "You are a helpful assistant. Answer in a few short sentences.",
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    },
+    "count": {
+      "mode": "primary",
+      "description": "Always answers OK, to count the tokens of a message",
+      "system": "Answer with the word OK only.",
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    }
+  }
+}

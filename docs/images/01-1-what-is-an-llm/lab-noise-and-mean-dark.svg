@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="302" viewBox="-48 -48 1232 516" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <style>
+    .diagram { fill: #f0f6fc; }
+    .diagram .back { fill: #0d1117; stroke: #56637f; }
+    .diagram .box { fill: #18243f; stroke: #8492b0; }
+    .diagram .box-main { fill: #1f5fbf; stroke: none; }
+    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
+    .diagram .box-tool { fill: #3b4660; stroke: none; }
+    .diagram .line { stroke: #f0f6fc; }
+  </style>
+  <rect class="back" x="-46" y="-46" width="1228" height="512" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <text x="568" y="30" font-size="36" font-weight="700">Five measurements of the same voltage</text>
+  <path class="line" d="M150 200H1020" fill="none" stroke="#101a33" stroke-width="4"/>
+  <text x="1020" y="182.0" text-anchor="end">Mean: 12.1 V</text>
+  <path d="M230 200V161" fill="none" stroke="#a9b5ca" stroke-width="2"/>
+  <circle class="box box-main" cx="230.0" cy="161.0" r="13" fill="#8fb8f2"/>
+  <text x="230" y="132.99999999999991">12.4 V</text>
+  <path d="M400 200V239" fill="none" stroke="#a9b5ca" stroke-width="2"/>
+  <circle class="box box-main" cx="400.0" cy="239.0" r="13" fill="#8fb8f2"/>
+  <text x="400" y="286.9999999999999">11.8 V</text>
+  <path d="M570 200V200" fill="none" stroke="#a9b5ca" stroke-width="2"/>
+  <circle class="box box-main" cx="570.0" cy="200.0" r="13" fill="#8fb8f2"/>
+  <text x="570" y="172.0">12.1 V</text>
+  <path d="M740 200V96" fill="none" stroke="#a9b5ca" stroke-width="2"/>
+  <circle class="box box-main" cx="740.0" cy="96.0" r="13" fill="#8fb8f2"/>
+  <text x="740" y="67.99999999999991">12.9 V</text>
+  <path d="M910 200V304" fill="none" stroke="#a9b5ca" stroke-width="2"/>
+  <circle class="box box-main" cx="910.0" cy="304.0" r="13" fill="#8fb8f2"/>
+  <text x="910" y="351.9999999999999">11.3 V</text>
+  <text x="568" y="400">Each point is above or below the mean: this difference is the noise.</text>
+</svg>

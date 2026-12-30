@@ -9,9 +9,9 @@
     <th align="left" width="540">You need</th>
   </tr>
   <tr>
-    <td>20 min, plus the download</td>
+    <td>20 min</td>
     <td>Beginner, no code to write</td>
-    <td>A computer with 8 GB of memory, with Ollama and OpenCode. No account, no cost, no graphics card</td>
+    <td>OpenCode, Ollama and the model, installed in the <a href="../../01-0-what-is-ai/lab/README.md#set-up">lab of lesson 1.0</a>. A text editor</td>
   </tr>
 </table>
 
@@ -26,24 +26,53 @@ Read the [lesson](../README.md) first.
   <img alt="" src="../../../docs/images/sections/section-1.svg" width="100%">
 </p>
 
+## Notions used in this lab
+
+**Signal processing: the peak of a spectrum.** A vibration sensor measures the movement of a machine, many times per second.
+The recorded signal is a mix of several frequencies. Its **spectrum** shows how strong each frequency is. A **peak** is a
+frequency that is much stronger than the others, and it often shows the cause of the vibration.
+
+<div align="center">
+
+![The spectrum of the vibration of a pump. The horizontal axis is the frequency. A tall line at 50 Hz is the main peak, and a small line at 120 Hz is a second peak](../../../docs/images/05-what-is-a-skill/lab-spectrum.svg#gh-light-mode-only)
+![The spectrum of the vibration of a pump. The horizontal axis is the frequency. A tall line at 50 Hz is the main peak, and a small line at 120 Hz is a second peak](../../../docs/images/05-what-is-a-skill/lab-spectrum-dark.svg#gh-dark-mode-only)
+
+</div>
+
+Two other words appear in the notes of the lab. The sensor gives a voltage, and the recorder accepts only a limited range:
+outside this range, the signal is cut, which is called **saturation**. A **low-pass filter** keeps the low frequencies and
+reduces the frequencies above its **cutoff frequency**.
+
+**Mechanics: the rotation speed.** The speed of a motor is given in revolutions per minute (rpm). One revolution per second
+is a frequency of 1 Hz, so we divide by 60:
+
+```math
+f = \frac{\text{speed in rpm}}{60}
+```
+
+A motor that turns at 3,000 rpm makes 50 revolutions per second. If a rotating part is not balanced, it pushes once per
+revolution, and the spectrum shows a peak at 50 Hz.
+
+<p>
+  <img alt="" src="../../../docs/images/sections/section-2.svg" width="100%">
+</p>
+
 ## Set up
 
-1. Install Ollama and OpenCode, as in the [lab of lesson 1.2](../../01-2-run-and-choose-an-llm/lab/README.md#set-up).
-2. Open a terminal in the folder `courses/05-what-is-a-skill/lab/starter`.
-3. Download the model (2.7 GB), then start OpenCode:
+1. Copy the folder `courses/05-what-is-a-skill/lab/starter` to your desktop, and name the copy `skill-lab`.
+2. Open a terminal in `skill-lab`, and start OpenCode:
 
 ```bash
-ollama pull qwen3.5:2b
 opencode
 ```
 
 **Check:** the line under the text field shows `Chat · qwen3.5:2b`.
 
 > [!WARNING]
-> Always start OpenCode from the `starter/` folder. Its file `opencode.json` allows only the models of your computer.
+> Always start OpenCode from `skill-lab`. Its file `opencode.json` allows only the models of your computer.
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-2.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-3.svg" width="100%">
 </p>
 
 ## Step 1: ask without a skill
@@ -63,7 +92,7 @@ The answer takes about one minute without a graphics card.
 <!-- page break -->
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-3.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-4.svg" width="100%">
 </p>
 
 ## Step 2: ask with the skill
@@ -77,10 +106,11 @@ The answer takes about one minute without a graphics card.
 
 <div align="center">
 
-![A session in OpenCode. The model loads the skill, then writes three parts: Settings, Results, Problems](../../../docs/images/05-what-is-a-skill/lab-opencode-skill.svg#gh-light-mode-only)
-![A session in OpenCode. The model loads the skill, then writes three parts: Settings, Results, Problems](../../../docs/images/05-what-is-a-skill/lab-opencode-skill-dark.svg#gh-dark-mode-only)
+![A session in OpenCode with the agent Signal. The line "+ 2 tools" shows that the model used tools, among them the skill. The answer has three parts: Settings, Results, Problems](../../../docs/images/05-what-is-a-skill/lab-opencode-skill.png)
 
 </div>
+
+The image is a screenshot of a real session on our computer.
 
 **Check:** you see `→ Skill "signal-report"`, and the answer has three parts: Settings, Results, Problems. Sometimes, the
 model loads the skill twice.
@@ -90,7 +120,7 @@ model loads the skill twice.
 > seconds is a result, and not a problem. In another test, the sampling rate was 200 Hz, but `notes.txt` says that the team used 1000 Hz.
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-4.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-5.svg" width="100%">
 </p>
 
 ## Step 3: change one line of the skill
@@ -114,11 +144,9 @@ the skill. This small model often puts some results under this title too, so we 
 >
 > In a new conversation, ask `What is a token in a language model? Answer in one sentence.` The model does not load the skill,
 > because the request does not match its [description](../README.md#the-role-of-the-description).
->
-> To remove the model from your computer, use `ollama rm qwen3.5:2b`.
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-5.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-6.svg" width="100%">
 </p>
 
 ## Key points
@@ -129,5 +157,5 @@ the skill. This small model often puts some results under this title too, so we 
 
 ## Sources
 
-- [Qwen3.5 on Ollama](https://ollama.com/library/qwen3.5), checked on 2026-12-28
-- [Agent Skills, by OpenCode](https://opencode.ai/docs/skills), checked on 2026-12-28
+- [Qwen3.5 on Ollama](https://ollama.com/library/qwen3.5), checked on 2026-12-30
+- [Agent Skills, by OpenCode](https://opencode.ai/docs/skills), checked on 2026-12-30

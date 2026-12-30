@@ -37,7 +37,8 @@
         { "action": "*", "resource": "*", "effect": "deny" },
         { "action": "read", "resource": "*", "effect": "allow" },
         { "action": "edit", "resource": "*", "effect": "ask" },
-        { "action": "read", "resource": "patients.txt", "effect": "deny" }
+        { "action": "read", "resource": "patients.txt", "effect": "deny" },
+        { "action": "edit", "resource": "patients.txt", "effect": "deny" }
       ]
     }
   }
