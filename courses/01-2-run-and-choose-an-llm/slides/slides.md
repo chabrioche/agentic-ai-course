@@ -120,14 +120,11 @@ The two operations are one multiplication and one addition. The model must also 
 
 ---
 
+<!-- _class: diagram-slide -->
+
 ## The memory that a model needs
 
-| Model | Parameters | In 16 bits | In 4 bits | On a PC with 16 GB |
-| :--- | :---: | :---: | :---: | :--- |
-| Qwen2.5 1.5B | 1.5 billion | 3 GB | 1 GB | Yes |
-| Llama 3.1 8B | 8 billion | 16 GB | 4 GB | Only in 4 bits |
-| Llama 3.1 70B | 70 billion | 140 GB | 35 GB | No |
-| Llama 3.1 405B | 405 billion | 810 GB | 203 GB | No |
+![Memory for the parameters of four models, in 16 bits then in 4 bits, compared with a PC of 16 GB. Qwen2.5 1.5B: 3 GB and 1 GB. Llama 3.1 8B: 16 GB and 4 GB. Llama 3.1 70B: 140 GB and 35 GB. Llama 3.1 405B: 810 GB and 203 GB](../../../docs/images/01-2-run-and-choose-an-llm/model-memory.svg)
 
 **Quantization** stores each parameter with fewer bits. The model is smaller, but it can lose some quality.
 

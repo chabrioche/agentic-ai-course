@@ -214,13 +214,17 @@ Two models of OpenAI, on difficult factual questions. They give almost the same 
 
 ---
 
-<!-- _class: picture up -->
+<!-- _class: diagram-slide -->
 
 ## Knowledge cutoff
 
-- The **knowledge cutoff** is the end of the training data.
-- The parameters contain nothing after this date.
-- More recent facts must come from the context window.
+![A timeline. The training data stops at the knowledge cutoff. Recent facts come after it, and the model does not know them. The question comes today. A source, such as a document or the web, gives the recent facts with the question](../../../docs/images/02-characteristics-of-an-llm/knowledge-cutoff.svg)
+
+1. **Training data**: learned.
+2. **Knowledge cutoff**: its end.
+3. **Recent facts**: never read.
+4. **Question**: asked today.
+5. **Source**: it adds the facts.
 
 <!--
 Dates given by the providers: March 2026 for Gemini 4 Neon, June 2026 for GPT-6.2 Sol, October 2026 for Claude Opus 5.6. Without a source, the model can give an old answer as if it were still true. A document or a web search brings the recent facts.

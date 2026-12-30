@@ -341,6 +341,19 @@ The two models give almost the same number of correct answers, but o4-mini is wr
 The parameters contain nothing about events that happened after the end of the training data. This date is called the
 **knowledge cutoff**. More recent information must come from a document or a web search.
 
+<div align="center">
+
+![A timeline. The training data stops at the knowledge cutoff. Recent facts come after it, and the model does not know them. The question comes today. A source, such as a document or the web, gives the recent facts with the question](../../docs/images/02-characteristics-of-an-llm/knowledge-cutoff.svg#gh-light-mode-only)
+![A timeline. The training data stops at the knowledge cutoff. Recent facts come after it, and the model does not know them. The question comes today. A source, such as a document or the web, gives the recent facts with the question](../../docs/images/02-characteristics-of-an-llm/knowledge-cutoff-dark.svg#gh-dark-mode-only)
+
+</div>
+
+1. **Training data**: the texts that the model learned.
+2. **Knowledge cutoff**: the end of these texts.
+3. **Recent facts**: the model has never read them.
+4. **Question**: we ask it today, often several months after the cutoff.
+5. **Source**: it adds the recent facts to the context.
+
 > For example, the cutoff that the provider gives is March 2026 for Gemini 4 Neon
 > ([Google](https://deepmind.google/models/model-cards/gemini-4-neon/)), June 2026 for GPT-6.2 Sol
 > ([OpenAI](https://developers.openai.com/api/docs/models)) and October 2026 for Claude Opus 5.6

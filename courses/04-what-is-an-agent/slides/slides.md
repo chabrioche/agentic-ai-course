@@ -426,13 +426,25 @@ If the steps are independent, and if no error is corrected:
 P(\text{all correct}) = p^{n}
 ```
 
-| Probability for one step (p) | 10 steps | 20 steps | 50 steps |
-| :--- | :---: | :---: | :---: |
-| 99% | 90% | 82% | 61% |
-| 95% | 60% | 36% | 8% |
+- *p* is the probability that one step is correct.
+- *n* is the number of steps.
 
 <!--
 This is a simplified model, and the percentages are rounded. A real agent can observe an error and correct it, if a tool shows the error. This is why tests and checks are so important in a loop.
+-->
+
+---
+
+<!-- _class: diagram-slide -->
+
+## Errors accumulate: two examples
+
+![Two curves show the probability that all the steps are correct. With 99% for each step: 90% after 10 steps, 82% after 20 and 61% after 50. With 95% for each step: 60%, 36% and 8%](../../../docs/images/04-what-is-an-agent/errors-accumulate.svg)
+
+A small difference for one step becomes a large difference after 50 steps.
+
+<!--
+With 99% for each step, all the steps are correct in 90% of cases after 10 steps, 82% after 20 and 61% after 50. With 95%: 60%, 36% and 8%.
 -->
 
 ---

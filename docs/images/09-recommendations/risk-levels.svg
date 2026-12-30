@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="313" viewBox="-48 -48 1232 536" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="532" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <rect class="box box-main" x="348" y="2" width="440" height="100" fill="#8fb8f2"/>
+  <text x="568" y="46" font-size="36" font-weight="700">Unacceptable</text>
+  <text x="568" y="84">forbidden</text>
+  <circle class="box" cx="378" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="378" y="42">1</text>
+  <rect class="box box-you" x="233" y="114" width="670" height="100" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <text x="568" y="158" font-size="36" font-weight="700">High</text>
+  <text x="568" y="196">strict obligations</text>
+  <circle class="box" cx="263" cy="144" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="263" y="154">2</text>
+  <rect class="box box-tool" x="118" y="226" width="900" height="100" fill="#e3e8f1"/>
+  <text x="568" y="270" font-size="36" font-weight="700">Transparency</text>
+  <text x="568" y="308">people must know</text>
+  <circle class="box" cx="148" cy="256" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="148" y="266">3</text>
+  <rect class="box" x="3" y="338" width="1130" height="100" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <text x="568" y="382" font-size="36" font-weight="700">Minimal</text>
+  <text x="568" y="420">no specific rule</text>
+  <circle class="box" cx="33" cy="368" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="33" y="378">4</text>
+</svg>

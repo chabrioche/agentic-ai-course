@@ -150,54 +150,26 @@ is called **quantization**. The model becomes `smaller and faster`, but it can l
 > For example, we can store each value of a sound with 8 bits instead of 16. The file is two times smaller, but the sound
 > contains more noise. In signal processing, this is also called quantization.
 
-The table gives the memory for the parameters of four models
+The diagram gives the memory for the parameters of four models
 ([Hugging Face](https://huggingface.co/blog/llama31), [Ollama](https://ollama.com/library/qwen2.5/tags)). A gigabyte (GB) is
 one billion bytes.
 
-<table>
-  <tr>
-    <th align="left" width="260">Model</th>
-    <th align="center" width="170">Parameters</th>
-    <th align="center" width="150">In 16 bits</th>
-    <th align="center" width="150">In 4 bits</th>
-    <th align="left" width="270">On a PC with 16 GB of memory</th>
-  </tr>
-  <tr>
-    <td>Qwen2.5 1.5B</td>
-    <td align="center">1.5 billion</td>
-    <td align="center">3 GB</td>
-    <td align="center">1 GB</td>
-    <td>Yes</td>
-  </tr>
-  <tr>
-    <td>Llama 3.1 8B</td>
-    <td align="center">8 billion</td>
-    <td align="center">16 GB</td>
-    <td align="center">4 GB</td>
-    <td>Only in 4 bits</td>
-  </tr>
-  <tr>
-    <td>Llama 3.1 70B</td>
-    <td align="center">70 billion</td>
-    <td align="center">140 GB</td>
-    <td align="center">35 GB</td>
-    <td>No</td>
-  </tr>
-  <tr>
-    <td>Llama 3.1 405B</td>
-    <td align="center">405 billion</td>
-    <td align="center">810 GB</td>
-    <td align="center">203 GB</td>
-    <td>No</td>
-  </tr>
-</table>
+<div align="center">
+
+![Memory for the parameters of four models, in 16 bits then in 4 bits, compared with a PC of 16 GB. Qwen2.5 1.5B: 3 GB and 1 GB. Llama 3.1 8B: 16 GB and 4 GB. Llama 3.1 70B: 140 GB and 35 GB. Llama 3.1 405B: 810 GB and 203 GB](../../docs/images/01-2-run-and-choose-an-llm/model-memory.svg#gh-light-mode-only)
+![Memory for the parameters of four models, in 16 bits then in 4 bits, compared with a PC of 16 GB. Qwen2.5 1.5B: 3 GB and 1 GB. Llama 3.1 8B: 16 GB and 4 GB. Llama 3.1 70B: 140 GB and 35 GB. Llama 3.1 405B: 810 GB and 203 GB](../../docs/images/01-2-run-and-choose-an-llm/model-memory-dark.svg#gh-dark-mode-only)
+
+</div>
+
+On a PC with 16 GB of memory, the first model runs in both formats, and the second one only in 4 bits. The two others are too
+large. The bars with a cut are longer than the diagram can show.
 
 The real need is higher, because the model also stores calculations about the text of the conversation. The system and the other
 applications of the PC use memory too.
 
 ### Why it is difficult on a PC
 
-The first limit is the `size` of the memory, as the table shows. The second limit is its `speed`. For each token, the
+The first limit is the `size` of the memory, as the diagram above shows. The second limit is its `speed`. For each token, the
 processor must read the parameters from the memory. On a PC, it often waits for the memory. The diagram compares a PC
 with the RTX 5090, which has its own memory of 32 GB.
 
@@ -229,8 +201,8 @@ of GPU memory ([NVIDIA](https://docs.nvidia.com/dgx/dgxb300-user-guide/introduct
 > token. DeepSeek-V4-Pro uses 49 billion of its 1.6 trillion parameters. The model is then faster, but all the parameters must
 > still be in memory.
 
-A small model can run on a PC, without a graphics card. In the [lab](lab/README.md), we run Qwen2.5 1.5B, the first
-model of the table. It is much less capable than the models of ChatGPT or Claude.
+A small model can run on a PC, without a graphics card. In the [lab](lab/README.md), we run Qwen2.5 1.5B, the smallest
+of these four models. It is much less capable than the models of ChatGPT or Claude.
 
 > [!TIP]
 > **Go further**

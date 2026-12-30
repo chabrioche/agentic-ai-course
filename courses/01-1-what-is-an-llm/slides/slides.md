@@ -262,14 +262,25 @@ In attention, each vector receives information from the previous tokens. The fee
 p_i = \frac{\exp(\text{score}_i / T)}{\sum_j \exp(\text{score}_j / T)}
 ```
 
-| Temperature | “noise”, score 3 | “echo”, score 2 | “peak”, score 1 |
-| :--- | :---: | :---: | :---: |
-| 0.5: more stable answers | 87% | 12% | 2% |
-| 1 | 67% | 24% | 9% |
-| 2: more varied answers | 51% | 31% | 19% |
+The last layer gives one **score** to each token. A higher score gives a higher probability.
 
 <!--
 The last layer gives one score to each token of the vocabulary. In the formula, i is one token and the sum covers every token j. The scores are invented, and the percentages are rounded. A low temperature favors the most likely token. A high temperature gives more chances to the other tokens.
+-->
+
+---
+
+<!-- _class: diagram-slide -->
+
+## From scores to probabilities: temperature
+
+![Three bar charts for three tokens. At temperature 0.5: noise 87%, echo 12%, peak 2%. At 1: noise 67%, echo 24%, peak 9%. At 2: noise 51%, echo 31%, peak 19%](../../../docs/images/01-1-what-is-an-llm/temperature.svg)
+
+- **Low temperature**: more stable answers.
+- **High temperature**: more varied answers.
+
+<!--
+The three tokens have the same scores in the three charts: 3, 2 and 1. Only the temperature changes.
 -->
 
 ---

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="298" viewBox="-48 -48 1232 510" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="506" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <text x="176" y="30" font-size="36" font-weight="700">T = 0.5</text>
+  <text x="176" y="66">more stable</text>
+  <rect class="box box-main" x="20" y="145.8" width="96" height="226.2" fill="#8fb8f2"/>
+  <text x="68" y="133.8" font-weight="700">87%</text>
+  <text x="68" y="410">noise</text>
+  <rect class="box box-tool" x="128" y="340.8" width="96" height="31.2" fill="#e3e8f1"/>
+  <text x="176" y="328.8" font-weight="700">12%</text>
+  <text x="176" y="410">echo</text>
+  <rect class="box box-tool" x="236" y="366.8" width="96" height="5.2" fill="#e3e8f1"/>
+  <text x="284" y="354.8" font-weight="700">2%</text>
+  <text x="284" y="410">peak</text>
+  <path class="line" d="M12 374H340" fill="none" stroke="#101a33" stroke-width="4"/>
+  <text x="568" y="30" font-size="36" font-weight="700">T = 1</text>
+  <text x="568" y="66">scores unchanged</text>
+  <rect class="box box-main" x="412" y="197.8" width="96" height="174.2" fill="#8fb8f2"/>
+  <text x="460" y="185.8" font-weight="700">67%</text>
+  <text x="460" y="410">noise</text>
+  <rect class="box box-tool" x="520" y="309.6" width="96" height="62.4" fill="#e3e8f1"/>
+  <text x="568" y="297.6" font-weight="700">24%</text>
+  <text x="568" y="410">echo</text>
+  <rect class="box box-tool" x="628" y="348.6" width="96" height="23.4" fill="#e3e8f1"/>
+  <text x="676" y="336.6" font-weight="700">9%</text>
+  <text x="676" y="410">peak</text>
+  <path class="line" d="M404 374H732" fill="none" stroke="#101a33" stroke-width="4"/>
+  <text x="960" y="30" font-size="36" font-weight="700">T = 2</text>
+  <text x="960" y="66">more varied</text>
+  <rect class="box box-main" x="804" y="239.4" width="96" height="132.6" fill="#8fb8f2"/>
+  <text x="852" y="227.4" font-weight="700">51%</text>
+  <text x="852" y="410">noise</text>
+  <rect class="box box-tool" x="912" y="291.4" width="96" height="80.6" fill="#e3e8f1"/>
+  <text x="960" y="279.4" font-weight="700">31%</text>
+  <text x="960" y="410">echo</text>
+  <rect class="box box-tool" x="1020" y="322.6" width="96" height="49.4" fill="#e3e8f1"/>
+  <text x="1068" y="310.6" font-weight="700">19%</text>
+  <text x="1068" y="410">peak</text>
+  <path class="line" d="M796 374H1124" fill="none" stroke="#101a33" stroke-width="4"/>
+</svg>

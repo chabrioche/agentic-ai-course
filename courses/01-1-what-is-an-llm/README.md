@@ -330,35 +330,15 @@ probabilities. A setting called the **temperature** (T) changes the difference b
 p_i = \frac{\exp(\text{score}_i / T)}{\sum_j \exp(\text{score}_j / T)}
 ```
 
-Here, *i* is one token, and the sum covers every token *j* of the vocabulary. The table shows the result for three 
-tokens, with invented scores of 3, 2 and 1. The percentages are rounded.
+Here, *i* is one token, and the sum covers every token *j* of the vocabulary. The diagram shows the result for three tokens,
+"noise", "echo" and "peak", with invented scores of 3, 2 and 1. The percentages are rounded.
 
-<table>
-  <tr>
-    <th align="left" width="340">Temperature</th>
-    <th align="center" width="220">“noise” (3)</th>
-    <th align="center" width="220">“echo” (2)</th>
-    <th align="center" width="220">“peak” (1)</th>
-  </tr>
-  <tr>
-    <td>0.5</td>
-    <td align="center">87%</td>
-    <td align="center">12%</td>
-    <td align="center">2%</td>
-  </tr>
-  <tr>
-    <td>1</td>
-    <td align="center">67%</td>
-    <td align="center">24%</td>
-    <td align="center">9%</td>
-  </tr>
-  <tr>
-    <td>2</td>
-    <td align="center">51%</td>
-    <td align="center">31%</td>
-    <td align="center">19%</td>
-  </tr>
-</table>
+<div align="center">
+
+![Three bar charts for three tokens. At temperature 0.5: noise 87%, echo 12%, peak 2%. At 1: noise 67%, echo 24%, peak 9%. At 2: noise 51%, echo 31%, peak 19%](../../docs/images/01-1-what-is-an-llm/temperature.svg#gh-light-mode-only)
+![Three bar charts for three tokens. At temperature 0.5: noise 87%, echo 12%, peak 2%. At 1: noise 67%, echo 24%, peak 9%. At 2: noise 51%, echo 31%, peak 19%](../../docs/images/01-1-what-is-an-llm/temperature-dark.svg#gh-dark-mode-only)
+
+</div>
 
 - A `low temperature` favors the most likely token, so the answers are more stable.
 - A `high temperature` gives more chances to the other tokens, so the answers are more varied.
