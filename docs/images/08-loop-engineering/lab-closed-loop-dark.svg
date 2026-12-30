@@ -1,42 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="266" viewBox="-48 22 1232 456" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
   <style>
     .diagram { fill: #f0f6fc; }
-    .diagram .back { fill: #0d1117; stroke: #56637f; }
-    .diagram .box { fill: #18243f; stroke: #8492b0; }
-    .diagram .box-main { fill: #1f5fbf; stroke: none; }
-    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
-    .diagram .box-tool { fill: #3b4660; stroke: none; }
+    .diagram .back { fill: #0d1117; stroke: #3d4861; }
+    .diagram .box { fill: #0d1117; stroke: #8492b0; }
+    .diagram .box-main { fill: #1f4a8f; stroke: #f0f6fc; }
+    .diagram .box-you { fill: #0d1117; stroke: #f0f6fc; }
+    .diagram .box-tool { fill: #2b3448; stroke: #f0f6fc; }
+    .diagram circle.box { stroke: #f0f6fc; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
-  <rect class="back" x="-46" y="24" width="1228" height="452" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
-  <rect class="box box-you" x="0" y="90" width="220" height="110" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="back" x="-46" y="24" width="1228" height="452" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+  <rect class="box box-you" x="0" y="90" width="220" height="110" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="110" y="135" font-size="36" font-weight="700">Setpoint</text>
   <text x="110" y="178">40 to 50 words</text>
-  <rect class="box" x="330" y="90" width="200" height="110" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <rect class="box" x="330" y="90" width="200" height="110" fill="#ffffff" stroke="#7b88a3" stroke-width="2"/>
   <text x="430" y="157" font-size="36" font-weight="700">Error</text>
-  <rect class="box box-main" x="640" y="90" width="200" height="110" fill="#8fb8f2"/>
+  <rect class="box box-main" x="640" y="90" width="200" height="110" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
   <text x="740" y="157" font-size="36" font-weight="700">Agent</text>
-  <rect class="box box-tool" x="936" y="90" width="200" height="110" fill="#e3e8f1"/>
+  <rect class="box box-tool" x="936" y="90" width="200" height="110" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="1036" y="157" font-size="36" font-weight="700">File</text>
-  <rect class="box box-tool" x="640" y="300" width="200" height="110" fill="#e3e8f1"/>
+  <rect class="box box-tool" x="640" y="300" width="200" height="110" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="740" y="345" font-size="36" font-weight="700">Check</text>
   <text x="740" y="388">word count</text>
-  <path class="line" d="M220 145H308" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(328 145) rotate(0)"/>
-  <path class="line" d="M530 145H618" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(638 145) rotate(0)"/>
-  <path class="line" d="M840 145H914" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(934 145) rotate(0)"/>
-  <path class="line" d="M1036 200V355H862" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(842 355) rotate(180)"/>
-  <path class="line" d="M640 355H430V222" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(430 202) rotate(-90)"/>
-  <circle class="box" cx="0" cy="90" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <path class="line" d="M220 145H308" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(328 145) rotate(0)"/>
+  <path class="line" d="M530 145H618" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(638 145) rotate(0)"/>
+  <path class="line" d="M840 145H914" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(934 145) rotate(0)"/>
+  <path class="line" d="M1036 200V355H862" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(842 355) rotate(180)"/>
+  <path class="line" d="M640 355H430V222" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(430 202) rotate(-90)"/>
+  <circle class="box" cx="0" cy="90" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="0" y="100">1</text>
-  <circle class="box" cx="640" cy="90" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="640" cy="90" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="640" y="100">2</text>
-  <circle class="box" cx="640" cy="300" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="640" cy="300" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="640" y="310">3</text>
-  <circle class="box" cx="330" cy="90" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="330" cy="90" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="330" y="100">4</text>
 </svg>

@@ -1,39 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="305" viewBox="-48 -48 1232 522" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
   <style>
     .diagram { fill: #f0f6fc; }
-    .diagram .back { fill: #0d1117; stroke: #56637f; }
-    .diagram .box { fill: #18243f; stroke: #8492b0; }
-    .diagram .box-main { fill: #1f5fbf; stroke: none; }
-    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
-    .diagram .box-tool { fill: #3b4660; stroke: none; }
+    .diagram .back { fill: #0d1117; stroke: #3d4861; }
+    .diagram .box { fill: #0d1117; stroke: #8492b0; }
+    .diagram .box-main { fill: #1f4a8f; stroke: #f0f6fc; }
+    .diagram .box-you { fill: #0d1117; stroke: #f0f6fc; }
+    .diagram .box-tool { fill: #2b3448; stroke: #f0f6fc; }
+    .diagram circle.box { stroke: #f0f6fc; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
-  <rect class="back" x="-46" y="-46" width="1228" height="518" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
-  <rect class="box box-you" x="2" y="2" width="352" height="180" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="back" x="-46" y="-46" width="1228" height="518" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+  <rect class="box box-you" x="2" y="2" width="352" height="180" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="178" y="76" font-size="36" font-weight="700">Private data</text>
   <text x="178" y="118">files, emails,</text>
   <text x="178" y="160">customers</text>
-  <circle class="box" cx="32" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="32" cy="32" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="32" y="42">1</text>
-  <path class="line" d="M178 182V240" fill="none" stroke="#101a33" stroke-width="4"/>
-  <rect class="box box-you" x="392" y="2" width="352" height="180" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <path class="line" d="M178 182V240" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <rect class="box box-you" x="392" y="2" width="352" height="180" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="568" y="76" font-size="36" font-weight="700">Untrusted text</text>
   <text x="568" y="118">web pages,</text>
   <text x="568" y="160">emails from others</text>
-  <circle class="box" cx="422" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="422" cy="32" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="422" y="42">2</text>
-  <path class="line" d="M568 182V240" fill="none" stroke="#101a33" stroke-width="4"/>
-  <rect class="box box-tool" x="782" y="2" width="352" height="180" fill="#e3e8f1"/>
+  <path class="line" d="M568 182V240" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <rect class="box box-tool" x="782" y="2" width="352" height="180" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="958" y="76" font-size="36" font-weight="700">Act outside</text>
   <text x="958" y="118">send, change,</text>
   <text x="958" y="160">call a service</text>
-  <circle class="box" cx="812" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="812" cy="32" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="812" y="42">3</text>
-  <path class="line" d="M958 182V240" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="line" d="M178 240H958" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="line" d="M568 240V270" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(568 290) rotate(90)"/>
-  <rect class="box" x="142" y="294" width="852" height="130" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <path class="line" d="M958 182V240" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="line" d="M178 240H958" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="line" d="M568 240V270" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(568 290) rotate(90)"/>
+  <rect class="box" x="142" y="294" width="852" height="130" fill="#ffffff" stroke="#7b88a3" stroke-width="2"/>
   <text x="568" y="350" font-size="36" font-weight="700">At most two without human approval</text>
   <text x="568" y="394">With all three, a person approves the actions.</text>
 </svg>

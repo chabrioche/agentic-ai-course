@@ -1,54 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="320" viewBox="-48 -48 1232 548" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
   <style>
     .diagram { fill: #f0f6fc; }
-    .diagram .back { fill: #0d1117; stroke: #56637f; }
-    .diagram .box { fill: #18243f; stroke: #8492b0; }
-    .diagram .box-main { fill: #1f5fbf; stroke: none; }
-    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
-    .diagram .box-tool { fill: #3b4660; stroke: none; }
+    .diagram .back { fill: #0d1117; stroke: #3d4861; }
+    .diagram .box { fill: #0d1117; stroke: #8492b0; }
+    .diagram .box-main { fill: #1f4a8f; stroke: #f0f6fc; }
+    .diagram .box-you { fill: #0d1117; stroke: #f0f6fc; }
+    .diagram .box-tool { fill: #2b3448; stroke: #f0f6fc; }
+    .diagram circle.box { stroke: #f0f6fc; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
-  <rect class="back" x="-46" y="-46" width="1228" height="544" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
-  <circle class="box" cx="22" cy="20" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <rect class="back" x="-46" y="-46" width="1228" height="544" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+  <circle class="box" cx="22" cy="20" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="22" y="30">1</text>
   <text x="54" y="32" font-size="36" font-weight="700" text-anchor="start">Request 1</text>
-  <rect class="box" x="2" y="58" width="338" height="392" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
-  <rect class="box box-you" x="16" y="72" width="310" height="54" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="box" x="2" y="58" width="338" height="392" fill="#ffffff" stroke="#7b88a3" stroke-width="2"/>
+  <rect class="box box-you" x="16" y="72" width="310" height="54" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="171" y="109">Instructions</text>
-  <rect class="box box-you" x="16" y="134" width="310" height="54" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="box box-you" x="16" y="134" width="310" height="54" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="171" y="171">Your request</text>
   <text x="171" y="326.0">free space</text>
-  <path class="line" d="M340 254H379" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(397 254) rotate(0)"/>
-  <circle class="box" cx="419" cy="20" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <path class="line" d="M340 254H379" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(397 254) rotate(0)"/>
+  <circle class="box" cx="419" cy="20" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="419" y="30">2</text>
   <text x="451" y="32" font-size="36" font-weight="700" text-anchor="start">Request 2</text>
-  <rect class="box" x="399" y="58" width="338" height="392" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
-  <rect class="box box-you" x="413" y="72" width="310" height="54" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="box" x="399" y="58" width="338" height="392" fill="#ffffff" stroke="#7b88a3" stroke-width="2"/>
+  <rect class="box box-you" x="413" y="72" width="310" height="54" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="568" y="109">Instructions</text>
-  <rect class="box box-you" x="413" y="134" width="310" height="54" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="box box-you" x="413" y="134" width="310" height="54" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="568" y="171">Your request</text>
-  <rect class="box box-tool" x="413" y="196" width="310" height="54" fill="#e3e8f1"/>
+  <rect class="box box-tool" x="413" y="196" width="310" height="54" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="568" y="233">“Read the file”</text>
-  <rect class="box box-tool" x="413" y="258" width="310" height="54" fill="#e3e8f1"/>
+  <rect class="box box-tool" x="413" y="258" width="310" height="54" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="568" y="295">The file</text>
   <text x="568" y="388.0">free space</text>
-  <path class="line" d="M737 254H776" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(794 254) rotate(0)"/>
-  <circle class="box" cx="816" cy="20" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <path class="line" d="M737 254H776" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(794 254) rotate(0)"/>
+  <circle class="box" cx="816" cy="20" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="816" y="30">3</text>
   <text x="848" y="32" font-size="36" font-weight="700" text-anchor="start">Request 3</text>
-  <rect class="box" x="796" y="58" width="338" height="392" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
-  <rect class="box box-you" x="810" y="72" width="310" height="54" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="box" x="796" y="58" width="338" height="392" fill="#ffffff" stroke="#7b88a3" stroke-width="2"/>
+  <rect class="box box-you" x="810" y="72" width="310" height="54" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="965" y="109">Instructions</text>
-  <rect class="box box-you" x="810" y="134" width="310" height="54" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="box box-you" x="810" y="134" width="310" height="54" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="965" y="171">Your request</text>
-  <rect class="box box-tool" x="810" y="196" width="310" height="54" fill="#e3e8f1"/>
+  <rect class="box box-tool" x="810" y="196" width="310" height="54" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="965" y="233">“Read the file”</text>
-  <rect class="box box-tool" x="810" y="258" width="310" height="54" fill="#e3e8f1"/>
+  <rect class="box box-tool" x="810" y="258" width="310" height="54" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="965" y="295">The file</text>
-  <rect class="box box-tool" x="810" y="320" width="310" height="54" fill="#e3e8f1"/>
+  <rect class="box box-tool" x="810" y="320" width="310" height="54" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="965" y="357">“Run the tests”</text>
-  <rect class="box box-tool" x="810" y="382" width="310" height="54" fill="#e3e8f1"/>
+  <rect class="box box-tool" x="810" y="382" width="310" height="54" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="965" y="419">Test results</text>
 </svg>

@@ -40,6 +40,8 @@ a vibration, and stores it as numbers. It does two things:
 ![A smooth signal and its recorded version. The recorded version is a staircase: one step for each measurement, and each step is on one of 8 levels](../../../docs/images/02-characteristics-of-an-llm/lab-quantization.svg#gh-light-mode-only)
 ![A smooth signal and its recorded version. The recorded version is a staircase: one step for each measurement, and each step is on one of 8 levels](../../../docs/images/02-characteristics-of-an-llm/lab-quantization-dark.svg#gh-dark-mode-only)
 
+**Figure 1.** A signal recorded on 3 bits.
+
 </div>
 
 **Mathematics: powers of two.** A bit is 0 or 1, so *n* bits give 2<sup>*n*</sup> different values. In the diagram, 3 bits give

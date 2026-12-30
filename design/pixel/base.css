@@ -219,19 +219,19 @@ blockquote {
 
 .diagram .box {
   fill: var(--box);
-  stroke: var(--box-line);
 }
 
+/* Article figures: a thin dark outline and pale tints. The outline is written in each file. */
 .diagram .box-main {
-  fill: var(--box-main);
+  fill: #c9daf2;
 }
 
 .diagram .box-you {
-  fill: var(--box-you);
+  fill: #ffffff;
 }
 
 .diagram .box-tool {
-  fill: var(--box-tool);
+  fill: #edf0f5;
 }
 
 .diagram .line {
@@ -247,13 +247,8 @@ blockquote {
   stroke: none;
 }
 
-.diagram :is(.box-main, .box-tool) {
-  stroke: none;
-}
-
-/* What enters the model has an outline, so that it differs from the model without another color. */
-.diagram .box-you {
-  stroke: var(--blue);
+.diagram :is(.box-main, .box-you, .box-tool, circle.box) {
+  stroke: var(--ink);
 }
 
 .diagram text {

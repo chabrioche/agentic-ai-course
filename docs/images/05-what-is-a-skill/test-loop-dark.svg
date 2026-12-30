@@ -1,41 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="238" viewBox="-48 -48 1232 408" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
   <style>
     .diagram { fill: #f0f6fc; }
-    .diagram .back { fill: #0d1117; stroke: #56637f; }
-    .diagram .box { fill: #18243f; stroke: #8492b0; }
-    .diagram .box-main { fill: #1f5fbf; stroke: none; }
-    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
-    .diagram .box-tool { fill: #3b4660; stroke: none; }
+    .diagram .back { fill: #0d1117; stroke: #3d4861; }
+    .diagram .box { fill: #0d1117; stroke: #8492b0; }
+    .diagram .box-main { fill: #1f4a8f; stroke: #f0f6fc; }
+    .diagram .box-you { fill: #0d1117; stroke: #f0f6fc; }
+    .diagram .box-tool { fill: #2b3448; stroke: #f0f6fc; }
+    .diagram circle.box { stroke: #f0f6fc; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
-  <rect class="back" x="-46" y="-46" width="1228" height="404" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
-  <rect class="box box-you" x="2" y="2" width="230" height="170" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="back" x="-46" y="-46" width="1228" height="404" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+  <rect class="box box-you" x="2" y="2" width="230" height="170" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="117" y="86" font-size="36" font-weight="700">Skill</text>
   <text x="117" y="130">instructions</text>
-  <circle class="box" cx="32" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="32" cy="32" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="32" y="42">1</text>
-  <path class="line" d="M232 87H278" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(292 87) rotate(0)"/>
-  <rect class="box box-main" x="296" y="2" width="250" height="170" fill="#8fb8f2"/>
+  <path class="line" d="M232 87H278" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(292 87) rotate(0)"/>
+  <rect class="box box-main" x="296" y="2" width="250" height="170" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
   <text x="421" y="86" font-size="36" font-weight="700">Agent</text>
   <text x="421" y="130">does a real task</text>
-  <circle class="box" cx="326" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="326" cy="32" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="326" y="42">2</text>
-  <path class="line" d="M546 87H592" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(606 87) rotate(0)"/>
-  <rect class="box box-tool" x="610" y="2" width="230" height="170" fill="#e3e8f1"/>
+  <path class="line" d="M546 87H592" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(606 87) rotate(0)"/>
+  <rect class="box box-tool" x="610" y="2" width="230" height="170" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="725" y="86" font-size="36" font-weight="700">Result</text>
   <text x="725" y="130">the report</text>
-  <circle class="box" cx="640" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="640" cy="32" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="640" y="42">3</text>
-  <path class="line" d="M840 87H886" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(900 87) rotate(0)"/>
-  <rect class="box" x="904" y="2" width="230" height="170" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <path class="line" d="M840 87H886" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(900 87) rotate(0)"/>
+  <rect class="box" x="904" y="2" width="230" height="170" fill="#ffffff" stroke="#7b88a3" stroke-width="2"/>
   <text x="1019" y="86" font-size="36" font-weight="700">Check</text>
   <text x="1019" y="130">by a person</text>
-  <circle class="box" cx="934" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="934" cy="32" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="934" y="42">4</text>
-  <path class="line" d="M1019 172V262H117V194" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(117 176) rotate(-90)"/>
+  <path class="line" d="M1019 172V262H117V194" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(117 176) rotate(-90)"/>
   <text x="568" y="304">Correct the skill, then test it again</text>
 </svg>

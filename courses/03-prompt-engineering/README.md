@@ -101,8 +101,10 @@ The diagram uses the example of the recordings.
 
 <div align="center">
 
-![Four pale blue boxes enter the model. Context: for the recording team. Task: summarize the 6 recordings. Constraints: only facts from the file. Format: a table with 3 columns. The model produces a usable result](../../docs/images/03-prompt-engineering/request-parts.svg#gh-light-mode-only)
-![Four pale blue boxes enter the model. Context: for the recording team. Task: summarize the 6 recordings. Constraints: only facts from the file. Format: a table with 3 columns. The model produces a usable result](../../docs/images/03-prompt-engineering/request-parts-dark.svg#gh-dark-mode-only)
+![Four boxes enter the model. Context: for the recording team. Task: summarize the 6 recordings. Constraints: only facts from the file. Format: a table with 3 columns. The model produces a usable result](../../docs/images/03-prompt-engineering/request-parts.svg#gh-light-mode-only)
+![Four boxes enter the model. Context: for the recording team. Task: summarize the 6 recordings. Constraints: only facts from the file. Format: a table with 3 columns. The model produces a usable result](../../docs/images/03-prompt-engineering/request-parts-dark.svg#gh-dark-mode-only)
+
+**Figure 1.** The four parts of a request.
 
 </div>
 
@@ -175,6 +177,8 @@ The team wants a short label for each note: the type of noise, and its position 
 ![The frequencies, from low to high. A rumble at 30 Hz and a hum at 50 Hz are below the voice. The voice goes from 100 Hz to 8 kHz. A hiss at 12 kHz and a whistle at 15 kHz are above it](../../docs/images/03-prompt-engineering/noise-and-voice.svg#gh-light-mode-only)
 ![The frequencies, from low to high. A rumble at 30 Hz and a hum at 50 Hz are below the voice. The voice goes from 100 Hz to 8 kHz. A hiss at 12 kHz and a whistle at 15 kHz are above it](../../docs/images/03-prompt-engineering/noise-and-voice-dark.svg#gh-dark-mode-only)
 
+**Figure 2.** The frequencies of the voice and of the noises around it.
+
 </div>
 
 This position is useful, because a simple filter can remove what is below or above the voice. We ask the model to classify one note, without any other
@@ -244,6 +248,8 @@ The model receives two types of instructions.
 
 ![The system prompt, with rules for every message, and the user prompt, one message, both enter the model. The model reads both, and its answer follows the rules](../../docs/images/03-prompt-engineering/system-prompt.svg#gh-light-mode-only)
 ![The system prompt, with rules for every message, and the user prompt, one message, both enter the model. The model reads both, and its answer follows the rules](../../docs/images/03-prompt-engineering/system-prompt-dark.svg#gh-dark-mode-only)
+
+**Figure 3.** The system prompt and the user prompt.
 
 </div>
 
@@ -352,6 +358,8 @@ Our summary of the recordings contains two different tasks: find the noise of ea
 ![Four boxes in a line. The file with 6 recordings goes to request 1, which finds each noise. A person checks the noises. Request 2 then writes the report. The errors of the first step stop at the check](../../docs/images/03-prompt-engineering/split-task.svg#gh-light-mode-only)
 ![Four boxes in a line. The file with 6 recordings goes to request 1, which finds each noise. A person checks the noises. Request 2 then writes the report. The errors of the first step stop at the check](../../docs/images/03-prompt-engineering/split-task-dark.svg#gh-dark-mode-only)
 
+**Figure 4.** One task split into two requests, with a check between them.
+
 </div>
 
 1. **File**: the notes about the 6 recordings.
@@ -414,6 +422,8 @@ We test the prompt on the same cases after each change.
 
 ![A loop. Version 1 of the prompt goes to the model with 20 real cases. The 20 answers are compared with the right answers. An arrow goes back to the prompt: change one thing, then test all the cases again](../../docs/images/03-prompt-engineering/test-loop.svg#gh-light-mode-only)
 ![A loop. Version 1 of the prompt goes to the model with 20 real cases. The 20 answers are compared with the right answers. An arrow goes back to the prompt: change one thing, then test all the cases again](../../docs/images/03-prompt-engineering/test-loop-dark.svg#gh-dark-mode-only)
+
+**Figure 5.** The loop to test a prompt.
 
 </div>
 

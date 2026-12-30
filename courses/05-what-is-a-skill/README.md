@@ -73,6 +73,8 @@ Only one file is required: `SKILL.md`. A skill can also contain other files.
 ![The folder of the skill signal-report. The file SKILL.md contains a description, which says when to use the skill, and instructions, which say how to do the task. Three optional parts are next to it: scripts to run, references to read, and assets to copy](../../docs/images/05-what-is-a-skill/skill-folder.svg#gh-light-mode-only)
 ![The folder of the skill signal-report. The file SKILL.md contains a description, which says when to use the skill, and instructions, which say how to do the task. Three optional parts are next to it: scripts to run, references to read, and assets to copy](../../docs/images/05-what-is-a-skill/skill-folder-dark.svg#gh-dark-mode-only)
 
+**Figure 1.** The folder of a skill.
+
 </div>
 
 1. **Description**: says when to use the skill.
@@ -187,6 +189,8 @@ compares three measurements.
 ![Two rows. Without a skill, an agent receives the notes of three measurements and writes one long text, a list and a table. With a skill, it writes three documents with the same parts: settings, results and problems](../../docs/images/05-what-is-a-skill/same-method.svg#gh-light-mode-only)
 ![Two rows. Without a skill, an agent receives the notes of three measurements and writes one long text, a list and a table. With a skill, it writes three documents with the same parts: settings, results and problems](../../docs/images/05-what-is-a-skill/same-method-dark.svg#gh-dark-mode-only)
 
+**Figure 2.** The same task without a skill and with a skill.
+
 </div>
 
 - **Without a skill**: the agent chooses a format for each measurement. The results are all different.
@@ -216,6 +220,8 @@ solutions, with five skills.
 
 ![Two bars. All the skills loaded: the instructions of the five skills fill the context. Loaded on demand: only the five short descriptions and the instructions of one skill are in the context](../../docs/images/05-what-is-a-skill/context-size.svg#gh-light-mode-only)
 ![Two bars. All the skills loaded: the instructions of the five skills fill the context. Loaded on demand: only the five short descriptions and the instructions of one skill are in the context](../../docs/images/05-what-is-a-skill/context-size-dark.svg#gh-dark-mode-only)
+
+**Figure 3.** Skills loaded all at once, or on demand.
 
 </div>
 
@@ -277,6 +283,8 @@ Here is what happens when we ask for the report of a measurement.
 
 ![The model receives the descriptions of all the skills and the request. It chooses a skill, and the instructions of its SKILL.md file are loaded. The model then writes the result](../../docs/images/05-what-is-a-skill/loading.svg#gh-light-mode-only)
 ![The model receives the descriptions of all the skills and the request. It chooses a skill, and the instructions of its SKILL.md file are loaded. The model then writes the result](../../docs/images/05-what-is-a-skill/loading-dark.svg#gh-dark-mode-only)
+
+**Figure 4.** How a skill is loaded.
 
 </div>
 
@@ -379,6 +387,8 @@ The model does not receive them at the same time.
 ![A timeline of one conversation. At the start: the full text of the project rules, and the names and descriptions of the tools and skills. When we write: the prompt. When needed: the instructions of one skill](../../docs/images/05-what-is-a-skill/when-they-arrive.svg#gh-light-mode-only)
 ![A timeline of one conversation. At the start: the full text of the project rules, and the names and descriptions of the tools and skills. When we write: the prompt. When needed: the instructions of one skill](../../docs/images/05-what-is-a-skill/when-they-arrive-dark.svg#gh-dark-mode-only)
 
+**Figure 5.** When rules, tools, prompts and skills enter the context.
+
 </div>
 
 1. **Project rules**: their full text is in each conversation.
@@ -460,6 +470,8 @@ The first version of a skill is rarely good, so we test it on real cases.
 
 ![A loop of four steps: the skill gives instructions, the agent does a real task, it produces a result, and a person checks it. An arrow goes back to the skill, to correct it and test it again](../../docs/images/05-what-is-a-skill/test-loop.svg#gh-light-mode-only)
 ![A loop of four steps: the skill gives instructions, the agent does a real task, it produces a result, and a person checks it. An arrow goes back to the skill, to correct it and test it again](../../docs/images/05-what-is-a-skill/test-loop-dark.svg#gh-dark-mode-only)
+
+**Figure 6.** The loop to test a skill.
 
 </div>
 

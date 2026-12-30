@@ -40,6 +40,8 @@ simplest signal is the **sine wave**: it repeats the same smooth curve again and
 ![A sine wave over time. One repetition of the curve lasts one period, T. In this example, the period is 20 milliseconds, so the frequency is 50 hertz](../../../docs/images/01-0-what-is-ai/lab-sine-wave.svg#gh-light-mode-only)
 ![A sine wave over time. One repetition of the curve lasts one period, T. In this example, the period is 20 milliseconds, so the frequency is 50 hertz](../../../docs/images/01-0-what-is-ai/lab-sine-wave-dark.svg#gh-dark-mode-only)
 
+**Figure 1.** A sine wave, its period T and its frequency f.
+
 </div>
 
 **Mathematics: the inverse.** The period and the frequency are the inverse of each other:

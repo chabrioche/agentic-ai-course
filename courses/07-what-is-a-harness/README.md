@@ -56,6 +56,8 @@ the harness `acts`. The harness can therefore refuse.
 ![The path of one action inside an agent. The harness prepares the context, the model chooses an action, the harness checks the permission, then the harness runs the tool. An arrow brings the result back to the context](../../docs/images/07-what-is-a-harness/one-action.svg#gh-light-mode-only)
 ![The path of one action inside an agent. The harness prepares the context, the model chooses an action, the harness checks the permission, then the harness runs the tool. An arrow brings the result back to the context](../../docs/images/07-what-is-a-harness/one-action-dark.svg#gh-dark-mode-only)
 
+**Figure 1.** The path of one action in a harness.
+
 </div>
 
 1. **Context**: the harness gathers the request, the rules and the previous results in one text.
@@ -71,6 +73,8 @@ We rarely write a whole harness. We take an existing one, then we adapt it to ou
 
 ![Three layers, one inside the other. Outside, our harness: rules, skills, permissions and checks. In the middle, the harness of the product: loop, tools and context. Inside, the model: reads tokens and writes tokens](../../docs/images/07-what-is-a-harness/layers.svg#gh-light-mode-only)
 ![Three layers, one inside the other. Outside, our harness: rules, skills, permissions and checks. In the middle, the harness of the product: loop, tools and context. Inside, the model: reads tokens and writes tokens](../../docs/images/07-what-is-a-harness/layers-dark.svg#gh-dark-mode-only)
+
+**Figure 2.** The model, the harness of the product and our harness.
 
 </div>
 
@@ -212,6 +216,8 @@ answers.
 ![The model proposes an action. The permission rules give one of three answers. Deny: the action is blocked. Ask: a person decides. Allow: the action runs](../../docs/images/07-what-is-a-harness/permissions.svg#gh-light-mode-only)
 ![The model proposes an action. The permission rules give one of three answers. Deny: the action is blocked. Ask: a person decides. Allow: the action runs](../../docs/images/07-what-is-a-harness/permissions-dark.svg#gh-dark-mode-only)
 
+**Figure 3.** The three answers of a permission rule.
+
 </div>
 
 1. **Action**: the model proposes an action, such as "write the file `report.txt`".
@@ -240,6 +246,8 @@ common mistakes in code.
 
 ![The model changes a file. The harness runs a check. When the check fails, the error goes back to the model. When the check passes, the result goes to a person](../../docs/images/07-what-is-a-harness/check-loop.svg#gh-light-mode-only)
 ![The model changes a file. The harness runs a check. When the check fails, the error goes back to the model. When the check passes, the result goes to a person](../../docs/images/07-what-is-a-harness/check-loop-dark.svg#gh-dark-mode-only)
+
+**Figure 4.** A check sends its errors back to the model.
 
 </div>
 
@@ -461,6 +469,8 @@ The diagram shows how the parts work together.
 
 ![The path of a circuit. The engineer writes a request. The agent writes the circuit. The lint and the simulation check it and send their errors back. The engineer reviews the change and can ask for corrections](../../docs/images/07-what-is-a-harness/circuit-path.svg#gh-light-mode-only)
 ![The path of a circuit. The engineer writes a request. The agent writes the circuit. The lint and the simulation check it and send their errors back. The engineer reviews the change and can ask for corrections](../../docs/images/07-what-is-a-harness/circuit-path-dark.svg#gh-dark-mode-only)
+
+**Figure 5.** The path of a circuit, from the request to the review.
 
 </div>
 

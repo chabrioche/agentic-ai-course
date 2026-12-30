@@ -44,6 +44,8 @@ In the diagram, each field contains the next one, with examples on the right.
 ![Four boxes, one inside the other: artificial intelligence, with chess and route planning; machine learning, with spam filters and film suggestions; deep learning, with driverless cars and AlphaFold; and large language models, with GPT, Claude, Gemini and Mistral](../../docs/images/01-0-what-is-ai/ai-family.svg#gh-light-mode-only)
 ![Four boxes, one inside the other: artificial intelligence, with chess and route planning; machine learning, with spam filters and film suggestions; deep learning, with driverless cars and AlphaFold; and large language models, with GPT, Claude, Gemini and Mistral](../../docs/images/01-0-what-is-ai/ai-family-dark.svg#gh-dark-mode-only)
 
+**Figure 1.** Large language models are one part of deep learning, itself one part of machine learning and of AI.
+
 </div>
 
 - **Machine learning**: the program learns from `data`, instead of following `rules written by hand`.
@@ -168,6 +170,8 @@ program receives the **signal** of a sensor: a quantity that changes over time, 
 ![Two ways to detect a fault in a motor. Rules: a person writes the rules, the program applies them, and a recording shows a fault or is normal. Learning: examples of recordings with their label enter the training, which produces a model, and the model sorts a new recording](../../docs/images/01-0-what-is-ai/rules-or-learning.svg#gh-light-mode-only)
 ![Two ways to detect a fault in a motor. Rules: a person writes the rules, the program applies them, and a recording shows a fault or is normal. Learning: examples of recordings with their label enter the training, which produces a model, and the model sorts a new recording](../../docs/images/01-0-what-is-ai/rules-or-learning-dark.svg#gh-dark-mode-only)
 
+**Figure 2.** Two ways to detect a fault: rules written by a person, or a model that learned from examples.
+
 </div>
 
 - **Rules**: a person writes them, for example "if the vibration is above 7 mm/s, there is a fault". We can read each rule, but some faults do not 
@@ -221,6 +225,8 @@ A good result on known examples proves nothing. We therefore keep some examples 
 ![The examples are divided in two. Most of them are used for training, which produces a model. The others are kept for the test. The test gives a score on examples that the model has never seen. If the score is good enough, the model is used](../../docs/images/01-0-what-is-ai/training-and-test.svg#gh-light-mode-only)
 ![The examples are divided in two. Most of them are used for training, which produces a model. The others are kept for the test. The test gives a score on examples that the model has never seen. If the score is good enough, the model is used](../../docs/images/01-0-what-is-ai/training-and-test-dark.svg#gh-dark-mode-only)
 
+**Figure 3.** Training uses most of the examples. The test uses the examples kept apart.
+
 </div>
 
 1. **Examples**: we divide them into two groups before we start.
@@ -257,6 +263,8 @@ Many models **analyze**: they give a label, a number or a decision. The model th
 
 ![Two uses of a model. Analyze: an X-ray image enters a model, which gives a label, cancer: yes or no. Create: the request to write a report enters a generative model, which gives a new report](../../docs/images/01-0-what-is-ai/analyze-or-create.svg#gh-light-mode-only)
 ![Two uses of a model. Analyze: an X-ray image enters a model, which gives a label, cancer: yes or no. Create: the request to write a report enters a generative model, which gives a new report](../../docs/images/01-0-what-is-ai/analyze-or-create-dark.svg#gh-dark-mode-only)
+
+**Figure 4.** A model that analyzes gives a label. A generative model gives new content.
 
 </div>
 
@@ -318,6 +326,8 @@ some examples from December 2026.
 
 ![Three groups of clients use a model. Chat: ChatGPT, Claude, Gemini. Agents, one provider: Claude Code, Codex, Mistral Vibe. Agents, many models: OpenCode, Hermes Agent, goose. An arrow goes from each group to the model](../../docs/images/01-0-what-is-ai/clients.svg#gh-light-mode-only)
 ![Three groups of clients use a model. Chat: ChatGPT, Claude, Gemini. Agents, one provider: Claude Code, Codex, Mistral Vibe. Agents, many models: OpenCode, Hermes Agent, goose. An arrow goes from each group to the model](../../docs/images/01-0-what-is-ai/clients-dark.svg#gh-dark-mode-only)
+
+**Figure 5.** Three groups of clients, all built on a model.
 
 </div>
 
@@ -383,6 +393,8 @@ The diagram gives three questions to ask, in this order.
 ![Three questions in order. Does an exact rule exist? If yes, a program with rules. If no: is the data numbers or images? If yes, a specialized model. If no: is the data a text? If yes, an LLM](../../docs/images/01-0-what-is-ai/choose-type.svg#gh-light-mode-only)
 ![Three questions in order. Does an exact rule exist? If yes, a program with rules. If no: is the data numbers or images? If yes, a specialized model. If no: is the data a text? If yes, an LLM](../../docs/images/01-0-what-is-ai/choose-type-dark.svg#gh-dark-mode-only)
 
+**Figure 6.** Three questions to choose between a program, a specialized model and an LLM.
+
 </div>
 
 1. **An exact rule**: a normal program is cheaper, faster and always gives the same result. For example, it can give an alarm 
@@ -407,6 +419,8 @@ between two dates is not proportional to the time.
 
 ![Timeline of AI in eight dates. 1950: Turing asks if a machine can think. 1956: Dartmouth, AI becomes a field. 1958: the perceptron, an early neural network. 1969: criticism, interest falls. 1997: Deep Blue wins at chess, without learning. 2012: AlexNet sorts photos. 2016: AlphaGo wins at Go. 2022: ChatGPT, LLMs spread](../../docs/images/01-0-what-is-ai/history.svg#gh-light-mode-only)
 ![Timeline of AI in eight dates. 1950: Turing asks if a machine can think. 1956: Dartmouth, AI becomes a field. 1958: the perceptron, an early neural network. 1969: criticism, interest falls. 1997: Deep Blue wins at chess, without learning. 2012: AlexNet sorts photos. 2016: AlphaGo wins at Go. 2022: ChatGPT, LLMs spread](../../docs/images/01-0-what-is-ai/history-dark.svg#gh-dark-mode-only)
+
+**Figure 7.** Eight dates in the history of AI.
 
 </div>
 

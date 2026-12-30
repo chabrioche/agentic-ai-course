@@ -378,13 +378,13 @@ LLMs have existed since 2017-2018, but their roots go back to the 1950s.
 
 ## A short history of LLMs
 
-![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../../docs/images/01-1-what-is-an-llm/history.svg)
+![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed line: expected](../../../docs/images/01-1-what-is-an-llm/history.svg)
 
 - **2017**: the Transformer reads all the words in parallel.
 - **End of 2022**: ChatGPT opens LLMs to everyone.
 
 <!--
-1950 to 1997: first programs, such as ELIZA. 2013: Word2Vec represents the meaning of a word with a vector. 2018 to 2020: the first LLMs, such as GPT-3. 2024 to 2026: models also read images or sound, and reason in steps. GPT-3 has 175 billion parameters. BERT predicts hidden words, so it analyzes texts but does not write answers. The years between 1997 and 2013 are cut, and the dashed box is still to come. ELIZA is a chatbot that follows written rules. LSTM is a network that reads a text word after word. ChatGPT is easy to use thanks to post-training, also called alignment. Open-weight models come from many companies, including Mistral AI in Europe.
+1950 to 1997: first programs, such as ELIZA. 2013: Word2Vec represents the meaning of a word with a vector. 2018 to 2020: the first LLMs, such as GPT-3. 2024 to 2026: models also read images or sound, and reason in steps. GPT-3 has 175 billion parameters. BERT predicts hidden words, so it analyzes texts but does not write answers. The axis is cut between 1997 and 2012, and the dashed part is still to come. ELIZA is a chatbot that follows written rules. LSTM is a network that reads a text word after word. ChatGPT is easy to use thanks to post-training, also called alignment. Open-weight models come from many companies, including Mistral AI in Europe.
 -->
 
 ---

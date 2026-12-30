@@ -1,48 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="307" viewBox="-48 -48 1232 526" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
   <style>
     .diagram { fill: #f0f6fc; }
-    .diagram .back { fill: #0d1117; stroke: #56637f; }
-    .diagram .box { fill: #18243f; stroke: #8492b0; }
-    .diagram .box-main { fill: #1f5fbf; stroke: none; }
-    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
-    .diagram .box-tool { fill: #3b4660; stroke: none; }
+    .diagram .back { fill: #0d1117; stroke: #3d4861; }
+    .diagram .box { fill: #0d1117; stroke: #8492b0; }
+    .diagram .box-main { fill: #1f4a8f; stroke: #f0f6fc; }
+    .diagram .box-you { fill: #0d1117; stroke: #f0f6fc; }
+    .diagram .box-tool { fill: #2b3448; stroke: #f0f6fc; }
+    .diagram circle.box { stroke: #f0f6fc; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
-  <rect class="back" x="-46" y="-46" width="1228" height="522" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
-  <rect class="box box-you" x="22" y="2" width="520" height="110" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="back" x="-46" y="-46" width="1228" height="522" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+  <rect class="box box-you" x="22" y="2" width="520" height="110" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="282" y="66" font-size="36" font-weight="700">Does an exact rule exist?</text>
-  <path class="line" d="M542 57H720" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(738 57) rotate(0)"/>
-  <rect class="box box-tool" x="742" y="2" width="392" height="110" fill="#e3e8f1"/>
+  <path class="line" d="M542 57H720" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(738 57) rotate(0)"/>
+  <rect class="box box-tool" x="742" y="2" width="392" height="110" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="938" y="48" font-size="36" font-weight="700">Program</text>
   <text x="938" y="90">with rules</text>
   <text x="640" y="40" text-anchor="middle">yes</text>
-  <circle class="box" cx="22" cy="26" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="22" cy="26" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="22" y="36">1</text>
-  <path class="line" d="M282 112V138" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(282 156) rotate(90)"/>
+  <path class="line" d="M282 112V138" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(282 156) rotate(90)"/>
   <text x="312" y="145" text-anchor="start">no</text>
-  <rect class="box box-you" x="22" y="160" width="520" height="110" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="box box-you" x="22" y="160" width="520" height="110" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="282" y="224" font-size="36" font-weight="700">Is it numbers or images?</text>
-  <path class="line" d="M542 215H720" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(738 215) rotate(0)"/>
-  <rect class="box box-main" x="742" y="160" width="392" height="110" fill="#8fb8f2"/>
+  <path class="line" d="M542 215H720" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(738 215) rotate(0)"/>
+  <rect class="box box-main" x="742" y="160" width="392" height="110" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
   <text x="938" y="206" font-size="36" font-weight="700">Specialized model</text>
   <text x="938" y="248">trained on our data</text>
   <text x="640" y="198" text-anchor="middle">yes</text>
-  <circle class="box" cx="22" cy="184" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="22" cy="184" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="22" y="194">2</text>
-  <path class="line" d="M282 270V296" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(282 314) rotate(90)"/>
+  <path class="line" d="M282 270V296" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(282 314) rotate(90)"/>
   <text x="312" y="303" text-anchor="start">no</text>
-  <rect class="box box-you" x="22" y="318" width="520" height="110" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="box box-you" x="22" y="318" width="520" height="110" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="282" y="382" font-size="36" font-weight="700">Is it text?</text>
-  <path class="line" d="M542 373H720" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(738 373) rotate(0)"/>
-  <rect class="box box-main" x="742" y="318" width="392" height="110" fill="#8fb8f2"/>
+  <path class="line" d="M542 373H720" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(738 373) rotate(0)"/>
+  <rect class="box box-main" x="742" y="318" width="392" height="110" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
   <text x="938" y="364" font-size="36" font-weight="700">LLM</text>
   <text x="938" y="406">reads and writes</text>
   <text x="640" y="356" text-anchor="middle">yes</text>
-  <circle class="box" cx="22" cy="342" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="22" cy="342" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="22" y="352">3</text>
 </svg>

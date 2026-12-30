@@ -1,41 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="316" viewBox="-52 -52 1584 696" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="34" text-anchor="middle">
-  <rect class="back" x="-50" y="-50" width="1580" height="692" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
-  <path class="line" d="M200 296H242M266 296H1176" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="line" d="M234 316L250 276M258 316L274 276" fill="none" stroke="#101a33" stroke-width="4"/>
-  <rect class="box box-main" x="0" y="264" width="200" height="64" fill="#8fb8f2"/>
-  <rect class="box box-main" x="340" y="264" width="76" height="64" fill="#8fb8f2"/>
-  <rect class="box box-main" x="644" y="264" width="70" height="64" fill="#8fb8f2"/>
-  <rect class="box box-main" x="720" y="264" width="228" height="64" fill="#8fb8f2"/>
-  <rect class="box box-main" x="1081" y="264" width="19" height="64" fill="#8fb8f2"/>
-  <rect class="box box-main" x="1176" y="264" width="222" height="64" fill="#8fb8f2"/>
-  <rect class="box" x="1406" y="266" width="70" height="60" fill="#ffffff" stroke="#101a33" stroke-width="4" stroke-dasharray="10 8"/>
-  <path class="line" d="M2 4V264" fill="none" stroke="#101a33" stroke-width="3"/>
-  <text x="22" y="38" text-anchor="start" font-size="44" font-weight="700">1950 to 1997</text>
-  <text x="22" y="94" text-anchor="start" font-weight="700">Foundations</text>
-  <text x="22" y="142" text-anchor="start">ELIZA, LSTM</text>
-  <path class="line" d="M679 4V264" fill="none" stroke="#101a33" stroke-width="3"/>
-  <text x="659" y="38" text-anchor="end" font-size="44" font-weight="700">2017</text>
-  <text x="659" y="94" text-anchor="end" font-weight="700">Transformer</text>
-  <text x="659" y="142" text-anchor="end">new architecture</text>
-  <path class="line" d="M1090 4V264" fill="none" stroke="#101a33" stroke-width="3"/>
-  <text x="1070" y="38" text-anchor="end" font-size="44" font-weight="700">End of 2022</text>
-  <text x="1070" y="94" text-anchor="end" font-weight="700">ChatGPT</text>
-  <text x="1070" y="142" text-anchor="end">general public</text>
-  <path class="line" d="M1441 4V264" fill="none" stroke="#101a33" stroke-width="3" stroke-dasharray="10 8"/>
-  <text x="1421" y="38" text-anchor="end" font-size="44" font-weight="700">2027</text>
-  <text x="1421" y="94" text-anchor="end" font-weight="700">Expected</text>
-  <text x="1421" y="142" text-anchor="end">longer tasks</text>
-  <text x="1421" y="184" text-anchor="end">small models</text>
-  <path class="line" d="M378 328V588" fill="none" stroke="#101a33" stroke-width="3"/>
-  <text x="358" y="466" text-anchor="end" font-size="44" font-weight="700">2013</text>
-  <text x="358" y="522" text-anchor="end" font-weight="700">Word2Vec</text>
-  <text x="358" y="570" text-anchor="end">words as vectors</text>
-  <path class="line" d="M834 328V588" fill="none" stroke="#101a33" stroke-width="3"/>
-  <text x="814" y="466" text-anchor="end" font-size="44" font-weight="700">2018 to 2020</text>
-  <text x="814" y="522" text-anchor="end" font-weight="700">First LLMs</text>
-  <text x="814" y="570" text-anchor="end">GPT-1, BERT, GPT-3</text>
-  <path class="line" d="M1287 328V588" fill="none" stroke="#101a33" stroke-width="3"/>
-  <text x="1267" y="466" text-anchor="end" font-size="44" font-weight="700">2024 to 2026</text>
-  <text x="1267" y="522" text-anchor="end" font-weight="700">Generalization</text>
-  <text x="1267" y="570" text-anchor="end">images, reasoning</text>
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="354" viewBox="-48 -48 1232 606" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="602" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+  <path class="line" d="M0 300H160M196 300H1112" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(1136 300) rotate(0)"/>
+  <path class="line" d="M1100 300H1118" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="line" d="M158 312l12 -24M184 312l12 -24" fill="none" stroke="#101a33" stroke-width="2"/>
+  <path class="line" d="M230 300v14M286.6 300v8M343.2 300v14M399.8 300v8M456.4 300v14M513 300v8M569.6 300v14M626.2 300v8M682.8 300v14M739.4 300v8M796 300v14M852.6 300v8M909.2 300v14M965.8 300v8M1022.4 300v14M1079 300v8M0 300v14M150 300v14" fill="none" stroke="#101a33" stroke-width="2"/>
+  <text x="0" y="344" font-size="24">1950</text>
+  <text x="150" y="344" font-size="24">1997</text>
+  <text x="230" y="344" font-size="24">2012</text>
+  <text x="456.4" y="344" font-size="24">2016</text>
+  <text x="682.8" y="344" font-size="24">2020</text>
+  <text x="909.2" y="344" font-size="24">2024</text>
+  <path class="line" d="M0 270H150M0 258v24M150 258v24" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="line" d="M75 270V112" fill="none" stroke="#101a33" stroke-width="1.5"/>
+  <text x="0" y="40" font-size="34" font-weight="700" text-anchor="start">1950 to 1997</text>
+  <text x="0" y="74" font-size="28" font-weight="700" text-anchor="start">Foundations</text>
+  <text x="0" y="106" font-size="26" text-anchor="start">ELIZA, LSTM</text>
+  <circle class="box" cx="286.6" cy="300" r="10" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
+  <path class="line" d="M286.6 354V402" fill="none" stroke="#101a33" stroke-width="1.5"/>
+  <text x="286.6" y="440" font-size="34" font-weight="700">2013</text>
+  <text x="286.6" y="474" font-size="28" font-weight="700">Word2Vec</text>
+  <text x="286.6" y="506" font-size="26">words as vectors</text>
+  <circle class="box" cx="513" cy="300" r="10" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
+  <path class="line" d="M513 290V112" fill="none" stroke="#101a33" stroke-width="1.5"/>
+  <text x="513" y="40" font-size="34" font-weight="700">2017</text>
+  <text x="513" y="74" font-size="28" font-weight="700">Transformer</text>
+  <text x="513" y="106" font-size="26">new architecture</text>
+  <path class="line" d="M569.6 270H739.4M569.6 258v24M739.4 258v24" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="line" d="M654.5 354V402" fill="none" stroke="#101a33" stroke-width="1.5"/>
+  <text x="654.5" y="440" font-size="34" font-weight="700">2018 to 2020</text>
+  <text x="654.5" y="474" font-size="28" font-weight="700">First LLMs</text>
+  <text x="654.5" y="506" font-size="26">GPT-1, BERT, GPT-3</text>
+  <circle class="box" cx="846.94" cy="300" r="10" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
+  <path class="line" d="M846.94 290V112" fill="none" stroke="#101a33" stroke-width="1.5"/>
+  <text x="846.94" y="40" font-size="34" font-weight="700">End of 2022</text>
+  <text x="846.94" y="74" font-size="28" font-weight="700">ChatGPT</text>
+  <text x="846.94" y="106" font-size="26">general public</text>
+  <path class="line" d="M909.2 270H1079M909.2 258v24M1079 258v24" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="line" d="M994.1 354V402" fill="none" stroke="#101a33" stroke-width="1.5"/>
+  <text x="994.1" y="440" font-size="34" font-weight="700">2024 to 2026</text>
+  <text x="994.1" y="474" font-size="28" font-weight="700">Generalization</text>
+  <text x="994.1" y="506" font-size="26">images, reasoning</text>
+  <path class="line" d="M1079 270H1135.6M1079 258v24M1135.6 258v24" fill="none" stroke="#101a33" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <path class="line" d="M1107.3 270V110" fill="none" stroke="#101a33" stroke-width="1.5"/>
+  <text x="1136" y="6" font-size="34" font-weight="700" text-anchor="end">2027</text>
+  <text x="1136" y="40" font-size="28" font-weight="700" text-anchor="end">Expected</text>
+  <text x="1136" y="72" font-size="26" text-anchor="end">longer tasks,</text>
+  <text x="1136" y="104" font-size="26" text-anchor="end">small models</text>
 </svg>

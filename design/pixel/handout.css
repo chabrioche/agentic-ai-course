@@ -474,3 +474,9 @@ li {
 .cover .markdown-alert code {
   background: none;
 }
+
+/* The caption of a figure, under its diagram. */
+div[align="center"] > p:not(:has(img, svg)) {
+  margin-top: 0.4em;
+  text-align: center;
+}

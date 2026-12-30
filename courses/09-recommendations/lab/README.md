@@ -36,6 +36,8 @@ the signal is lost.
 ![Two versions of the same sine wave. With a correct gain, the wave stays between -5 V and +5 V. With a gain that is too high, the top of the wave is cut flat at +5 V and its bottom at -5 V](../../../docs/images/09-recommendations/lab-saturation.svg#gh-light-mode-only)
 ![Two versions of the same sine wave. With a correct gain, the wave stays between -5 V and +5 V. With a gain that is too high, the top of the wave is cut flat at +5 V and its bottom at -5 V](../../../docs/images/09-recommendations/lab-saturation-dark.svg#gh-dark-mode-only)
 
+**Figure 1.** A sine wave with a correct gain and with a gain that is too high.
+
 </div>
 
 For example, a signal of 0.2 V with a gain of 10 becomes 2 V, and it is recorded correctly. With a gain of 50, it would be
