@@ -294,7 +294,7 @@ Take a task that we do by hand, write its check, then automate one part at a tim
 - **One request** is not enough, even with a good model.
 
 <!--
-"All the tests pass after the update of a library" is a good goal for a loop. "Make the website more beautiful" is not, because no check can say when it is finished.
+"All the tests pass after the update of a library" is a good goal for a loop. "Make the code cleaner" is not, because no check can say when it is finished.
 -->
 
 ---

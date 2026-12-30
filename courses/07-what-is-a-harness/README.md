@@ -10,7 +10,7 @@ they change the result of the same model.
 1. Define a harness and name its main parts
 2. Distinguish an instruction from a rule that the software applies
 3. Explain how a harness changes the result of the same model
-4. Read a real harness, then set up a small one
+4. Read the harness of a technical project, then set up a small one
 
 ## Before you start
 
@@ -135,38 +135,39 @@ Most harnesses contain the same five parts: instructions, tools and skills, memo
 
 ### The five main parts
 
-The table gives the role of each part, with an example that we can open in this repository.
+The table gives the role of each part. The example is a project that designs a digital circuit in Verilog, a language that
+describes circuits as text.
 
 <table>
   <tr>
     <th align="left" width="200">Part</th>
     <th align="left" width="460">What it does</th>
-    <th align="left" width="340">Example in this repository</th>
+    <th align="left" width="340">Example in a circuit project</th>
   </tr>
   <tr>
     <td>Instructions</td>
     <td>Give the rules of the project to the model</td>
-    <td><code>CLAUDE.md</code></td>
+    <td><code>AGENTS.md</code>, with the naming rules</td>
   </tr>
   <tr>
     <td>Tools and skills</td>
     <td>Let the model act, and give it a method for a type of task</td>
-    <td><code>.claude/skills/</code></td>
+    <td>A simulator, and a skill to check a circuit</td>
   </tr>
   <tr>
     <td>Context and memory</td>
     <td>Choose what the model reads, and keep notes between sessions</td>
-    <td>The lessons and the design rules, saved as files</td>
+    <td>The specification of the circuit, saved as a file</td>
   </tr>
   <tr>
     <td>Permissions and sandbox</td>
     <td>Limit what the agent can do</td>
-    <td>A protected <code>main</code> branch on GitHub</td>
+    <td>The approval of a person before a change in the tests</td>
   </tr>
   <tr>
     <td>Automatic checks</td>
     <td>Test the result, and send the errors back to the model</td>
-    <td>The export script</td>
+    <td>The simulation of the circuit</td>
   </tr>
 </table>
 
@@ -399,85 +400,87 @@ does the same thing alone.
   <img alt="" src="../../docs/images/sections/section-4.svg" width="100%">
 </p>
 
-## How is the harness of this course made?
+## What does the harness of a technical project look like?
 
-This course is written with an agent, and its harness is in the same repository. It is small: one rules file, some skills,
-some models of documents and one script.
+Here is an example: a small team designs a digital filter for a sensor, and an agent helps to write the circuit. The harness
+has one rules file, three skills, one script and a few permissions.
+
+The circuit is described in **RTL** (register-transfer level): a text that says how its values change at each tick of the clock. A
+**testbench** is a second file, which sends input values to the circuit and compares the outputs with the expected ones.
 
 ### The files
 
-All the parts are text files, except the script.
+The last three lines are the project itself. The others are the harness.
 
 ```text
-CLAUDE.md            rules for every task
-.claude/skills/      methods for one type of task
-  write-lesson/      write a lesson
-  clear-writing/     write simple English
-  make-slides/       make the slides
-  create-lab/        create a lab
-  export-pdf/        export the PDFs, with the script
-templates/           models of a lesson, slides and a lab
-design/              colors, layouts and diagrams
+AGENTS.md            rules for every task
+opencode.json        permissions
+.agents/skills/      methods for one type of task
+  write-rtl/         write a circuit
+  write-testbench/   write the tests of a circuit
+  verify-rtl/        check a circuit, with the script verify.sh
+docs/spec.md         what the circuit must do
+rtl/                 the circuits, in Verilog
+tb/                  the testbenches
 ```
 
-### The rules in CLAUDE.md
+### The rules in AGENTS.md
 
-[`CLAUDE.md`](../../CLAUDE.md) has about 60 lines. It describes the folders, the language, the teaching rules and the
-accuracy of the facts. Here are three of its rules:
+The rules file gives what the agent cannot guess from the code:
 
 ```markdown
-- Define a technical term the first time it appears, in one sentence.
-- State the limits of an idea next to the idea itself.
-- Prefer a precise explanation to an analogy.
+- Read `docs/spec.md` before you change a circuit.
+- Use one clock, named `clk`, and a synchronous reset, named `reset`.
+- Write the number of bits of each signal.
+- Never change a file in `tb/` to make a test pass.
 ```
 
-These rules are useful in `every task`, so they are in the rules file. The method to make slides is long, and it is useful
-only for slides. It is therefore in a skill.
+These rules are useful in `every task`, so they are in the rules file. The method to write a testbench is long, and it is useful
+only for testbenches. It is therefore in a skill.
 
-### The checks in the export script
+The last rule must never be broken. The file `opencode.json` therefore also contains a permission: the harness asks a person before each change in
+`tb/`.
 
-The script that creates the PDFs also checks the documents. It stops if a slide has too much content, if an image is missing,
-or if the slides do not follow the lesson.
+### The checks in the script
 
-> For example, we changed a number in one slide of this lesson. The script stopped with this message:
+The script `verify.sh` runs two checks. The **lint** reads the circuit and finds common mistakes. The **simulation** then runs
+the circuit with its testbench.
 
-```text
-Export failed: The slides do not follow the lesson:
-- These numbers are not in the lesson: 189
-```
+> For example, the agent writes a filter that computes the average of 4 samples. Each sample has 8 bits, and the agent also gives
+> 8 bits to the sum. The lint finds no mistake, but the simulation prints
+> `FAIL: input 4 x 200, expected 200, got 8`.
 
-The message says `what is wrong`, so the agent can correct the slide and run the script again.
+The sum is 800, but a signal of 8 bits can hold at most 255. The circuit keeps only 800 - 3 × 256 = 32, and 32 / 4 = 8. The message gives
+`the input and the two values`, so the agent can find the cause, use 10 bits for the sum and run the script again.
 
-### From a request to a finished lesson
+### From a request to a finished circuit
 
 The diagram shows how the parts work together.
 
 <div align="center">
 
-![The path of a lesson. The author writes a request. The agent writes the lesson and the slides. The export script checks them and sends its errors back. The author reviews the pull request and can ask for changes](../../docs/images/07-what-is-a-harness/lesson-path.svg#gh-light-mode-only)
-![The path of a lesson. The author writes a request. The agent writes the lesson and the slides. The export script checks them and sends its errors back. The author reviews the pull request and can ask for changes](../../docs/images/07-what-is-a-harness/lesson-path-dark.svg#gh-dark-mode-only)
+![The path of a circuit. The engineer writes a request. The agent writes the circuit. The lint and the simulation check it and send their errors back. The engineer reviews the change and can ask for corrections](../../docs/images/07-what-is-a-harness/circuit-path.svg#gh-light-mode-only)
+![The path of a circuit. The engineer writes a request. The agent writes the circuit. The lint and the simulation check it and send their errors back. The engineer reviews the change and can ask for corrections](../../docs/images/07-what-is-a-harness/circuit-path-dark.svg#gh-dark-mode-only)
 
 </div>
 
-1. **Request**: the author asks for a lesson, in one or two sentences.
-2. **Writing**: the agent reads the rules and the skills, searches for sources, then writes the lesson and the slides.
-3. **Check**: the script checks the documents. An error goes back to the agent.
-4. **Review**: the author reads the pull request, which is a proposed change on GitHub. The author can ask for changes, or
-   accept it.
+1. **Request**: the engineer asks for a circuit, such as "Write the average of the last 4 samples".
+2. **Writing**: the agent reads the rules, the specification and the skill, then writes the circuit.
+3. **Check**: the script runs the lint and the simulation. An error goes back to the agent.
+4. **Review**: the engineer reads the change, and can ask for corrections or accept it.
 
 ### What this harness does not do
 
-No script can check if an explanation is clear, or if a source really says what the lesson says. The `author` checks this, and
-stays responsible for the content.
+The simulation tests only the values of the testbench. If the testbench used only the value 10, the sum would be 40, and the
+circuit with 8 bits would pass. The `engineer` checks that the tests cover the difficult cases, and stays responsible for the circuit.
 
-This repository also contains no permission rules and no hooks. The main protection is on GitHub: a change enters the `main`
-branch only through a pull request. For a program that handles the data of patients, this would not be enough.
+The simulation also does not show if the circuit is fast enough for the real chip. Another program must check this.
 
 > [!TIP]
 > **Go further**
 >
-> - [The skills of this repository](https://github.com/chabrioche/agentic-ai-course/tree/main/.claude/skills): the complete text of the five
->   skills, and the scripts of the export.
+> - [Overview of Verilator](https://veripool.org/guide/latest/overview.html) and [use of Icarus Verilog](https://steveicarus.github.io/iverilog/usage/index.html): two free
+>   programs for the lint and the simulation of Verilog.
 > - [Harness engineering, by OpenAI](https://openai.com/index/harness-engineering): a much larger example, where a short rules file is the table of
 >   contents of the documentation.
 
@@ -602,7 +605,7 @@ a check and a limit.
 
 ## Sources
 
-The links of the "Go further" notes were checked on 2026-12-28.
+The links of the "Go further" notes were checked on 2026-12-28, and those of Verilator and Icarus Verilog on 2026-12-30.
 
 - [The anatomy of an agent harness, by LangChain](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness), checked on 2026-12-28
 - [Harness engineering for coding agent users, by Birgitta Böckeler](https://martinfowler.com/articles/harness-engineering.html), checked on 2026-12-28

@@ -39,7 +39,7 @@ same model.
 An **agent** is an application in which an LLM uses tools in a loop to reach a goal. This definition has three parts:
 
 - **A goal**: the result that the user wants, not only a question.
-- **Tools**: functions that the application runs, for example to read a file or to send an email.
+- **Tools**: functions that the application runs, for example to read a file or to run a simulation.
 - **A loop**: after each action, the model reads the result, then `chooses the next action`.
 
 A **chatbot** is an application in which an LLM answers the messages of a user. The user reads each answer, and decides what
@@ -445,7 +445,7 @@ it the same permissions as a tool that only reads.
   </tr>
   <tr>
     <td>Write, cannot be undone</td>
-    <td>Send an email, pay an invoice, delete data</td>
+    <td>Send a command to a motor, delete recordings</td>
     <td>Always after the approval of a person</td>
   </tr>
 </table>
@@ -494,12 +494,12 @@ workflow or a chatbot is cheaper and more reliable.
 A task is adapted to an agent when it has these four properties:
 
 - **The steps are unknown**: they depend on what the agent finds.
-- **The data has no fixed format**: emails, notes or code, for example.
+- **The data has no fixed format**: error messages, notes or code, for example.
 - **The result can be checked**: with a test, a calculation, or a quick review by a person.
 - **An error has a small cost**: we can undo it, or a person approves the action before.
 
 > For example, finding the cause of a bug is a good task. The steps depend on each error message, and the tests show if the program
-> works. Paying invoices without a review is a bad task, because an error costs money and is difficult to undo.
+> works. Changing the settings of a running motor without a review is a bad task, because an error can break the machine.
 
 ### Choose the simplest solution
 
@@ -534,7 +534,7 @@ The table gives four examples.
     <td>One answer is enough, and we read it.</td>
   </tr>
   <tr>
-    <td>Sort 1,000 emails into five categories</td>
+    <td>Sort 1,000 error messages into five categories</td>
     <td>Workflow</td>
     <td>The steps are always the same.</td>
   </tr>

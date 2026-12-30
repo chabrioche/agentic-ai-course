@@ -84,18 +84,43 @@ Only one file is required: `SKILL.md`. A skill can also contain other files.
 > For example, we can add the Word template of our team to the folder `signal-report`, and a script that checks the
 > units.
 
-### A skill of this repository
+### A technical skill: check a circuit
 
-This course is written with an agent, and its skills are public. For example, the skill 
-[`export-pdf`](../../.claude/skills/export-pdf/SKILL.md) turns a lesson into a PDF. It contains two parts:
+A team describes digital circuits in **RTL** (register-transfer level): a text that says how the values in the circuit change at
+each tick of the clock. **Verilog** is a language for RTL. After each change, the team checks the circuit in two ways:
 
-- **`SKILL.md`**: the commands to run, what to look at on each page, and what to do if the export fails.
-- **`scripts/`**: the programs that create the PDF.
+- **Lint**: a program reads the text and finds common mistakes, without running the circuit.
+- **Simulation**: a program runs the circuit on the computer. A **testbench**, a second file, sends input values and compares
+  the outputs with the expected ones.
 
-The agent runs the same scripts each time, then follows the instructions to check the result.
+The skill `verify-rtl` gives this method to the agent:
 
-> [!NOTE]
-> The four other skills of this repository contain only a `SKILL.md` file. A short text is often enough.
+```md
+---
+name: verify-rtl
+description: Checks a Verilog module with lint and simulation.
+  Use after a change in a .v file, or when a simulation fails.
+---
+
+# Verify RTL
+
+1. Run `scripts/verify.sh`. It runs the lint, then the simulation.
+2. If the lint fails, correct the circuit before the simulation.
+3. If the simulation fails, compare the expected value with the
+   value that we got. Find the cause before you change the circuit.
+4. Never change the testbench to make a test pass.
+5. Report the result of the lint and of the simulation.
+```
+
+It contains two parts:
+
+- **`SKILL.md`**: the order of the steps, what to do after an error, and what is forbidden.
+- **`scripts/verify.sh`**: the commands of the lint and of the simulation, always with the same options.
+
+> For example, a circuit computes the average of 4 samples of 8 bits. The lint finds no mistake, but the simulation prints
+> `FAIL: input 4 x 200, expected 200, got 8`. The sum is 800, and a signal of 8 bits can hold at most 255. The sum needs 10 bits.
+
+The script finds the wrong value. The instructions tell the agent to correct the circuit, and not the test.
 
 ### One format for many agents
 
@@ -138,6 +163,8 @@ depends on the model.
 > **Go further**
 >
 > - [Agent Skills overview](https://agentskills.io/home): the website of the standard, with the complete format.
+> - [Overview of Verilator](https://veripool.org/guide/latest/overview.html) and [use of Icarus Verilog](https://steveicarus.github.io/iverilog/usage/index.html): two free
+>   programs for the lint and the simulation of Verilog.
 > - [Skills published by Anthropic](https://github.com/anthropics/skills): examples to read, for documents, design and development. They are
 >   made for demonstration, so we must test them before real use.
 
@@ -310,8 +337,8 @@ A skill can start in two ways:
 - **We call it by its name**: for example, we write `/signal-report` in Claude Code. The skill is then loaded, even if the 
   description is not precise.
 
-Many agents let us block the first way. A person then decides when the skill starts. This is useful for a skill that sends emails or 
-publishes a website.
+Many agents let us block the first way. A person then decides when the skill starts. This is useful for a skill that programs a circuit 
+board or deletes recordings.
 
 ### Prompt, project rules, skill and tool
 
@@ -331,7 +358,7 @@ The table shows the role of each element.
   <tr>
     <td><b>Project rules</b></td>
     <td>Rules that are always true in a project</td>
-    <td>“Write all documents in English.”</td>
+    <td>“Give all frequencies in hertz.”</td>
   </tr>
   <tr>
     <td><b>Skill</b></td>
@@ -393,7 +420,7 @@ A skill is useful when these three conditions are true:
 
 If the agent already does the task well alone, a skill adds text to the context and brings nothing.
 
-> For example, "translate this email" does not need a skill. "Translate the emails of our customers with our list of technical terms" can 
+> For example, "Explain this Verilog file" does not need a skill. "Write a testbench with the structure and the names of our team" can
 > need one.
 
 ### Start from real work
@@ -471,8 +498,8 @@ The model usually follows the instructions, but it can `forget a step`, or not l
 
 For a rule that must never be broken, use a control `outside the model`: a permission, an automatic test, or the approval of a person.
 
-> For example, "Never send the report to a customer" in a skill reduces the risk. If the agent has no tool to send emails, the 
-> risk disappears.
+> For example, "Never change the testbench" in a skill reduces the risk. If a permission blocks each change in the folder of the
+> testbenches, the risk is much smaller.
 
 ### Old instructions
 
@@ -528,7 +555,7 @@ that an agent reads.
 
 ## Sources
 
-The links of the "Go further" notes were checked on 2026-12-28.
+The links of the "Go further" notes were checked on 2026-12-28, and those of Verilator and Icarus Verilog on 2026-12-30.
 
 - [Agent Skills specification](https://agentskills.io/specification), checked on 2026-12-28
 - [Agent Skills overview](https://agentskills.io/home), checked on 2026-12-28

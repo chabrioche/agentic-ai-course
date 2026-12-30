@@ -355,7 +355,7 @@ A task is adapted to a loop when we can answer yes to these four questions:
 - **Can we undo an error**, or stop it before it has an effect?
 - **Is one request not enough**, even with a more capable model?
 
-> For example, "all the tests pass after the update of a library" is a good goal for a loop. "Make the website more beautiful" is not, because
+> For example, "all the tests pass after the update of a library" is a good goal for a loop. "Make the code cleaner" is not, because
 > no check can say when it is finished.
 
 ### Write the goal

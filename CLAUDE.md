@@ -42,6 +42,8 @@ requests. In conversation, reply in the language the author uses.
 - Open each section with the question it answers, then answer it before giving details.
 - Define a technical term the first time it appears, in one sentence.
 - Show a concrete example, if possible from work, before the general rule.
+- Examples of skills, agents and harnesses are technical, such as signal processing, RTL or embedded software. Do not take them
+  from this repository or from office work.
 - Introduce one new idea per section and per slide.
 - State the limits of an idea next to the idea itself.
 - Prefer a precise explanation to an analogy.
@@ -61,8 +63,7 @@ show an example. The style stays neutral: it must not look like the brand of an 
 - Put the source link in the lesson's "Sources" section, with the date it was checked.
 - Separate facts from community opinion. Write "many developers find that..." for an opinion.
 - Compare vendors fairly, with the same criteria for each.
-- Do not mention or link to the author's other repositories in lessons, slides, code, labs or PDFs. Examples
-  from this repository are fine.
+- Do not mention or link to the author's other repositories in lessons, slides, code, labs or PDFs.
 
 ## This repository will become public
 

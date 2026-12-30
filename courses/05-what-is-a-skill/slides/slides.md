@@ -93,14 +93,14 @@ The text is shorter here than in the lesson. Between the two lines of dashes: th
 
 <!-- _class: picture up -->
 
-## A skill of this repository
+## A technical skill: check a circuit
 
-- The skill `export-pdf` turns a lesson into a PDF.
-- **Instructions**: the commands, and what to check on each page.
-- **Scripts**: the programs that create the PDF.
+- The skill `verify-rtl` checks a circuit written in **Verilog**.
+- **Instructions**: run the script, find the cause, never change the test.
+- **Script**: the lint, then the simulation.
 
 <!--
-Open .claude/skills/export-pdf/ on GitHub. The agent does not write a new program for each export. It runs the same scripts each time, then follows the instructions to check the result. The four other skills of the repository contain only a SKILL.md file.
+RTL (register-transfer level) is a text that says how the values in a digital circuit change at each tick of the clock. Verilog is a language for RTL. The lint reads the text and finds common mistakes. The simulation runs the circuit on the computer, and a testbench compares the outputs with the expected values. Example: a circuit computes the average of 4 samples of 8 bits. The lint finds no mistake, but the simulation prints "FAIL: input 4 x 200, expected 200, got 8". The sum is 800, and a signal of 8 bits can hold at most 255. The sum needs 10 bits. The complete skill is in the lesson.
 -->
 
 ---
@@ -288,7 +288,7 @@ When the model chooses, it has not read the instructions yet. A good description
 - The skill is loaded, even if its description is not precise.
 
 <!--
-Many agents let us block the first way. This is useful when a skill has an effect outside the conversation, such as sending an email or publishing a website. A person then decides when it starts.
+Many agents let us block the first way. This is useful when a skill has an effect outside the conversation, such as programming a circuit board or deleting recordings. A person then decides when it starts.
 -->
 
 ---
@@ -305,7 +305,7 @@ Many agents let us block the first way. This is useful when a skill has an effec
 A tool gives the **ability** to act, and a skill gives the **method**.
 
 <!--
-Examples. Prompt: "Write the report of this measurement." Project rules: "Write all documents in English." Skill: how our team writes reports. Tool: read a file, run a program. A tool can read a file with the values of a signal, and the skill says which values the report needs, and where to save it. In Claude Code, the project rules are in CLAUDE.md, and many other agents use AGENTS.md. The lesson on the harness shows how these elements form one system.
+Examples. Prompt: "Write the report of this measurement." Project rules: "Give all frequencies in hertz." Skill: how our team writes reports. Tool: read a file, run a program. A tool can read a file with the values of a signal, and the skill says which values the report needs, and where to save it. In Claude Code, the project rules are in CLAUDE.md, and many other agents use AGENTS.md. The lesson on the harness shows how these elements form one system.
 -->
 
 ---
@@ -345,7 +345,7 @@ Start from real work, then test the skill on real cases.
 - The result can be **checked**.
 
 <!--
-The three conditions must be true. If the agent already does the task well alone, a skill adds text to the context and brings nothing. "Translate this email" does not need a skill. "Translate the emails of our customers with our list of technical terms" can need one.
+The three conditions must be true. If the agent already does the task well alone, a skill adds text to the context and brings nothing. "Explain this Verilog file" does not need a skill. "Write a testbench with the structure and the names of our team" can need one.
 -->
 
 ---
@@ -407,7 +407,7 @@ A skill guides the agent, but it does not control it.
 - For example: a permission, an automatic test, or the approval of a person
 
 <!--
-The model reads the instructions as text, then predicts its answer. "Never send the report to a customer" in a skill reduces the risk. If the agent has no tool to send emails, the risk disappears.
+The model reads the instructions as text, then predicts its answer. "Never change the testbench" in a skill reduces the risk. If a permission blocks each change in the folder of the testbenches, the risk is much smaller.
 -->
 
 ---
