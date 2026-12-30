@@ -59,7 +59,7 @@ For example, a developer asks an agent to correct a program. The tests fail, so 
 
 ![Two loops, one inside the other. A goal enters the agent, which works in its inner loop: decide, act, observe. When the agent stops, a check reads the result. If it fails, the errors start a new round. If it passes, the result goes out](../../../docs/images/08-loop-engineering/two-loops.svg)
 
-**Figure.** Two loops. The inner loop is inside the agent, and the outer loop goes from the check back to the agent.
+**Figure.** Two loops. The inner loop is inside the agent. The outer loop goes from the check back to the agent.
 
 <!--
 Goal: the expected result. Agent: its own inner loop. Check: independent of the agent. Errors: start a new round. Result: the loop stops. The inner loop is the one of the lesson on agents: decide, act, observe. The outer loop is what we add. A round is one turn of the outer loop. The important difference is who decides that the work is finished. In the inner loop, it is the model. In the outer loop, it is the check.

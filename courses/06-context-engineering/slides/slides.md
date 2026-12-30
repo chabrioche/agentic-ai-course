@@ -45,7 +45,7 @@ Choosing everything that the model reads, at each step.
 
 ## Definition
 
-**Context engineering** is the method to put in the context the information that the next step needs, and nothing more.
+**Context engineering** is the method to give the model what the next step needs, and nothing more.
 
 The goal is the smallest set of useful tokens.
 
