@@ -32,6 +32,8 @@ This repository gathers learning materials to help you:
 
 ## The lessons
 
+Start with the **[preface](courses/00-preface/README.md)**: how to use AI as an engineer, and stay in control of our work.
+
 <table>
   <tr>
     <th width="80">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>

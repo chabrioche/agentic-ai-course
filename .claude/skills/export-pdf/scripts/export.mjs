@@ -215,11 +215,12 @@ try {
   const number = topic ? ` ${lessonNumber(topic)}` : ''
   if (wants('handout')) {
     const output = join(outDir, 'handout.pdf')
-    const options = { kind: 'lesson', label: `Lesson${number}` }
+    const options = { kind: 'lesson', label: topic === '00-preface' ? 'Agentic AI Course' : `Lesson${number}` }
     await exportBooklet(join(course, 'README.md'), output, isPreview, values.design, options)
     console.log(`Wrote ${output}`)
   }
-  if (wants('slides')) {
+  // The preface is only a text.
+  if (wants('slides') && topic !== '00-preface') {
     const output = join(outDir, isPreview ? 'slides.pdf' : 'slides/slides.pdf')
     await exportSlides(join(course, 'slides/slides.md'), output, isPreview, values.design, !values.example)
     console.log(`Wrote ${output}`)
