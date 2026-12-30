@@ -97,6 +97,10 @@ Start with the **[preface](courses/00-preface/README.md)**: how to use AI as an 
   </tr>
 </table>
 
+## AI news
+
+AI changes quickly. The **[AI news](ai-news/README.md)** folder contains short notes about what is new, added from time to time.
+
 ## What you will find
 
 Each topic has its own folder in [`courses/`](courses), with the same content:

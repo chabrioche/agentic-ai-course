@@ -98,7 +98,7 @@ palettes in order, so two lessons side by side never have the same colors.
   <tr>
     <td><code>teal</code></td>
     <td>turquoise, then pale green</td>
-    <td>1.1 and 6, and the banner of the main README</td>
+    <td>1.1 and 6, the banner of the main README, and the AI news</td>
   </tr>
   <tr>
     <td><code>amber</code></td>

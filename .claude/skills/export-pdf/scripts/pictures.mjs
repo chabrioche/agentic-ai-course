@@ -92,6 +92,7 @@ topics.forEach((topic, i) => {
   }
 })
 write(join(ROOT, `docs/images/${PREFACE}`), { header: header('Preface', 0.5, 40, { sign: 'preface' }) })
+write(join(ROOT, 'docs/images/ai-news'), { header: header('AI news', 0.7, 44, { palette: PALETTES.teal, sign: 'news' }) })
 write(join(ROOT, 'docs/images/readme'), readme)
 // The logo alone has no background, so it has one file for a light page and one for a dark page.
 const alone = (dark) => picture(GRID * 10, GRID * 10, `<g transform="scale(10)">${logo({ dark })}</g>`, 'Agentic AI Course')
