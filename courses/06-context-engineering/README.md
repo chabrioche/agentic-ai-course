@@ -46,6 +46,8 @@ When an agent works, the model reads six types of text.
 ![The context contains six blocks. Two of them are written in advance: the system prompt and our request. Four others arrive from the application: the descriptions of the tools, the documents, the earlier messages and the results of the tools. The model reads all of it](../../docs/images/06-context-engineering/prompt-and-context.svg#gh-light-mode-only)
 ![The context contains six blocks. Two of them are written in advance: the system prompt and our request. Four others arrive from the application: the descriptions of the tools, the documents, the earlier messages and the results of the tools. The model reads all of it](../../docs/images/06-context-engineering/prompt-and-context-dark.svg#gh-dark-mode-only)
 
+**Figure 1.** The prompt is one part of the context.
+
 </div>
 
 1. **The text that we write**: the system prompt and our request. This is the subject of prompt engineering.
@@ -261,6 +263,8 @@ We load at the start what every step needs. The rest stays outside, and the agen
 ![Two rows. At the start: all the documents enter the model, which answers. On demand: the model receives the names of the files, asks for one file, reads it, then answers](../../docs/images/06-context-engineering/when-to-load.svg#gh-light-mode-only)
 ![Two rows. At the start: all the documents enter the model, which answers. On demand: the model receives the names of the files, asks for one file, reads it, then answers](../../docs/images/06-context-engineering/when-to-load-dark.svg#gh-dark-mode-only)
 
+**Figure 2.** Documents loaded at the start, or on demand.
+
 </div>
 
 1. **All the documents**: they enter the context before the first step, useful or not.
@@ -383,6 +387,8 @@ frequency: 32 kHz".
 ![Before: the window contains the instructions, two old results and the latest result. After: each old result is replaced by a short note, the latest result stays, and there is free space](../../docs/images/06-context-engineering/clear-results.svg#gh-light-mode-only)
 ![Before: the window contains the instructions, two old results and the latest result. After: each old result is replaced by a short note, the latest result stays, and there is free space](../../docs/images/06-context-engineering/clear-results-dark.svg#gh-dark-mode-only)
 
+**Figure 3.** Old tool results replaced by short notes.
+
 </div>
 
 1. **Before**: the old results take most of the window.
@@ -446,6 +452,8 @@ A **session** is one conversation with the agent. A new session starts with an e
 
 ![Two sessions of one task. Session 1 finishes a part of the work and writes a progress file. Session 2 starts with an empty context, reads the progress file and continues](../../docs/images/06-context-engineering/sessions.svg#gh-light-mode-only)
 ![Two sessions of one task. Session 1 finishes a part of the work and writes a progress file. Session 2 starts with an empty context, reads the progress file and continues](../../docs/images/06-context-engineering/sessions-dark.svg#gh-dark-mode-only)
+
+**Figure 4.** A progress file links two sessions.
 
 </div>
 

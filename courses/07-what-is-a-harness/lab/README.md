@@ -37,6 +37,8 @@ network.
 ![An ECG signal over time. Each heartbeat gives a tall peak. The time between two peaks is 1 second, so the heart rate is 60 beats per minute](../../../docs/images/07-what-is-a-harness/lab-ecg.svg#gh-light-mode-only)
 ![An ECG signal over time. Each heartbeat gives a tall peak. The time between two peaks is 1 second, so the heart rate is 60 beats per minute](../../../docs/images/07-what-is-a-harness/lab-ecg-dark.svg#gh-dark-mode-only)
 
+**Figure 1.** An ECG signal and its heart rate.
+
 </div>
 
 An ECG is recorded with a **sampling rate** of 250 or 500 Hz, which means 250 or 500 measurements per second. A recording

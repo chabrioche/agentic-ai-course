@@ -1,41 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="277" viewBox="-48 -48 1232 474" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
   <style>
     .diagram { fill: #f0f6fc; }
-    .diagram .back { fill: #0d1117; stroke: #56637f; }
-    .diagram .box { fill: #18243f; stroke: #8492b0; }
-    .diagram .box-main { fill: #1f5fbf; stroke: none; }
-    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
-    .diagram .box-tool { fill: #3b4660; stroke: none; }
+    .diagram .back { fill: #0d1117; stroke: #3d4861; }
+    .diagram .box { fill: #0d1117; stroke: #8492b0; }
+    .diagram .box-main { fill: #1f4a8f; stroke: #f0f6fc; }
+    .diagram .box-you { fill: #0d1117; stroke: #f0f6fc; }
+    .diagram .box-tool { fill: #2b3448; stroke: #f0f6fc; }
+    .diagram circle.box { stroke: #f0f6fc; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
-  <rect class="back" x="-46" y="-46" width="1228" height="470" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
-  <rect class="box box-you" x="2" y="2" width="330" height="110" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="back" x="-46" y="-46" width="1228" height="470" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+  <rect class="box box-you" x="2" y="2" width="330" height="110" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="167" y="50" font-size="36" font-weight="700">Goal</text>
   <text x="167" y="92">always the same</text>
-  <circle class="box" cx="30" cy="30" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="30" cy="30" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="30" y="40">1</text>
-  <rect class="box box-you" x="2" y="134" width="330" height="110" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="box box-you" x="2" y="134" width="330" height="110" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="167" y="182" font-size="36" font-weight="700">Last result</text>
   <text x="167" y="224">text or files</text>
-  <circle class="box" cx="30" cy="162" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="30" cy="162" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="30" y="172">2</text>
-  <rect class="box box-you" x="2" y="266" width="330" height="110" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="box box-you" x="2" y="266" width="330" height="110" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="167" y="314" font-size="36" font-weight="700">Errors</text>
   <text x="167" y="356">from the check</text>
-  <circle class="box" cx="30" cy="294" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="30" cy="294" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="30" y="304">3</text>
-  <path class="line" d="M332 57H430V189H508" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(526 189) rotate(0)"/>
-  <path class="line" d="M332 189H430M332 321H430V189" fill="none" stroke="#101a33" stroke-width="4"/>
-  <rect class="box box-main" x="528" y="89" width="300" height="200" fill="#8fb8f2"/>
+  <path class="line" d="M332 57H430V189H508" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(526 189) rotate(0)"/>
+  <path class="line" d="M332 189H430M332 321H430V189" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <rect class="box box-main" x="528" y="89" width="300" height="200" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
   <text x="678" y="177" font-size="36" font-weight="700">New round</text>
   <text x="678" y="219">the context</text>
   <text x="678" y="261">starts empty</text>
-  <circle class="box" cx="556" cy="117" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="556" cy="117" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="556" y="127">4</text>
-  <path class="line" d="M828 189H882" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(900 189) rotate(0)"/>
-  <rect class="box box-tool" x="904" y="89" width="230" height="200" fill="#e3e8f1"/>
+  <path class="line" d="M828 189H882" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(900 189) rotate(0)"/>
+  <rect class="box box-tool" x="904" y="89" width="230" height="200" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="1019" y="161" font-size="36" font-weight="700">Result</text>
   <text x="1019" y="203">new text</text>
   <text x="1019" y="245">or files</text>

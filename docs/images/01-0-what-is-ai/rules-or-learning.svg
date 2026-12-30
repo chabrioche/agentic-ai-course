@@ -1,32 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="281" viewBox="-48 -48 1232 480" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <rect class="back" x="-46" y="-46" width="1228" height="476" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <rect class="back" x="-46" y="-46" width="1228" height="476" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
   <text x="2" y="88" text-anchor="start" font-size="36" font-weight="700">Rules</text>
-  <rect class="box box-you" x="200" y="4" width="330" height="148" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="box box-you" x="200" y="4" width="330" height="148" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="365" y="69" font-size="36" font-weight="700">A person</text>
   <text x="365" y="111">writes the rules</text>
-  <path class="line" d="M530 78H580" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(598 78) rotate(0)"/>
-  <rect class="box box-main" x="602" y="4" width="300" height="148" fill="#8fb8f2"/>
+  <path class="line" d="M530 78H580" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(598 78) rotate(0)"/>
+  <rect class="box box-main" x="602" y="4" width="300" height="148" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
   <text x="752" y="69" font-size="36" font-weight="700">Program</text>
   <text x="752" y="111">applies the rules</text>
-  <path class="line" d="M902 78H940" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(958 78) rotate(0)"/>
-  <rect class="box box-tool" x="962" y="4" width="172" height="148" fill="#e3e8f1"/>
+  <path class="line" d="M902 78H940" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(958 78) rotate(0)"/>
+  <rect class="box box-tool" x="962" y="4" width="172" height="148" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="1048" y="51" font-size="36" font-weight="700">Result</text>
   <text x="1048" y="93">fault or</text>
   <text x="1048" y="129">normal</text>
   <text x="2" y="318" text-anchor="start" font-size="36" font-weight="700">Learning</text>
-  <rect class="box box-you" x="200" y="234" width="330" height="148" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="box box-you" x="200" y="234" width="330" height="148" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="365" y="299" font-size="36" font-weight="700">Examples</text>
   <text x="365" y="341">recordings with labels</text>
-  <path class="line" d="M530 308H580" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(598 308) rotate(0)"/>
-  <rect class="box box-main" x="602" y="234" width="300" height="148" fill="#8fb8f2"/>
+  <path class="line" d="M530 308H580" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(598 308) rotate(0)"/>
+  <rect class="box box-main" x="602" y="234" width="300" height="148" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
   <text x="752" y="299" font-size="36" font-weight="700">Model</text>
   <text x="752" y="341">learned from them</text>
-  <path class="line" d="M902 308H940" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(958 308) rotate(0)"/>
-  <rect class="box box-tool" x="962" y="234" width="172" height="148" fill="#e3e8f1"/>
+  <path class="line" d="M902 308H940" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(958 308) rotate(0)"/>
+  <rect class="box box-tool" x="962" y="234" width="172" height="148" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="1048" y="281" font-size="36" font-weight="700">Result</text>
   <text x="1048" y="323">fault or</text>
   <text x="1048" y="359">normal</text>

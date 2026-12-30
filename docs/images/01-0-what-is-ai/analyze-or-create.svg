@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="255" viewBox="-48 -48 1232 436" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <rect class="back" x="-46" y="-46" width="1228" height="432" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <rect class="back" x="-46" y="-46" width="1228" height="432" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
   <text x="0" y="30" text-anchor="start" font-size="36" font-weight="700">Analyze</text>
-  <rect class="box box-you" fill="#dceafe" stroke="#0b4fa8" stroke-width="4" x="2" y="52" width="316" height="96"/>
+  <rect class="box box-you" fill="#ffffff" stroke="#101a33" stroke-width="2.5" x="2" y="52" width="316" height="96"/>
   <text x="160" y="110">X-ray image</text>
-  <path class="line" d="M318 100H390" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(408 100)"/>
-  <rect class="box box-main" fill="#8fb8f2" x="412" y="50" width="296" height="100"/>
+  <path class="line" d="M318 100H390" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(408 100)"/>
+  <rect class="box box-main" fill="#c9daf2" stroke="#101a33" stroke-width="2.5" x="412" y="50" width="296" height="100"/>
   <text x="560" y="112" font-size="36" font-weight="700">Model</text>
-  <path class="line" d="M708 100H780" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(798 100)"/>
-  <rect class="box box-tool" fill="#e3e8f1" x="802" y="50" width="334" height="100"/>
+  <path class="line" d="M708 100H780" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(798 100)"/>
+  <rect class="box box-tool" fill="#edf0f5" stroke="#101a33" stroke-width="2.5" x="802" y="50" width="334" height="100"/>
   <text x="969" y="92" font-size="32" font-weight="700">Cancer: yes or no</text>
   <text x="969" y="130">a label</text>
   <text x="0" y="220" text-anchor="start" font-size="36" font-weight="700">Create</text>
-  <rect class="box box-you" fill="#dceafe" stroke="#0b4fa8" stroke-width="4" x="2" y="242" width="316" height="96"/>
+  <rect class="box box-you" fill="#ffffff" stroke="#101a33" stroke-width="2.5" x="2" y="242" width="316" height="96"/>
   <text x="160" y="300">“Write a report”</text>
-  <path class="line" d="M318 290H390" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(408 290)"/>
-  <rect class="box box-main" fill="#8fb8f2" x="412" y="240" width="296" height="100"/>
+  <path class="line" d="M318 290H390" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(408 290)"/>
+  <rect class="box box-main" fill="#c9daf2" stroke="#101a33" stroke-width="2.5" x="412" y="240" width="296" height="100"/>
   <text x="560" y="282" font-size="34" font-weight="700">Generative</text>
   <text x="560" y="320" font-size="34" font-weight="700">model</text>
-  <path class="line" d="M708 290H780" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(798 290)"/>
-  <rect class="box box-tool" fill="#e3e8f1" x="802" y="240" width="334" height="100"/>
+  <path class="line" d="M708 290H780" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(798 290)"/>
+  <rect class="box box-tool" fill="#edf0f5" stroke="#101a33" stroke-width="2.5" x="802" y="240" width="334" height="100"/>
   <text x="969" y="282" font-size="32" font-weight="700">A new report</text>
   <text x="969" y="320">new content</text>
 </svg>

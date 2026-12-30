@@ -53,6 +53,8 @@ An agent already works in a loop: it decides, acts and observes (see
 ![Two loops, one inside the other. A goal enters the agent, which works in its inner loop: decide, act, observe. When the agent stops, a check reads the result. If it fails, the errors start a new round. If it passes, the result goes out](../../docs/images/08-loop-engineering/two-loops.svg#gh-light-mode-only)
 ![Two loops, one inside the other. A goal enters the agent, which works in its inner loop: decide, act, observe. When the agent stops, a check reads the result. If it fails, the errors start a new round. If it passes, the result goes out](../../docs/images/08-loop-engineering/two-loops-dark.svg#gh-dark-mode-only)
 
+**Figure 1.** The inner loop of the agent and the outer loop around it.
+
 </div>
 
 1. **Goal**: a person writes the result that they want.
@@ -102,6 +104,8 @@ Each level contains the ones before it.
 
 ![Four levels, one inside the other. The prompt is one request. Around it, the context is what the model reads. Then the harness is what the agent can do. Outside, the loop decides when the agent starts and stops](../../docs/images/08-loop-engineering/four-levels.svg#gh-light-mode-only)
 ![Four levels, one inside the other. The prompt is one request. Around it, the context is what the model reads. Then the harness is what the agent can do. Outside, the loop decides when the agent starts and stops](../../docs/images/08-loop-engineering/four-levels-dark.svg#gh-dark-mode-only)
+
+**Figure 2.** Prompt, context, harness and loop.
 
 </div>
 
@@ -154,6 +158,8 @@ The diagram shows how the parts work together.
 
 ![The five parts of a loop. The trigger starts the agent. The agent gives its result to the check. The check leads to the stop conditions, which end the loop or start a new round. Below, the memory keeps the progress between the rounds](../../docs/images/08-loop-engineering/loop-parts.svg#gh-light-mode-only)
 ![The five parts of a loop. The trigger starts the agent. The agent gives its result to the check. The check leads to the stop conditions, which end the loop or start a new round. Below, the memory keeps the progress between the rounds](../../docs/images/08-loop-engineering/loop-parts-dark.svg#gh-dark-mode-only)
+
+**Figure 3.** The five parts of a loop.
 
 </div>
 
@@ -223,6 +229,8 @@ therefore start each round with an `empty context`, and give it only what is nec
 ![What the next round receives. Three inputs enter the model, whose context is empty: the goal, the last result, and the errors of the check. The model then writes a new result](../../docs/images/08-loop-engineering/next-round.svg#gh-light-mode-only)
 ![What the next round receives. Three inputs enter the model, whose context is empty: the goal, the last result, and the errors of the check. The model then writes a new result](../../docs/images/08-loop-engineering/next-round-dark.svg#gh-dark-mode-only)
 
+**Figure 4.** What a new round receives.
+
 </div>
 
 1. **Goal**: it stays the same in every round.
@@ -245,6 +253,8 @@ A loop must be able to stop `without a success`. There are four different ends.
 
 ![After each round, the loop looks at its stop conditions. Four ends are possible. Passed: the check accepts the result. Limit reached: rounds, tokens or time. No progress: the same result comes back. Blocked: a person must decide](../../docs/images/08-loop-engineering/stops.svg#gh-light-mode-only)
 ![After each round, the loop looks at its stop conditions. Four ends are possible. Passed: the check accepts the result. Limit reached: rounds, tokens or time. No progress: the same result comes back. Blocked: a person must decide](../../docs/images/08-loop-engineering/stops-dark.svg#gh-dark-mode-only)
+
+**Figure 5.** The four ways a loop stops.
 
 </div>
 
@@ -438,6 +448,8 @@ We build a loop in four steps, and each one adds only one part.
 
 ![Four steps to build a loop. 1, by hand: we ask and we read. 2, check: a program finds the errors. 3, loop: the errors start a new round. 4, schedule: the loop starts alone](../../docs/images/08-loop-engineering/start-small.svg#gh-light-mode-only)
 ![Four steps to build a loop. 1, by hand: we ask and we read. 2, check: a program finds the errors. 3, loop: the errors start a new round. 4, schedule: the loop starts alone](../../docs/images/08-loop-engineering/start-small-dark.svg#gh-dark-mode-only)
+
+**Figure 6.** Four steps to build a loop.
 
 </div>
 

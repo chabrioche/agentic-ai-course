@@ -38,6 +38,8 @@ below or above it.
 ![The frequencies, from low to high. A rumble at 30 Hz and a hum at 50 Hz are below the voice. The voice goes from 100 Hz to 8 kHz. A hiss at 12 kHz and a whistle at 15 kHz are above it](../../../docs/images/03-prompt-engineering/noise-and-voice.svg#gh-light-mode-only)
 ![The frequencies, from low to high. A rumble at 30 Hz and a hum at 50 Hz are below the voice. The voice goes from 100 Hz to 8 kHz. A hiss at 12 kHz and a whistle at 15 kHz are above it](../../../docs/images/03-prompt-engineering/noise-and-voice-dark.svg#gh-dark-mode-only)
 
+**Figure 1.** The frequencies of the voice and of the noises around it.
+
 </div>
 
 A noise outside the frequencies of the voice is easy to remove: a **filter** reduces the frequencies below or above a limit,

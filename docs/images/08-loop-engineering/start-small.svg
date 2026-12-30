@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="175" viewBox="-48 -48 1232 300" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <rect class="back" x="-46" y="-46" width="1228" height="296" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
-  <rect class="box box-you" x="2" y="2" width="244" height="200" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="back" x="-46" y="-46" width="1228" height="296" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+  <rect class="box box-you" x="2" y="2" width="244" height="200" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="124" y="90" font-size="36" font-weight="700">By hand</text>
   <text x="124" y="132">we ask,</text>
   <text x="124" y="174">we read</text>
-  <circle class="box" cx="30" cy="30" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="30" cy="30" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="30" y="40">1</text>
-  <path class="line" d="M246 102H278" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(296 102) rotate(0)"/>
-  <rect class="box box-tool" x="298" y="2" width="244" height="200" fill="#e3e8f1"/>
+  <path class="line" d="M246 102H278" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(296 102) rotate(0)"/>
+  <rect class="box box-tool" x="298" y="2" width="244" height="200" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="420" y="90" font-size="36" font-weight="700">Check</text>
   <text x="420" y="132">a program finds</text>
   <text x="420" y="174">the errors</text>
-  <circle class="box" cx="326" cy="30" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="326" cy="30" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="326" y="40">2</text>
-  <path class="line" d="M542 102H574" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(592 102) rotate(0)"/>
-  <rect class="box box-main" x="594" y="2" width="244" height="200" fill="#8fb8f2"/>
+  <path class="line" d="M542 102H574" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(592 102) rotate(0)"/>
+  <rect class="box box-main" x="594" y="2" width="244" height="200" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
   <text x="716" y="90" font-size="36" font-weight="700">Loop</text>
   <text x="716" y="132">the errors start</text>
   <text x="716" y="174">a new round</text>
-  <circle class="box" cx="622" cy="30" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="622" cy="30" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="622" y="40">3</text>
-  <path class="line" d="M838 102H870" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(888 102) rotate(0)"/>
-  <rect class="box box-main" x="890" y="2" width="244" height="200" fill="#8fb8f2"/>
+  <path class="line" d="M838 102H870" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(888 102) rotate(0)"/>
+  <rect class="box box-main" x="890" y="2" width="244" height="200" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
   <text x="1012" y="90" font-size="36" font-weight="700">Schedule</text>
   <text x="1012" y="132">the loop</text>
   <text x="1012" y="174">starts alone</text>
-  <circle class="box" cx="918" cy="30" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="918" cy="30" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="918" y="40">4</text>
 </svg>

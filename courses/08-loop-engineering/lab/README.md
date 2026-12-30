@@ -48,6 +48,8 @@ the system uses it to **correct** the heating. Then it measures again.
 ![A closed loop. The setpoint and the measurement give an error. The agent uses the error to correct the file, and the check measures the file again](../../../docs/images/08-loop-engineering/lab-closed-loop.svg#gh-light-mode-only)
 ![A closed loop. The setpoint and the measurement give an error. The agent uses the error to correct the file, and the check measures the file again](../../../docs/images/08-loop-engineering/lab-closed-loop-dark.svg#gh-dark-mode-only)
 
+**Figure 1.** A closed loop.
+
 </div>
 
 The loop of this lab has the same parts:

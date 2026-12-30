@@ -37,6 +37,8 @@ frequency that is much stronger than the others, and it often shows the cause of
 ![The spectrum of the vibration of a pump. The horizontal axis is the frequency. A tall line at 50 Hz is the main peak, and a small line at 120 Hz is a second peak](../../../docs/images/05-what-is-a-skill/lab-spectrum.svg#gh-light-mode-only)
 ![The spectrum of the vibration of a pump. The horizontal axis is the frequency. A tall line at 50 Hz is the main peak, and a small line at 120 Hz is a second peak](../../../docs/images/05-what-is-a-skill/lab-spectrum-dark.svg#gh-dark-mode-only)
 
+**Figure 1.** The spectrum of a vibration.
+
 </div>
 
 Two other words appear in the notes of the lab. The sensor gives a voltage, and the recorder accepts only a limited range:

@@ -1,20 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="313" viewBox="-48 -48 1232 536" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
   <style>
     .diagram { fill: #f0f6fc; }
-    .diagram .back { fill: #0d1117; stroke: #56637f; }
-    .diagram .box { fill: #18243f; stroke: #8492b0; }
-    .diagram .box-main { fill: #1f5fbf; stroke: none; }
-    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
-    .diagram .box-tool { fill: #3b4660; stroke: none; }
+    .diagram .back { fill: #0d1117; stroke: #3d4861; }
+    .diagram .box { fill: #0d1117; stroke: #8492b0; }
+    .diagram .box-main { fill: #1f4a8f; stroke: #f0f6fc; }
+    .diagram .box-you { fill: #0d1117; stroke: #f0f6fc; }
+    .diagram .box-tool { fill: #2b3448; stroke: #f0f6fc; }
+    .diagram circle.box { stroke: #f0f6fc; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
-  <rect class="back" x="-46" y="-46" width="1228" height="532" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <rect class="back" x="-46" y="-46" width="1228" height="532" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
   <text x="240" y="150" font-size="36" font-weight="700" text-anchor="end">clk</text>
   <text x="240" y="330" font-size="36" font-weight="700" text-anchor="end">slow_clk</text>
-  <path class="line" d="M260 170V90H311.25V170H362.5V90H413.75V170H465.0V90H516.25V170H567.5V90H618.75V170H670.0V90H721.25V170H772.5V90H823.75V170H875.0V90H926.25V170H977.5V90H1028.75V170H1080.0" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="line" d="M260 350V270H465.0V350H670.0V270H875.0V350H1080.0" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="line" d="M260 170V90H311.25V170H362.5V90H413.75V170H465.0V90H516.25V170H567.5V90H618.75V170H670.0V90H721.25V170H772.5V90H823.75V170H875.0V90H926.25V170H977.5V90H1028.75V170H1080.0" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="line" d="M260 350V270H465.0V350H670.0V270H875.0V350H1080.0" fill="none" stroke="#101a33" stroke-width="2.5"/>
   <text x="670" y="40">The last bit of a 2-bit counter: 4 times slower than clk</text>
   <path d="M260 400H1080" fill="none" stroke="#a9b5ca" stroke-width="2"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(1100 400) rotate(0)"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(1100 400) rotate(0)"/>
   <text x="1100" y="440" text-anchor="end">Time</text>
 </svg>

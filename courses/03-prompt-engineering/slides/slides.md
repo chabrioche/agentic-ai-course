@@ -96,7 +96,7 @@ Give the model what a new colleague would need.
 
 ## The four parts of a request
 
-![Four pale blue boxes enter the model. Context: for the recording team. Task: summarize the 6 recordings. Constraints: only facts from the file. Format: a table with 3 columns. The model produces a usable result](../../../docs/images/03-prompt-engineering/request-parts.svg)
+![Four boxes enter the model. Context: for the recording team. Task: summarize the 6 recordings. Constraints: only facts from the file. Format: a table with 3 columns. The model produces a usable result](../../../docs/images/03-prompt-engineering/request-parts.svg)
 
 1. **Context**: for whom, and why.
 2. **Task**: one precise action.

@@ -57,10 +57,14 @@ Rules:
   separates it from the text. Slides do not show the frame.
 - Write the light version only. `npm run diagrams` makes `name-dark.svg` from it, with the colors of
   `design/pixel/diagrams-dark.css`. Run it after each change in a diagram.
-- Use the classes `box`, `line` and `arrow`. For color, add `box-main` for the model or the main part,
-  `box-you` for people and inputs, and `box-tool` for tools and results.
-  In a process, keep these meanings in every diagram: pale blue with an outline enters the model, darker blue is the model, and gray is
+- Draw it like a figure in a scientific article: thin dark lines, white boxes, pale tints and no decoration.
+- Use the classes `box`, `line` and `arrow`. Every colored box has a dark outline of 2.5. For the tint, add `box-main` (pale blue) for the model
+  or the main part, `box-you` (white) for people and inputs, and `box-tool` (pale gray) for tools and results.
+  In a process, keep these meanings in every diagram: white enters the model, pale blue is the model, and pale gray is
   what the model or the application produces.
+- A line is 2.5 thick, or 1.5 for a guide line. An arrowhead is the small pointed shape of the example files.
+- For numbers, draw a real chart: an axis with ticks and values, the unit on the axis, and light gray grid lines. Name several
+  charts (a), (b), (c). Write a quantity in italic serif, such as *T* or *f*, only if the lesson defines it.
 - Draw it 1136 wide and at most 470 high, plus a margin of 48 on each side, inside the frame. Text is at least 28, and
   names of boxes are 36. Then set the `width` of the file to 720 and its `height` to match, so that it
   is easy to read on GitHub. All the diagrams have this width. A timeline needs more room: draw it 1480 wide, with text of
@@ -73,6 +77,8 @@ Rules:
   ![Description of the diagram](../../docs/images/NN-topic/name.svg#gh-light-mode-only)
   ![Description of the diagram](../../docs/images/NN-topic/name-dark.svg#gh-dark-mode-only)
 
+  **Figure 1.** What the diagram shows.
+
   </div>
   ```
 
@@ -80,8 +86,7 @@ Rules:
   mode. Do not use `prefers-color-scheme` or `<picture>`: they can follow the computer instead of the theme
   chosen on GitHub ([discussion](https://github.com/orgs/community/discussions/210983)).
 - In slides, use only the light version, without the `#` part.
-- Draw boxes with square corners. A `box-you` box has a blue border of 4, and a white box a gray border of 4, or 3 for a small box. The other boxes have
-  no border.
+- Draw boxes with square corners. A plain `box` is white with a gray border of 2: use it for a group or a note.
 - Use at most 5 boxes, and 1 to 6 words in each. Label an arrow when its meaning is not obvious.
 - To show OpenCode, use a picture of its interface: see "Pictures of OpenCode". Do not draw the interface as a diagram.
 - Do not use an `id`, because two diagrams on the same page would share it.
@@ -89,6 +94,8 @@ Rules:
   understand the diagram without the speaker.
 - Center the titles and the content of a diagram inside their frame.
 - Describe the diagram in the alt text.
+- In a lesson or a lab, write a caption under the two images, inside the `<div>`: `**Figure 3.** The loop of an agent.` Number the
+  figures in their order in the file. A caption is one short sentence that names what the figure shows. Slides have no caption: the title of the slide names the figure.
 - Diagrams do not move, because moving pictures next to a text are hard to follow.
 
 ## Pictures of OpenCode

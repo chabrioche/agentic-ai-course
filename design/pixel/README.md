@@ -124,8 +124,9 @@ palettes in order, so two lessons side by side never have the same colors.
 
 The colors are in `PALETTES`, in `gradients.mjs`. Do not choose the colors of one picture by hand: add a palette there.
 
-In diagrams, blue `#8FB8F2` is the model or the main part, pale blue `#DCEAFE` with a blue outline is people and inputs, and gray
-`#E3E8F1` is tools and results. The dark version uses `#1F5FBF`, `#14305F` with a light outline, and `#3B4660`, behind light text.
+Diagrams look like the figures of a scientific article: a dark outline around each box, and pale tints. Pale blue `#C9DAF2` is the model or
+the main part, white is people and inputs, and pale gray `#EDF0F5` is tools and results. The dark version uses `#1F4A8F`, the dark
+background and `#2B3448`, with a light outline and light text.
 
 Text has a contrast of at least 4.5 on its background.
 

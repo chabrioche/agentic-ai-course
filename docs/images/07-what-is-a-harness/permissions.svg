@@ -1,38 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="317" viewBox="-48 -48 1232 542" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <rect class="back" x="-46" y="-46" width="1228" height="538" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
-  <rect class="box box-main" x="2" y="123" width="250" height="200" fill="#8fb8f2"/>
+  <rect class="back" x="-46" y="-46" width="1228" height="538" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+  <rect class="box box-main" x="2" y="123" width="250" height="200" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
   <text x="127" y="206" font-size="36" font-weight="700">Action</text>
   <text x="127" y="248">proposed by</text>
   <text x="127" y="290">the model</text>
-  <circle class="box" cx="32" cy="153" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="32" cy="153" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="32" y="163">1</text>
-  <rect class="box box-tool" x="340" y="123" width="300" height="200" fill="#e3e8f1"/>
+  <rect class="box box-tool" x="340" y="123" width="300" height="200" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="490" y="206" font-size="36" font-weight="700">Permission</text>
   <text x="490" y="248">rules of</text>
   <text x="490" y="290">the harness</text>
-  <circle class="box" cx="370" cy="153" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="370" cy="153" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="370" y="163">2</text>
-  <path class="line" d="M252 223H320" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(338 223) rotate(0)"/>
-  <rect class="box" x="762" y="2" width="372" height="130" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <path class="line" d="M252 223H320" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(338 223) rotate(0)"/>
+  <rect class="box" x="762" y="2" width="372" height="130" fill="#ffffff" stroke="#7b88a3" stroke-width="2"/>
   <text x="948" y="58" font-size="36" font-weight="700">Deny</text>
   <text x="948" y="100">the action is blocked</text>
-  <circle class="box" cx="792" cy="32" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="792" cy="32" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="792" y="42">3</text>
-  <path class="line" d="M700 223V67H742" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(760 67) rotate(0)"/>
-  <rect class="box" x="762" y="158" width="372" height="130" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <path class="line" d="M700 223V67H742" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(760 67) rotate(0)"/>
+  <rect class="box" x="762" y="158" width="372" height="130" fill="#ffffff" stroke="#7b88a3" stroke-width="2"/>
   <text x="948" y="214" font-size="36" font-weight="700">Ask</text>
   <text x="948" y="256">a person decides</text>
-  <circle class="box" cx="792" cy="188" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="792" cy="188" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="792" y="198">4</text>
-  <path class="line" d="M640 223H742" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(760 223) rotate(0)"/>
-  <rect class="box" x="762" y="314" width="372" height="130" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>
+  <path class="line" d="M640 223H742" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(760 223) rotate(0)"/>
+  <rect class="box" x="762" y="314" width="372" height="130" fill="#ffffff" stroke="#7b88a3" stroke-width="2"/>
   <text x="948" y="370" font-size="36" font-weight="700">Allow</text>
   <text x="948" y="412">the action runs</text>
-  <circle class="box" cx="792" cy="344" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="792" cy="344" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="792" y="354">5</text>
-  <path class="line" d="M700 223V379H742" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(760 379) rotate(0)"/>
+  <path class="line" d="M700 223V379H742" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(760 379) rotate(0)"/>
 </svg>

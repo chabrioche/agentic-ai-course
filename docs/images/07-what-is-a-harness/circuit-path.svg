@@ -1,39 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="268" viewBox="-48 -48 1232 458" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <rect class="back" x="-46" y="-46" width="1228" height="454" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
-  <rect class="box box-you" x="0" y="76" width="236" height="196" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <rect class="back" x="-46" y="-46" width="1228" height="454" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+  <rect class="box box-you" x="0" y="76" width="236" height="196" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="118" y="160" font-size="36" font-weight="700">Request</text>
   <text x="118" y="202">from the</text>
   <text x="118" y="244">engineer</text>
-  <circle class="box" cx="30" cy="106" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="30" cy="106" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="30" y="116">1</text>
-  <rect class="box box-main" x="300" y="76" width="236" height="196" fill="#8fb8f2"/>
+  <rect class="box box-main" x="300" y="76" width="236" height="196" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
   <text x="418" y="160" font-size="36" font-weight="700">Writing</text>
   <text x="418" y="202">circuit, in</text>
   <text x="418" y="244">Verilog</text>
-  <circle class="box" cx="330" cy="106" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="330" cy="106" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="330" y="116">2</text>
-  <path class="line" d="M236 174H280" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(298 174) rotate(0)"/>
-  <rect class="box box-tool" x="600" y="76" width="236" height="196" fill="#e3e8f1"/>
+  <path class="line" d="M236 174H280" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(298 174) rotate(0)"/>
+  <rect class="box box-tool" x="600" y="76" width="236" height="196" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="718" y="160" font-size="36" font-weight="700">Check</text>
   <text x="718" y="202">lint and</text>
   <text x="718" y="244">simulation</text>
-  <circle class="box" cx="630" cy="106" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="630" cy="106" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="630" y="116">3</text>
-  <path class="line" d="M536 174H580" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(598 174) rotate(0)"/>
-  <rect class="box box-you" x="900" y="76" width="236" height="196" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <path class="line" d="M536 174H580" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(598 174) rotate(0)"/>
+  <rect class="box box-you" x="900" y="76" width="236" height="196" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="1018" y="160" font-size="36" font-weight="700">Review</text>
   <text x="1018" y="202">by the</text>
   <text x="1018" y="244">engineer</text>
-  <circle class="box" cx="930" cy="106" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <circle class="box" cx="930" cy="106" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="930" y="116">4</text>
-  <path class="line" d="M836 174H880" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(898 174) rotate(0)"/>
-  <path class="line" d="M718 76V32Q718 10 696 10H440Q418 10 418 32V56" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(418 74) rotate(90)"/>
+  <path class="line" d="M836 174H880" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(898 174) rotate(0)"/>
+  <path class="line" d="M718 76V32Q718 10 696 10H440Q418 10 418 32V56" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(418 74) rotate(90)"/>
   <text x="568" y="46">errors</text>
-  <path class="line" d="M1018 272V334Q1018 356 996 356H440Q418 356 418 334V292" fill="none" stroke="#101a33" stroke-width="4"/>
-  <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(418 274) rotate(-90)"/>
+  <path class="line" d="M1018 272V334Q1018 356 996 356H440Q418 356 418 334V292" fill="none" stroke="#101a33" stroke-width="2.5"/>
+  <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(418 274) rotate(-90)"/>
   <text x="718" y="338">corrections asked by the engineer</text>
 </svg>
