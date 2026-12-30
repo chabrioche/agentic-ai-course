@@ -211,9 +211,9 @@ Now decide for the laboratory:
 - For the third calculation, no model of this lab is enough. The formula in a spreadsheet is a better tool.
 
 > [!NOTE]
-> After each answer, OpenCode shows the speed in tokens per second (`tok/s`). A smaller model is usually faster. On our
-> computer, without a graphics card, we measured the opposite: about 24 tokens per second for 2B, and 7 for 0.8B. Measure the
-> speed on the computer that will run the model, and do not rely on the size alone.
+> After each answer, OpenCode shows the speed in tokens per second (`tok/s`). Write the speed of each model for the same
+> question. A smaller model is usually faster, but the result depends on the computer, so measure it on the computer that will
+> run the model.
 
 > [!TIP]
 > **Go further**
