@@ -24,6 +24,34 @@ A critical person checks if it is.
   <img alt="" src="../../docs/images/sections/section-2.svg" width="100%">
 </p>
 
+## An LLM is probabilistic
+
+An LLM writes its answer piece by piece, and it draws each piece from `probabilities`. We say that it is **probabilistic**. 
+This has two consequences:
+
+- the same question can receive `different answers`;
+- a probable answer is `not always a true one`, and the model writes both with the same confidence.
+
+One good answer therefore does not prove that the next one will be good. This is why we always stay critical, and why 
+we evaluate the results.
+
+### Having our own benchmark
+
+A **benchmark** is a set of tests that stays the same, and that we use to measure quality. I recommend always having one 
+for our own tasks, even a small one:
+
+1. We choose a few real cases, on a subject that we know well.
+2. We write what a good answer must contain, before we ask the LLM.
+3. We ask each question several times, we read the answers ourselves, and we give each one a score.
+4. We keep the scores, and we do the test again when we change the model or the request.
+
+The evaluation stays `human`: a person who knows the subject decides if the answer is good. The scores then let us 
+`measure the quality` of the results, instead of trusting an impression.
+
+<p>
+  <img alt="" src="../../docs/images/sections/section-3.svg" width="100%">
+</p>
+
 ## Being fast is not being efficient
 
 An LLM can produce a report or a program in a few seconds. It is tempting to measure our work by this speed. 
@@ -67,7 +95,7 @@ not the speed of the tool. I recommend never going beyond it. When we can no lon
 it is time to slow down.
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-3.svg" width="100%">
+  <img alt="" src="../../docs/images/sections/section-4.svg" width="100%">
 </p>
 
 ## Knowing what we use
