@@ -1,6 +1,6 @@
 # PANAME, a tool to test if a model memorized personal data
 
-**2026-12-08** · Written on 2026-12-30 · [All the news](README.md)
+**2026-12-08** · Written on 2026-12-30 · [All the news](../../README.md)
 
 The CNIL, the French data protection authority, published the first version of PANAME with three partners. This open-source tool tests if an AI model memorized personal
 data.
@@ -30,7 +30,7 @@ If a model contains personal data, the European data protection law (GDPR) can a
 authorities can measure this risk in the same way.
 
 This is mainly useful when we train a model, or continue its training on our own data. When we only use a model, the first question is
-[which data we can send](../courses/09-recommendations/README.md#the-data-that-we-can-send).
+[which data we can send](../../../courses/09-recommendations/README.md#the-data-that-we-can-send).
 
 > [!NOTE]
 > **Limit**: if the test finds nothing, this does not prove that the model is safe. The authors of the tool say it themselves.

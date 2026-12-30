@@ -1,6 +1,6 @@
 # Mistral creates a research team for science
 
-**2026-12-22** · Written on 2026-12-30 · [All the news](README.md)
+**2026-12-22** · Written on 2026-12-30 · [All the news](../../README.md)
 
 Mistral AI, a French company, created Mistral Discovery. This team of about twelve scientists uses AI for research in mathematics and physics.
 
@@ -20,7 +20,7 @@ The projects are not all at the same stage:
 ## Why it matters
 
 These projects show that AI for science is not only a chatbot. Some of these models predict physical values, such as the pressure and the speed of a
-fluid, and they can replace a part of a slow simulation. The lesson [What is AI?](../courses/01-0-what-is-ai/README.md#when-another-type-of-ai-is-better)
+fluid, and they can replace a part of a slow simulation. The lesson [What is AI?](../../../courses/01-0-what-is-ai/README.md#when-another-type-of-ai-is-better)
 explains when another type of AI is better than an LLM.
 
 > [!NOTE]

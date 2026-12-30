@@ -1,6 +1,6 @@
 # Three large open-weight models
 
-**2026-12-25** · Written on 2026-12-30 · [All the news](README.md)
+**2026-12-25** · Written on 2026-12-30 · [All the news](../../README.md)
 
 Between 23 and 25 December 2026, three Chinese companies published the parameters of a new large language model (LLM). Anyone can download
 them, but they are too large for a personal computer.
@@ -28,7 +28,7 @@ An open-weight model gives a company more control: its data can stay on its own 
 Ling-3.3-flash, the documentation recommends 8 server GPUs with about 141 GB of memory each.
 
 For a personal computer, a much smaller model is necessary. The lesson
-[Run and choose an LLM](../courses/01-2-run-and-choose-an-llm/README.md#the-memory-that-a-model-needs) explains how to calculate the memory.
+[Run and choose an LLM](../../../courses/01-2-run-and-choose-an-llm/README.md#the-memory-that-a-model-needs) explains how to calculate the memory.
 
 > [!NOTE]
 > **To confirm**: this note does not compare the quality of the models. Their results come from the companies that made them.

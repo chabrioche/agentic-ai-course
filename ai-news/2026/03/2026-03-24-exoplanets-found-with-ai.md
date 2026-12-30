@@ -1,6 +1,6 @@
 # AI validates 118 planets in the data of a telescope
 
-**2026-03-24** · Written on 2026-12-30 · [All the news](README.md)
+**2026-03-24** · Written on 2026-12-30 · [All the news](../../README.md)
 
 Astronomers at the University of Warwick, in the United Kingdom, used machine learning to validate 118 planets outside our solar system. Among them, 31 were
 detected for the first time.
@@ -22,7 +22,7 @@ published in the *Monthly Notices of the Royal Astronomical Society*.
 ## Why it matters
 
 This example uses several methods together: a classic algorithm, machine learning and statistics. An LLM is not necessary. The lesson
-[What is AI?](../courses/01-0-what-is-ai/README.md#when-another-type-of-ai-is-better) explains how to choose the type of AI for a task.
+[What is AI?](../../../courses/01-0-what-is-ai/README.md#when-another-type-of-ai-is-better) explains how to choose the type of AI for a task.
 
 It also shows the value of simulated data. When we have few real examples, we can train a model on simulations, if they are close to reality.
 

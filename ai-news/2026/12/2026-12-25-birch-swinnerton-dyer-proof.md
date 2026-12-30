@@ -1,6 +1,6 @@
 # OpenAI announces a proof of the Birch and Swinnerton-Dyer conjecture
 
-**2026-12-25** · Written on 2026-12-30 · [All the news](README.md)
+**2026-12-25** · Written on 2026-12-30 · [All the news](../../README.md)
 
 OpenAI published a proof of the Birch and Swinnerton-Dyer conjecture, written by one of its internal models. Software checks accept the proof, but
 mathematicians have not reviewed the papers yet.
@@ -27,7 +27,7 @@ logically correct for the statement written in the code. It does not explain the
 right one.
 
 An LLM can also write a false proof with confidence. This is why each type of result needs its own check: see
-[Recommendations](../courses/09-recommendations/README.md#a-check-for-each-type-of-result).
+[Recommendations](../../../courses/09-recommendations/README.md#a-check-for-each-type-of-result).
 
 > [!NOTE]
 > **To confirm**: on 30 December 2026, we found no review of the papers by independent mathematicians. OpenAI itself describes its manuscripts as "raw research
