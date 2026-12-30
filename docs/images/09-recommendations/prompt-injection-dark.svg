@@ -33,7 +33,7 @@
   <rect class="box box-tool" x="860" y="2" width="274" height="150" fill="#e3e8f1"/>
   <text x="997" y="68" font-size="36" font-weight="700">Private files</text>
   <text x="997" y="110">contracts</text>
-  <path class="line" d="M744 182H800V77H842" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="line" d="M764 182H800V77H842" fill="none" stroke="#101a33" stroke-width="4"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(858 77) rotate(0)"/>
   <path class="arrow" d="M0 0L-20 -11L-20 11Z" transform="translate(746 182) rotate(180)"/>
   <rect class="box" x="860" y="268" width="274" height="150" fill="#ffffff" stroke="#a9b5ca" stroke-width="4"/>

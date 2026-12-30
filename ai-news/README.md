@@ -13,10 +13,23 @@ is useful for the courses or for work.
 To add a note:
 1. Copy templates/news.md to ai-news/YYYY-MM-DD-title.md, with the date and a short title. Example: 2027-01-15-new-open-model.md
 2. Write the note.
-3. Add its line at the top of the table, and remove the line "No note yet":
-| 2027-01-15 | [Title of the note](2027-01-15-new-open-model.md) | What changes, in one sentence. |
+3. Add its row at the top of the table, and remove the row "No note yet":
+  <tr>
+    <td>2027-01-15</td>
+    <td><a href="2027-01-15-new-open-model.md">Title of the note</a></td>
+    <td>What changes, in one sentence.</td>
+  </tr>
 -->
 
-| Date | News | In one sentence |
-| --- | --- | --- |
-| | No note yet | |
+<table>
+  <tr>
+    <th align="left" width="150">Date</th>
+    <th align="left" width="350">News</th>
+    <th align="left" width="500">In one sentence</th>
+  </tr>
+  <tr>
+    <td></td>
+    <td>No note yet</td>
+    <td></td>
+  </tr>
+</table>
