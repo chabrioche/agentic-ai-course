@@ -112,7 +112,18 @@ topics.forEach((topic, i) => {
   }
 })
 write(join(ROOT, `docs/images/${PREFACE}`), { header: header('Preface', { index: 2 }) })
-write(join(ROOT, 'docs/images/ai-news'), { header: header('AI news', { color: COLORS[2], index: 7 }) })
+// One header for each date of the AI news: the day as the large number, then the month and the year.
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const news = { header: header('AI news', { color: COLORS[2], index: 7 }) }
+const dates = readdirSync(join(ROOT, 'ai-news'), { recursive: true })
+  .map((name) => String(name).match(/(\d{4})-(\d{2})-(\d{2})-[^/\\]*\.md$/))
+  .filter(Boolean)
+  .map(([, year, month, day]) => `${year}-${month}-${day}`)
+for (const [index, date] of [...new Set(dates)].sort().entries()) {
+  const [year, month, day] = date.split('-')
+  news[date] = header(`${MONTHS[month - 1]} ${year}`, { number: String(Number(day)), label: 'AI news', color: COLORS[index % COLORS.length], index })
+}
+write(join(ROOT, 'docs/images/ai-news'), news)
 write(join(ROOT, 'docs/images/readme'), readme)
 // The logo has its own colors, so the same picture works on a light page and on a dark page.
 const alone = picture(400, 400, MOTION + logo(0, 0, 400), 'Agentic AI Course')

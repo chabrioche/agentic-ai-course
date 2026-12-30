@@ -1,3 +1,5 @@
+<p><img alt="AI news, 20 November 2026" src="../../../docs/images/ai-news/2026-11-20.svg" width="100%"></p>
+
 # A proof of the Riemann hypothesis, made with Claude
 
 **2026-11-20** · Written on 2026-12-30 · [All the news](../../README.md)

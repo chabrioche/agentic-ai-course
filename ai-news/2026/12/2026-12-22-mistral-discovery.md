@@ -1,3 +1,5 @@
+<p><img alt="AI news, 22 December 2026" src="../../../docs/images/ai-news/2026-12-22.svg" width="100%"></p>
+
 # Mistral creates a research team for science
 
 **2026-12-22** · Written on 2026-12-30 · [All the news](../../README.md)

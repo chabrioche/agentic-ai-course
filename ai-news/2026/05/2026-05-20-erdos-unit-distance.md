@@ -1,3 +1,5 @@
+<p><img alt="AI news, 20 May 2026" src="../../../docs/images/ai-news/2026-05-20.svg" width="100%"></p>
+
 # An OpenAI model disproves a conjecture from 1946
 
 **2026-05-20** · Written on 2026-12-30 · [All the news](../../README.md)

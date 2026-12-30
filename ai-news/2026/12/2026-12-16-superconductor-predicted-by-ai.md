@@ -1,3 +1,5 @@
+<p><img alt="AI news, 16 December 2026" src="../../../docs/images/ai-news/2026-12-16.svg" width="100%"></p>
+
 # AI predicts a new superconductor
 
 **2026-12-16** · Written on 2026-12-30 · [All the news](../../README.md)

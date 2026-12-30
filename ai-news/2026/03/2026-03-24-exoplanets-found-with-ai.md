@@ -1,3 +1,5 @@
+<p><img alt="AI news, 24 March 2026" src="../../../docs/images/ai-news/2026-03-24.svg" width="100%"></p>
+
 # AI validates 118 planets in the data of a telescope
 
 **2026-03-24** · Written on 2026-12-30 · [All the news](../../README.md)
