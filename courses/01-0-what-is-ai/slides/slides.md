@@ -11,12 +11,12 @@ author: Pierre Chabriel
 
 # What is AI?
 
-What is artificial intelligence, and where do LLMs fit within it?
+What is artificial intelligence, and what do we use it for?
 
 Pierre Chabriel
 
 <!--
-The session defines AI and its fields, explains how a program learns from data, helps to choose a type of AI for a task, and ends with a short history. The next session is about LLMs.
+This course is about large language models (LLMs): programs that learned from a very large amount of text, and that can read and write text. The next session explains how they work. This one starts with the field that they belong to. It defines AI and its fields, explains how a program learns from data, helps to choose a type of AI for a task, and ends with a short history.
 -->
 
 ---
@@ -58,7 +58,7 @@ The definition describes the task, and not the method. A program that follows ru
 
 ## The fields of AI
 
-![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../../docs/images/01-0-what-is-ai/ai-family.svg)
+![Four boxes, one inside the other: artificial intelligence, with chess and route planning; machine learning, with spam filters and film suggestions; deep learning, with driverless cars and AlphaFold; and large language models, with GPT, Claude, Gemini and Mistral](../../../docs/images/01-0-what-is-ai/ai-family.svg)
 
 - **Machine learning** learns from data, not from written rules.
 - **Deep learning** uses neural networks with many layers.
@@ -69,16 +69,89 @@ Artificial intelligence is any program that performs a task associated with huma
 
 ---
 
-<!-- _class: definition -->
+<!-- _class: picture side -->
+
+## AI in our daily life
+
+| Field | Examples |
+| :--- | :--- |
+| **AI without learning** | Route planning, chess |
+| **Machine learning** | Spam filters, film suggestions |
+| **Deep learning** | Biology, medicine, weather |
+| **LLM** | Photos described to blind people |
+
+<!--
+Most people used AI every day long before ChatGPT. Route planning: the A* algorithm was created for the robot Shakey, and is used today to find driving directions. Gmail blocks more than 99.9% of spam, according to Google. AlphaFold predicts the 3D shape of proteins: more than 200 million are available for free. Medicine: in a Swedish trial with 106,000 women, radiologists had 44% fewer images to read, and slightly fewer cancers were missed. Weather: the European center uses a neural network since 2025, with about 1,000 times less energy per forecast.
+-->
+
+---
+
+## AI in our daily life: without learning
+
+| ![h:400 Shakey, a robot on wheels with a camera on top](../../../docs/images/01-0-what-is-ai/photos/shakey.jpg) | ![h:400 A tall black computer cabinet of the Deep Blue type, in a museum](../../../docs/images/01-0-what-is-ai/photos/deep-blue.jpg) |
+| :--- | :--- |
+| **Route planning**: the robot Shakey, in 1972 | **Chess**: a computer like Deep Blue |
+
+<!--
+The A* algorithm was created for Shakey, and now finds driving directions. Deep Blue beat the world champion Garry Kasparov in 1997 by calculation. The credits of the photos are in the lesson: SRI International (CC BY-SA 3.0) and James the photographer (CC BY 2.0).
+-->
+
+---
+
+## AI in our daily life: deep learning
+
+| ![A white Waymo car with sensors on its roof, in a street of San Francisco](../../../docs/images/01-0-what-is-ai/photos/waymo.jpg) | ![A radiologist looks at medical images on several screens](../../../docs/images/01-0-what-is-ai/photos/radiologist.jpg) |
+| :--- | :--- |
+| **Driverless cars**: Waymo, in San Francisco | **Medicine**: a radiologist reads images |
+
+<!--
+In December 2026, Waymo gives more than 925,000 rides per week without a driver, in 15 cities of the United States. AI helps radiologists to find breast cancer, and the radiologist still reads the images. The numbers often come from the company that sells the product, and one trial is not a proof for every case. Photos: Dllu (CC BY 4.0) and Zackstarr (CC BY-SA 3.0).
+-->
+
+---
+
+<!-- _class: diagram-slide -->
 
 ## Generative AI
 
-**Generative AI** creates content: text, images, sound or video. LLMs are the type dedicated to text.
+![Two uses of a model. Analyze: an X-ray image enters a model, which gives a label, cancer: yes or no. Create: the request to write a report enters a generative model, which gives a new report](../../../docs/images/01-0-what-is-ai/analyze-or-create.svg)
 
-A program that detects a fault in a motor creates nothing, so it is not generative AI.
+- **Analyze**: a label, a number or a decision.
+- **Create**: text, images, sound or video.
 
 <!--
-A program that detects a fault only sorts recordings. An LLM that writes the report about this fault is generative AI. Images are often created by a diffusion model, which starts from random noise and removes a part of it at each step.
+LLMs are the type of generative AI dedicated to text. Images are often created by a diffusion model, which starts from random noise and removes a part of it at each step.
+-->
+
+---
+
+## Generative AI: examples
+
+| Content | Example |
+| :--- | :--- |
+| **Text** | The notes of a medical visit |
+| **Code** | A function and its tests |
+| **Image** | An object added to a photo |
+| **Voice** | The copy of a voice lost to a disease |
+| **Molecule** | A new medicine for the lungs |
+
+<!--
+Medical notes: in a trial with 238 doctors, one tool reduced the writing time by 9.5%, and another one made no clear difference. Medicine: rentosertib gave encouraging results in a first trial with 71 patients, but larger trials are needed. A generative model produces content that is plausible, and not always true. The same tools can also copy a voice or a face without permission.
+-->
+
+---
+
+<!-- _class: diagram-slide -->
+
+## The harness and the clients
+
+![A client contains an interface and a harness. Four groups of clients. Chat assistants: ChatGPT, Claude, Gemini, Mistral Vibe. Agents of model providers: Claude Code, Codex, Antigravity, Mistral Vibe. Chat with local models: LM Studio, Open WebUI. Agents for many models: OpenCode, Hermes Agent, goose, GitHub Copilot. The client sends the context to a model, which returns an answer or an action](../../../docs/images/01-0-what-is-ai/clients.svg)
+
+- **Harness**: the software that lets the model act.
+- **Client**: the application that we use.
+
+<!--
+An LLM alone only receives text and writes text. The harness gives it the right information, runs the actions that it asks for, and can refuse a dangerous one. In a study of 2026 with three models and three harnesses, changing the harness moved the score by 8.5 to 13 points, and changing the model by 2.5 to 5 points. The list of clients changes quickly: in 2026, Antigravity replaced Gemini CLI for individual users, and Cursor became Grok Build. Lesson 7 explains the harness in detail.
 -->
 
 ---
@@ -203,19 +276,16 @@ AI started in the 1950s. Learning from data became the main method much later.
 
 ---
 
+<!-- _class: diagram-slide -->
+
 ## A short history of AI
 
-| Date | What happened |
-| :--- | :--- |
-| 1950 | Alan Turing asks if a machine can think |
-| 1955 | First use of the term “artificial intelligence” |
-| 1958 | The perceptron, an early neural network |
-| 1997 | Deep Blue beats the chess champion |
-| 2012 | AlexNet: deep learning classifies photos |
-| 2016 | AlphaGo beats the Go champion |
+![Timeline of AI in eight dates. 1950: Turing asks if a machine can think. 1956: Dartmouth, AI becomes a field. 1958: the perceptron, an early neural network. 1969: criticism, interest falls. 1997: Deep Blue wins at chess, without learning. 2012: AlexNet sorts photos. 2016: AlphaGo wins at Go. 2022: ChatGPT, LLMs spread](../../../docs/images/01-0-what-is-ai/history.svg)
+
+Two ideas alternate: write the rules by hand, or learn from data.
 
 <!--
-Two ideas alternate: write the rules by hand, or learn from data. The term comes from the proposal of John McCarthy and three other researchers for the summer project at Dartmouth College, in 1956. The perceptron is by Frank Rosenblatt. In 1969, a book by Minsky and Papert criticizes it, and interest in neural networks falls. Deep Blue, by IBM, does not learn: it calculates 200 million positions per second. AlphaGo learned from human games, then by playing against itself. In 2012, two things had changed: more data, and GPUs.
+The space between two dates is not proportional to the time. The term "artificial intelligence" comes from the proposal of John McCarthy and three other researchers, in 1955, for the summer project at Dartmouth. The perceptron is by Frank Rosenblatt. In 1969, a book by Minsky and Papert shows the limits of this approach. Deep Blue, by IBM, calculates 200 million positions per second. AlphaGo learned from human games, then by playing against itself. In 2012, two things had changed: more data, and GPUs.
 -->
 
 ---
@@ -228,7 +298,7 @@ Two ideas alternate: write the rules by hand, or learn from data. The term comes
 - In machine learning, the behavior comes from examples.
 - We test a model on examples that it has never seen.
 - An LLM is not the best choice for every task.
-- Data and computing power made old ideas useful.
+- A client adds a harness to the model, so that it can act.
 
 <!--
 Next lesson: what is an LLM? It explains how a large language model works.

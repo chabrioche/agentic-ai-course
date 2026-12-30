@@ -26,6 +26,7 @@ function numbers(text) {
     .replace(/^---\n[\s\S]*?\n---\n/, '')
     .replace(/<[^>]*>/g, '')
     .replace(/\]\([^)]*\)/g, ']')
+    .replace(/!\[[wh]:\d+/g, '![') // The size of an image in Marp
   return new Set(visible.match(/\d+(?:[.,]\d+)*/g) ?? [])
 }
 

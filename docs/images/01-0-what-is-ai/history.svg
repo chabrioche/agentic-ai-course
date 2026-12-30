@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="365" viewBox="-48 -48 1576 800" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="34" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1572" height="796" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <path class="line" d="M0 296H1480" fill="none" stroke="#101a33" stroke-width="4"/>
+  <path class="line" d="M2 4V264" fill="none" stroke="#101a33" stroke-width="3"/>
+  <rect class="box" fill="#ffffff" stroke="#a9b5ca" stroke-width="4" x="2" y="266" width="76" height="60"/>
+  <text x="22" y="38" text-anchor="start" font-size="44" font-weight="700">1950</text>
+  <text x="22" y="94" text-anchor="start" font-weight="700">Turing</text>
+  <text x="22" y="142" text-anchor="start">can a machine think?</text>
+  <path class="line" d="M187 328V588" fill="none" stroke="#101a33" stroke-width="3"/>
+  <rect class="box" fill="#ffffff" stroke="#a9b5ca" stroke-width="4" x="187" y="266" width="76" height="60"/>
+  <text x="207" y="466" text-anchor="start" font-size="44" font-weight="700">1956</text>
+  <text x="207" y="522" text-anchor="start" font-weight="700">Dartmouth</text>
+  <text x="207" y="570" text-anchor="start">AI becomes a field</text>
+  <path class="line" d="M372 4V264" fill="none" stroke="#101a33" stroke-width="3"/>
+  <rect class="box box-main" fill="#8fb8f2" x="370" y="264" width="80" height="64"/>
+  <text x="392" y="38" text-anchor="start" font-size="44" font-weight="700">1958</text>
+  <text x="392" y="94" text-anchor="start" font-weight="700">Perceptron</text>
+  <text x="392" y="142" text-anchor="start">early neural network</text>
+  <path class="line" d="M557 328V588" fill="none" stroke="#101a33" stroke-width="3"/>
+  <rect class="box" fill="#ffffff" stroke="#a9b5ca" stroke-width="4" x="557" y="266" width="76" height="60"/>
+  <text x="577" y="466" text-anchor="start" font-size="44" font-weight="700">1969</text>
+  <text x="577" y="522" text-anchor="start" font-weight="700">Criticism</text>
+  <text x="577" y="570" text-anchor="start">interest falls</text>
+  <path class="line" d="M742 4V264" fill="none" stroke="#101a33" stroke-width="3"/>
+  <rect class="box box-tool" fill="#e3e8f1" x="740" y="264" width="80" height="64"/>
+  <text x="762" y="38" text-anchor="start" font-size="44" font-weight="700">1997</text>
+  <text x="762" y="94" text-anchor="start" font-weight="700">Deep Blue</text>
+  <text x="762" y="142" text-anchor="start">wins at chess</text>
+  <path class="line" d="M927 328V588" fill="none" stroke="#101a33" stroke-width="3"/>
+  <rect class="box box-main" fill="#8fb8f2" x="925" y="264" width="80" height="64"/>
+  <text x="947" y="466" text-anchor="start" font-size="44" font-weight="700">2012</text>
+  <text x="947" y="522" text-anchor="start" font-weight="700">AlexNet</text>
+  <text x="947" y="570" text-anchor="start">sorts photos</text>
+  <path class="line" d="M1112 4V264" fill="none" stroke="#101a33" stroke-width="3"/>
+  <rect class="box box-main" fill="#8fb8f2" x="1110" y="264" width="80" height="64"/>
+  <text x="1132" y="38" text-anchor="start" font-size="44" font-weight="700">2016</text>
+  <text x="1132" y="94" text-anchor="start" font-weight="700">AlphaGo</text>
+  <text x="1132" y="142" text-anchor="start">wins at Go</text>
+  <path class="line" d="M1297 328V588" fill="none" stroke="#101a33" stroke-width="3"/>
+  <rect class="box box-main" fill="#8fb8f2" x="1295" y="264" width="80" height="64"/>
+  <text x="1317" y="466" text-anchor="start" font-size="44" font-weight="700">2022</text>
+  <text x="1317" y="522" text-anchor="start" font-weight="700">ChatGPT</text>
+  <text x="1317" y="570" text-anchor="start">LLMs spread</text>
+  <rect class="box box-main" fill="#8fb8f2" x="0" y="664" width="44" height="36"/>
+  <text x="60" y="694" text-anchor="start">learns from data</text>
+  <rect class="box box-tool" fill="#e3e8f1" x="420" y="664" width="44" height="36"/>
+  <text x="480" y="694" text-anchor="start">does not learn</text>
+  <rect class="box" fill="#ffffff" stroke="#a9b5ca" stroke-width="4" x="802" y="666" width="40" height="32"/>
+  <text x="860" y="694" text-anchor="start">idea or event</text>
+</svg>

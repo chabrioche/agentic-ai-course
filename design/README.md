@@ -22,7 +22,16 @@ with every design.
 ## Pictures
 
 Use only the pictures of the design. They come with the `picture` layout, the openings of parts, the covers and the
-strips between the sections of a lesson. They are gradients only: see `pixel/README.md`.
+strips between the sections of a lesson. They are gradients only: see `pixel/README.md`. Photos are for examples, never for decoration.
+
+## Photos
+
+A photo shows a real example from the text, such as a machine or a robot. It is never decoration, and never generated.
+
+- Use only a photo with a license that allows sharing and changes, such as CC BY, CC BY-SA or the public domain.
+- Put it in `docs/images/NN-topic/photos/`, at most 960 wide.
+- Write the author and the license, with links, under the photo in the lesson, and in `THIRD-PARTY.md`.
+- In slides, put two photos in a table, with a caption in the second row. Set the height of a portrait photo with `![h:400 ...]`.
 
 ## Diagrams
 

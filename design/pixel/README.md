@@ -18,7 +18,8 @@ The full example: [slides](example/slides.pdf), [lesson](example/handout.pdf) an
    diagrams stay on a plain white background.
 3. **The style is neutral.** Everything is blue, white or gray. Do not use yellow, orange or red: some vendors use a ramp of
    these colors as their brand.
-4. **No characters, objects or emoji.** The only pictures are gradients.
+4. **No characters, objects or emoji.** The only decoration is a gradient. A real photo is possible when it shows an example of
+   the text: see "Photos" in [`design/README.md`](../README.md).
 5. **Everything is flat and square.** A gradient is a grid of flat squares, never a smooth transition. No shadow, no rounded
    box. Thin lines hold the page.
 6. **One strong element per page.** The rest stays quiet, with a lot of empty space.
