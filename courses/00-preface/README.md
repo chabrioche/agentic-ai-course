@@ -129,3 +129,6 @@ The [last lesson](../09-recommendations/README.md) comes back to these subjects,
 
 I hope that these courses will help you to understand these tools, to use them with confidence, and to keep the pleasure of learning.
 
+<p>
+  <img alt="" src="../../docs/images/sections/section-1.svg" width="100%">
+</p>
