@@ -13,8 +13,9 @@ is useful for the courses or for work. The notes are in one folder per year, the
 To add a note:
 1. Copy templates/news.md to ai-news/YYYY/MM/YYYY-MM-DD-title.md, with the date of the news and a short title.
    Example: 2027/01/2027-01-15-new-open-model.md
-2. Write the note.
-3. Add its row at the top of the table:
+2. Write the note, and put its date in the address of the picture at the top.
+3. Run `npm run pictures`: it draws the header of this date in docs/images/ai-news/.
+4. Add its row at the top of the table:
   <tr>
     <td>2027-01-15</td>
     <td><a href="2027/01/2027-01-15-new-open-model.md">Title of the note</a></td>

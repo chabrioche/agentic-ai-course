@@ -1,3 +1,5 @@
+<p><img alt="AI news, D Month YYYY" src="../../../docs/images/ai-news/YYYY-MM-DD.svg" width="100%"></p>
+
 # Title of the news
 
 **YYYY-MM-DD** · Written on YYYY-MM-DD · [All the news](../../README.md)

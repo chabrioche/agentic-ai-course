@@ -18,7 +18,7 @@ Claude helps the author write lessons, slides, PDF handouts, code examples and l
     generated from the instructions.
 - `ai-news/`: short notes about what is new in AI, added from time to time. One note is one file, `YYYY/MM/YYYY-MM-DD-title.md`
   with the date of the news, copied from `templates/news.md`, with its line at the top of the table in `ai-news/README.md`. A note has no slides, lab or
-  PDF, and it is not updated later. The author chooses the subjects before a note is written. Its images go in `docs/images/ai-news/`.
+  PDF, and it is not updated later. The author chooses the subjects before a note is written. Its images go in `docs/images/ai-news/`, and `npm run pictures` draws the header of its date there.
 - `templates/`: starting points for lessons, slides, labs, code instructions and news.
 - `design/`: slide layouts, diagrams and one folder per visual style. `design/poster/` is the default.
 - `docs/images/NN-topic/`: images used by a topic's lesson and slides.

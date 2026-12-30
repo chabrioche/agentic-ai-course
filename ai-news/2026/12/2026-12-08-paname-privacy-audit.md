@@ -1,3 +1,5 @@
+<p><img alt="AI news, 8 December 2026" src="../../../docs/images/ai-news/2026-12-08.svg" width="100%"></p>
+
 # PANAME, a tool to test if a model memorized personal data
 
 **2026-12-08** · Written on 2026-12-30 · [All the news](../../README.md)

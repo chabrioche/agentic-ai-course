@@ -1,3 +1,5 @@
+<p><img alt="AI news, 24 December 2026" src="../../../docs/images/ai-news/2026-12-24.svg" width="100%"></p>
+
 # A French certification for sustainable AI projects
 
 **2026-12-24** · Written on 2026-12-30 · [All the news](../../README.md)
