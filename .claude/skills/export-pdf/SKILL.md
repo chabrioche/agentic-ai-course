@@ -12,10 +12,10 @@ npm install                                            # first time only
 npm run export -- 01-1-what-is-an-llm                    # lesson, slides and lab
 npm run export -- 01-1-what-is-an-llm --only handout     # or: --only slides, --only lab
 npm run export -- 01-1-what-is-an-llm --out /tmp/preview # write somewhere else
-npm run export -- --example --design pixel             # every layout, in one design
+npm run export -- --example --design poster             # every layout, in one design
 ```
 
-The styles are in `design/pixel/`. Another folder of `design/` works with `--design <name>`.
+The styles are in `design/poster/`. Another folder of `design/` works with `--design <name>`.
 
 | Source | Result | Style |
 | --- | --- | --- |
@@ -39,10 +39,10 @@ Commit the PDF together with its source.
 
 ## Pictures
 
-`npm run pictures` draws every gradient: the backgrounds of the slides, the covers, the strips between sections, the headers
-of the lessons and labs, and the pictures of the main README. Run it after a change in `gradients.mjs` or `pictures.mjs`, or
+`npm run pictures` draws the pictures of GitHub: the banner and the squares of the main README, the headers of the lessons and
+labs, and the strips between sections. Run it after a change in `pictures.mjs`, or
 when a lesson is added or renamed. `npm run diagrams` writes the dark version of the diagrams. Run it after a change in a
-diagram. The rules are in `design/pixel/README.md`.
+diagram. The rules are in `design/poster/README.md`.
 
 ## If it fails
 

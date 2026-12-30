@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import puppeteer from 'puppeteer-core'
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..')
-export const DEFAULT_DESIGN = 'pixel'
+export const DEFAULT_DESIGN = 'poster'
 
 const TYPES = { '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml' }
 
@@ -22,11 +22,11 @@ export function lessonNumber(topic) {
   return part ? `${+main}.${+part}` : `${+main}`
 }
 
-// Fonts and backgrounds go inside the CSS, so they load wherever the temporary HTML file is.
+// Fonts go inside the CSS, so they load wherever the temporary HTML file is.
 export function readStyle(design, name) {
   const folder = designFolder(design)
   return readFileSync(join(folder, name), 'utf8').replace(
-    /url\('((?:fonts|backgrounds)\/[^']+)'\)/g,
+    /url\('(fonts\/[^']+)'\)/g,
     (_, file) => {
       const data = readFileSync(join(folder, file)).toString('base64')
       return `url('data:${TYPES[extname(file)]};base64,${data}')`

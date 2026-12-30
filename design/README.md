@@ -9,8 +9,8 @@ their colors, fonts and pictures from it.
     <th align="left" width="750">Style</th>
   </tr>
   <tr>
-    <td><a href="pixel"><code>pixel/</code></a></td>
-    <td>Pixel gradients that start from blue, thin lines, dark blue and white. The default design</td>
+    <td><a href="poster"><code>poster/</code></a></td>
+    <td>Black, white and one strong color, a bold typeface and very large numbers. The default design</td>
   </tr>
 </table>
 
@@ -20,7 +20,7 @@ A design contains:
 - `base.css`: colors, fonts and components shared by slides and booklets.
 - `slides.css`: the look of the slides.
 - `handout.css`: the look of the booklets, for lessons and labs.
-- `fonts/` and `backgrounds/`: files used by the CSS.
+- `fonts/`: files used by the CSS.
 - `example/`: the same presentation, lesson and lab, in this design.
 
 `layouts.css` holds the slide layouts and text sizes. All designs share it, so every presentation works
@@ -28,8 +28,8 @@ with every design.
 
 ## Pictures
 
-Use only the pictures of the design. They come with the `picture` layout, the openings of parts, the covers and the
-strips between the sections of a lesson. They are gradients only: see `pixel/README.md`. Photos are for examples, never for decoration.
+Use only the pictures of the design: the banner, the headers, the squares and the strips of GitHub. See `poster/README.md`.
+Slides and booklets have no picture of decoration. Photos are for examples, never for decoration.
 
 ## Photos
 
@@ -56,7 +56,7 @@ Rules:
 - Keep the `back` rectangle at the top of the file. It gives the diagram its own background, and a thin frame that
   separates it from the text. Slides do not show the frame.
 - Write the light version only. `npm run diagrams` makes `name-dark.svg` from it, with the colors of
-  `design/pixel/diagrams-dark.css`. Run it after each change in a diagram.
+  `design/poster/diagrams-dark.css`. Run it after each change in a diagram.
 - Draw it like a figure in a scientific article: thin dark lines, white boxes, pale tints and no decoration.
 - Use the classes `box`, `line` and `arrow`. Every colored box has a dark outline of 2.5. For the tint, add `box-main` (pale blue) for the model
   or the main part, `box-you` (white) for people and inputs, and `box-tool` (pale gray) for tools and results.
@@ -103,7 +103,7 @@ Rules:
 - Describe the diagram in the alt text.
 - In a lesson or a lab, write a caption under the two images, inside the `<div>`: `**Figure 3.** The loop of an agent. Steps 2, 3 and 4 repeat until the goal is
   reached.` Number the figures in their order in the file. The first sentence says what the figure shows, and one or two short sentences say how to read it or
-  what to see. Do not repeat the key. Slides have no caption: the title of the slide names the figure.
+  what to see. Do not repeat the key. In slides, write the same caption under the diagram, without its number: `**Figure.** The loop of an agent. Steps 2, 3 and 4 repeat.`
 - Diagrams do not move, because moving pictures next to a text are hard to follow.
 
 ## Pictures of OpenCode
@@ -161,7 +161,7 @@ when the LaTeX has a mistake.
 
 A lesson becomes `handout.pdf` and a lab becomes `lab/lab.pdf`. Both are A4 booklets: a full cover, then
 one column of text. A lesson also has a contents page after the cover, and the name of the current part at the top of each
-page. Both covers are dark blue, with a gradient at the bottom.
+page. The top of a cover is a block of color with the number of the lesson behind the title: blue for a lesson, black for a lab.
 
 The export builds the booklet from the headings of [`templates/lesson.md`](../templates/lesson.md) and
 [`templates/lab.md`](../templates/lab.md), so keep their exact words:
@@ -200,7 +200,7 @@ change the words. The result is in the `example/slides.pdf` file of each design.
 
 | Layout | Use it to | Content |
 | --- | --- | --- |
-| `title` | Open the presentation | `#` topic, then its question. 3 short lines at most. For a topic of 21 to 32 characters, write `title long` |
+| `title` | Open the presentation | `#` topic, then its question and the author. For a topic of 21 to 32 characters, write `title long` |
 | `section` | Open a part | `#` title, on 2 lines at most, then 1 or 2 sentences that answer it |
 | `statement` | Say the one sentence to remember | `#` sentence, then a short line |
 | `definition` | Introduce a new term | `##` term, its meaning, then an optional detail |
@@ -208,7 +208,7 @@ change the words. The result is in the `example/slides.pdf` file of each design.
 | `compare` | Put two things side by side | `##` title, then twice: `###` name and one list or paragraph |
 | `steps` | Show a process | `##` title, then a numbered list of 3 or 4 steps |
 | `split` | Comment on code or a diagram | `##` title, then exactly two blocks |
-| `picture up`, `picture down` or `picture side` | Add a picture to a text or a table | `##` title, then up to 5 bullets or a small table |
+| `picture up`, `picture down` or `picture side` | An older name of the plain slide. Do not use it in a new slide | `##` title, then up to 5 bullets or a small table |
 | `diagram-slide` | Show how parts work together | `##` title, one diagram, then a list that explains each part, in 2 columns |
 | `number` | Make a number memorable | `#` number of 1 to 4 characters, then its meaning |
 | `quiz` | Ask the room | `##` question, then a numbered list of 2 to 4 answers |
@@ -226,14 +226,9 @@ question, then the same list with the right answer in `**bold**`.
 - Use `statement` once or twice in a presentation. More often, it loses its effect.
 - Choose the layout for the content. Do not add a slide only for variety.
 
-### Openings of parts
-
-Each part opens on a different gradient. The export chooses them in order and starts again after the
-fourth. To choose one, write `<!-- _class: section scene-3 -->`.
-
 ### Position in the presentation
 
-The export numbers the parts, and writes the name of the current part at the bottom of each slide. Do not write them yourself. A
+The export numbers the parts, and writes the name of the current part at the top of each slide. Do not write them yourself. A
 diagram fills the room that the text leaves, so a short text gives a larger diagram.
 
 ### Limits

@@ -4,8 +4,8 @@ These files are not ours. They keep their own license, and the licenses of this 
 
 | Content | Where | License |
 | --- | --- | --- |
-| IBM Plex Sans and IBM Plex Mono, by IBM | `design/pixel/fonts/`, and inside the PDFs | [SIL Open Font License 1.1](design/pixel/fonts/OFL-ibm-plex-sans.txt) |
-| [Inter](https://github.com/rsms/inter), by The Inter Project Authors | `design/pixel/fonts/`, inside the PDFs, and as shapes in the banners | [SIL Open Font License 1.1](design/pixel/fonts/OFL-inter.txt) |
+| IBM Plex Mono, by IBM | `design/poster/fonts/`, and inside the PDFs | [SIL Open Font License 1.1](design/poster/fonts/OFL-ibm-plex-mono.txt) |
+| [Archivo](https://github.com/Omnibus-Type/Archivo), by The Archivo Project Authors | `design/poster/fonts/`, inside the PDFs, and as shapes in the banners | [SIL Open Font License 1.1](design/poster/fonts/OFL-archivo.txt) |
 | [Octicons](https://github.com/primer/octicons), by GitHub | Icons of the `topic-*` and `deeplearning-ai` badges in `docs/images/badges/` | MIT, copied below |
 | [Shakey](https://commons.wikimedia.org/wiki/File:SRI_Shakey_with_callouts.jpg), by SRI International | `docs/images/01-0-what-is-ai/photos/shakey.jpg`, and inside the PDFs | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped |
 | [Deep Blue](https://commons.wikimedia.org/wiki/File:Deep_Blue.jpg), by James the photographer | `docs/images/01-0-what-is-ai/photos/deep-blue.jpg`, and inside the PDFs | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped |
