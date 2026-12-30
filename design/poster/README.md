@@ -125,4 +125,4 @@ A picture on GitHub cannot load a font. The titles are drawn with the outlines o
 `npm run pictures` draws all of them again. In `.claude/skills/export-pdf/scripts/`, `pictures.mjs` contains the colors and the
 shape of each picture.
 
-Badges are blue or gray, with a label in ink. They are files in `docs/images/badges/`.
+Badges use the same colors. A topic badge is red, yellow or blue. A link badge is black, with its icon in a yellow square. They are files in `docs/images/badges/`.

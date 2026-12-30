@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="147" height="26" viewBox="0 0 147 26" role="img" aria-label="OpenCode course">
 <title>OpenCode course</title>
-<rect width="147" height="26" fill="#101A33"/><rect width="28" height="26" fill="#CFE1FB"/>
-<g fill="#101A33" transform="translate(7 6) scale(0.5833)"><path d="M22 24H2V0h20zM17 4.8H7v14.4h10z"/></g>
+<rect width="147" height="26" fill="#111111"/><rect width="28" height="26" fill="#ffd400"/>
+<g fill="#111111" transform="translate(7 6) scale(0.5833)"><path d="M22 24H2V0h20zM17 4.8H7v14.4h10z"/></g>
 <text x="36" y="17.3" fill="#FFFFFF" font-family="Helvetica,Arial,'Liberation Sans',sans-serif" font-size="12" font-weight="700" textLength="103.3">OpenCode course</text>
 </svg>
