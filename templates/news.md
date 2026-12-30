@@ -1,6 +1,6 @@
 # Title of the news
 
-**YYYY-MM-DD** · [All the news](README.md)
+**YYYY-MM-DD** · Written on YYYY-MM-DD · [All the news](../../README.md)
 
 <!-- TODO: say what is new in one or two sentences. -->
 
@@ -11,6 +11,9 @@
 ## Why it matters
 
 <!-- TODO: what it changes for a student or an engineer, and its limits. Link the lesson that explains the idea, if there is one. -->
+
+> [!NOTE]
+> **To confirm**: <!-- TODO: what is not verified yet, or the main limit. -->
 
 ## Sources
 
