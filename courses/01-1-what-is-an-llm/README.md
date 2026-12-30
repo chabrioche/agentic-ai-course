@@ -2,15 +2,17 @@
 
 **What is a large language model, and how does it work?**
 
-A large language model (LLM) is a `neural network` trained to `predict` the `next token` of a text. This lesson follows
-[What is AI?](../01-0-what-is-ai/README.md), and explains how an LLM reads a text, computes its answer and learns.
+A large language model (LLM) is a `neural network` trained to `predict` the `next token` of a text. After
+[What is AI?](../01-0-what-is-ai/README.md), this lesson follows the path of a text through an LLM: how the model reads it, computes an 
+answer, and learned to do this.
 
 ## What you will learn
 
-1. Define an LLM, and know its history
+1. Define an LLM
 2. Explain how a text becomes numbers
 3. Describe the path from these numbers to the next token
 4. Distinguish the training of a model from its use
+5. Know the main steps in the history of LLMs
 
 > [!WARNING]
 > Although these mechanisms have existed for a "long time", now (28/12/26) they are evolving
@@ -52,61 +54,21 @@ An LLM predicts only one token at a time. To write a full answer, it repeats the
 > For example, "The filter removes the" becomes "The filter removes the noise". The model then predicts the token after
 > "noise".
 
-### Where LLMs fit within AI
-
-LLMs are a part of `deep learning`, the part of AI that uses neural networks with many layers. They are also a type of
-**generative AI**, because they create content (see [What is AI?](../01-0-what-is-ai/README.md)).
-
-An LLM is also a **foundation model**: a large model trained on general data, which can be the base of many different 
-applications.
-
-> For example, the same LLM can summarize a measurement report, translate it or write a program.
-
-### Inside a neural network
-
-A **neural network** is made of small calculation units, called **neurons**. The neurons are organized in layers, and
-`connections` link each layer to the next one.
-
-The diagram shows a very small network that predicts the token after "The filter removes the".
-
-<div align="center">
-
-![A small neural network. The words "The filter removes the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: noise 67%, echo 24%, peak 9%. Thick lines show the strongest connections](../../docs/images/01-1-what-is-an-llm/neural-network.svg#gh-light-mode-only)
-![A small neural network. The words "The filter removes the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: noise 67%, echo 24%, peak 9%. Thick lines show the strongest connections](../../docs/images/01-1-what-is-an-llm/neural-network-dark.svg#gh-dark-mode-only)
-
-</div>
-
-1. **Text**: the tokens enter the network as numbers.
-2. **Connections**: each line sends a number to the next layer, and multiplies it by a `weight`.
-3. **Neurons**: each neuron adds the numbers that it receives, and sends a result to the next layer.
-4. **Next token**: the last layer gives a `probability` to each possible token. Here, "noise" is the most likely.
-
-The thick lines show the paths that contribute the most to "noise". However, the model does not choose one path. It 
-computes `all the connections`, and some of them count more than others.
-
-A simple digital filter does the same calculation as steps 2 and 3: it `multiplies` each measurement by a weight, then `adds` 
-the results.
-
-> For example, a filter replaces the measurements 4, 8 and 6 by their average. Each weight is 1/3, and the result is 6. This
-> reduces the fast variations, so it reduces a part of the noise.
-
-There are two differences. An engineer often chooses the weights of a filter, but an LLM learns its weights from data. A 
-neuron also applies one more function to its result, and this function lets the network learn more complex relations.
-
-> [!NOTE]
-> The diagram is simplified, and its values are invented.
-
 ### Why "Large" Language Models
 
 "Large" describes two things: the `number of parameters` and the `amount of training data`.
 
-A **parameter** is a number that the model adjusts during training. The weights of the connections are parameters, so
-the small network above has 60 of them. An LLM has billions, but there is no official threshold.
+A **parameter** is a number that the model adjusts during training. An LLM has billions of them, but there is no official 
+threshold.
 
 > For example, Llama 3 405B, published in 2024, has 405 billion parameters. It was trained on 15.6 trillion tokens
 > ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
 
-### What LLMs do at work
+### One model for many tasks
+
+An LLM is a **foundation model**: a large model trained on general data, which can be the base of many different applications.
+
+> For example, the same LLM can summarize a measurement report, translate it or write a program.
 
 In engineering professions, an LLM can write `technical content` from what it learned during training. With the right
 [application](../01-2-run-and-choose-an-llm/README.md#what-is-the-difference-between-a-model-and-an-application), it can
@@ -114,74 +76,6 @@ also use `tools` to check its own work and correct it.
 
 > For example, an LLM writes a small program that filters a signal, and its tests. The application runs the tests and sends the errors back to 
 > the model, which corrects the program.
-
-### A short history of LLMs
-
-LLMs in the modern sense have existed since `2017-2018`, but their roots go back to the `1950s`.
-
-In the timeline, the years between 1997 and 2013 are cut, and the dashed box is still to come.
-
-<div align="center">
-
-![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-1-what-is-an-llm/history.svg#gh-light-mode-only)
-![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-1-what-is-an-llm/history-dark.svg#gh-dark-mode-only)
-
-</div>
-
-- **1950 to 1997, foundations**: first attempts at automatic translation (1954), and `ELIZA`, a chatbot that follows 
-  written rules (1960s). Then come statistical models and `LSTM` (1997), a network that reads a text word after word.
-- **2013, words as vectors**: `Word2Vec` shows that a list of numbers, called a vector, can represent the meaning of a 
-  word.
-- **2017, new architecture**: the article "Attention Is All You Need" presents the `Transformer`, which processes all the 
-  words of a text in parallel. It can therefore learn from much more text.
-- **2018 to 2020, first LLMs**: `GPT-1` and `BERT` (2018), then `GPT-3` (2020), with 175 billion parameters.
-  BERT is a special case: it predicts hidden words inside a text, so it analyzes texts but does not write answers.
-- **End of 2022, general public**: `ChatGPT` makes LLMs easy to use in a conversation, thanks to `alignment`. This 
-  training teaches the model to answer like an assistant (see [How is an LLM trained?](#how-is-an-llm-trained)).
-- **2024 to 2026, generalization**: `multimodal models` also read images or sound, and `reasoning` models write 
-  intermediate steps before they answer. `Open-weight` models, which anyone can download, come from many companies, 
-  including Mistral AI in Europe.
-- **2027, expected**: models that work alone on `longer tasks`, and more `small models` made for one task.
-
-### What is expected in 2027
-
-The table gives five expectations for 2027, from the least certain to the most certain.
-
-<table>
-  <tr>
-    <th align="left" width="640">Expected in 2027</th>
-    <th align="left" width="160">Certainty</th>
-    <th align="left" width="200">Source</th>
-  </tr>
-  <tr>
-    <td>Models complete <code>longer tasks</code> alone. If the trend continues, in July 2027 they succeed half of the time on tasks that take a skilled person 200 hours.</td>
-    <td>Trend, very uncertain</td>
-    <td><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR, 2026</a></td>
-  </tr>
-  <tr>
-    <td>Organizations use <code>small models</code>, made for one task, at least three times more than general-purpose LLMs.</td>
-    <td>Forecast</td>
-    <td><a href="https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models">Gartner, 2025</a></td>
-  </tr>
-  <tr>
-    <td>More than 40% of the projects with AI <code>agents</code>, where a model uses tools to reach a goal, are canceled by the end of 2027, because of their cost, unclear value or poor control of risks.</td>
-    <td>Forecast</td>
-    <td><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner, 2025</a></td>
-  </tr>
-  <tr>
-    <td>New <code>data centers</code> start to run, to train and run the models. For example, Anthropic expects several gigawatts of new computing power from 2027.</td>
-    <td>Announced by a company</td>
-    <td><a href="https://www.anthropic.com/news/google-broadcom-partnership-compute">Anthropic, 2026</a></td>
-  </tr>
-  <tr>
-    <td>In the European Union, the rules for <code>high-risk</code> uses of AI, such as employment or education, apply from 2 December 2027.</td>
-    <td>Law</td>
-    <td><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">European Commission</a></td>
-  </tr>
-</table>
-
-> [!NOTE]
-> A trend or a forecast can be wrong. Only the law gives a fixed date, and it was already moved once.
 
 > [!TIP]
 > **Go further**
@@ -235,7 +129,7 @@ changes with the vocabulary and with the `language`.
 > times more tokens than English, and Arabic 3 times more ([Petrov et al., 2023](https://arxiv.org/pdf/2305.15425.pdf)).
 
 > [!IMPORTANT]
-> The `maximum length` of a request is counted in tokens, and so is its `price` through an API. The same text can therefore
+> The `maximum length` of a request is counted in tokens, and so is its `price` when a provider runs the model. The same text can therefore
 > cost more in one language than in another.
 
 ### Embeddings
@@ -278,6 +172,42 @@ The model also receives the `position` of each token, because the order of the w
 
 The vectors pass through many layers, which combine the information of the text. The last layer gives a probability to 
 each possible token, and the model adds one token to the text.
+
+### Inside a neural network
+
+An LLM is a neural network. This network is made of small calculation units, called **neurons**. The neurons are organized in layers, and
+`connections` link each layer to the next one.
+
+The diagram shows a very small network that predicts the token after "The filter removes the".
+
+<div align="center">
+
+![A small neural network. The words "The filter removes the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: noise 67%, echo 24%, peak 9%. Thick lines show the strongest connections](../../docs/images/01-1-what-is-an-llm/neural-network.svg#gh-light-mode-only)
+![A small neural network. The words "The filter removes the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: noise 67%, echo 24%, peak 9%. Thick lines show the strongest connections](../../docs/images/01-1-what-is-an-llm/neural-network-dark.svg#gh-dark-mode-only)
+
+</div>
+
+1. **Text**: the tokens enter the network as numbers, which come from their vectors.
+2. **Connections**: each line sends a number to the next layer, and multiplies it by a `weight`.
+3. **Neurons**: each neuron adds the numbers that it receives, and sends a result to the next layer.
+4. **Next token**: the last layer gives a `probability` to each possible token. Here, "noise" is the most likely.
+
+The weights are `parameters` of the model. This small network has 60 of them.
+
+The thick lines show the paths that contribute the most to "noise". However, the model does not choose one path. It 
+computes `all the connections`, and some of them count more than others.
+
+A simple digital filter does the same calculation as steps 2 and 3: it `multiplies` each measurement by a weight, then `adds` 
+the results.
+
+> For example, a filter replaces the measurements 4, 8 and 6 by their average. Each weight is 1/3, and the result is 6. This
+> reduces the fast variations, so it reduces a part of the noise.
+
+There are two differences. An engineer often chooses the weights of a filter, but an LLM learns its weights from data. A 
+neuron also applies one more function to its result, and this function lets the network learn more complex relations.
+
+> [!NOTE]
+> The diagram is simplified, and its values are invented.
 
 ### The Transformer architecture
 
@@ -480,6 +410,78 @@ After training, the parameters are `fixed`. Using the model is called **inferenc
   <img alt="" src="../../docs/images/sections/section-5.svg" width="100%">
 </p>
 
+## How did LLMs develop?
+
+LLMs in the modern sense have existed since `2017-2018`, but their roots go back to the `1950s`.
+
+### A short history of LLMs
+
+In the timeline, the years between 1997 and 2013 are cut, and the dashed box is still to come.
+
+<div align="center">
+
+![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-1-what-is-an-llm/history.svg#gh-light-mode-only)
+![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed outline: expected](../../docs/images/01-1-what-is-an-llm/history-dark.svg#gh-dark-mode-only)
+
+</div>
+
+- **1950 to 1997, foundations**: first attempts at automatic translation (1954), and `ELIZA`, a chatbot that follows 
+  written rules (1960s). Then come statistical models and `LSTM` (1997), a network that reads a text word after word.
+- **2013, words as vectors**: `Word2Vec` shows that a vector can represent the meaning of a word.
+- **2017, new architecture**: the article "Attention Is All You Need" presents the `Transformer`. It processes all the 
+  words of a text in parallel, so it can learn from much more text.
+- **2018 to 2020, first LLMs**: `GPT-1` and `BERT` (2018), then `GPT-3` (2020), with 175 billion parameters.
+  BERT is a special case: it predicts hidden words inside a text, so it analyzes texts but does not write answers.
+- **End of 2022, general public**: `ChatGPT` makes LLMs easy to use in a conversation, thanks to [post-training](#post-training), 
+  also called `alignment`.
+- **2024 to 2026, generalization**: `multimodal models` also read images or sound, and reasoning models spread. `Open-weight` models, 
+  which anyone can download, come from many companies, including Mistral AI in Europe.
+- **2027, expected**: models that work alone on `longer tasks`, and more `small models` made for one task.
+
+### What is expected in 2027
+
+The table gives five expectations for 2027, from the least certain to the most certain.
+
+<table>
+  <tr>
+    <th align="left" width="640">Expected in 2027</th>
+    <th align="left" width="160">Certainty</th>
+    <th align="left" width="200">Source</th>
+  </tr>
+  <tr>
+    <td>Models complete <code>longer tasks</code> alone. If the trend continues, in July 2027 they succeed half of the time on tasks that take a skilled person 200 hours.</td>
+    <td>Trend, very uncertain</td>
+    <td><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR, 2026</a></td>
+  </tr>
+  <tr>
+    <td>Organizations use <code>small models</code>, made for one task, at least three times more than general-purpose LLMs.</td>
+    <td>Forecast</td>
+    <td><a href="https://www.gartner.com/en/newsroom/press-releases/2025-04-09-gartner-predicts-by-2027-organizations-will-use-small-task-specific-ai-models-three-times-more-than-general-purpose-large-language-models">Gartner, 2025</a></td>
+  </tr>
+  <tr>
+    <td>More than 40% of the projects with AI <code>agents</code>, where a model uses tools to reach a goal, are canceled by the end of 2027, because of their cost, unclear value or poor control of risks.</td>
+    <td>Forecast</td>
+    <td><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027">Gartner, 2025</a></td>
+  </tr>
+  <tr>
+    <td>New <code>data centers</code> start to run, to train and run the models. For example, Anthropic expects several gigawatts of new computing power from 2027.</td>
+    <td>Announced by a company</td>
+    <td><a href="https://www.anthropic.com/news/google-broadcom-partnership-compute">Anthropic, 2026</a></td>
+  </tr>
+  <tr>
+    <td>In the European Union, the rules for <code>high-risk</code> uses of AI, such as employment or education, apply from 2 December 2027.</td>
+    <td>Law</td>
+    <td><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai">European Commission</a></td>
+  </tr>
+</table>
+
+> [!NOTE]
+> A trend or a forecast can be wrong. Only the law gives a fixed date, and it was already moved once.
+
+<p>
+  <img alt="" src="../../docs/images/sections/section-6.svg" width="100%">
+</p>
+
 ## Key points
 
 - An LLM gives a probability to each possible next token, and writes its answer one token at a time.
@@ -487,8 +489,10 @@ After training, the parameters are `fixed`. Using the model is called **inferenc
 - The model draws each token from the probabilities, so the same question can receive different answers.
 - Pre-training teaches the model to predict text. Post-training teaches it to behave like an assistant.
 - After training, the parameters are fixed. A conversation teaches nothing to the model.
+- Modern LLMs come from the Transformer (2017), and ChatGPT opened them to the general public at the end of 2022.
 
-The next lesson, [Run and choose an LLM](../01-2-run-and-choose-an-llm/README.md), explains what we need to use a model.
+The next lesson, [Run and choose an LLM](../01-2-run-and-choose-an-llm/README.md), explains what surrounds the model, where 
+it can run, and how to choose one.
 
 ## Sources
 

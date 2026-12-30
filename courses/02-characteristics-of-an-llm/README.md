@@ -713,7 +713,7 @@ The table gives the question to ask for each characteristic.
   <tr>
     <td>Access and price</td>
     <td>Can we send our data to a provider? What is our budget?</td>
-    <td><a href="../01-2-run-and-choose-an-llm/README.md#which-types-of-models-exist">Lesson 1.2</a></td>
+    <td><a href="../01-2-run-and-choose-an-llm/README.md#how-do-we-choose-a-model">Lesson 1.2</a></td>
   </tr>
 </table>
 

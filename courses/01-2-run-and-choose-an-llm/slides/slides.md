@@ -16,7 +16,7 @@ What do you need to run an LLM, and how do you choose one?
 Pierre Chabriel
 
 <!--
-The previous session explained how an LLM works. This session presents what we need to use one: an application, and a computer that is powerful enough. It then compares the types of models, and what they cost.
+The previous session explained how an LLM works. This session presents what we need to use one: an application, and a computer that is powerful enough. It then compares the levels of models and their cost, to choose one.
 -->
 
 ---
@@ -26,9 +26,10 @@ The previous session explained how an LLM works. This session presents what we n
 ## What you will learn
 
 1. Separate the model from the application around it
-2. Explain why an LLM needs a GPU and a lot of memory
-3. Estimate if a model can run on a PC
-4. Compare the types of models and their cost
+2. Distinguish closed-weight and open-weight models
+3. Explain why an LLM needs a GPU and a lot of memory
+4. Estimate if a model can run on a PC
+5. Choose a model by its access, its level and its cost
 
 ---
 
@@ -52,7 +53,7 @@ A model only reads and writes tokens. An application calls it, and adds the rest
 4. **Tools**: functions, such as a web search.
 
 <!--
-The application adds the memory to the text sent to the model when it is useful. The model asks for a tool, the application runs it and adds the result to the text. ChatGPT is not a model. It is an application that calls a model.
+The application adds the memory to the text sent to the model when it is useful. The model asks for a tool, the application runs it and adds the result to the text. The harness is the part of the application that connects the model to its memory and its tools. ChatGPT is not a model. It is an application that calls a model.
 -->
 
 ---
@@ -67,6 +68,51 @@ The model is **stateless**: it keeps nothing between two requests. The applicati
 
 <!--
 The example is the vibration of a machine. The frequency is the number of vibrations per second, in hertz (Hz). 1. First request: the model receives the first message, and answers. 2. Between the requests: it keeps nothing, not even its own answer. 3. Second request: the application sends the old messages, with the new question at the end. Source: Claude documentation. An application can change its model without changing its interface, so the user does not always know which model answers.
+-->
+
+---
+
+<!-- _class: section -->
+
+# Where does a model run?
+
+On the hardware of a provider, or on our own.
+
+---
+
+<!-- _class: compare -->
+
+## Closed- and open-weight models
+
+### Closed-weight models
+
+- The parameters stay with the provider.
+- We use the model through an application or an **API**.
+- Examples: GPT, Claude
+
+### Open-weight models
+
+- We can download the parameters.
+- We can run the model on our own hardware, and train it on our data (**fine-tuning**).
+- Examples: DeepSeek, Qwen, Mistral
+
+<!--
+An API is a service that our programs can call. A closed-weight model runs on the hardware of the provider. For open-weight models, the original training data is not always provided. They are less well-known to the general public, but increasingly used in development and automation.
+-->
+
+---
+
+<!-- _class: diagram-slide -->
+
+## Examples of providers
+
+![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../../docs/images/01-2-run-and-choose-an-llm/open-and-closed.svg)
+
+- Each open-weight model has its own **license**.
+- Open-weight does not mean small.
+
+<!--
+Some licenses limit commercial use: read the license before you use a model in a company. Gemma 4 E2B can run on a laptop, but DeepSeek-V4-Pro has 1.6 trillion parameters and needs very expensive hardware. Examples of providers by their main language models, in December 2026. This classification can change with each new model. Models and processors are increasingly optimized, so running a model ourselves becomes easier.
 -->
 
 ---
@@ -154,46 +200,9 @@ In the lab, we run Qwen2.5 1.5B on a PC, without a graphics card.
 
 <!-- _class: section -->
 
-# Which types of models exist?
+# How do we choose a model?
 
-We can compare them by access to their parameters, and by their level of capability.
-
----
-
-<!-- _class: compare -->
-
-## Closed- and open-weight models
-
-### Closed-weight models
-
-- The parameters stay with the provider.
-- We use the model through an application or an **API**.
-- Examples: GPT, Claude
-
-### Open-weight models
-
-- We can download the parameters.
-- We can run the model on our own hardware, and train it on our data (**fine-tuning**).
-- Examples: DeepSeek, Qwen, Mistral
-
-<!--
-An API is a service that our programs can call. A closed-weight model runs on the hardware of the provider. For open-weight models, the original training data is not always provided. They are less well-known to the general public, but increasingly used in development and automation.
--->
-
----
-
-<!-- _class: diagram-slide -->
-
-## Closed- and open-weight models: examples of providers
-
-![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../../docs/images/01-2-run-and-choose-an-llm/open-and-closed.svg)
-
-- Each open-weight model has its own **license**.
-- Open-weight does not mean small.
-
-<!--
-Some licenses limit commercial use: read the license before you use a model in a company. Gemma 4 E2B can run on a laptop, but DeepSeek-V4-Pro has 1.6 trillion parameters and needs very expensive hardware. Examples of providers by their main language models, in December 2026. This classification can change with each new model. Models, CPUs and GPUs are increasingly optimized, so running a model ourselves becomes easier.
--->
+We look at our data, our hardware and our task.
 
 ---
 
@@ -268,16 +277,30 @@ Sources: price pages of the four providers, checked on 2026-12-28.
 
 ---
 
+<!-- _class: steps -->
+
+## Three questions before choosing
+
+1. **Our data**: can we send it to a provider?
+2. **Our hardware**: is it large and fast enough?
+3. **Our task**: how many steps must the model complete alone?
+
+<!--
+If we cannot send the data, we need an open-weight model on our own hardware. The hardware then limits the size of the model. We start with the lowest tier that can do the task, because it costs less. Example: confidential measurement reports, on a PC with 16 GB of memory. The data must stay on the PC, so we choose an open-weight model. Llama 3.1 8B fits in 4 bits. A summary needs only one step, so we can start with a small model. The next lesson adds other criteria, and tests on our own examples.
+-->
+
+---
+
 <!-- _class: recap -->
 
 ## Key points
 
-- Memory and tools come from the application.
-- The model keeps nothing between two requests.
+- The harness adds memory and tools to the model.
+- Open-weight models can run on our own hardware.
 - A GPU does many calculations at the same time, with a fast memory.
 - Parameters and their precision give the memory needed.
 - A higher tier brings more autonomy, but needs more computing power.
 
 <!--
-Open-weight models can be downloaded, and closed-weight models cannot. In the lab, we run a small LLM on our own computer. Next lesson: how do you characterize an LLM? It explains the context window and the limits of LLMs.
+The model keeps nothing between two requests. Closed-weight models stay with their provider. We start with the lowest tier that can do the task. In the lab, we run a small LLM on our own computer. Next lesson: how do you characterize an LLM? It explains the context window and the limits of LLMs.
 -->

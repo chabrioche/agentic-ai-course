@@ -42,8 +42,8 @@ work around the model is called the **harness**.
 > the GPT models. OpenCode is a harness that works with the models of many providers.
 
 > [!NOTE]
-> In [lesson 1.2](../01-2-run-and-choose-an-llm/README.md), we called "application" everything around the model. A harness is the part
-> of this application that turns the model into an agent. The word is recent, and some authors use it with a slightly
+> In [lesson 1.2](../01-2-run-and-choose-an-llm/README.md), the harness is one part of the application. It is the part that
+> turns the model into an agent. The word is recent, and some authors use it with a slightly
 > different meaning.
 
 ### What the harness does for one action
