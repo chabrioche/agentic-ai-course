@@ -58,6 +58,16 @@ export const SIGNS = {
       box(x, 9, 3, 4, 'node')
     }
   },
+  // The front page of a newspaper: a title, a picture and lines of text
+  news: ({ box }) => {
+    box(0, 2, 19, 1, 'node')
+    box(0, 16, 19, 1, 'node')
+    box(0, 2, 1, 15, 'node')
+    box(18, 2, 1, 15, 'node')
+    box(3, 5, 13, 2, 'node')
+    box(3, 9, 6, 5, 'main')
+    for (const y of [9, 11, 13]) box(11, y, 5, 1, 'wire')
+  },
   // Two groups of points and the line that separates them: a program that learns from data
   '1.0': ({ box, line }) => {
     line([1, 17], [17, 1], 'wire')

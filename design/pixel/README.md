@@ -50,7 +50,7 @@ palettes in order, so two lessons side by side never have the same colors.
 | Palette | From ink and blue to | Lessons |
 | --- | --- | --- |
 | `violet` | violet, then pink | 1.0 and 5 |
-| `teal` | turquoise, then pale green | 1.1 and 6, and the banner of the main README |
+| `teal` | turquoise, then pale green | 1.1 and 6, the banner of the main README, and the AI news |
 | `amber` | amber, only for the two palest bands | 1.2 and 7 |
 | `lime` | cyan, then pale yellow | 2 and 8 |
 | `dusk` | violet, coral, then amber | 3 and 9 |
