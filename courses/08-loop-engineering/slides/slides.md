@@ -88,6 +88,20 @@ Example with measurements. Prompt: write a report on signal S-102. Context: the 
 
 ---
 
+<!-- _class: diagram-slide -->
+
+## What it adds to the harness: four levels
+
+![Four levels, one inside the other. The prompt is one request. Around it, the context is what the model reads. Then the harness is what the agent can do. Outside, the loop decides when the agent starts and stops](../../../docs/images/08-loop-engineering/four-levels.svg)
+
+Each level contains the ones before it.
+
+<!--
+We go from the inside to the outside: the prompt, the context, the harness, then the loop. Each one has its own lesson in this course.
+-->
+
+---
+
 ## Where the term comes from
 
 | Date | Event |

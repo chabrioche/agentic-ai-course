@@ -427,6 +427,19 @@ Four habits reduce the cost without changing the model:
 - `Use the cache`. With **prompt caching**, the provider keeps the beginning of a request, and charges much less when the
   same beginning comes back.
 
+The diagram shows three requests of the same agent.
+
+<div align="center">
+
+![Three requests. The first contains only new text, at the normal price. The second and the third read their beginning from the cache, at a much lower price, and only their end is new text](../../docs/images/09-recommendations/prompt-cache.svg#gh-light-mode-only)
+![Three requests. The first contains only new text, at the normal price. The second and the third read their beginning from the cache, at a much lower price, and only their end is new text](../../docs/images/09-recommendations/prompt-cache-dark.svg#gh-dark-mode-only)
+
+</div>
+
+1. **Request 1**: all the text is new, and the provider keeps it.
+2. **Request 2**: its beginning is identical, so the provider reads it from the cache. Only the end is new.
+3. **Request 3**: the part from the cache is larger, and the new text stays small.
+
 > For example, Claude Sonnet 5.6 reads a cached token for 5% of the normal price, and storing it costs 25% more than the normal
 > price. If the cache works at each step, the task of 20 steps costs about 0.27 dollars instead of 1.26.
 
@@ -584,33 +597,17 @@ them each time.
 The AI Act does not have the same rules for every use. It classifies the uses of AI into `four levels of risk` 
 ([European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)).
 
-<table>
-  <tr>
-    <th align="left" width="180">Level of risk</th>
-    <th align="left" width="440">Examples</th>
-    <th align="left" width="380">What the law asks</th>
-  </tr>
-  <tr>
-    <td>Unacceptable</td>
-    <td>Social scoring, recognition of emotions at work or at school</td>
-    <td>Forbidden</td>
-  </tr>
-  <tr>
-    <td>High</td>
-    <td>Sorting résumés, scoring an exam, deciding on a loan</td>
-    <td>Strict obligations, from 2 December 2027 for these uses</td>
-  </tr>
-  <tr>
-    <td>Transparency</td>
-    <td>A chatbot, a deepfake</td>
-    <td>People must know that they talk to a machine, or that the content is artificial</td>
-  </tr>
-  <tr>
-    <td>Minimal</td>
-    <td>A spam filter, a video game</td>
-    <td>No specific rule</td>
-  </tr>
-</table>
+<div align="center">
+
+![Four levels of risk, from the smallest box to the largest. Unacceptable: forbidden. High: strict obligations. Transparency: people must know. Minimal: no specific rule](../../docs/images/09-recommendations/risk-levels.svg#gh-light-mode-only)
+![Four levels of risk, from the smallest box to the largest. Unacceptable: forbidden. High: strict obligations. Transparency: people must know. Minimal: no specific rule](../../docs/images/09-recommendations/risk-levels-dark.svg#gh-dark-mode-only)
+
+</div>
+
+1. **Unacceptable**: social scoring, or the recognition of emotions at work or at school. These uses are forbidden.
+2. **High**: sorting résumés, scoring an exam or deciding on a loan. The strict obligations start on 2 December 2027 for these uses.
+3. **Transparency**: a chatbot or a deepfake. People must know that they talk to a machine, or that the content is artificial.
+4. **Minimal**: a spam filter or a video game. There is no specific rule.
 
 The level depends on the `use`, and not on the model. The same LLM has a minimal risk when it corrects a text, and a high risk when it sorts 
 candidates for a job.

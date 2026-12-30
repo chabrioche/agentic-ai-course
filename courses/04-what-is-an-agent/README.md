@@ -578,26 +578,12 @@ P(\text{all correct}) = p^{n}
 
 Here, *p* is the probability that one step is correct, and *n* is the number of steps. The percentages are rounded.
 
-<table>
-  <tr>
-    <th align="left" width="400">Probability for one step</th>
-    <th align="center" width="200">10 steps</th>
-    <th align="center" width="200">20 steps</th>
-    <th align="center" width="200">50 steps</th>
-  </tr>
-  <tr>
-    <td>99%</td>
-    <td align="center">90%</td>
-    <td align="center">82%</td>
-    <td align="center">61%</td>
-  </tr>
-  <tr>
-    <td>95%</td>
-    <td align="center">60%</td>
-    <td align="center">36%</td>
-    <td align="center">8%</td>
-  </tr>
-</table>
+<div align="center">
+
+![Two curves show the probability that all the steps are correct. With 99% for each step: 90% after 10 steps, 82% after 20 and 61% after 50. With 95% for each step: 60%, 36% and 8%](../../docs/images/04-what-is-an-agent/errors-accumulate.svg#gh-light-mode-only)
+![Two curves show the probability that all the steps are correct. With 99% for each step: 90% after 10 steps, 82% after 20 and 61% after 50. With 95% for each step: 60%, 36% and 8%](../../docs/images/04-what-is-an-agent/errors-accumulate-dark.svg#gh-dark-mode-only)
+
+</div>
 
 This calculation is a simplified model. A real agent can `observe an error and correct it`, if a tool shows the error. This is why tests and
 checks are so important in a loop.

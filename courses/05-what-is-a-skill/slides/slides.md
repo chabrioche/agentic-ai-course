@@ -267,17 +267,35 @@ Many agents let us block the first way. This is useful when a skill has an effec
 
 ## Prompt, project rules, skill and tool
 
-| Element | What it gives | When the model receives it |
-| :--- | :--- | :--- |
-| **Prompt** | A request, for one conversation | When we write it |
-| **Project rules** | Rules that are always true | In each conversation |
-| **Skill** | A method for one type of task | When the task needs it |
-| **Tool** | An action | Its name or description, from the start |
+| Element | What it gives |
+| :--- | :--- |
+| **Prompt** | A request, for one conversation |
+| **Project rules** | Rules that are always true |
+| **Skill** | A method for one type of task |
+| **Tool** | An action |
 
 A tool gives the **ability** to act, and a skill gives the **method**.
 
 <!--
 Examples. Prompt: "Write the report of this measurement." Project rules: "Write all documents in English." Skill: how our team writes reports. Tool: read a file, run a program. A tool can read a file with the values of a signal, and the skill says which values the report needs, and where to save it. In Claude Code, the project rules are in CLAUDE.md, and many other agents use AGENTS.md. The lesson on the harness shows how these elements form one system.
+-->
+
+---
+
+<!-- _class: diagram-slide -->
+
+## Prompt, project rules, skill and tool: when they arrive
+
+![A timeline of one conversation. At the start: the full text of the project rules, and the names and descriptions of the tools and skills. When we write: the prompt. When needed: the instructions of one skill](../../../docs/images/05-what-is-a-skill/when-they-arrive.svg)
+
+1. **Project rules**: always there.
+2. **Tools**: always visible.
+3. **Skills**: only names and descriptions.
+4. **Prompt**: when we write.
+5. **One skill**: when the task needs it.
+
+<!--
+The instructions of a skill are long, so they arrive only when the task needs them. The project rules stay in the context of every conversation, so they must be short.
 -->
 
 ---

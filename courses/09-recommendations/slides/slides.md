@@ -310,6 +310,22 @@ Start a new conversation for a new task. Set a maximum number of steps or a budg
 
 <!-- _class: diagram-slide -->
 
+## How to reduce the cost: the cache
+
+![Three requests. The first contains only new text, at the normal price. The second and the third read their beginning from the cache, at a much lower price, and only their end is new text](../../../docs/images/09-recommendations/prompt-cache.svg)
+
+1. **Request 1**: all is new.
+2. **Request 2**: its beginning is in the cache.
+3. **Request 3**: the cached part grows.
+
+<!--
+The provider keeps the beginning of a request. The next request starts with the same text, so the provider reads it from the cache, and charges much less for it. If one word changes at the beginning, the cache does not work for what follows.
+-->
+
+---
+
+<!-- _class: diagram-slide -->
+
 ## The smallest model that does the task well
 
 ![Loop to choose a model. Real examples go to a small model, then we ask: is it good enough? If yes, we use this model. If no, we try the next tier and test again](../../../docs/images/09-recommendations/choose-model.svg)
@@ -409,14 +425,16 @@ Also name the person who answers questions and receives the reports of incidents
 
 ---
 
+<!-- _class: diagram-slide -->
+
 ## The levels of risk in European law
 
-| Level of risk | Examples | The law |
-| :--- | :--- | :--- |
-| Unacceptable | Social scoring | Forbidden |
-| High | Sorting résumés, scoring an exam | Strict obligations |
-| Transparency | A chatbot, a deepfake | People must know |
-| Minimal | A spam filter | No specific rule |
+![Four levels of risk, from the smallest box to the largest. Unacceptable: forbidden. High: strict obligations. Transparency: people must know. Minimal: no specific rule](../../../docs/images/09-recommendations/risk-levels.svg)
+
+1. **Unacceptable**: social scoring.
+2. **High**: sorting résumés.
+3. **Transparency**: a chatbot.
+4. **Minimal**: a spam filter.
 
 <!--
 The level depends on the use, and not on the model. The same LLM has a minimal risk when it corrects a text, and a high risk when it sorts candidates for a job. For these high-risk uses, the obligations apply from 2 December 2027. Source: European Commission.

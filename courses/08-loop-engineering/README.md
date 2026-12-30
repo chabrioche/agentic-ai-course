@@ -96,6 +96,15 @@ The loop is one more level around the model. The table shows what we design at e
   </tr>
 </table>
 
+Each level contains the ones before it.
+
+<div align="center">
+
+![Four levels, one inside the other. The prompt is one request. Around it, the context is what the model reads. Then the harness is what the agent can do. Outside, the loop decides when the agent starts and stops](../../docs/images/08-loop-engineering/four-levels.svg#gh-light-mode-only)
+![Four levels, one inside the other. The prompt is one request. Around it, the context is what the model reads. Then the harness is what the agent can do. Outside, the loop decides when the agent starts and stops](../../docs/images/08-loop-engineering/four-levels-dark.svg#gh-dark-mode-only)
+
+</div>
+
 A new level does not replace the one before. A loop with a vague request, or with a weak harness, repeats the same errors faster.
 The limits between these levels are not official: some authors include the outer loop in the harness.
 

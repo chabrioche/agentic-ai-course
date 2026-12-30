@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="321" viewBox="-48 -48 1232 550" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <style>
+    .diagram { fill: #f0f6fc; }
+    .diagram .back { fill: #0d1117; stroke: #56637f; }
+    .diagram .box { fill: #18243f; stroke: #8492b0; }
+    .diagram .box-main { fill: #1f5fbf; stroke: none; }
+    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
+    .diagram .box-tool { fill: #3b4660; stroke: none; }
+    .diagram .line { stroke: #f0f6fc; }
+  </style>
+  <rect class="back" x="-46" y="-46" width="1228" height="546" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <text x="202" y="30" font-size="36" font-weight="700">At the start</text>
+  <text x="592" y="30" font-size="36" font-weight="700">When we write</text>
+  <text x="958" y="30" font-size="36" font-weight="700">When needed</text>
+  <rect class="box box-tool" x="2" y="56" width="400" height="98" fill="#e3e8f1"/>
+  <text x="202" y="98" font-size="36" font-weight="700">Project rules</text>
+  <text x="202" y="136">full text</text>
+  <circle class="box" cx="32" cy="86" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="32" y="96">1</text>
+  <rect class="box box-tool" x="2" y="168" width="400" height="98" fill="#e3e8f1"/>
+  <text x="202" y="210" font-size="36" font-weight="700">Tools</text>
+  <text x="202" y="248">names, descriptions</text>
+  <circle class="box" cx="32" cy="198" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="32" y="208">2</text>
+  <rect class="box box-tool" x="2" y="280" width="400" height="98" fill="#e3e8f1"/>
+  <text x="202" y="322" font-size="36" font-weight="700">Skills</text>
+  <text x="202" y="360">names, descriptions</text>
+  <circle class="box" cx="32" cy="310" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="32" y="320">3</text>
+  <rect class="box box-you" x="442" y="168" width="300" height="98" fill="#dceafe" stroke="#0b4fa8" stroke-width="4"/>
+  <text x="592" y="210" font-size="36" font-weight="700">Prompt</text>
+  <text x="592" y="248">our request</text>
+  <circle class="box" cx="472" cy="198" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="472" y="208">4</text>
+  <rect class="box box-main" x="782" y="280" width="352" height="98" fill="#8fb8f2"/>
+  <text x="958" y="322" font-size="36" font-weight="700">One skill</text>
+  <text x="958" y="360">its instructions</text>
+  <circle class="box" cx="812" cy="310" r="20" fill="#ffffff" stroke="#a9b5ca" stroke-width="3"/>
+  <text x="812" y="320">5</text>
+  <path class="arrow" d="M2 409H1116V400L1134 412L1116 424V415H2Z"/>
+  <text x="568" y="450">time in the conversation</text>
+</svg>

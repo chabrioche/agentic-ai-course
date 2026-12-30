@@ -307,36 +307,46 @@ The table shows the role of each element.
 
 <table>
   <tr>
-    <th align="left" width="170">Element</th>
-    <th align="left" width="330">What it gives</th>
-    <th align="left" width="250">When the model receives it</th>
-    <th align="left" width="250">Example</th>
+    <th align="left" width="220">Element</th>
+    <th align="left" width="430">What it gives</th>
+    <th align="left" width="350">Example</th>
   </tr>
   <tr>
     <td><b><a href="../03-prompt-engineering/README.md">Prompt</a></b></td>
     <td>A request, for one conversation</td>
-    <td>When we write it</td>
     <td>“Write the report of this measurement.”</td>
   </tr>
   <tr>
     <td><b>Project rules</b></td>
     <td>Rules that are always true in a project</td>
-    <td>In each conversation</td>
     <td>“Write all documents in English.”</td>
   </tr>
   <tr>
     <td><b>Skill</b></td>
     <td>A method for a type of task</td>
-    <td>When the task needs it</td>
     <td>Our format for reports</td>
   </tr>
   <tr>
     <td><b>Tool</b></td>
     <td>An action that the application can run</td>
-    <td>Its name or its description, from the start</td>
     <td>Read a file, run a program</td>
   </tr>
 </table>
+
+The model does not receive them at the same time.
+
+<div align="center">
+
+![A timeline of one conversation. At the start: the full text of the project rules, and the names and descriptions of the tools and skills. When we write: the prompt. When needed: the instructions of one skill](../../docs/images/05-what-is-a-skill/when-they-arrive.svg#gh-light-mode-only)
+![A timeline of one conversation. At the start: the full text of the project rules, and the names and descriptions of the tools and skills. When we write: the prompt. When needed: the instructions of one skill](../../docs/images/05-what-is-a-skill/when-they-arrive-dark.svg#gh-dark-mode-only)
+
+</div>
+
+1. **Project rules**: their full text is in each conversation.
+2. **Tools**: the model sees their names, and usually their descriptions, from the start.
+3. **Skills**: at the start, the model sees only their names and descriptions.
+4. **Prompt**: it arrives when we write it.
+5. **One skill**: its instructions arrive when the task needs them.
 
 A tool gives the `ability` to act, and a skill gives the `method`.
 
