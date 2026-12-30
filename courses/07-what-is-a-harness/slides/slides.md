@@ -16,7 +16,7 @@ What is a harness, and why is it important to set one up?
 Pierre Chabriel
 
 <!--
-The session defines the harness, presents its parts, explains why it is important, then reads the harness of this course. It ends with a small harness that we can set up. Students should know what an agent and a skill are.
+The session defines the harness, presents its parts, explains why it is important, then reads the harness of a project that designs a circuit. It ends with a small harness that we can set up. Students should know what an agent and a skill are.
 -->
 
 ---
@@ -28,7 +28,7 @@ The session defines the harness, presents its parts, explains why it is importan
 1. Define a harness and name its main parts
 2. Distinguish an instruction from a rule that the software applies
 3. Explain how a harness changes the result of the same model
-4. Read a real harness, then set up a small one
+4. Read the harness of a technical project, then set up a small one
 
 ---
 
@@ -126,7 +126,7 @@ Instructions, tools and skills, memory, permissions, and automatic checks.
 | Automatic checks | Test the result, and return the errors |
 
 <!--
-In this repository: CLAUDE.md for the instructions, the .claude/skills folder, the lessons and design rules saved as files, a protected main branch on GitHub, and the export script for the checks.
+Example in a project that designs a digital circuit in Verilog, a language that describes circuits as text. Instructions: AGENTS.md, with the naming rules. Tools and skills: a simulator, and a skill to check a circuit. Context and memory: the specification of the circuit, saved as a file. Permissions: the approval of a person before a change in the tests. Automatic checks: the simulation of the circuit.
 -->
 
 ---
@@ -329,73 +329,74 @@ Both runs used the same model, for a tool to create games. In the first one, the
 
 <!-- _class: section -->
 
-# How is the harness of this course made?
+# What does the harness of a technical project look like?
 
-One rules file, some skills, some models of documents and one script.
+An example: an agent helps a small team to design a digital filter.
 
 ---
 
 ## The files
 
 ```text
-CLAUDE.md            rules for every task
-.claude/skills/      methods for one type of task
-  write-lesson/      write a lesson
-  clear-writing/     write simple English
-  make-slides/       make the slides
-  create-lab/        create a lab
-  export-pdf/        export the PDFs, with the script
-templates/           models of a lesson, slides and a lab
-design/              colors, layouts and diagrams
+AGENTS.md            rules for every task
+opencode.json        permissions
+.agents/skills/      methods for one type of task
+  write-rtl/         write a circuit
+  write-testbench/   write the tests of a circuit
+  verify-rtl/        check a circuit, with verify.sh
+docs/spec.md         what the circuit must do
+rtl/                 the circuits, in Verilog
+tb/                  the testbenches
 ```
 
 <!--
-Open the repository on GitHub and show the files. All the parts are text files, except the script.
+The circuit is described in RTL (register-transfer level): a text that says how its values change at each tick of the clock. Verilog is a language for RTL. A testbench is a second file, which sends input values to the circuit and compares the outputs with the expected ones. The last three lines are the project itself. The others are the harness.
 -->
 
 ---
 
-## The rules in CLAUDE.md
+## The rules in AGENTS.md
 
 Three rules of this file:
 
-- Define a technical term the first time it appears.
-- State the limits of an idea next to the idea itself.
-- Prefer a precise explanation to an analogy.
+- Read `docs/spec.md` before you change a circuit.
+- Write the number of bits of each signal.
+- Never change a file in `tb/` to make a test pass.
 
 <!--
-The file has about 60 lines: folders, language, teaching rules and accuracy. These rules are useful in every task, so they are in the rules file. The method to make slides is long, and it is useful only for slides, so it is in a skill.
+The file also gives the names of the clock and of the reset. These rules are useful in every task, so they are in the rules file. The method to write a testbench is long, and it is useful only for testbenches, so it is in a skill. The last rule must never be broken, so there is also a permission: the harness asks a person before each change in tb/.
 -->
 
 ---
 
-## The checks in the export script
+## The checks in the script
 
-The script stops when it finds a problem:
+1. **Lint**: reads the circuit and finds common mistakes
+2. **Simulation**: runs the circuit with its testbench
 
-- a slide has too much content;
-- an image is missing;
-- the slides do not follow the lesson.
+```text
+FAIL: input 4 x 200, expected 200, got 8
+```
 
 <!--
-For example, we changed a number in one slide of this lesson. The script stopped, and its message gave the wrong number. The agent reads the message, corrects the slide and runs the script again. The message says what is wrong, so the agent does not have to search for the cause.
+The filter computes the average of 4 samples of 8 bits. The agent also gave 8 bits to the sum. The lint finds no mistake, but the simulation fails. The sum is 800, and a signal of 8 bits can hold at most 255. The circuit keeps only 800 - 3 × 256 = 32, and 32 / 4 = 8. The message gives the input and the two values, so the agent can find the cause, use 10 bits for the sum and run the script again.
 -->
 
 ---
 
 <!-- _class: diagram-slide -->
 
-## From a request to a finished lesson
+## From a request to a finished circuit
 
-![The path of a lesson. The author writes a request. The agent writes the lesson and the slides. The export script checks them and sends its errors back. The author reviews the pull request and can ask for changes](../../../docs/images/07-what-is-a-harness/lesson-path.svg)
+![The path of a circuit. The engineer writes a request. The agent writes the circuit. The lint and the simulation check it and send their errors back. The engineer reviews the change and can ask for corrections](../../../docs/images/07-what-is-a-harness/circuit-path.svg)
 
-1. **Request**: one or two sentences.
+1. **Request**: from the engineer.
 2. **Writing**: with rules and skills.
 3. **Check**: errors go back.
-4. **Review**: by the author.
+4. **Review**: by the engineer.
 
 <!--
-In step 2, the agent also searches for sources. A pull request is a proposed change on GitHub. The author can ask for changes, or accept it.
+An example of a request: "Write the average of the last 4 samples". In step 2, the agent also reads the specification. The engineer can ask for corrections, or accept the change.
 -->
 
 ---
@@ -404,12 +405,12 @@ In step 2, the agent also searches for sources. A pull request is a proposed cha
 
 ## What this harness does not do
 
-- No script checks if an explanation is **clear**, or if a source is **used correctly**.
-- The **author** checks this, and stays responsible.
-- This repository has no permission rules and no hooks.
+- The simulation tests only the values of the **testbench**.
+- It does not show if the circuit is **fast enough** for the real chip.
+- The **engineer** checks the tests, and stays responsible.
 
 <!--
-The main protection is on GitHub: a change enters the main branch only through a pull request. For a program that handles the data of patients, this would not be enough.
+If the testbench used only the value 10, the sum would be 40, and the circuit with 8 bits would pass. The engineer checks that the tests cover the difficult cases. Another program must check the speed of the circuit.
 -->
 
 ---

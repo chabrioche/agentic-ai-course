@@ -303,7 +303,7 @@ An agent gets only the access that its task needs: this is **least privilege**.
 | Write, cannot be undone | Always after the approval of a person |
 
 <!--
-Examples that cannot be undone: send an email, pay an invoice, delete data. The limit must be in the application, not only in the instructions, because a model can ignore an instruction.
+Examples that cannot be undone: send a command to a motor, delete recordings. The limit must be in the application, not only in the instructions, because a model can ignore an instruction.
 -->
 
 ---
@@ -346,12 +346,12 @@ When the steps are unknown, and when we can check the result.
 ## Tasks adapted to an agent
 
 - **The steps are unknown**: they depend on what the agent finds.
-- **The data has no fixed format**: emails, notes or code.
+- **The data has no fixed format**: error messages, notes or code.
 - **The result can be checked**, with a test or a quick review.
 - **An error has a small cost**: we can undo it.
 
 <!--
-A good task: find the cause of a bug. The steps depend on each error message, and the tests show if the program works. A bad task: pay invoices without a review, because an error costs money and is difficult to undo.
+A good task: find the cause of a bug. The steps depend on each error message, and the tests show if the program works. A bad task: change the settings of a running motor without a review, because an error can break the machine.
 -->
 
 ---
@@ -376,7 +376,7 @@ Anthropic, OpenAI and Hugging Face give the same advice: start with the simplest
 | :--- | :--- |
 | List the signals with a value above 5 V | Script |
 | Make a paragraph clearer | Chatbot |
-| Sort 1,000 emails into five categories | Workflow |
+| Sort 1,000 error messages into five categories | Workflow |
 | Find why a test fails, and correct the program | Agent |
 
 <!--
