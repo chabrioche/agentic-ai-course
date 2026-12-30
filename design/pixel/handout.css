@@ -1,6 +1,6 @@
 /* The lesson and the lab as A4 booklets: a full cover, then one calm column. */
 @page {
-  margin: 23mm 0 18mm;
+  margin: 22mm 0 17mm;
   size: A4;
 
   @top-left {
@@ -46,7 +46,7 @@
 body {
   --tone: var(--blue);
   color: var(--ink);
-  font: 10.5pt/1.48 var(--text-font);
+  font: 10.5pt/1.45 var(--text-font);
   margin: 0;
   padding: 0 25mm;
   width: 160mm;
@@ -192,12 +192,9 @@ h1 + p strong {
 }
 
 /* Sections */
+/* The space is after a section: a page that starts with a title has no empty space above it. */
 section {
-  margin-top: 30pt;
-}
-
-.cover + section {
-  margin-top: 0;
+  margin-bottom: 30pt;
 }
 
 h2 {
@@ -211,7 +208,7 @@ h2 {
 }
 
 /* The first lines of a part answer its question. */
-.lesson section:not([class]) > h2 + p {
+.lesson section:has(> h2 > .number) > h2 + p {
   color: var(--muted);
   font-size: 12pt;
 }
@@ -253,6 +250,26 @@ section:not(.sources) :is(p, li) {
   text-align: justify;
 }
 
+/* Code has long words that cannot be cut, and they would leave large holes in a line with straight edges. */
+section :is(p, li):has(> .long-code) {
+  text-align: left;
+}
+
+code {
+  hyphens: none;
+}
+
+/* An exponent does not push the lines apart. */
+sup,
+sub {
+  line-height: 0;
+}
+
+/* A short cell stays on one line: "System prompt". */
+.short {
+  white-space: nowrap;
+}
+
 /* A key word in the text. Real code keeps its own font. */
 .term {
   background: none;
@@ -285,7 +302,24 @@ img,
 }
 
 .diagram {
+  width: 82%;
+}
+
+/* The export uses this only when it saves a page that would be almost empty. */
+.tight {
+  line-height: 1.4;
+}
+
+.tight .diagram {
   width: 74%;
+}
+
+.tight :is(pre, table, details, .markdown-alert, .check) {
+  margin: 7pt 0;
+}
+
+.tight :is(p, ul, ol):not(.markdown-alert *, .check) {
+  margin-bottom: 7pt;
 }
 
 /* A thin frame separates the diagram from the text. Slides do not need it. */
@@ -347,14 +381,9 @@ summary {
 
 /* Page breaks */
 /* In a lesson, each numbered section starts on a new page. Inside a section, the text fills the pages. */
-.lesson section:not(.before + section):has(> h2 > .number) {
-  break-before: page;
-  margin-top: 0;
-}
-
+.lesson section:has(> h2 > .number),
 .lesson .sources {
   break-before: page;
-  margin-top: 0;
 }
 
 /* A diagram stays with the list that explains it. */
@@ -372,6 +401,25 @@ summary {
 .lesson section .formula,
 .lesson section h3 + p:has(+ p > strong:first-child) {
   break-after: avoid;
+}
+
+/* In a lab, the introduction of a step stays with its first instruction, and a command with its list and its check. */
+.lab h2 + p:has(> em:only-child),
+.lab :is(ol, pre):has(+ :is(pre, .check)) {
+  break-after: avoid;
+}
+
+.lab section :is(ol, ul):not(.sources *):not(:has(> li:nth-child(5))) {
+  break-inside: avoid;
+}
+
+/* The sources of a lab are short, so they stay together, and never alone on a page. */
+.lab .key-points {
+  break-after: avoid;
+}
+
+.lab .sources {
+  break-inside: avoid;
 }
 
 /* The author adds a break with <!-- page break --> on its own line. */
@@ -422,6 +470,7 @@ li {
   background: #24325a;
 }
 
+.cover .term,
 .cover .markdown-alert code {
   background: none;
 }

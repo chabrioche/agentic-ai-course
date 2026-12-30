@@ -109,7 +109,7 @@ What the next step needs, and what the model cannot guess.
 
 ## An example with too much information
 
-![A real session of OpenCode. We attach five sheets, then we ask for the sampling frequency of Delta. The model answers 8 kHz, the value of the old sheet. The context has 1.9K tokens](../../../docs/images/06-context-engineering/opencode-all-files.png)
+![A real session of OpenCode. We attach five sheets, then we ask for the sampling frequency of Delta. The model answers 8 kHz, the value of the old sheet.](../../../docs/images/06-context-engineering/opencode-all-files.png)
 
 With five sheets, the model takes the value of the **old sheet**.
 
@@ -123,7 +123,7 @@ A laboratory has four microphones, and five measurement sheets. Two are for Delt
 
 ## An example with too much information: one file
 
-![The same question with one sheet attached. The model answers that the sampling frequency is 32 kHz. The context has 536 tokens](../../../docs/images/06-context-engineering/opencode-one-file.png)
+![The same question with one sheet attached. The model answers that the sampling frequency is 32 kHz.](../../../docs/images/06-context-engineering/opencode-one-file.png)
 
 Correct answers: **0 out of 8** with five sheets, **8 out of 8** with one.
 

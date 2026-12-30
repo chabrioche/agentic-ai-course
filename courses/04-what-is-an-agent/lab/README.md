@@ -101,8 +101,6 @@ Change the parameter WIDTH to 6 in the file divider.v.
 **Check:** the model explains how to change the file, or says that it cannot do it. In `divider.v`, the line is still
 `parameter WIDTH = 4;`.
 
-<!-- page break -->
-
 <p>
   <img alt="" src="../../../docs/images/sections/section-4.svg" width="100%">
 </p>
@@ -132,8 +130,6 @@ The image is a screenshot of a real session on our computer.
 
 **Check:** in `divider.v`, the line is now `parameter WIDTH = 6;`, and the rest of the file did not change. On our computer,
 without a graphics card, this took less than one minute.
-
-<!-- page break -->
 
 <p>
   <img alt="" src="../../../docs/images/sections/section-5.svg" width="100%">

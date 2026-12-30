@@ -109,7 +109,11 @@ grows, a tool that runs, a check that fails. For a structure or a comparison, a 
   </div>
   ```
 
-- In slides, use the PNG. In the booklet, the export replaces the GIF with the PNG by itself.
+- In slides, use the PNG in the `diagram-slide` layout, with one sentence. Its text is easy to read from far away when the picture is at least 2.5 times
+  wider than high, so about 15 lines. To show only a part of a higher picture, write the top and the bottom of this part as its title, in pixels:
+  `![...](opencode-run.png "540 1240")`. For a long session, make two slides. Do not use `split`: the text becomes too small.
+- Cut the empty area under the answer: in a booklet, a high picture goes to the next page and leaves a hole.
+- In the booklet, the export replaces the GIF with the PNG by itself.
 - Keep it calm: one idea, less than 45 seconds, and 7 seconds on the last screen. Never put two recordings side by side.
 - The text must be enough without the animation. Write in the lesson what the session shows, with the exact words and numbers of the
   recording.
@@ -158,6 +162,8 @@ The export builds the booklet from the headings of [`templates/lesson.md`](../te
 | `**Check:**` at the start of a paragraph in a lab | A box that students can tick |
 | An empty cell in a table | Room to write by hand |
 | `<details>` | Open, because a PDF cannot unfold it |
+
+When a part ends with a few lines alone on a page, the export makes its spaces a little smaller, if this saves the page.
 
 Inside a section, let the text fill the pages. The export never cuts a list or an example between two pages, and it keeps a title with its text, and a diagram with the sentence
 that introduces it and the list that explains it. Add a page break only to correct a real problem, such as a diagram far from its explanation.

@@ -89,7 +89,7 @@ export function makeBooklet({ kind, label, author, link }) {
     addContents()
     addPageHeaders()
     // In a lesson, most words in `code` are key words and not code. They look like the text around them.
-    for (const code of document.querySelectorAll('section :not(pre) > code')) {
+    for (const code of document.querySelectorAll('.cover code, section :not(pre) > code')) {
       if (/^[\p{L}\p{N}][\p{L}\p{N} +-]*$/u.test(code.textContent)) code.className = 'term'
     }
     // These widths fill the page on GitHub. In a booklet, the text of each column gives a better width.
@@ -119,6 +119,12 @@ export function makeBooklet({ kind, label, author, link }) {
   // Empty cells are there for the student to write in.
   for (const cell of document.querySelectorAll('td')) {
     if (!cell.childNodes.length) cell.className = 'blank'
+  }
+  for (const cell of document.querySelectorAll('section :is(th, td)')) {
+    if (cell.textContent.trim().length <= 16) cell.classList.add('short')
+  }
+  for (const code of document.querySelectorAll('section :not(pre) > code:not(.term)')) {
+    if (code.textContent.length > 12) code.classList.add('long-code')
   }
   // Answers and hints are folded on GitHub, but a PDF cannot unfold them.
   for (const details of document.querySelectorAll('details')) details.open = true

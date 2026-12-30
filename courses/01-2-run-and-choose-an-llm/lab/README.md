@@ -144,8 +144,6 @@ message.
 tokens grows with each message, because OpenCode sends the whole conversation again. We obtained 251 tokens, then 368. The
 memory is in the application, and not in the model.
 
-<!-- page break -->
-
 <p>
   <img alt="" src="../../../docs/images/sections/section-5.svg" width="100%">
 </p>

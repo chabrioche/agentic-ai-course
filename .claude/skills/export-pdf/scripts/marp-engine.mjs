@@ -49,11 +49,23 @@ function cropDiagrams(md) {
     })
 }
 
+// ![...](opencode-run.png "540 1240") shows only this part of the height of a picture, so that its text is larger.
+function cropPictures(md) {
+  const showImage = md.renderer.rules.image
+  md.renderer.rules.image = (tokens, index, ...rest) => {
+    const [, top, bottom] = tokens[index].attrGet('title')?.match(/^(\d+) (\d+)$/) ?? []
+    if (!bottom) return showImage(tokens, index, ...rest)
+    tokens[index].attrs.splice(tokens[index].attrIndex('title'), 1)
+    const box = `object-view-box: xywh(0 ${top}px 100% ${bottom - top}px)`
+    return showImage(tokens, index, ...rest).replace('<img ', `<img style="${box}" `)
+  }
+}
+
 export default ({ marp }) => {
   const design = process.env.COURSE_DESIGN ?? DEFAULT_DESIGN
   marp.themeSet.add(readStyle(design, 'base.css'))
   marp.themeSet.add(readLayouts())
   marp.themeSet.add(readStyle(design, 'slides.css'))
   return marp.use(githubAlerts).use(mathBlocks).use(changeScenery).use(nameParts)
-    .use(inlineDiagrams, { folder: process.env.COURSE_FOLDER }).use(cropDiagrams)
+    .use(inlineDiagrams, { folder: process.env.COURSE_FOLDER }).use(cropDiagrams).use(cropPictures)
 }

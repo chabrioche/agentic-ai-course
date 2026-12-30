@@ -539,7 +539,7 @@ too long.
 ### Look at the size
 
 Most agents show the number of tokens in the context. We look at three moments: before the first request, after the documents, and at the end of the
-task. In OpenCode, the number is at the bottom of the screen, as in the images of this lesson.
+task. In OpenCode, the number is at the bottom right of the screen.
 
 If the context is already large `before the first request`, the instructions and the tools take too much space.
 

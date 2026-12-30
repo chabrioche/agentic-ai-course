@@ -134,8 +134,6 @@ The image is a screenshot of a real session on our computer.
 The model did not receive this formula as a rule. It learned from a very large amount of text, and many texts contain this
 calculation with 50 Hz.
 
-<!-- page break -->
-
 <p>
   <img alt="" src="../../../docs/images/sections/section-5.svg" width="100%">
 </p>

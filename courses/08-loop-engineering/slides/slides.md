@@ -217,7 +217,7 @@ A loop improves a result only if something recognizes a correct one.
 
 ## The request and its check
 
-![A real session of OpenCode. We ask for 25 words or less. The agent edits the note and gives its new text. The command wc then counts 29 words](../../../docs/images/08-loop-engineering/opencode-check.png)
+![A real session of OpenCode. We ask for 25 words or less. The agent edits the note and gives its new text. The command wc then counts 29 words](../../../docs/images/08-loop-engineering/opencode-check.png "95 940")
 
 The agent presents its work as finished. The command counts **29 words**.
 
@@ -231,7 +231,7 @@ The file note.txt describes the measurement of a vibration in 59 words. We ask f
 
 ## The error goes back to the agent
 
-![The same session of OpenCode. We send the error to the agent. It edits the file again, and the command wc counts 19 words](../../../docs/images/08-loop-engineering/opencode-correction.png)
+![The same session of OpenCode. We send the error to the agent. It edits the file again, and the command wc counts 19 words](../../../docs/images/08-loop-engineering/opencode-correction.png "275 1060")
 
 After one round, the file has **19 words**: the check passes.
 
@@ -269,8 +269,8 @@ A study of 2026 on programming problems, by Banayeeanzade et al. The hints were 
 
 ## What the check does not see
 
-- The first note said: "a sensor **on the side of the motor**".
-- Another short text passed, but it says **"an off-motor sensor"**.
+- The first note said: “a sensor **on the side of the motor**”.
+- Another short text passed, but it says **“an off-motor sensor”**.
 - A loop optimizes what the check measures, and nothing else.
 
 <!--
@@ -318,12 +318,26 @@ The command of the check is python -m pytest. The goal describes the final resul
 
 ## The loop in one request
 
-![A real session of OpenCode. One request gives the task, the check and a limit of 5 attempts. The agent counts 30 words, edits the file, then counts 24 words and stops](../../../docs/images/08-loop-engineering/opencode-loop.png)
+![A real session of OpenCode. One request gives the task, the check and a limit of 5 attempts](../../../docs/images/08-loop-engineering/opencode-loop.png "0 422")
+
+One request gives the **task**, the **check** and the **limit**.
+
+<!--
+The request contains the task, the check and the limit. The next slide shows what the agent does with it.
+-->
+
+---
+
+<!-- _class: diagram-slide -->
+
+## The loop in one request: the result
+
+![The same session of OpenCode. The agent counts 30 words, edits the file, then counts 24 words and stops](../../../docs/images/08-loop-engineering/opencode-loop.png "425 1050")
 
 The agent runs the check itself, but **the model still decides** when to stop.
 
 <!--
-The request contains the task, the check and the limit. The agent finds 30 words, edits the file, then finds 24 words and stops. However, the model still decides when to run the check and when to stop. In another session, with a similar request for a new file, it tried to edit the file 15 times without running the check, and we stopped it. A reliable loop puts the check and the limit outside the model.
+The agent finds 30 words, edits the file, then finds 24 words and stops. However, the model still decides when to run the check and when to stop. In another session, with a similar request for a new file, it tried to edit the file 15 times without running the check, and we stopped it. A reliable loop puts the check and the limit outside the model.
 -->
 
 ---
