@@ -2,19 +2,6 @@
 
 **Improve a request step by step, to sort the noises of voice recordings.**
 
-<table>
-  <tr>
-    <th align="left" width="230">Time</th>
-    <th align="left" width="230">Level</th>
-    <th align="left" width="540">You need</th>
-  </tr>
-  <tr>
-    <td>25 min</td>
-    <td>Beginner, no code to write</td>
-    <td>OpenCode, Ollama and the model, installed in the <a href="../../01-0-what-is-ai/lab/README.md#set-up">lab of lesson 1.0</a>. A text editor</td>
-  </tr>
-</table>
-
 ## Goal
 
 A team records voices, and each recording can contain a noise. The team wants to know which noise it must remove. You write the
@@ -59,6 +46,8 @@ The human ear hears from about 20 Hz to 20 kHz, so all these noises are audible.
 </p>
 
 ## Set up
+
+This lab uses OpenCode, Ollama and the model, installed in the [lab of lesson 1.0](../../01-0-what-is-ai/lab/README.md#set-up).
 
 1. Copy the folder `courses/03-prompt-engineering/lab/starter` to your desktop, and name the copy `prompt-lab`.
 2. Open a terminal in `prompt-lab`, and start OpenCode:

@@ -2,20 +2,6 @@
 
 **Count the tokens of a message, then watch the model draw its answer with two temperatures.**
 
-<table>
-  <tr>
-    <th align="left" width="230">Time</th>
-    <th align="left" width="230">Level</th>
-    <th align="left" width="540">You need</th>
-  </tr>
-  <tr>
-    <td>25 min</td>
-    <td>Beginner, no code to write</td>
-    <td>OpenCode, Ollama and the model, installed in the <a href="../../01-0-what-is-ai/lab/README.md#set-up">lab of lesson 1.0</a>.
-      A text editor and a calculator</td>
-  </tr>
-</table>
-
 ## Goal
 
 A laboratory measures the same voltage several times, and each measurement contains noise. You use short sentences about
@@ -61,6 +47,8 @@ the model always takes the most probable token. With a higher temperature, less 
 </p>
 
 ## Set up
+
+This lab uses OpenCode, Ollama and the model, installed in the [lab of lesson 1.0](../../01-0-what-is-ai/lab/README.md#set-up).
 
 1. Copy the folder `courses/01-1-what-is-an-llm/lab/starter` to your desktop, and name the copy `llm-lab`.
 2. Open a terminal in `llm-lab`, and start OpenCode:

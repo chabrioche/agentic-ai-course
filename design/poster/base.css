@@ -2,22 +2,16 @@
 /* Shared by the slides and the handout. The rules behind it are in README.md. */
 
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Archivo';
   font-weight: 100 900;
-  src: url('fonts/inter.woff2') format('woff2');
+  src: url('fonts/archivo.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Plex Sans';
-  font-weight: 100 700;
-  src: url('fonts/ibm-plex-sans.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Plex Sans';
+  font-family: 'Archivo';
   font-style: italic;
-  font-weight: 100 700;
-  src: url('fonts/ibm-plex-sans-italic.woff2') format('woff2');
+  font-weight: 100 900;
+  src: url('fonts/archivo-italic.woff2') format('woff2');
 }
 
 @font-face {
@@ -34,21 +28,21 @@
 
 :root {
   --page: #ffffff;
-  --blue: #0b4fa8;
-  --blue-tint: #eef4fc;
-  --ink: #101a33;
-  --muted: #5a6680;
-  --line: #d5dbe5;
-  --surface: #f2f5fa;
-  --accent: #0b4fa8;
+  --blue: #1437e6;
+  --blue-tint: #e9edff;
+  --ink: #111111;
+  --muted: #555555;
+  --line: #c9c9c9;
+  --surface: #f2f2f2;
+  --accent: #1437e6;
   --box: #ffffff;
-  --box-line: #a9b5ca;
-  --box-main: #8fb8f2;
-  --box-you: #dceafe;
-  --box-tool: #e3e8f1;
-  --label-font: 'Plex Sans', Arial, sans-serif;
-  --title-font: 'Inter', Arial, sans-serif;
-  --text-font: 'Plex Sans', Arial, sans-serif;
+  --box-line: #8a8a8a;
+  --box-main: #cdd5ff;
+  --box-you: #ffffff;
+  --box-tool: #ededed;
+  --label-font: 'Archivo', Arial, sans-serif;
+  --title-font: 'Archivo', Arial, sans-serif;
+  --text-font: 'Archivo', Arial, sans-serif;
   --code-font: 'Plex Mono', Menlo, Consolas, monospace;
 }
 
@@ -57,17 +51,9 @@ h2,
 h3 {
   color: var(--ink);
   font-family: var(--title-font);
-  letter-spacing: -0.035em;
-  line-height: 1.15;
-}
-
-h1 {
-  font-weight: 500;
-}
-
-h2,
-h3 {
-  font-weight: 500;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
 }
 
 a {
@@ -115,7 +101,7 @@ pre code {
 }
 
 .hljs-string {
-  color: var(--string, #2468cc);
+  color: var(--string, #1437e6);
 }
 
 .hljs-number,
@@ -137,9 +123,18 @@ td {
   vertical-align: top;
 }
 
+td {
+  border-bottom-color: var(--ink);
+}
+
+/* The head of a table: small capital letters above a thick line */
 th {
-  border-bottom: 1px solid var(--ink);
-  font-weight: 600;
+  border-bottom: 3px solid var(--ink);
+  font-size: 0.74em;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: bottom;
 }
 
 blockquote {
@@ -151,16 +146,16 @@ blockquote {
 /* Blue explains, an outline shows an example, dark blue on gray warns. The title of each note says which one it is. */
 .markdown-alert {
   --tone: var(--blue);
-  background: var(--blue-tint);
-  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  border-left: 5px solid var(--ink);
   padding: 0.8em 1.1em;
 }
 
 .markdown-alert-tip {
   --tone: var(--blue);
   background: var(--page);
-  border-left-color: var(--box-main);
-  outline: 1px solid var(--box-main);
+  border-left-color: var(--blue);
+  outline: 1px solid var(--ink);
   outline-offset: -1px;
 }
 
@@ -221,9 +216,9 @@ blockquote {
   fill: var(--box);
 }
 
-/* Article figures: a thin dark outline and pale tints. The outline is written in each file. */
+/* Article figures: a dark outline and pale tints. The outline is written in each file. */
 .diagram .box-main {
-  fill: #c9daf2;
+  fill: var(--box-main);
 }
 
 .diagram .box-you {
@@ -231,7 +226,7 @@ blockquote {
 }
 
 .diagram .box-tool {
-  fill: #edf0f5;
+  fill: var(--box-tool);
 }
 
 .diagram .line {
@@ -253,4 +248,8 @@ blockquote {
 
 .diagram text {
   font-weight: 500;
+}
+
+.diagram text[font-weight='700'] {
+  font-weight: 800;
 }

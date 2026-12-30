@@ -81,9 +81,14 @@ export function makeBooklet({ kind, label, author, link }) {
   top.className = 'label'
   top.textContent = label
   cover.prepend(top)
-  const picture = document.createElement('div')
-  picture.className = 'picture'
-  cover.append(picture)
+  // The top of the cover is a block of color: the label, the title, the question and the author. The number of the
+  // lesson stands behind them.
+  const head = document.createElement('div')
+  head.className = 'head'
+  head.dataset.number = label.match(/[\d.]+$/)?.[0] ?? ''
+  const last = [...cover.children].indexOf(name)
+  head.append(...[...cover.children].slice(0, last + 1))
+  cover.prepend(head)
 
   if (kind === 'lesson') {
     addContents()

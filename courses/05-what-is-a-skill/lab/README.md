@@ -2,19 +2,6 @@
 
 **Ask a small LLM the same thing without a skill, then with a skill, and compare.**
 
-<table>
-  <tr>
-    <th align="left" width="230">Time</th>
-    <th align="left" width="230">Level</th>
-    <th align="left" width="540">You need</th>
-  </tr>
-  <tr>
-    <td>20 min</td>
-    <td>Beginner, no code to write</td>
-    <td>OpenCode, Ollama and the model, installed in the <a href="../../01-0-what-is-ai/lab/README.md#set-up">lab of lesson 1.0</a>. A text editor</td>
-  </tr>
-</table>
-
 ## Goal
 
 A team measures signals, and wants the report of each measurement in the same format. The skill is ready: you use it in OpenCode, then you
@@ -60,6 +47,8 @@ revolution, and the spectrum shows a peak at 50 Hz.
 </p>
 
 ## Set up
+
+This lab uses OpenCode, Ollama and the model, installed in the [lab of lesson 1.0](../../01-0-what-is-ai/lab/README.md#set-up).
 
 1. Copy the folder `courses/05-what-is-a-skill/lab/starter` to your desktop, and name the copy `skill-lab`.
 2. Open a terminal in `skill-lab`, and start OpenCode:

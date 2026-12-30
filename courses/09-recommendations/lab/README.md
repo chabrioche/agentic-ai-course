@@ -2,19 +2,6 @@
 
 **Write a clear request in OpenCode, then check the answer in the source file.**
 
-<table>
-  <tr>
-    <th align="left" width="230">Time</th>
-    <th align="left" width="230">Level</th>
-    <th align="left" width="540">You need</th>
-  </tr>
-  <tr>
-    <td>25 min</td>
-    <td>Beginner, no code to write</td>
-    <td>OpenCode, Ollama and the model, installed in the <a href="../../01-0-what-is-ai/lab/README.md#set-up">lab of lesson 1.0</a>. A text editor</td>
-  </tr>
-</table>
-
 ## Goal
 
 You work for a team that records the vibrations of a bridge with sensors. Your manager asks what went wrong in November, and you have a list of 12 incidents. You ask a small LLM
@@ -53,6 +40,8 @@ answer of the model.
 </p>
 
 ## Set up
+
+This lab uses OpenCode, Ollama and the model, installed in the [lab of lesson 1.0](../../01-0-what-is-ai/lab/README.md#set-up).
 
 1. Copy the folder `courses/09-recommendations/lab/starter` to your desktop, and name the copy `check-lab`.
 2. Open a terminal in `check-lab`, and start OpenCode:

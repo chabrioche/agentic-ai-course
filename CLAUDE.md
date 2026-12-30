@@ -20,7 +20,7 @@ Claude helps the author write lessons, slides, PDF handouts, code examples and l
   with the date of the news, copied from `templates/news.md`, with its line at the top of the table in `ai-news/README.md`. A note has no slides, lab or
   PDF, and it is not updated later. The author chooses the subjects before a note is written. Its images go in `docs/images/ai-news/`.
 - `templates/`: starting points for lessons, slides, labs, code instructions and news.
-- `design/`: slide layouts, diagrams and one folder per visual style. `design/pixel/` is the default.
+- `design/`: slide layouts, diagrams and one folder per visual style. `design/poster/` is the default.
 - `docs/images/NN-topic/`: images used by a topic's lesson and slides.
 - `.claude/skills/`: how to write a lesson, make slides, create a lab, write clearly and export PDFs.
 
@@ -51,9 +51,9 @@ requests. In conversation, reply in the language the author uses.
 ## Design
 
 Before making slides, a handout, a diagram or an image, read `design/README.md` for the layouts,
-booklets and diagrams, then `design/pixel/README.md` for the style. The only
-decoration is a pixel gradient, without characters, objects or emoji. It is blue in the slides and the PDFs, and each lesson has its own palette on GitHub. The logo is a small agent
-that comes out of an open box, and each lesson has its own sign above the same box: they are the only drawings. Real photos, with a free license and a credit, can
+booklets and diagrams, then `design/poster/README.md` for the style. The style follows
+the Swiss posters: black, white and one strong color, a bold typeface, a strict grid and very large numbers, without characters, objects, gradients or emoji.
+Slides and PDFs are black, white and blue, and each lesson has one full color on GitHub. The logo is a square made of four colored squares: it is the only drawing. Real photos, with a free license and a credit, can
 show an example. The style stays neutral: it must not look like the brand of an LLM vendor. Change a style in the design folder, never in one lesson or one deck.
 
 ## Accuracy

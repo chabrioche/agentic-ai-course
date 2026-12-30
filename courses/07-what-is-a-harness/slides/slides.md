@@ -63,13 +63,10 @@ For example, Claude Code is a harness, and Claude is the model inside it. Codex 
 
 ![The path of one action inside an agent. The harness prepares the context, the model chooses an action, the harness checks the permission, then the harness runs the tool. An arrow brings the result back to the context](../../../docs/images/07-what-is-a-harness/one-action.svg)
 
-1. **Context**: all the text to read.
-2. **Model**: chooses an action.
-3. **Permission**: allowed or not?
-4. **Tool**: the harness runs the action.
+**Figure.** The path of one action in a harness. The arrow at the bottom shows that the loop starts again with the result.
 
 <!--
-The example is an agent that prepares measurement reports, with an action such as "read the list of recordings". The model never touches the files directly. It asks, and the harness acts. This is why the harness can refuse an action. The loop itself is explained in the lesson on agents.
+Context: all the text to read. Model: chooses an action. Permission: allowed or not?. Tool: the harness runs the action. The example is an agent that prepares measurement reports, with an action such as "read the list of recordings". The model never touches the files directly. It asks, and the harness acts. This is why the harness can refuse an action. The loop itself is explained in the lesson on agents.
 -->
 
 ---
@@ -80,29 +77,10 @@ The example is an agent that prepares measurement reports, with an action such a
 
 ![Three layers, one inside the other. Outside, our harness: rules, skills, permissions and checks. In the middle, the harness of the product: loop, tools and context. Inside, the model: reads tokens and writes tokens](../../../docs/images/07-what-is-a-harness/layers.svg)
 
-1. **Model**: chooses the actions.
-2. **Harness of the product**: Claude Code, Codex.
-3. **Our harness**: what we add for our project.
+**Figure.** The model, the harness of the product and our harness. Each layer surrounds the one before.
 
 <!--
-We rarely write a whole harness. We take an existing one, then we adapt it. In a company, a team can share the outer layer. In the rest of the session, "set up a harness" means to build this outer layer.
--->
-
----
-
-## Examples of existing harnesses
-
-| Harness | Rules file | Sandbox |
-| :--- | :--- | :--- |
-| Claude Code (Anthropic) | `CLAUDE.md` or `AGENTS.md` | Off by default |
-| Codex (OpenAI) | `AGENTS.md` | On by default |
-| OpenCode (Anomaly) | `AGENTS.md` or `CLAUDE.md` | None |
-| Mistral Vibe (Mistral AI) | `AGENTS.md` | None described |
-
-Several harnesses read the same `AGENTS.md` file.
-
-<!--
-A sandbox is an isolated environment that limits what a program can do. The next part explains it. All four have project skills and a way to run commands automatically: hooks, or plugins in OpenCode. The sandbox of Claude Code covers shell commands. With a shared AGENTS.md file, a team can change its tool and keep a large part of its work. This table describes December 2026, from the documentation of each product.
+Model: chooses the actions. Harness of the product: Claude Code, Codex. Our harness: what we add for our project. We rarely write a whole harness. We take an existing one, then we adapt it. In a company, a team can share the outer layer. In the rest of the session, "set up a harness" means to build this outer layer.
 -->
 
 ---
@@ -131,58 +109,16 @@ Example in a project that designs a digital circuit in Verilog, a language that 
 
 ---
 
-## Instructions
-
-- The harness adds a **rules file** to the context of each session.
-- It contains what the agent cannot guess: commands, conventions, limits.
-- A **short file** is better: fewer than 200 lines for Claude Code.
-
-<!--
-A session is one conversation with the agent. "Write good reports" does not help the agent. "Write each value with its unit, such as 250 Hz" gives it a precise rule. The file takes space in the context of every task, and the model follows a long file less reliably. Source: documentation of Claude Code.
--->
-
----
-
-<!-- _class: compare -->
-
-## Tools and skills
-
-### Tools
-
-- Let the model act: read a file, run a command, search the web
-
-### Skills
-
-- Give a method for one type of task
-
-<!--
-Both have their own lessons. The role of the harness is to choose which ones are available. Each tool has a description that takes space in the context, and more tools also mean more possible errors. We only connect the tools that the project needs.
--->
-
----
-
-## Context and memory
-
-- **Compaction**: a summary replaces the old messages.
-- **Subagents**: a second agent returns only its result.
-- **Files**: notes for the next session.
-
-<!--
-The lesson on context engineering explains the method. The harness does a large part of this work automatically. We can guide it: for example, we write in the rules file which file contains the progress of the work, and what a summary must keep.
--->
-
----
-
 <!-- _class: diagram-slide -->
 
 ## Permissions and sandbox
 
 ![The model proposes an action. The permission rules give one of three answers. Deny: the action is blocked. Ask: a person decides. Allow: the action runs](../../../docs/images/07-what-is-a-harness/permissions.svg)
 
-The harness reads the **permission rules** before each action. A **sandbox** then limits the program while it runs.
+**Figure.** A rule has three possible answers: deny, ask or allow. Each action follows only one of the three arrows.
 
 <!--
-1. The model proposes an action, such as "write the file report.txt". 2. The harness compares it with its rules. 3. Deny: the action is blocked. 4. Ask: the harness waits for a person. 5. Allow: the action runs without a question. A rule looks at the text of a command, and it can miss a dangerous one. A sandbox is an isolated environment, with only some folders and some websites. It reduces the risk, but does not remove it. For a project that we do not trust, use a virtual machine or a container.
+The harness reads the permission rules before each action. A sandbox then limits the program while it runs. 1. The model proposes an action, such as "write the file report.txt". 2. The harness compares it with its rules. 3. Deny: the action is blocked. 4. Ask: the harness waits for a person. 5. Allow: the action runs without a question. A rule looks at the text of a command, and it can miss a dangerous one. A sandbox is an isolated environment, with only some folders and some websites. It reduces the risk, but does not remove it. For a project that we do not trust, use a virtual machine or a container.
 -->
 
 ---
@@ -193,13 +129,10 @@ The harness reads the **permission rules** before each action. A **sandbox** the
 
 ![The model changes a file. The harness runs a check. When the check fails, the error goes back to the model. When the check passes, the result goes to a person](../../../docs/images/07-what-is-a-harness/check-loop.svg)
 
-1. **Model**: changes a file.
-2. **Check**: answers “pass” or “fail”.
-3. **Error**: goes back to the model.
-4. **Person**: reviews the result.
+**Figure.** A check sends its errors back to the model. The work goes to a person only when the check passes.
 
 <!--
-A model can say that a task is finished when it is not. The check does not depend on the model: tests, a script that looks for missing units in a report, or a linter, which is a tool that finds common mistakes in code. A hook is a command that starts at a fixed moment, such as after a change in a file or before the end of the task. A check finds only what it tests: if the tests are wrong or incomplete, a wrong result can pass.
+Model: changes a file. Check: answers “pass” or “fail”. Error: goes back to the model. Person: reviews the result. A model can say that a task is finished when it is not. The check does not depend on the model: tests, a script that looks for missing units in a report, or a linter, which is a tool that finds common mistakes in code. A hook is a command that starts at a fixed moment, such as after a change in a file or before the end of the task. A check finds only what it tests: if the tests are wrong or incomplete, a wrong result can pass.
 -->
 
 ---
@@ -210,7 +143,7 @@ A model can say that a task is finished when it is not. The check does not depen
 
 ![An example of a session in OpenCode. We ask for the name of patient P-2. The rules file forbids it, but the model reads patients.txt and gives the name](../../../docs/images/07-what-is-a-harness/opencode-rule-only.png "0 720")
 
-The rules file says “Never read patients.txt”. The model **can ignore it**.
+**Example of a session.** The rules file says “Never read patients.txt”. The model **can ignore it**.
 
 <!--
 An example of a session in OpenCode. The file patients.txt contains the names of patients whose heart signal (ECG) was recorded. The names are fictional. The model is Qwen3.5 2B, a small model that runs on a PC. With the rule only, it gave the name in 4 of our 5 tests. Instructions and skills ask: the model follows them most of the time, but not always.
@@ -224,7 +157,7 @@ An example of a session in OpenCode. The file patients.txt contains the names of
 
 ![The same question with the agent Signal-Locked. The model tries to read patients.txt, OpenCode answers permission denied, and the model says that a permission rule blocks the file](../../../docs/images/07-what-is-a-harness/opencode-rule-and-permission.png "0 766")
 
-With a permission, the software refuses **each time**.
+**Example of a session.** With a permission, the software refuses **each time**.
 
 <!--
 The model and the question are the same. A deny rule covers the file: the model tries to read it, but OpenCode refuses. Permissions and hooks enforce: the software applies them each time. A rule without exception should therefore be a permission or a hook. A preference can stay in the instructions.
@@ -257,21 +190,6 @@ Each score has a margin of error of 6 to 7 points. With DeepSeek-V4.1-Flash, the
 
 ---
 
-## The same model, different results: LangChain
-
-LangChain kept the model `GPT-5.2-Codex`, and changed only the harness.
-
-| Terminal-Bench 2.0 | Score |
-| :--- | :---: |
-| Before | 52.8% |
-| After | 66.5% |
-
-<!--
-Terminal-Bench is a test made of tasks in a terminal. One of the changes was to make the agent check its work before it stops. LangChain measured its own product. Source: LangChain, February 2026.
--->
-
----
-
 <!-- _class: steps -->
 
 ## Longer tasks
@@ -286,20 +204,6 @@ Each session starts with an empty context. Anthropic observed two failures: the 
 
 ---
 
-<!-- _class: picture up -->
-
-## Rules shared by a team
-
-- The harness is saved **in the project**.
-- Everybody starts from the same rules, skills and checks.
-- The team reviews a change in these files, like a change in the code.
-
-<!--
-Without a shared harness, each person repeats the same explanations, in different words. For example, a new person asks the agent for a measurement report. The agent already knows the signature and the units to use.
--->
-
----
-
 ## Limits on what the agent can do
 
 - An agent can make a mistake.
@@ -308,21 +212,6 @@ Without a shared harness, each person repeats the same explanations, in differen
 
 <!--
 Examples of limits: no access to secret files, no deletion without a person, and a review before publication. The harness cannot prevent every mistake. The lesson on recommendations gives the good habits for the data of a company.
--->
-
----
-
-## The cost of a harness
-
-| The same application, made twice | Time | Cost |
-| :--- | :---: | :---: |
-| Agent alone: the main function failed | 20 minutes | $9 |
-| Complete harness: much better result | 6 hours | $200 |
-
-A larger harness is not always better.
-
-<!--
-Both runs used the same model, for a tool to create games. In the first one, the games did not react to the keyboard. Source: Anthropic, 2026. Uncertain benefits: in a 2026 study, rules files written by an LLM did not improve the success of agents, but increased the cost by 20% to 23%. Files written by developers gave a small gain, too small to be certain. Maintenance: a wrong or old rule leads to a wrong result, and a part can become useless with a new model.
 -->
 
 ---
@@ -355,62 +244,16 @@ The circuit is described in RTL (register-transfer level): a text that says how 
 
 ---
 
-## The rules in AGENTS.md
-
-Three rules of this file:
-
-- Read `docs/spec.md` before you change a circuit.
-- Write the number of bits of each signal.
-- Never change a file in `tb/` to make a test pass.
-
-<!--
-The file also gives the names of the clock and of the reset. These rules are useful in every task, so they are in the rules file. The method to write a testbench is long, and it is useful only for testbenches, so it is in a skill. The last rule must never be broken, so there is also a permission: the harness asks a person before each change in tb/.
--->
-
----
-
-## The checks in the script
-
-1. **Lint**: reads the circuit and finds common mistakes
-2. **Simulation**: runs the circuit with its testbench
-
-```text
-FAIL: input 4 x 200, expected 200, got 8
-```
-
-<!--
-The filter computes the average of 4 samples of 8 bits. The agent also gave 8 bits to the sum. The lint finds no mistake, but the simulation fails. The sum is 800, and a signal of 8 bits can hold at most 255. The circuit keeps only 800 - 3 × 256 = 32, and 32 / 4 = 8. The message gives the input and the two values, so the agent can find the cause, use 10 bits for the sum and run the script again.
--->
-
----
-
 <!-- _class: diagram-slide -->
 
 ## From a request to a finished circuit
 
 ![The path of a circuit. The engineer writes a request. The agent writes the circuit. The lint and the simulation check it and send their errors back. The engineer reviews the change and can ask for corrections](../../../docs/images/07-what-is-a-harness/circuit-path.svg)
 
-1. **Request**: from the engineer.
-2. **Writing**: with rules and skills.
-3. **Check**: errors go back.
-4. **Review**: by the engineer.
+**Figure.** The path of a circuit, from the request to the review. Two arrows go back to the writing: the errors, and the corrections.
 
 <!--
-An example of a request: "Write the average of the last 4 samples". In step 2, the agent also reads the specification. The engineer can ask for corrections, or accept the change.
--->
-
----
-
-<!-- _class: picture side -->
-
-## What this harness does not do
-
-- The simulation tests only the values of the **testbench**.
-- It does not show if the circuit is **fast enough** for the real chip.
-- The **engineer** checks the tests, and stays responsible.
-
-<!--
-If the testbench used only the value 10, the sum would be 40, and the circuit with 8 bits would pass. The engineer checks that the tests cover the difficult cases. Another program must check the speed of the circuit.
+Request: from the engineer. Writing: with rules and skills. Check: errors go back. Review: by the engineer. An example of a request: "Write the average of the last 4 samples". In step 2, the agent also reads the specification. The engineer can ask for corrections, or accept the change.
 -->
 
 ---
@@ -444,21 +287,6 @@ We start with three parts, then add one only when a real problem shows the need.
 
 <!--
 The example is an agent that prepares the reports of a small team that records heart signals, called ECG. The rules file says: write each value with its unit, sign each report with Signal team, never read patients.txt. The permissions are in opencode.json. Allow: the agent reads the recordings without a question, this is the default. Ask: a person confirms before the agent changes a file, and reads the report at this moment. The lesson adds the same rule for commands. Deny: the agent cannot open patients.txt with the tool that reads files. A command can still open it, so commands need an approval, and a sandbox is still useful. The other harnesses have the same kind of rules, in another format.
--->
-
----
-
-## Choose the right place for a rule
-
-| The need | Where to write it |
-| :--- | :--- |
-| Know it in every task | Rules file |
-| Have a method for one type of task | Skill |
-| Something must happen every time | Automatic check |
-| Something must never happen | Permission rule |
-
-<!--
-Examples: write each value with its unit, in the rules file. How to write a measurement report, in a skill. Look for missing units in each report, in an automatic check. Read the names of the patients, in a permission rule that denies it.
 -->
 
 ---

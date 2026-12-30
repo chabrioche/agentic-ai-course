@@ -2,20 +2,6 @@
 
 **Ask a generative AI on your own computer to explain and to calculate, and compare it with a rule.**
 
-<table>
-  <tr>
-    <th align="left" width="230">Time</th>
-    <th align="left" width="230">Level</th>
-    <th align="left" width="540">You need</th>
-  </tr>
-  <tr>
-    <td>20 min, plus the installation</td>
-    <td>Beginner, no code to write</td>
-    <td>A computer with 8 GB of memory, 4 GB of free disk space, and a calculator. No account, no cost, no graphics
-      card</td>
-  </tr>
-</table>
-
 ## Goal
 
 A student prepares an exercise about sine waves. The student wants to know which parts of the work a generative AI can do.
@@ -58,6 +44,8 @@ In a duration *t*, a sine wave completes *f* × *t* periods: at 50 Hz, there are
 </p>
 
 ## Set up
+
+You need a computer with 8 GB of memory and 4 GB of free disk space. There is no account to create and nothing to pay.
 
 All the labs of this course use the same two applications. You install them only once.
 
