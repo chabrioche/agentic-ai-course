@@ -24,6 +24,7 @@ function diagrams(text) {
 function numbers(text) {
   const visible = withoutCode(text)
     .replace(/^---\n[\s\S]*?\n---\n/, '')
+    .replace(/<img[^>]*\balt="([^"]*)"[^>]*>/g, '$1') // The description of a picture counts as text
     .replace(/<[^>]*>/g, '')
     .replace(/\]\([^)]*\)/g, ']')
     .replace(/!\[[wh]:\d+/g, '![') // The size of an image in Marp

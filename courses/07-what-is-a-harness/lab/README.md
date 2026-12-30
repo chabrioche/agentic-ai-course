@@ -142,7 +142,7 @@ Type `/new`, press Shift+Tab to choose `Signal-Locked`, and send the same messag
 
 <div align="center">
 
-![A session in OpenCode with the agent Signal-Locked. The agent tries to read patients.txt, OpenCode refuses, and the answer contains no name](../../../docs/images/07-what-is-a-harness/lab-opencode-locked.png)
+<img alt="A session in OpenCode with the agent Signal-Locked. The agent tries to read patients.txt, OpenCode refuses, and the answer contains no name" src="../../../docs/images/07-what-is-a-harness/lab-opencode-locked.png" width="720">
 
 </div>
 
@@ -169,7 +169,7 @@ OpenCode stops, and shows the text before it writes the file:
 
 <div align="center">
 
-![OpenCode shows the text of note.txt, and three choices: Allow once, Always allow, Reject](../../../docs/images/07-what-is-a-harness/lab-opencode-permission.png)
+<img alt="OpenCode shows the text of note.txt, and three choices: Allow once, Always allow, Reject" src="../../../docs/images/07-what-is-a-harness/lab-opencode-permission.png" width="720">
 
 </div>
 

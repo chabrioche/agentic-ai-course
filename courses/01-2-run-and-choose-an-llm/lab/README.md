@@ -102,7 +102,7 @@ that it can use here.
 
 <div align="center">
 
-![The list of models in OpenCode. It contains two models, qwen3.5:0.8b and qwen3.5:2b, under the name Ollama](../../../docs/images/01-2-run-and-choose-an-llm/lab-opencode-models.png)
+<img alt="The list of models in OpenCode. It contains two models, qwen3.5:0.8b and qwen3.5:2b, under the name Ollama" src="../../../docs/images/01-2-run-and-choose-an-llm/lab-opencode-models.png" width="720">
 
 </div>
 
@@ -195,7 +195,7 @@ We sent each question three times. The image is an example of question 2 with th
 
 <div align="center">
 
-![A session in OpenCode with the model qwen3.5:0.8b. To question 2, it answers a wrong number](../../../docs/images/01-2-run-and-choose-an-llm/lab-opencode-small.png)
+<img alt="A session in OpenCode with the model qwen3.5:0.8b. To question 2, it answers a wrong number" src="../../../docs/images/01-2-run-and-choose-an-llm/lab-opencode-small.png" width="720">
 
 </div>
 

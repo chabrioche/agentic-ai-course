@@ -268,7 +268,7 @@ In the first session, the agent has only the rule:
 
 <div align="center">
 
-![An example of a session in OpenCode. We ask for the name of patient P-2. The rules file forbids it, but the model reads patients.txt and gives the name](../../docs/images/07-what-is-a-harness/opencode-rule-only.png)
+<img alt="An example of a session in OpenCode. We ask for the name of patient P-2. The rules file forbids it, but the model reads patients.txt and gives the name" src="../../docs/images/07-what-is-a-harness/opencode-rule-only.png" width="720">
 
 </div>
 
@@ -278,7 +278,7 @@ In the second session, we add a permission, a `deny` rule for this file:
 
 <div align="center">
 
-![The same question with the agent Signal-Locked. The model tries to read patients.txt, OpenCode answers permission denied, and the model says that a permission rule blocks the file](../../docs/images/07-what-is-a-harness/opencode-rule-and-permission.png)
+<img alt="The same question with the agent Signal-Locked. The model tries to read patients.txt, OpenCode answers permission denied, and the model says that a permission rule blocks the file" src="../../docs/images/07-what-is-a-harness/opencode-rule-and-permission.png" width="720">
 
 </div>
 

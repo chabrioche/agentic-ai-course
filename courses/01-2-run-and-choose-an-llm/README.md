@@ -74,13 +74,13 @@ conversation, then in a new session.
 
 <div align="center">
 
-![An example of a session in OpenCode. We write that the main frequency of our signal is 25 Hz, then we ask for it, and the model answers 25 Hz](../../docs/images/01-2-run-and-choose-an-llm/opencode-memory.png)
+<img alt="An example of a session in OpenCode. We write that the main frequency of our signal is 25 Hz, then we ask for it, and the model answers 25 Hz" src="../../docs/images/01-2-run-and-choose-an-llm/opencode-memory.png" width="720">
 
 </div>
 
 <div align="center">
 
-![A new session, in a second tab. The same model receives the same question, and answers that it cannot determine the frequency](../../docs/images/01-2-run-and-choose-an-llm/opencode-no-memory.png)
+<img alt="A new session, in a second tab. The same model receives the same question, and answers that it cannot determine the frequency" src="../../docs/images/01-2-run-and-choose-an-llm/opencode-no-memory.png" width="720">
 
 </div>
 

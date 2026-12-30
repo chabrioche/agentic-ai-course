@@ -283,7 +283,7 @@ Here is an example in OpenCode, with Qwen3.5 2B, a small model on our own comput
 
 <div align="center">
 
-![An example of a session in OpenCode. We ask in which journal, volume and pages Shannon published Communication in the Presence of Noise. The model answers: Bell System Technical Journal, volume 27, pages 379 to 403, in 1948](../../docs/images/02-characteristics-of-an-llm/opencode-hallucination.png)
+<img alt="An example of a session in OpenCode. We ask in which journal, volume and pages Shannon published Communication in the Presence of Noise. The model answers: Bell System Technical Journal, volume 27, pages 379 to 403, in 1948" src="../../docs/images/02-characteristics-of-an-llm/opencode-hallucination.png" width="720">
 
 </div>
 

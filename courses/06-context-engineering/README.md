@@ -129,7 +129,7 @@ We attach the five files in OpenCode, and we ask for this value. The model is Qw
 
 <div align="center">
 
-![An example of a session in OpenCode. We attach five sheets, then we ask for the sampling frequency of Delta. The model answers 8 kHz, the value of the old sheet. The context has 1.9K tokens](../../docs/images/06-context-engineering/opencode-all-files.png)
+<img alt="An example of a session in OpenCode. We attach five sheets, then we ask for the sampling frequency of Delta. The model answers 8 kHz, the value of the old sheet. The context has 1.9K tokens" src="../../docs/images/06-context-engineering/opencode-all-files.png" width="720">
 
 </div>
 
@@ -137,7 +137,7 @@ The model took the value of the old sheet. We then attach only the current sheet
 
 <div align="center">
 
-![The same question with one sheet attached. The model answers that the sampling frequency is 32 kHz. The context has 536 tokens](../../docs/images/06-context-engineering/opencode-one-file.png)
+<img alt="The same question with one sheet attached. The model answers that the sampling frequency is 32 kHz. The context has 536 tokens" src="../../docs/images/06-context-engineering/opencode-one-file.png" width="720">
 
 </div>
 

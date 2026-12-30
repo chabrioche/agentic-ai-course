@@ -291,7 +291,7 @@ Qwen3.5 2B, a small model on our own computer.
 
 <div align="center">
 
-![An example of a session in OpenCode. We ask for the report of a measurement, with a file of notes. OpenCode loads the skill signal-report, then the model writes the report in three parts: Settings, Results and Problems](../../docs/images/05-what-is-a-skill/opencode-skill.png)
+<img alt="An example of a session in OpenCode. We ask for the report of a measurement, with a file of notes. OpenCode loads the skill signal-report, then the model writes the report in three parts: Settings, Results and Problems" src="../../docs/images/05-what-is-a-skill/opencode-skill.png" width="720">
 
 </div>
 

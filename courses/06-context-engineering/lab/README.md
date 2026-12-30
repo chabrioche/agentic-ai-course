@@ -107,7 +107,7 @@ Type `/new`. Attach only `@delta-2026`, then ask the same question.
 
 <div align="center">
 
-![A session in OpenCode with one sheet attached. The model answers that the sampling frequency of the microphone Delta is 32 kHz](../../../docs/images/06-context-engineering/lab-opencode-one-file.png)
+<img alt="A session in OpenCode with one sheet attached. The model answers that the sampling frequency of the microphone Delta is 32 kHz" src="../../../docs/images/06-context-engineering/lab-opencode-one-file.png" width="720">
 
 </div>
 

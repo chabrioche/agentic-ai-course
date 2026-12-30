@@ -127,7 +127,7 @@ Classify the last note, in the same format.
 
 <div align="center">
 
-![A session in OpenCode. After four examples, the model answers: hiss, high frequency](../../../docs/images/03-prompt-engineering/lab-opencode-examples.png)
+<img alt="A session in OpenCode. After four examples, the model answers: hiss, high frequency" src="../../../docs/images/03-prompt-engineering/lab-opencode-examples.png" width="720">
 
 </div>
 

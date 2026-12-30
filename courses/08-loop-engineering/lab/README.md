@@ -147,7 +147,7 @@ pass: a loop needs a limit.
 
 <div align="center">
 
-![The end of a session in OpenCode. After the first request, the command wc counts 131 words. We send this error to the agent. It rewrites the file, and the command counts 42 words](../../../docs/images/08-loop-engineering/lab-opencode-loop.png)
+<img alt="The end of a session in OpenCode. After the first request, the command wc counts 131 words. We send this error to the agent. It rewrites the file, and the command counts 42 words" src="../../../docs/images/08-loop-engineering/lab-opencode-loop.png" width="720">
 
 </div>
 
