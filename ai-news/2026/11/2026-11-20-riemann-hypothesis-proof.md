@@ -1,6 +1,6 @@
 # A proof of the Riemann hypothesis, made with Claude
 
-**2026-11-20** · Written on 2026-12-30 · [All the news](README.md)
+**2026-11-20** · Written on 2026-12-30 · [All the news](../../README.md)
 
 Levent Alpöge, a mathematician at Anthropic, announced a proof of the Riemann hypothesis, made with the model Claude. Several programs checked it and
 accept it, but no human fully understands it yet.
@@ -24,7 +24,7 @@ Here, we can trust that a result is true before we understand why. These are two
 Mathematicians want a proof that they can explain, because its ideas help to solve other problems.
 
 The same difference exists at work: code that passes its tests is not always code that the team understands. See
-[Who is responsible](../courses/09-recommendations/README.md#who-is-responsible).
+[Who is responsible](../../../courses/09-recommendations/README.md#who-is-responsible).
 
 > [!NOTE]
 > **To confirm**: on 30 December 2026, the proof is not published in a journal, and the explanations for human readers are still being written. The

@@ -1,6 +1,6 @@
 # A French certification for sustainable AI projects
 
-**2026-12-24** · Written on 2026-12-30 · [All the news](README.md)
+**2026-12-24** · Written on 2026-12-30 · [All the news](../../README.md)
 
 Lucie, a French agency that gives labels for corporate social responsibility, will offer a certification called "IA soutenable" (sustainable AI) from
 January 2027. It evaluates the purpose of a project, and not its energy use.
@@ -21,9 +21,9 @@ valid for two years.
 ## Why it matters
 
 This certification asks a useful question before the technical ones: what is this project for? It is a voluntary label. It does not replace
-the law, such as the [European AI Act](../courses/09-recommendations/README.md#the-levels-of-risk-in-european-law).
+the law, such as the [European AI Act](../../../courses/09-recommendations/README.md#the-levels-of-risk-in-european-law).
 
-It also has a clear limit: a certified project can use a lot of energy. The [energy](../courses/09-recommendations/README.md#the-energy) must be
+It also has a clear limit: a certified project can use a lot of energy. The [energy](../../../courses/09-recommendations/README.md#the-energy) must be
 evaluated separately.
 
 > [!NOTE]

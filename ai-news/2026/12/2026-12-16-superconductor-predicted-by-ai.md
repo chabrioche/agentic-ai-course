@@ -1,6 +1,6 @@
 # AI predicts a new superconductor
 
-**2026-12-16** · Written on 2026-12-30 · [All the news](README.md)
+**2026-12-16** · Written on 2026-12-30 · [All the news](../../README.md)
 
 A machine learning model predicted that a crystal of platinum, lead and bismuth is a superconductor. A laboratory made the crystal and confirmed the
 prediction.
@@ -22,7 +22,7 @@ The chemists also found three more superconductors of the same family. The resul
 ## Why it matters
 
 The AI did not replace the experiment: it helped to choose which one to do. This model is not an LLM. It is a specialized model that learned from
-measurements: see [Rules or learning](../courses/01-0-what-is-ai/README.md#rules-or-learning).
+measurements: see [Rules or learning](../../../courses/01-0-what-is-ai/README.md#rules-or-learning).
 
 The researchers also looked for the information that the model uses most. Four characteristics out of 67 were almost enough for the prediction. This
 helps people to understand the result, and not only to use it.

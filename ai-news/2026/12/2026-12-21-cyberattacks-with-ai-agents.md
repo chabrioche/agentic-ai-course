@@ -1,6 +1,6 @@
 # France warns about cyberattacks with AI agents
 
-**2026-12-21** · Written on 2026-12-30 · [All the news](README.md)
+**2026-12-21** · Written on 2026-12-30 · [All the news](../../README.md)
 
 The French State published a warning about attackers who use AI agents. It asks every organization to apply basic protections immediately.
 
@@ -34,7 +34,7 @@ These protections are not new. What changes is the time that we have to react: h
 server that is open on the internet.
 
 When we build an agent, we apply the same idea and give it only the access that it needs: see
-[Limiting what an agent can do](../courses/09-recommendations/README.md#limiting-what-an-agent-can-do).
+[Limiting what an agent can do](../../../courses/09-recommendations/README.md#limiting-what-an-agent-can-do).
 
 > [!NOTE]
 > **To confirm**: the C4 says that several incidents happened in France and that these attacks increased in 2026, but it gives no numbers. It also says

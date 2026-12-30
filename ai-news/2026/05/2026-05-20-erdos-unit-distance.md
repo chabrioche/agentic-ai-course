@@ -1,6 +1,6 @@
 # An OpenAI model disproves a conjecture from 1946
 
-**2026-05-20** · Written on 2026-12-30 · [All the news](README.md)
+**2026-05-20** · Written on 2026-12-30 · [All the news](../../README.md)
 
 An internal model of OpenAI showed that a conjecture of the mathematician Paul Erdős is false. External mathematicians checked the proof.
 
@@ -25,7 +25,7 @@ People still had an important role. They chose the problems, checked the proof, 
 result more precise.
 
 This is a good example of a useful way to work with an LLM: the model proposes, and experts check. See
-[How do you check the result?](../courses/09-recommendations/README.md#how-do-you-check-the-result)
+[How do you check the result?](../../../courses/09-recommendations/README.md#how-do-you-check-the-result)
 
 > [!NOTE]
 > **Limit**: the problem is not completely solved. We know that the grid is not the best arrangement, but we do not know the exact maximum. The model is not

@@ -1,6 +1,6 @@
 # Title of the news
 
-**YYYY-MM-DD** · Written on YYYY-MM-DD · [All the news](README.md)
+**YYYY-MM-DD** · Written on YYYY-MM-DD · [All the news](../../README.md)
 
 <!-- TODO: say what is new in one or two sentences. -->
 
