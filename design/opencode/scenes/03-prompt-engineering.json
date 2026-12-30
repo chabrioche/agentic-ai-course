@@ -1,0 +1,73 @@
+{
+  "topic": "03-prompt-engineering",
+  "pictures": {
+    "opencode-no-example": {
+      "folder": "notes",
+      "title": "Voice recording note",
+      "agent": "Chat",
+      "context": "338 (8%)",
+      "items": [
+        {
+          "user": "Classify this note about a voice recording: \"A hiss at 12 kHz covers the voice.\""
+        },
+        {
+          "answer": "**Classification:** Noise floor / interference\n\n**Reasoning:** A hiss at 12 kHz is a constant noise in the high frequencies. It covers the voice, so the recording is hard to understand.\n\n**Advice:** Check the microphone and its cable, or apply a filter."
+        },
+        {
+          "done": "9.6s · 13.1 tok/s"
+        }
+      ]
+    },
+    "opencode-examples": {
+      "folder": "notes",
+      "title": "Classify noise notes",
+      "agent": "Chat",
+      "context": "301 (7%)",
+      "items": [
+        {
+          "user": "Classify the last note, in the same format.\n\"There is a hum at 50 Hz under the voice.\" = hum, low frequency\n\"A whistle at 15 kHz is louder than the voice.\" = whistle, high frequency\n\"The wind makes a rumble at 30 Hz.\" = rumble, low frequency\n\"The voice is clear from start to end.\" = no noise\n\"A hiss at 12 kHz covers the voice.\" ="
+        },
+        {
+          "answer": "hiss, high frequency"
+        },
+        {
+          "done": "2.2s · 12.6 tok/s"
+        }
+      ]
+    },
+    "opencode-system-prompt": {
+      "folder": "exercises",
+      "title": "Sampling frequency for 4 kHz",
+      "agent": "Tutor",
+      "context": "284 (7%)",
+      "items": [
+        {
+          "user": "The highest frequency of my signal is 4 kHz. Which sampling frequency do I need?"
+        },
+        {
+          "answer": "Use the Nyquist-Shannon theorem: the sampling frequency must be more than two times the highest frequency of the signal. For your signal, you need more than **8 kHz**."
+        },
+        {
+          "done": "4.9s · 13.3 tok/s"
+        }
+      ]
+    },
+    "lab-opencode-examples": {
+      "folder": "Desktop/prompt-lab",
+      "title": "Classify noise notes",
+      "agent": "Chat",
+      "context": "301 (7%)",
+      "items": [
+        {
+          "user": "Classify the last note, in the same format.\n\"There is a hum at 50 Hz under the voice.\" = hum, low frequency\n\"A whistle at 15 kHz is louder than the voice.\" = whistle, high frequency\n\"The wind makes a rumble at 30 Hz.\" = rumble, low frequency\n\"The voice is clear from start to end.\" = no noise\n\"A hiss at 12 kHz covers the voice.\" ="
+        },
+        {
+          "answer": "hiss, high frequency"
+        },
+        {
+          "done": "2.3s · 12.4 tok/s"
+        }
+      ]
+    }
+  }
+}

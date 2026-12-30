@@ -170,7 +170,7 @@ The frequency is the number of vibrations per second, in hertz (Hz). This positi
 
 ## A request without an example
 
-![A real session of OpenCode. We ask the model to classify a note about a voice recording. It writes a long text: a classification, noise floor or interference, then its reasoning and some advice](../../../docs/images/03-prompt-engineering/opencode-no-example.png "0 684")
+![An example of a session in OpenCode. We ask the model to classify a note about a voice recording. It writes a long text: a classification, noise floor or interference, then its reasoning and some advice](../../../docs/images/03-prompt-engineering/opencode-no-example.png "0 812")
 
 This is **zero-shot**: without an example, the model invents its own categories.
 
@@ -184,7 +184,7 @@ The note to classify: "A hiss at 12 kHz covers the voice." The answer is long an
 
 ## The same request with examples
 
-![The same model receives four notes with their answer, such as hum, low frequency. For the last note, it answers: hiss, high frequency](../../../docs/images/03-prompt-engineering/opencode-examples.png)
+![The same model receives four notes with their answer, such as hum, low frequency. For the last note, it answers: hiss, high frequency](../../../docs/images/03-prompt-engineering/opencode-examples.png "0 812")
 
 This is **few-shot**: the model continues the pattern of the examples.
 
@@ -237,7 +237,7 @@ The user usually does not see the system prompt. If the two texts are in conflic
 
 ## An example with an exercise
 
-![A real session of OpenCode with the system prompt. The model gives the rule in two sentences, but it also gives the final value, 8 kHz](../../../docs/images/03-prompt-engineering/opencode-system-prompt.png)
+![An example of a session in OpenCode with the system prompt. The model gives the rule in two sentences, but it also gives the final value, 8 kHz](../../../docs/images/03-prompt-engineering/opencode-system-prompt.png "0 674")
 
 The system prompt says “Never give the final value”. The model gives the rule, but **also the value**.
 

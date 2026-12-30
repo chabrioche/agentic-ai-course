@@ -279,11 +279,11 @@ to notice, because the text is as fluent as a correct answer.
 > For example, we ask for three articles about a precise subject. The model gives three titles, with authors and dates. Two 
 > articles exist. The third one has a likely title and a known author, but nobody wrote it.
 
-Here is a real case in OpenCode, with Qwen3.5 2B, a small model on our own computer. We ask for the reference of a famous article on signals:
+Here is an example in OpenCode, with Qwen3.5 2B, a small model on our own computer. We ask for the reference of a famous article on signals:
 
 <div align="center">
 
-![A real session of OpenCode. We ask in which journal, volume and pages Shannon published Communication in the Presence of Noise. The model answers: Bell System Technical Journal, volume 27, pages 379 to 403, in 1948](../../docs/images/02-characteristics-of-an-llm/opencode-hallucination.gif)
+![An example of a session in OpenCode. We ask in which journal, volume and pages Shannon published Communication in the Presence of Noise. The model answers: Bell System Technical Journal, volume 27, pages 379 to 403, in 1948](../../docs/images/02-characteristics-of-an-llm/opencode-hallucination.png)
 
 </div>
 

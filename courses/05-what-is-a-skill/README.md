@@ -286,16 +286,16 @@ Here is what happens when we ask for the report of a measurement.
 4. **SKILL.md**: the application reads the file, and adds the instructions to the context.
 5. **Result**: the model follows the instructions, and writes the report.
 
-Here is a real session in [OpenCode](https://opencode.ai/docs/), with the skill `signal-report`. We write "Write the report of this measurement", and we add the notes. The model is
+Here is an example of a session in [OpenCode](https://opencode.ai/docs/), with the skill `signal-report`. We write "Write the report of this measurement", and we add the notes. The model is
 Qwen3.5 2B, a small model on our own computer.
 
 <div align="center">
 
-![A real session of OpenCode. We ask for the report of a measurement, with a file of notes. OpenCode loads the skill signal-report, then the model writes the report in three parts: Settings, Results and Problems](../../docs/images/05-what-is-a-skill/opencode-skill.gif)
+![An example of a session in OpenCode. We ask for the report of a measurement, with a file of notes. OpenCode loads the skill signal-report, then the model writes the report in three parts: Settings, Results and Problems](../../docs/images/05-what-is-a-skill/opencode-skill.png)
 
 </div>
 
-We did not name the skill. The model chose it from its description, and the line `Skill "signal-report"` shows when it is loaded. Here, it loaded it twice, but once is enough. The report has the three
+We did not name the skill. The model chose it from its description, and the line `Skill "signal-report"` shows when it is loaded. The report has the three
 parts of the skill, in the right order: Settings, Results and Problems.
 
 If the instructions mention another file, such as a template, the agent opens it only when it reaches this step.

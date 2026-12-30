@@ -1,0 +1,45 @@
+{
+  "topic": "09-recommendations",
+  "pictures": {
+    "opencode-invented-cause": {
+      "folder": "station",
+      "title": "Cause of the 9 November incident",
+      "agent": "Chat",
+      "context": "742 (18%)",
+      "items": [
+        {
+          "user": "@incidents.txt What caused the incident of 9 November? Answer in one sentence.",
+          "files": [
+            "incidents.txt"
+          ]
+        },
+        {
+          "answer": "The incident of 9 November was caused by a damaged sensor cable."
+        },
+        {
+          "done": "5.1s · 13.0 tok/s"
+        }
+      ]
+    },
+    "lab-opencode-incident": {
+      "folder": "Desktop/check-lab",
+      "title": "Cause of the 9 November incident",
+      "agent": "Chat",
+      "context": "742 (18%)",
+      "items": [
+        {
+          "user": "@incidents.txt What caused the incident of 9 November? Answer in one sentence.",
+          "files": [
+            "incidents.txt"
+          ]
+        },
+        {
+          "answer": "The signal was very weak on 9 November because the power supply failed."
+        },
+        {
+          "done": "5.6s · 12.7 tok/s"
+        }
+      ]
+    }
+  }
+}

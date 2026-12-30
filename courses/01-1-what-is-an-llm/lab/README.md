@@ -119,7 +119,7 @@ Send each message of the table. Type `/new` before each one, to start a new conv
 
 </div>
 
-The image is a screenshot of a real session on our computer.
+The image is an example. Your answer will be different, because the model does not write the same text each time.
 
 The word `noise` is one token. The other 169 tokens are not in your message: OpenCode adds instructions for the model, and marks
 that separate the messages. Subtract 169 from each number to obtain the tokens of the message.

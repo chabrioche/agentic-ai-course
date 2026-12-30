@@ -106,7 +106,7 @@ that it can use here.
 
 </div>
 
-The image is a screenshot of a real session on our computer.
+The image is an example of this list.
 
 The two models are under `Ollama`, the program that runs them on your computer. Press Esc to close the list.
 
@@ -191,7 +191,7 @@ and send them again. The correct answers come from the notions above.
   </tr>
 </table>
 
-We sent each question three times. The image shows question 2 with the small model.
+We sent each question three times. The image is an example of question 2 with the small model.
 
 <div align="center">
 

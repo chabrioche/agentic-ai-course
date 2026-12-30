@@ -295,17 +295,17 @@ generation.
 > In signal processing, **sampling** has another meaning: we measure a signal at regular intervals, for example 1,000 times 
 > per second. Here, the model draws a token at random, and the probabilities guide the draw.
 
-We can see this loop in a real application. Here, we ask a question to Qwen3.5 2B, a small model that runs on our own computer, in
+We can see this loop in an application. In this example, we ask a question to Qwen3.5 2B, a small model that runs on our own computer, in
 [OpenCode](https://opencode.ai/docs/):
 
 <div align="center">
 
-![A real session of OpenCode. We ask what a low-pass filter removes from a signal. The answer appears little by little, a few letters at a time](../../docs/images/01-1-what-is-an-llm/opencode-generation.gif)
+![An example of a session in OpenCode. We ask what a low-pass filter removes from a signal. The answer is not finished: it stops in the middle of the second sentence, and the bottom of the screen shows that the model is still working](../../docs/images/01-1-what-is-an-llm/opencode-generation.png)
 
 </div>
 
-The answer appears `piece by piece`, because each token is shown as soon as the model has chosen it. The last line gives the speed: 14.1 tokens per
-second.
+The answer appears `piece by piece`, because each token is shown as soon as the model has chosen it. In the picture, the model is still writing its second
+sentence. On our computer, this model writes about 14 tokens per second.
 
 The loop stops when the model produces a `special end token`, or when the text reaches a `maximum length`.
 

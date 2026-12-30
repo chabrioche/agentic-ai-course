@@ -146,7 +146,7 @@ Type `/new`, press Shift+Tab to choose `Signal-Locked`, and send the same messag
 
 </div>
 
-The image is a screenshot of a real session on our computer.
+The image is an example. Your answer will be different, because the model does not write the same text each time.
 
 **Check:** the agent says that it does not have the permission, and you see no name. In our 3 tests, the file stayed
 closed each time. The model still tries to read it, but OpenCode refuses.

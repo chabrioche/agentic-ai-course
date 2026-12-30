@@ -83,7 +83,7 @@ Rules:
 - Draw boxes with square corners. A `box-you` box has a blue border of 4, and a white box a gray border of 4, or 3 for a small box. The other boxes have
   no border.
 - Use at most 5 boxes, and 1 to 6 words in each. Label an arrow when its meaning is not obvious.
-- To show OpenCode, use a real recording of its interface: see "Recordings of OpenCode". Do not draw the interface again.
+- To show OpenCode, use a picture of its interface: see "Pictures of OpenCode". Do not draw the interface as a diagram.
 - Do not use an `id`, because two diagrams on the same page would share it.
 - Number the parts with small circles, and explain each number in a list under the diagram. A reader must
   understand the diagram without the speaker.
@@ -91,32 +91,35 @@ Rules:
 - Describe the diagram in the alt text.
 - Diagrams do not move, because moving pictures next to a text are hard to follow.
 
-## Recordings of OpenCode
+## Pictures of OpenCode
 
-A recording shows a real session of OpenCode with a local model. Use one when the reader must see something happen: an answer that
-grows, a tool that runs, a check that fails. For a structure or a comparison, a diagram is better.
+A picture of OpenCode shows an example of a session, in a terminal window on macOS. Use one when the reader must see what the application
+shows: an answer, a tool that runs, a question of permission, a check that fails. For a structure or a comparison, a diagram is better.
 
-- Record the real interface, with the script of [`recordings/`](recordings). It also explains the settings. Never draw or edit a screen. Two changes are allowed: shorten the time
-  when the model computes and nothing new appears, and cut the height of the still picture, so that its text stays readable on a slide.
-- Each recording is two files in `docs/images/NN-topic/`: `opencode-name.gif`, the animation, and `opencode-name.png`, its last screen.
-- In a lesson, show the GIF, one version for the light and the dark modes of GitHub:
+- The session is an example that we write. The interface is the one of OpenCode: [`opencode/`](opencode) draws it with the same
+  terminal, font, colors and layout as the application. Do not use an animation, and do not take a screenshot by hand.
+- Write a plausible example, adapted to the lesson: a short request, a short answer, and the numbers that the text gives.
+  A small local model makes mistakes: an example can show one, when it is the subject.
+- Never present an example as a real session. Write "an example of a session" in the text and in the alt text. In a lab, say
+  that the answer of the student will be different. A number that comes from our own tests stays in the text, with the words "in our tests".
+- Each picture is a file `docs/images/NN-topic/opencode-name.png` for a lesson, and `lab-opencode-name.png` for a lab. It has a
+  transparent background, so one file is enough for the light and the dark modes of GitHub:
 
   ```md
   <div align="center">
 
-  ![What we ask, what OpenCode does, and the result](../../docs/images/NN-topic/opencode-name.gif)
+  ![An example of a session in OpenCode. What we ask, what OpenCode does, and the result](../../docs/images/NN-topic/opencode-name.png)
 
   </div>
   ```
 
-- In slides, use the PNG in the `diagram-slide` layout, with one sentence. Its text is easy to read from far away when the picture is at least 2.5 times
-  wider than high, so about 15 lines. To show only a part of a higher picture, write the top and the bottom of this part as its title, in pixels:
-  `![...](opencode-run.png "540 1240")`. For a long session, make two slides. Do not use `split`: the text becomes too small.
-- Cut the empty area under the answer: in a booklet, a high picture goes to the next page and leaves a hole.
-- In the booklet, the export replaces the GIF with the PNG by itself.
-- Keep it calm: one idea, less than 45 seconds, and 7 seconds on the last screen. Never put two recordings side by side.
-- The text must be enough without the animation. Write in the lesson what the session shows, with the exact words and numbers of the
-  recording.
+- In slides, use the `diagram-slide` layout, with one sentence. The text is easy to read from far away when the visible part is at least
+  2 times wider than high, so about 15 lines. To show only a part of a higher picture, write the top and the bottom of this part as its title, in pixels:
+  `![...](opencode-run.png "628 1400")`. Cut under the answer, or show only the block that matters. For a long session, make two slides. Do not use `split`: the text becomes too small.
+- The window has the height of its content: an empty area would send the picture to the next page of a booklet.
+- One idea per picture. Never put two pictures side by side.
+- The text must be enough without the picture. Write in the lesson what the session shows, with the exact words and numbers of the
+  picture.
 
 ## Tables in a lesson or a lab
 

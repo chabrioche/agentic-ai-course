@@ -166,7 +166,7 @@ inside. Here the box is open: the courses open it and show what is inside.
 - **The agent is the only character**: it is a square head with two eyes, without a mouth or an expression. Do not draw it in
   another place, and do not add other characters.
 - **The logo moves**: the agent goes down into the box and comes out again, about every 9 seconds. It is the only drawing that
-  moves. The recordings of OpenCode move too, because they show a real session: see [their rules](../README.md#recordings-of-opencode). It stays still for a reader who asked their system to reduce motion, and in a PDF.
+  moves. The [pictures of OpenCode](../README.md#pictures-of-opencode) do not move. The logo stays still for a reader who asked their system to reduce motion, and in a PDF.
 - **The sign of a lesson**: each lesson has a smaller box with its own sign above it, such as a prompt for prompt engineering
   or a loop for loop engineering. The sign does not move. It is in the header of the lesson and of its lab, and in the table
   of the main README.

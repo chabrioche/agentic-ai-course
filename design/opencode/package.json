@@ -1,0 +1,13 @@
+{
+  "name": "opencode-pictures",
+  "private": true,
+  "description": "Draw example sessions of OpenCode, in a macOS terminal window",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@xterm/xterm": "^6.0.0",
+    "playwright": "^1.56.0"
+  }
+}

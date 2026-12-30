@@ -185,14 +185,14 @@ For example, we ask for three articles about a precise subject. The model gives 
 
 <!-- _class: diagram-slide -->
 
-## Hallucination: a real case
+## Hallucination: an example
 
-![A real session of OpenCode. We ask in which journal, volume and pages Shannon published Communication in the Presence of Noise. The model answers: Bell System Technical Journal, volume 27, pages 379 to 403, in 1948](../../../docs/images/02-characteristics-of-an-llm/opencode-hallucination.png)
+![An example of a session in OpenCode. We ask in which journal, volume and pages Shannon published Communication in the Presence of Noise. The model answers: Bell System Technical Journal, volume 27, pages 379 to 403, in 1948](../../../docs/images/02-characteristics-of-an-llm/opencode-hallucination.png "0 628")
 
 The answer is precise, and **false**: this article is in the *Proceedings of the IRE*, volume 37, 1949.
 
 <!--
-A real session in OpenCode, with Qwen3.5 2B. The animation is in the lesson on GitHub. The right reference is Proceedings of the IRE, volume 37, pages 10 to 21, 1949. The model gave the journal, the volume and the year of another article of Shannon, A Mathematical Theory of Communication. Nothing in the answer shows the error.
+An example of a session in OpenCode, with Qwen3.5 2B. The right reference is Proceedings of the IRE, volume 37, pages 10 to 21, 1949. The model gave the journal, the volume and the year of another article of Shannon, A Mathematical Theory of Communication. Nothing in the answer shows the error.
 -->
 
 ---

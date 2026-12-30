@@ -69,16 +69,22 @@ second, in hertz (Hz).
 2. **Between the requests**: the model keeps nothing.
 3. **Second request**: the model finds the answer in the old messages, sent again with the new question.
 
-We did this test in OpenCode, an application for the terminal, with Qwen3.5 2B, a small model on our own computer. We ask the question twice: first in the same
+Here is an example in OpenCode, an application for the terminal, with Qwen3.5 2B, a small model on our own computer. We ask the question twice: first in the same
 conversation, then in a new session.
 
 <div align="center">
 
-![A real session of OpenCode. We write that the main frequency is 25 Hz, then we ask for it, and the model answers 25 Hz. In a new session, the same model receives the same question, and answers that it cannot determine the frequency](../../docs/images/01-2-run-and-choose-an-llm/opencode-no-memory.gif)
+![An example of a session in OpenCode. We write that the main frequency of our signal is 25 Hz, then we ask for it, and the model answers 25 Hz](../../docs/images/01-2-run-and-choose-an-llm/opencode-memory.png)
 
 </div>
 
-In the first conversation, the model answers `25 Hz`. In the new session, OpenCode does not send the old messages. The same model then answers that it
+<div align="center">
+
+![A new session, in a second tab. The same model receives the same question, and answers that it cannot determine the frequency](../../docs/images/01-2-run-and-choose-an-llm/opencode-no-memory.png)
+
+</div>
+
+In the first conversation, the model answers `25 Hz`. In the new session, in the second picture, OpenCode does not send the old messages. The same model then answers that it
 "cannot determine" the frequency.
 
 > [!NOTE]

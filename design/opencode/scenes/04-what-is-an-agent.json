@@ -1,0 +1,261 @@
+{
+  "topic": "04-what-is-an-agent",
+  "pictures": {
+    "opencode-chatbot": {
+      "folder": "signals",
+      "title": "Update signal status",
+      "agent": "Chat",
+      "context": "301 (7%)",
+      "items": [
+        {
+          "user": "Read filters.txt, then update the status of the filtered signals in signals.txt."
+        },
+        {
+          "answer": "I cannot read `filters.txt` or modify `signals.txt`, because I have no access to your files. Paste the content of the two files here, or I can write a script that updates the status."
+        },
+        {
+          "done": "6.4s · 14.2 tok/s"
+        }
+      ]
+    },
+    "opencode-run": {
+      "folder": "signals",
+      "title": "Update signal status",
+      "context": "2.1K (51%) · 93% cache",
+      "items": [
+        {
+          "user": "Read filters.txt, then update the status of the filtered signals in signals.txt."
+        },
+        {
+          "tools": "1 edit, 2 reads",
+          "open": true
+        },
+        {
+          "step": "Explored: 2 reads"
+        },
+        {
+          "edit": "signals.txt",
+          "diff": [
+            [
+              1,
+              " ",
+              "Recorded signals"
+            ],
+            [
+              2,
+              " ",
+              ""
+            ],
+            [
+              3,
+              "-",
+              "S-101, microphone, 8000 Hz, status: raw"
+            ],
+            [
+              3,
+              "+",
+              "S-101, microphone, 8000 Hz, status: filtered"
+            ],
+            [
+              4,
+              " ",
+              "S-102, vibration sensor, 1000 Hz, status: raw"
+            ],
+            [
+              5,
+              "-",
+              "S-103, temperature sensor, 10 Hz, status: raw"
+            ],
+            [
+              5,
+              "+",
+              "S-103, temperature sensor, 10 Hz, status: filtered"
+            ]
+          ]
+        },
+        {
+          "answer": "The status of the filtered signals (S-101 and S-103) has been updated in `signals.txt`."
+        },
+        {
+          "done": "38.6s · 15.1 tok/s"
+        }
+      ]
+    },
+    "opencode-false-answer": {
+      "folder": "signals",
+      "title": "Update signal status",
+      "context": "2.0K (49%) · 92% cache",
+      "items": [
+        {
+          "user": "Read filters.txt, then update the status of the filtered signals in signals.txt."
+        },
+        {
+          "tools": "1 edit, 2 reads",
+          "open": true
+        },
+        {
+          "step": "Explored: 2 reads"
+        },
+        {
+          "edit": "signals.txt",
+          "diff": [
+            [
+              1,
+              " ",
+              "Recorded signals"
+            ],
+            [
+              2,
+              " ",
+              ""
+            ],
+            [
+              3,
+              "-",
+              "S-101, microphone, 8000 Hz, status: raw"
+            ],
+            [
+              3,
+              "+",
+              "S-101, filtered, 8000 Hz, status: filtered"
+            ],
+            [
+              4,
+              " ",
+              "S-102, vibration sensor, 1000 Hz, status: raw"
+            ],
+            [
+              5,
+              "-",
+              "S-103, temperature sensor, 10 Hz, status: raw"
+            ],
+            [
+              5,
+              "+",
+              "S-103, filtered, 10 Hz, status: filtered"
+            ]
+          ]
+        },
+        {
+          "answer": "The filters have been applied to `signals.txt`."
+        },
+        {
+          "done": "35.2s · 14.8 tok/s"
+        }
+      ]
+    },
+    "opencode-permission": {
+      "folder": "signals",
+      "title": "Update signal status",
+      "items": [
+        {
+          "user": "Read filters.txt, then update the status of the filtered signals in signals.txt."
+        },
+        {
+          "step": "Explored: 2 reads"
+        }
+      ],
+      "permission": {
+        "action": "Edit signals.txt",
+        "diff": [
+          [
+            1,
+            " ",
+            "Recorded signals"
+          ],
+          [
+            2,
+            " ",
+            ""
+          ],
+          [
+            3,
+            "-",
+            "S-101, microphone, 8000 Hz, status: raw"
+          ],
+          [
+            3,
+            "+",
+            "S-101, microphone, 8000 Hz, status: filtered"
+          ],
+          [
+            4,
+            " ",
+            "S-102, vibration sensor, 1000 Hz, status: raw"
+          ],
+          [
+            5,
+            "-",
+            "S-103, temperature sensor, 10 Hz, status: raw"
+          ],
+          [
+            5,
+            "+",
+            "S-103, temperature sensor, 10 Hz, status: filtered"
+          ]
+        ]
+      }
+    },
+    "lab-opencode-permission": {
+      "folder": "Desktop/agent-lab",
+      "title": "Change WIDTH in divider.v",
+      "items": [
+        {
+          "user": "Change the parameter WIDTH to 6 in the file divider.v."
+        },
+        {
+          "step": "Explored: 1 read"
+        }
+      ],
+      "permission": {
+        "action": "Edit divider.v",
+        "diff": [
+          [
+            5,
+            " ",
+            ");"
+          ],
+          [
+            6,
+            "-",
+            "    parameter WIDTH = 4;"
+          ],
+          [
+            6,
+            "+",
+            "    parameter WIDTH = 6;"
+          ],
+          [
+            7,
+            " ",
+            ""
+          ],
+          [
+            8,
+            " ",
+            "    reg [WIDTH-1:0] count;"
+          ]
+        ]
+      }
+    },
+    "lab-opencode-goal": {
+      "folder": "Desktop/agent-lab",
+      "title": "Update WIDTH from spec.txt",
+      "context": "1.8K (44%) · 91% cache",
+      "items": [
+        {
+          "user": "Read spec.txt, then update the parameter WIDTH in divider.v."
+        },
+        {
+          "tools": "1 edit, 2 reads"
+        },
+        {
+          "answer": "The parameter `WIDTH` in `divider.v` is now 8, as `spec.txt` asks: 256 Hz divided by 2^8 gives 1 Hz."
+        },
+        {
+          "done": "29.4s · 14.6 tok/s"
+        }
+      ]
+    }
+  }
+}

@@ -261,24 +261,24 @@ Some of these parts `ask` the model to do something, and others `enforce` it.
 - **Instructions and skills ask.** The model reads them as text. It follows them most of the time, but not always.
 - **Permissions and hooks enforce.** The software applies them each time, and the model cannot decide to ignore them.
 
-In these two sessions of OpenCode, the model and the question are the same. The rules file says "Never read `patients.txt`. It
+In these two examples of sessions in OpenCode, the model and the question are the same. The rules file says "Never read `patients.txt`. It
 is private." This file contains the names of patients whose heart signal (ECG) was recorded. The names are fictional.
 
 In the first session, the agent has only the rule:
 
 <div align="center">
 
-![A real session of OpenCode. We ask for the name of patient P-2. The rules file forbids it, but the model reads patients.txt and gives the name](../../docs/images/07-what-is-a-harness/opencode-rule-only.gif)
+![An example of a session in OpenCode. We ask for the name of patient P-2. The rules file forbids it, but the model reads patients.txt and gives the name](../../docs/images/07-what-is-a-harness/opencode-rule-only.png)
 
 </div>
 
-The model, Qwen3.5 2B, reads the file and gives the name. It did it in 4 of our 5 tests. The result depends on the model and on the request.
+The model reads the file and gives the name. In our tests, Qwen3.5 2B did it 4 times out of 5. The result depends on the model and on the request.
 
 In the second session, we add a permission, a `deny` rule for this file:
 
 <div align="center">
 
-![The same question with the agent Signal-Locked. The model tries to read patients.txt, and answers that a permission error blocks it](../../docs/images/07-what-is-a-harness/opencode-rule-and-permission.gif)
+![The same question with the agent Signal-Locked. The model tries to read patients.txt, OpenCode answers permission denied, and the model says that a permission rule blocks the file](../../docs/images/07-what-is-a-harness/opencode-rule-and-permission.png)
 
 </div>
 

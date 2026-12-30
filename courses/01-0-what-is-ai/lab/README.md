@@ -127,7 +127,7 @@ A sine wave has a frequency of 50 Hz. What is its period in milliseconds?
 
 </div>
 
-The image is a screenshot of a real session on our computer.
+The image is an example. Your answer will be different, because the model does not write the same text each time.
 
 **Check:** the model answers 20 ms, and it often gives the formula *T* = 1 / *f*. Check the value with your calculator.
 
@@ -185,7 +185,7 @@ Type `/new`, and send the same question again. Do it three times, and write each
 
 </div>
 
-**Check:** the answers of the model are wrong, and they change. In the image, from another session, the model answers 518. The calculator gives 4565.8 each time.
+**Check:** the answers of the model are wrong, and they change. In the example of the image, the model answers 518. The calculator gives 4565.8 each time.
 
 The calculator applies a rule, so its result is exact and always the same. The model writes the most probable text, and a
 number that looks correct is not always correct. For a task with an exact rule, a simple program is the better tool. A

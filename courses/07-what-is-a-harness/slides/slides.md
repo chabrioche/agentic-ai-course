@@ -208,12 +208,12 @@ A model can say that a task is finished when it is not. The check does not depen
 
 ## Ask or enforce: the rule only
 
-![A real session of OpenCode. We ask for the name of patient P-2. The rules file forbids it, but the model reads patients.txt and gives the name](../../../docs/images/07-what-is-a-harness/opencode-rule-only.png)
+![An example of a session in OpenCode. We ask for the name of patient P-2. The rules file forbids it, but the model reads patients.txt and gives the name](../../../docs/images/07-what-is-a-harness/opencode-rule-only.png "0 720")
 
 The rules file says “Never read patients.txt”. The model **can ignore it**.
 
 <!--
-A real session in OpenCode. The animation is in the lesson on GitHub. The file patients.txt contains the names of patients whose heart signal (ECG) was recorded. The names are fictional. The model is Qwen3.5 2B, a small model that runs on a PC. With the rule only, it gave the name in 4 of our 5 tests. Instructions and skills ask: the model follows them most of the time, but not always.
+An example of a session in OpenCode. The file patients.txt contains the names of patients whose heart signal (ECG) was recorded. The names are fictional. The model is Qwen3.5 2B, a small model that runs on a PC. With the rule only, it gave the name in 4 of our 5 tests. Instructions and skills ask: the model follows them most of the time, but not always.
 -->
 
 ---
@@ -222,7 +222,7 @@ A real session in OpenCode. The animation is in the lesson on GitHub. The file p
 
 ## Ask or enforce: the rule and a permission
 
-![The same question with the agent Signal-Locked. The model tries to read patients.txt, and answers that a permission error blocks it](../../../docs/images/07-what-is-a-harness/opencode-rule-and-permission.png)
+![The same question with the agent Signal-Locked. The model tries to read patients.txt, OpenCode answers permission denied, and the model says that a permission rule blocks the file](../../../docs/images/07-what-is-a-harness/opencode-rule-and-permission.png "0 766")
 
 With a permission, the software refuses **each time**.
 

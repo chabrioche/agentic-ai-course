@@ -260,14 +260,14 @@ Softmax converts the scores into probabilities. Drawing a token is called sampli
 
 <!-- _class: diagram-slide -->
 
-## Generation: a real answer
+## Generation: an example
 
-![A real session of OpenCode. We ask what a low-pass filter removes from a signal. The answer appears little by little, a few letters at a time](../../../docs/images/01-1-what-is-an-llm/opencode-generation.png)
+![An example of a session in OpenCode. We ask what a low-pass filter removes from a signal. The answer is not finished: it stops in the middle of the second sentence](../../../docs/images/01-1-what-is-an-llm/opencode-generation.png "0 536")
 
-The text appears **piece by piece**: here, 14.1 tokens per second.
+The text appears **piece by piece**: about 14 tokens per second on our computer.
 
 <!--
-A real session in OpenCode, with Qwen3.5 2B, a small model that runs on our own computer. The animation is in the lesson on GitHub. Each token is shown as soon as the model has chosen it.
+An example of a session in OpenCode, with Qwen3.5 2B, a small model that runs on our own computer. Each token is shown as soon as the model has chosen it.
 -->
 
 ---

@@ -111,7 +111,7 @@ Type `/new`. Attach only `@delta-2026`, then ask the same question.
 
 </div>
 
-The image is a screenshot of a real session on our computer.
+The image is an example. Your answer will be different, because the model does not write the same text each time.
 
 **Check:** the model answers 32 kHz, and the context has about 540 tokens. The model and the question did not change.
 

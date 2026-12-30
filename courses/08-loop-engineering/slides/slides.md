@@ -16,7 +16,7 @@ What is loop engineering, and when is it useful?
 Pierre Chabriel
 
 <!--
-The session defines loop engineering, presents the parts of a loop, then shows in real sessions of OpenCode why the check decides the result. It ends with a first loop and its limits. Students should know what an agent and a harness are.
+The session defines loop engineering, presents the parts of a loop, then shows with examples in OpenCode why the check decides the result. It ends with a first loop and its limits. Students should know what an agent and a harness are.
 -->
 
 ---
@@ -217,12 +217,12 @@ A loop improves a result only if something recognizes a correct one.
 
 ## The request and its check
 
-![A real session of OpenCode. We ask for 25 words or less. The agent edits the note and gives its new text. The command wc then counts 29 words](../../../docs/images/08-loop-engineering/opencode-check.png "95 940")
+![An example of a session in OpenCode. We ask for 25 words or less. The agent edits the note and gives its new text. The command wc then counts 29 words](../../../docs/images/08-loop-engineering/opencode-check.png "393 1069")
 
 The agent presents its work as finished. The command counts **29 words**.
 
 <!--
-The file note.txt describes the measurement of a vibration in 59 words. We ask for 25 words or less, with the sampling rate and the frequency of the peak. The agent presents its work as finished, but the command wc counts 29 words. The command uses no model: for the same file, it always gives the same number. A real session with Qwen3.5 2B, a small model that runs on our own computer.
+The file note.txt describes the measurement of a vibration in 59 words. We ask for 25 words or less, with the sampling rate and the frequency of the peak. The agent presents its work as finished, but the command wc counts 29 words. The command uses no model: for the same file, it always gives the same number. An example with Qwen3.5 2B, a small model that runs on our own computer.
 -->
 
 ---
@@ -231,12 +231,12 @@ The file note.txt describes the measurement of a vibration in 59 words. We ask f
 
 ## The error goes back to the agent
 
-![The same session of OpenCode. We send the error to the agent. It edits the file again, and the command wc counts 19 words](../../../docs/images/08-loop-engineering/opencode-correction.png "275 1060")
+![The rest of the same session. We send the error to the agent. It edits the file again, and the command wc counts 19 words](../../../docs/images/08-loop-engineering/opencode-correction.png "623 1299")
 
 After one round, the file has **19 words**: the check passes.
 
 <!--
-This is one round of a loop. The file now has 19 words, and the check passes. Here, a person carries the error. In another session with the same messages, the second text still had 34 words.
+This is one round of a loop. The file now has 19 words, and the check passes. Here, a person carries the error. In one of our tests with the same messages, the second text still had 34 words.
 -->
 
 ---
@@ -318,7 +318,7 @@ The command of the check is python -m pytest. The goal describes the final resul
 
 ## The loop in one request
 
-![A real session of OpenCode. One request gives the task, the check and a limit of 5 attempts](../../../docs/images/08-loop-engineering/opencode-loop.png "0 422")
+![An example of a session in OpenCode. One request gives the task, the check and a limit of 5 attempts](../../../docs/images/08-loop-engineering/opencode-loop.png "0 480")
 
 One request gives the **task**, the **check** and the **limit**.
 
@@ -332,12 +332,12 @@ The request contains the task, the check and the limit. The next slide shows wha
 
 ## The loop in one request: the result
 
-![The same session of OpenCode. The agent counts 30 words, edits the file, then counts 24 words and stops](../../../docs/images/08-loop-engineering/opencode-loop.png "425 1050")
+![The same session of OpenCode. The list of the actions shows 2 commands and 2 edits. The agent answers that the first count was 30 words, and the second one 24 words](../../../docs/images/08-loop-engineering/opencode-loop.png "485 848")
 
 The agent runs the check itself, but **the model still decides** when to stop.
 
 <!--
-The agent finds 30 words, edits the file, then finds 24 words and stops. However, the model still decides when to run the check and when to stop. In another session, with a similar request for a new file, it tried to edit the file 15 times without running the check, and we stopped it. A reliable loop puts the check and the limit outside the model.
+The agent finds 30 words, edits the file, then finds 24 words and stops. However, the model still decides when to run the check and when to stop. In one of our tests, with a similar request for a new file, it tried to edit the file 15 times without running the check, and we stopped it. A reliable loop puts the check and the limit outside the model.
 -->
 
 ---
