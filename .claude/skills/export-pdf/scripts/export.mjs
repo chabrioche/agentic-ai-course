@@ -11,7 +11,7 @@ import hljs from 'highlight.js'
 import MarkdownIt from 'markdown-it'
 import githubAlerts from 'markdown-it-github-alerts'
 import { makeBooklet } from './booklet.mjs'
-import { DEFAULT_DESIGN, ROOT, designFolder, inlineDiagrams, keepLightImages, launchBrowser, lessonNumber, readStyle } from './design.mjs'
+import { DEFAULT_DESIGN, ROOT, designFolder, inlineDiagrams, keepLightImages, launchBrowser, lessonNumber, readStyle, stopAnimations } from './design.mjs'
 import { findDifferences } from './alignment.mjs'
 import { mathBlocks } from './math.mjs'
 
@@ -62,7 +62,7 @@ async function exportBooklet(source, output, isPreview, design, { kind, label })
     highlight: (code, lang) =>
       hljs.getLanguage(lang) ? hljs.highlight(code, { language: lang }).value : '',
   }).use(githubAlerts).use(mathBlocks).use(inlineDiagrams, { folder: dirname(source) }).disable('replacements')
-  const body = md.render(keepLightImages(readSource(source, isPreview)))
+  const body = md.render(stopAnimations(keepLightImages(readSource(source, isPreview))))
   const css = readStyle(design, 'base.css') + readStyle(design, 'handout.css')
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="author" content="${AUTHOR}">
 <base href="${pathToFileURL(source)}"><style>${css}</style></head><body>${body}</body></html>`

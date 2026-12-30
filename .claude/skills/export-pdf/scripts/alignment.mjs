@@ -1,4 +1,4 @@
-// Compare the slides with their lesson: same titles in the same order, same diagrams, and no new number.
+// Compare the slides with their lesson: same titles in the same order, same diagrams and recordings, and no new number.
 // It cannot compare the meaning of the sentences.
 
 const IGNORED = ['What you will learn', 'Before you start', 'Sources']
@@ -17,7 +17,7 @@ function headings(text) {
 
 function diagrams(text) {
   // The header of a lesson and the strips between its sections are not diagrams.
-  const files = [...text.replace(/<h1>.*<\/h1>|images\/sections\/[\w-]+\.svg/g, '').matchAll(/([\w-]+)\.svg/g)].map((match) => match[1])
+  const files = [...text.replace(/<h1>.*<\/h1>|images\/sections\/[\w-]+\.svg/g, '').matchAll(/([\w-]+)\.svg|(opencode-[\w-]+)\.(?:gif|png)/g)].map((match) => match[1] ?? match[2])
   return [...new Set(files)].filter((name) => !name.endsWith('-dark'))
 }
 

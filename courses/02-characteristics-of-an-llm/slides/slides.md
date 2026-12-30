@@ -185,6 +185,20 @@ For example, we ask for three articles about a precise subject. The model gives 
 
 <!-- _class: diagram-slide -->
 
+## Hallucination: a real case
+
+![A real session of OpenCode. We ask in which journal, volume and pages Shannon published Communication in the Presence of Noise. The model answers: Bell System Technical Journal, volume 27, pages 379 to 403, in 1948](../../../docs/images/02-characteristics-of-an-llm/opencode-hallucination.png)
+
+The answer is precise, and **false**: this article is in the *Proceedings of the IRE*, volume 37, 1949.
+
+<!--
+A real session in OpenCode, with Qwen3.5 2B. The animation is in the lesson on GitHub. The right reference is Proceedings of the IRE, volume 37, pages 10 to 21, 1949. The model gave the journal, the volume and the year of another article of Shannon, A Mathematical Theory of Communication. Nothing in the answer shows the error.
+-->
+
+---
+
+<!-- _class: diagram-slide -->
+
 ## Where the facts come from
 
 ![Three cases enter the model. A fact in the context, such as a value in the datasheet, gives a usually correct answer. A fact that is frequent in training, such as the unit of frequency, also does. A rare or missing fact, such as the birthday of a colleague, brings a risk of hallucination](../../../docs/images/02-characteristics-of-an-llm/fact-sources.svg)

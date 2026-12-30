@@ -1,0 +1,13 @@
+{
+  "columns": 92,
+  "rows": 46,
+  "steps": [
+    ["sleep", 1],
+    ["type", "Read filters.txt, then update the status of the filtered signals in signals.txt."],
+    ["key", "enter"],
+    ["agree", 60],
+    ["sleep", 2],
+    ["open"],
+    ["sleep", 1]
+  ]
+}

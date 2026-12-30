@@ -76,15 +76,36 @@ Rules:
 - Draw boxes with square corners. A `box-you` box has a blue border of 4, and a white box a gray border of 4, or 3 for a small box. The other boxes have
   no border.
 - Use at most 5 boxes, and 1 to 6 words in each. Label an arrow when its meaning is not obvious.
-- To show a program in a terminal, use a still image of a real session, in the colors of the design, with a light and a dark
-  version. Example: [`lab-opencode-tokens.svg`](../docs/images/01-2-run-and-choose-an-llm/lab-opencode-tokens.svg). Do not add
-  `class="diagram"` to it.
+- To show OpenCode, use a real recording of its interface: see "Recordings of OpenCode". Do not draw the interface again.
 - Do not use an `id`, because two diagrams on the same page would share it.
 - Number the parts with small circles, and explain each number in a list under the diagram. A reader must
   understand the diagram without the speaker.
 - Center the titles and the content of a diagram inside their frame.
 - Describe the diagram in the alt text.
-- Diagrams and images of terminals do not move, because moving pictures next to a text are hard to follow.
+- Diagrams do not move, because moving pictures next to a text are hard to follow.
+
+## Recordings of OpenCode
+
+A recording shows a real session of OpenCode with a local model. Use one when the reader must see something happen: an answer that
+grows, a tool that runs, a check that fails. For a structure or a comparison, a diagram is better.
+
+- Record the real interface, with the script of [`recordings/`](recordings). It also explains the settings. Never draw or edit a screen. The only change allowed is to
+  shorten the time when the model computes and nothing new appears.
+- Each recording is two files in `docs/images/NN-topic/`: `opencode-name.gif`, the animation, and `opencode-name.png`, its last screen.
+- In a lesson, show the GIF, one version for the light and the dark modes of GitHub:
+
+  ```md
+  <div align="center">
+
+  ![What we ask, what OpenCode does, and the result](../../docs/images/NN-topic/opencode-name.gif)
+
+  </div>
+  ```
+
+- In slides, use the PNG. In the booklet, the export replaces the GIF with the PNG by itself.
+- Keep it calm: one idea, less than 45 seconds, and 7 seconds on the last screen. Never put two recordings side by side.
+- The text must be enough without the animation. Write in the lesson what the session shows, with the exact words and numbers of the
+  recording.
 
 ## Tables in a lesson or a lab
 

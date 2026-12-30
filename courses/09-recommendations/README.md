@@ -62,7 +62,19 @@ consequence of an error, the stronger the check must be.
 
 ### Why we miss the errors
 
-An LLM writes a false statement in the same confident style as a true one. In addition, people tend to trust the suggestion 
+An LLM writes a false statement in the same confident style as a true one. In this session of OpenCode, the file lists 12 incidents of a measurement station. For
+the incident of 9 November, it gives no cause: "The problem disappeared before the team could look at it."
+
+<div align="center">
+
+![A real session of OpenCode. We attach the file incidents.txt and ask what caused the incident of 9 November. The model answers: a sensor cable was damaged](../../docs/images/09-recommendations/opencode-invented-cause.gif)
+
+</div>
+
+The answer is short, clear and `false`. The model, Qwen3.5 2B, took the cause of another incident. It gave this answer in 4 of our 7 sessions. We see the error only if we
+open the file.
+
+In addition, people tend to trust the suggestion 
 of a machine, even when it is wrong. This tendency is called **automation bias**.
 
 > For example, in a 2025 trial, 44 doctors diagnosed medical cases with the help of ChatGPT. All had followed a 20-hour

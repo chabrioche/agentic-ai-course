@@ -99,8 +99,8 @@ inside. Here the box is open: the courses open it and show what is inside.
 
 - **The agent is the only character**: it is a square head with two eyes, without a mouth or an expression. Do not draw it in
   another place, and do not add other characters.
-- **The logo moves**: the agent goes down into the box and comes out again, about every 9 seconds. It is the only picture that
-  moves. It stays still for a reader who asked their system to reduce motion, and in a PDF.
+- **The logo moves**: the agent goes down into the box and comes out again, about every 9 seconds. It is the only drawing that
+  moves. The recordings of OpenCode move too, because they show a real session: see [their rules](../README.md#recordings-of-opencode). It stays still for a reader who asked their system to reduce motion, and in a PDF.
 - **The sign of a lesson**: each lesson has a smaller box with its own sign above it, such as a prompt for prompt engineering
   or a loop for loop engineering. The sign does not move. It is in the header of the lesson and of its lab, and in the table
   of the main README.
@@ -116,7 +116,7 @@ The pictures are drawn by a script, square by square, so there is no image to lo
 In the slides, the booklets and the strips, the squares are large and each one takes the color of its place, with a small
 random difference from its neighbors. In the headers, the squares are small and the colors make flat bands, one above the
 other: the edge of a band goes up and down by steps, and no square stands alone. The result is the same each time the script
-runs. Pictures do not move, except the logo.
+runs. These pictures do not move, except the logo.
 
 - **Openings**: each part of a presentation opens on a gradient that comes from another side. The export chooses them in order.
 - **Covers**: the gradient rises from the bottom, on the title slide and on the booklets.

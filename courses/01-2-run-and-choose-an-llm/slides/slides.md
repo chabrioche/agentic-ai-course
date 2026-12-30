@@ -72,6 +72,20 @@ The example is the vibration of a machine. The frequency is the number of vibrat
 
 ---
 
+<!-- _class: diagram-slide -->
+
+## A model without memory: a real test
+
+![A real session of OpenCode. We write that the main frequency is 25 Hz, then we ask for it, and the model answers 25 Hz. In a new session, the same model receives the same question, and answers that it cannot determine the frequency](../../../docs/images/01-2-run-and-choose-an-llm/opencode-no-memory.png)
+
+In a **new session**, the old messages are not sent. The same model cannot answer.
+
+<!--
+A real session in OpenCode, with Qwen3.5 2B. The animation is in the lesson on GitHub. In the first conversation, the model answered 25 Hz. In the new session, the question is the same, but the first message is not in the context.
+-->
+
+---
+
 <!-- _class: section -->
 
 # Where does a model run?
