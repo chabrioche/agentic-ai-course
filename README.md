@@ -109,7 +109,7 @@ Each topic has its own folder in [`courses/`](courses), with the same content:
   lab needs one.
 
 All the lessons are ready. The first topic has three lessons: 1.0 presents AI, 1.1 explains how an LLM works, and 1.2 explains
-how to run and choose one. Lessons 1.2 to 7 and 9 each have a lab, in the `lab/` folder of the lesson.
+how to run and choose one. Each lesson has a lab, in its `lab/` folder. A lab uses a small model on your own computer, in OpenCode.
 
 ## License
 

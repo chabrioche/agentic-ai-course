@@ -9,9 +9,9 @@
     <th align="left" width="540">You need</th>
   </tr>
   <tr>
-    <td>25 min, plus the download</td>
-    <td>Beginner, no code</td>
-    <td>A computer with 8 GB of memory, and 3 GB of free disk space for the model. No account, no cost</td>
+    <td>25 min</td>
+    <td>Beginner, no code to write</td>
+    <td>OpenCode, Ollama and the model, installed in the <a href="../../01-0-what-is-ai/lab/README.md#set-up">lab of lesson 1.0</a>. A text editor</td>
   </tr>
 </table>
 
@@ -20,11 +20,18 @@
 A team records voices, and each recording can contain a noise. The team wants to know which noise it must remove. You write the
 requests in OpenCode, and you compare the answers.
 
-Read the [lesson](../README.md) first. You also need two notions of signal processing:
+Read the [lesson](../README.md) first.
 
-- The **frequency** is the number of vibrations per second. Its unit is the hertz (Hz), and 1 kHz is 1,000 Hz. A deep sound has a low
-  frequency, and a sharp sound has a high frequency.
-- A **noise** is a signal that we do not want. In this lab, the voice is between 100 Hz and 8 kHz, and the noises are below or above it.
+<p>
+  <img alt="" src="../../../docs/images/sections/section-1.svg" width="100%">
+</p>
+
+## Notions used in this lab
+
+**Signal processing: frequency and noise.** A sound is a vibration of the air. Its **frequency** is the number of vibrations
+per second. The unit is the hertz (Hz), and 1 kHz is 1,000 Hz. A deep sound has a low frequency, and a sharp sound has a high
+frequency. A **noise** is a signal that we do not want. In this lab, the voice is between 100 Hz and 8 kHz, and the noises are
+below or above it.
 
 <div align="center">
 
@@ -33,28 +40,38 @@ Read the [lesson](../README.md) first. You also need two notions of signal proce
 
 </div>
 
+A noise outside the frequencies of the voice is easy to remove: a **filter** reduces the frequencies below or above a limit,
+and keeps the voice.
+
+**Physics: where the noises come from.** Each noise of the lab has a physical cause:
+
+- A **hum** at 50 Hz comes from the electric network. In Europe, its voltage changes direction 50 times per second, and
+  badly protected cables add this frequency to the recording. In North America, the network works at 60 Hz.
+- A **rumble** is a very deep noise, for example from the wind on the microphone.
+- A **hiss** and a **whistle** are sharp noises from electronic devices, such as an amplifier or an old screen.
+
+The human ear hears from about 20 Hz to 20 kHz, so all these noises are audible.
+
 <p>
-  <img alt="" src="../../../docs/images/sections/section-1.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-2.svg" width="100%">
 </p>
 
 ## Set up
 
-1. Install Ollama and OpenCode, as in the [lab of lesson 1.2](../../01-2-run-and-choose-an-llm/lab/README.md#set-up).
-2. Open a terminal in the folder `courses/03-prompt-engineering/lab/starter`.
-3. Download the model (2.7 GB), then start OpenCode:
+1. Copy the folder `courses/03-prompt-engineering/lab/starter` to your desktop, and name the copy `prompt-lab`.
+2. Open a terminal in `prompt-lab`, and start OpenCode:
 
 ```bash
-ollama pull qwen3.5:2b
 opencode
 ```
 
 **Check:** the line under the text field shows `Chat · qwen3.5:2b`.
 
 > [!WARNING]
-> Always start OpenCode from the `starter/` folder. Its file `opencode.json` allows only the model of your computer.
+> Always start OpenCode from `prompt-lab`. Its file `opencode.json` allows only the models of your computer.
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-2.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-3.svg" width="100%">
 </p>
 
 ## Step 1: make a vague request clear
@@ -84,7 +101,7 @@ Compare lines 3 and 5 with the file. Recording 5 has a noise without a frequency
 model often writes "unknown" there too. Our request did not say what to write in this case.
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-3.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-4.svg" width="100%">
 </p>
 
 ## Step 2: add examples
@@ -110,17 +127,16 @@ Classify the last note, in the same format.
 
 <div align="center">
 
-![A session in OpenCode. After four examples, the model answers: hiss, high frequency](../../../docs/images/03-prompt-engineering/opencode-examples.svg#gh-light-mode-only)
-![A session in OpenCode. After four examples, the model answers: hiss, high frequency](../../../docs/images/03-prompt-engineering/opencode-examples-dark.svg#gh-dark-mode-only)
+![A session in OpenCode. After four examples, the model answers: hiss, high frequency](../../../docs/images/03-prompt-engineering/lab-opencode-examples.png)
 
 </div>
 
-The image comes from a real session. We changed the colors, so your screen looks different.
+The image is a screenshot of a real session on our computer.
 
 **Check:** the answer is `hiss, high frequency`. You did not explain the format: the model found it in the examples.
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-4.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-5.svg" width="100%">
 </p>
 
 ## Step 3: test the prompt, and change one thing
@@ -166,11 +182,9 @@ the change did not create a new error.
 > Type `/new`, then press Shift+Tab to choose the agent `Tutor`. Its [system prompt](../README.md#what-is-a-system-prompt) says "Never give the final value". Ask
 > `The highest frequency of my signal is 4 kHz. Which sampling frequency do I need?` The model often gives the value, 8 kHz: a
 > system prompt is not a protection.
->
-> To remove the model from your computer, use `ollama rm qwen3.5:2b`.
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-5.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-6.svg" width="100%">
 </p>
 
 ## Key points
@@ -181,5 +195,5 @@ the change did not create a new error.
 
 ## Sources
 
-- [Qwen3.5 on Ollama](https://ollama.com/library/qwen3.5), checked on 2026-12-29
+- [Qwen3.5 on Ollama](https://ollama.com/library/qwen3.5), checked on 2026-12-30
 - [OpenCode documentation](https://opencode.ai/docs/), checked on 2026-12-27

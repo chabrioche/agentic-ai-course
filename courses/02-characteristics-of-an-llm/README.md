@@ -126,7 +126,7 @@ the model must read `more tokens`, so the answer is slower and more expensive.
 
 > [!NOTE]
 > A model that we run on our own computer often has a much smaller window, because the context also takes memory. We see
-> the effect in the [lab of lesson 1.2](../01-2-run-and-choose-an-llm/lab/README.md).
+> the effect in the [lab](lab/README.md).
 
 ### Long contexts
 

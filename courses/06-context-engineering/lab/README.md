@@ -9,9 +9,9 @@
     <th align="left" width="540">You need</th>
   </tr>
   <tr>
-    <td>25 min, plus the download</td>
-    <td>Beginner, no code</td>
-    <td>A computer with 8 GB of memory, and 3 GB of free disk space for the model. No account, no cost</td>
+    <td>25 min</td>
+    <td>Beginner, no code to write</td>
+    <td>OpenCode, Ollama and the model, installed in the <a href="../../01-0-what-is-ai/lab/README.md#set-up">lab of lesson 1.0</a>. A text editor</td>
   </tr>
 </table>
 
@@ -20,8 +20,16 @@
 A laboratory has four microphones, and a measurement sheet for each one. The microphone Delta has two sheets: an old one of 2023, and the current one of
 2026. You look for its sampling frequency, always with the same question.
 
-Read the [lesson](../README.md) first. You also need one notion of signal processing. To store a sound, a computer measures the signal many times per second.
-The number of measurements per second is the **sampling frequency**.
+Read the [lesson](../README.md) first.
+
+<p>
+  <img alt="" src="../../../docs/images/sections/section-1.svg" width="100%">
+</p>
+
+## Notions used in this lab
+
+**Signal processing: the sampling frequency.** To store a sound, a computer measures the signal many times per second. Each
+measurement is a **sample**, and the number of samples per second is the **sampling frequency**.
 
 <div align="center">
 
@@ -30,31 +38,44 @@ The number of measurements per second is the **sampling frequency**.
 
 </div>
 
-If we use the wrong value, all the frequencies that we calculate are false. For example, a tone of 1,000 Hz recorded at 32 kHz becomes a tone of
-250 Hz if we read the file at 8 kHz.
+The **sampling theorem** gives the limit: the sampling frequency *f*<sub>s</sub> must be more than two times the highest frequency
+*f*<sub>max</sub> of the signal.
+
+```math
+f_s > 2 \times f_{\text{max}}
+```
+
+At 8 kHz, we record the frequencies below 4 kHz. At 32 kHz, we record the frequencies below 16 kHz. A frequency above the limit
+is not lost: it appears as a false low frequency in the recording. For this reason, a low-pass filter removes the high
+frequencies before the sampling.
+
+If we read a file with the wrong sampling frequency, all the frequencies that we calculate are false. For example, a tone of
+1,000 Hz recorded at 32 kHz becomes a tone of 250 Hz if we read the file at 8 kHz.
+
+**Acoustics: the frequencies of sounds.** The human ear hears from about 20 Hz to 20 kHz. The voice on a telephone uses only
+300 Hz to 3,400 Hz, so 8 kHz is enough for it. The sound of a machine can contain much higher frequencies, and needs a higher
+sampling frequency.
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-1.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-2.svg" width="100%">
 </p>
 
 ## Set up
 
-1. Install Ollama and OpenCode, as in the [lab of lesson 1.2](../../01-2-run-and-choose-an-llm/lab/README.md#set-up).
-2. Open a terminal in the folder `courses/06-context-engineering/lab/starter`.
-3. Download the model (2.7 GB), then start OpenCode:
+1. Copy the folder `courses/06-context-engineering/lab/starter` to your desktop, and name the copy `context-lab`.
+2. Open a terminal in `context-lab`, and start OpenCode:
 
 ```bash
-ollama pull qwen3.5:2b
 opencode
 ```
 
 **Check:** the line under the text field shows `Chat · qwen3.5:2b`.
 
 > [!WARNING]
-> Always start OpenCode from the `starter/` folder. Its file `opencode.json` allows only the model of your computer.
+> Always start OpenCode from `context-lab`. Its file `opencode.json` allows only the models of your computer.
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-2.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-3.svg" width="100%">
 </p>
 
 ## Step 1: give all the files
@@ -75,7 +96,7 @@ Type `/new`, and do the same thing again. Without a graphics card, the first ans
 In our 8 tests, the model gave only the old value, 8 kHz, 6 times. Twice, it gave several values without choosing.
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-3.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-4.svg" width="100%">
 </p>
 
 ## Step 2: give only the useful file
@@ -86,17 +107,16 @@ Type `/new`. Attach only `@delta-2026`, then ask the same question.
 
 <div align="center">
 
-![A session in OpenCode with one sheet attached. The model answers that the sampling frequency of the microphone Delta is 32 kHz](../../../docs/images/06-context-engineering/opencode-one-file.svg#gh-light-mode-only)
-![A session in OpenCode with one sheet attached. The model answers that the sampling frequency of the microphone Delta is 32 kHz](../../../docs/images/06-context-engineering/opencode-one-file-dark.svg#gh-dark-mode-only)
+![A session in OpenCode with one sheet attached. The model answers that the sampling frequency of the microphone Delta is 32 kHz](../../../docs/images/06-context-engineering/lab-opencode-one-file.png)
 
 </div>
 
-The image comes from a real session. We changed the colors, so your screen looks different.
+The image is a screenshot of a real session on our computer.
 
 **Check:** the model answers 32 kHz, and the context has about 540 tokens. The model and the question did not change.
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-4.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-5.svg" width="100%">
 </p>
 
 ## Step 3: let the agent choose the file
@@ -120,7 +140,7 @@ Type `/new`, and ask the same question again.
 **Check:** the agent answers 32 kHz. In our tests, it was correct 8 times out of 8. We changed only the names of the files.
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-5.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-6.svg" width="100%">
 </p>
 
 ## Step 4: keep the result for the next session
@@ -130,7 +150,7 @@ Type `/new`, and ask the same question again.
 A new conversation starts with an empty context. Press Shift+Tab to come back to `Chat`, type `/new`, and ask the question without a file. The model
 cannot know the answer.
 
-With a text editor, create the file `notes.md` in the folder `starter/`:
+With a text editor, create the file `notes.md` in the folder `context-lab`:
 
 ```markdown
 # Sampling frequencies
@@ -150,11 +170,9 @@ Type `/new`, attach `@notes`, and ask the question again.
 > **Go further**
 >
 > Find the values of the three other microphones with the agent `Reader`, one conversation for each. Compare each value with its sheet, then add it to `notes.md`.
->
-> To remove the model from your computer, use `ollama rm qwen3.5:2b`.
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-6.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-7.svg" width="100%">
 </p>
 
 ## Key points
@@ -165,5 +183,5 @@ Type `/new`, attach `@notes`, and ask the question again.
 
 ## Sources
 
-- [Qwen3.5 on Ollama](https://ollama.com/library/qwen3.5), checked on 2026-12-29
+- [Qwen3.5 on Ollama](https://ollama.com/library/qwen3.5), checked on 2026-12-30
 - [OpenCode documentation](https://opencode.ai/docs/), checked on 2026-12-27

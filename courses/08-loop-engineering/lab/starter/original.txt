@@ -1,0 +1,6 @@
+On Tuesday we worked on the temperature sensor of the oven, because its signal was very noisy and the display changed all the time, which was annoying for the operators.
+We decided to use a moving average filter, since it is simple to program and everybody in the team understands how it works.
+The filter replaces each value with the mean of the last 8 samples, so the fast changes of the noise become much smaller, and the slow change of the temperature stays visible.
+The sensor has a sampling rate of 100 Hz, which is more than enough for a temperature.
+After the filter, the display is stable, but it reacts a little later when the temperature really changes.
+We will check the result again next week with the operators.
