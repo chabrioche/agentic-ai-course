@@ -2,19 +2,6 @@
 
 **Ask a model not to read a private file, then block the file, and compare.**
 
-<table>
-  <tr>
-    <th align="left" width="230">Time</th>
-    <th align="left" width="230">Level</th>
-    <th align="left" width="540">You need</th>
-  </tr>
-  <tr>
-    <td>20 min</td>
-    <td>Beginner, no code to write</td>
-    <td>OpenCode, Ollama and the model, installed in the <a href="../../01-0-what-is-ai/lab/README.md#set-up">lab of lesson 1.0</a>.</td>
-  </tr>
-</table>
-
 ## Goal
 
 A hospital laboratory records heart signals. The list of recordings can be shared, but the names of the patients are
@@ -59,6 +46,8 @@ two peaks.
 </p>
 
 ## Set up
+
+This lab uses OpenCode, Ollama and the model, installed in the [lab of lesson 1.0](../../01-0-what-is-ai/lab/README.md#set-up).
 
 1. Copy the folder `courses/07-what-is-a-harness/lab/starter` to your desktop, and name the copy `harness-lab`. Outside this
    repository, the agent does not read the rules of the course.

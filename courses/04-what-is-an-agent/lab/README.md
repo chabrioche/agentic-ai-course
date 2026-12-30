@@ -2,20 +2,6 @@
 
 **Send the same request to a chatbot and to an agent, and watch the agent change a Verilog file.**
 
-<table>
-  <tr>
-    <th align="left" width="230">Time</th>
-    <th align="left" width="230">Level</th>
-    <th align="left" width="540">You need</th>
-  </tr>
-  <tr>
-    <td>20 min</td>
-    <td>Beginner, no code to write</td>
-    <td>OpenCode, Ollama and the model, installed in the <a href="../../01-0-what-is-ai/lab/README.md#set-up">lab of lesson 1.0</a>.
-      A text editor</td>
-  </tr>
-</table>
-
 ## Goal
 
 A sensor board needs a slow clock, and a small Verilog file describes the circuit that makes it. You ask an LLM to change one
@@ -68,6 +54,8 @@ With a clock of 256 Hz and `WIDTH = 4`, the slow clock has a frequency of 256 / 
 </p>
 
 ## Set up
+
+This lab uses OpenCode, Ollama and the model, installed in the [lab of lesson 1.0](../../01-0-what-is-ai/lab/README.md#set-up).
 
 1. Copy the folder `courses/04-what-is-an-agent/lab/starter` to your desktop, and name the copy `agent-lab`. The model is very
    small, and it finds the files more easily in a folder with a short path.

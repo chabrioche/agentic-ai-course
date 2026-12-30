@@ -2,20 +2,6 @@
 
 **Do the rounds of a loop by hand: ask, check with a command, and send the error back to the agent.**
 
-<table>
-  <tr>
-    <th align="left" width="230">Time</th>
-    <th align="left" width="230">Level</th>
-    <th align="left" width="540">You need</th>
-  </tr>
-  <tr>
-    <td>25 min</td>
-    <td>Beginner, no code to write</td>
-    <td>OpenCode, Ollama and the model, installed in the <a href="../../01-0-what-is-ai/lab/README.md#set-up">lab of lesson 1.0</a>.
-      A text editor</td>
-  </tr>
-</table>
-
 ## Goal
 
 A team wrote a long note about the filter of a temperature sensor. The note must fit on a small screen of the factory, so it
@@ -65,6 +51,8 @@ The loop of this lab has the same parts:
 </p>
 
 ## Set up
+
+This lab uses OpenCode, Ollama and the model, installed in the [lab of lesson 1.0](../../01-0-what-is-ai/lab/README.md#set-up).
 
 1. Copy the folder `courses/08-loop-engineering/lab/starter` to your desktop, and name the copy `loop-lab`.
 2. Open a terminal in `loop-lab`, and start OpenCode:

@@ -2,19 +2,6 @@
 
 **Ask the same question with different files, and see how the context changes the answer.**
 
-<table>
-  <tr>
-    <th align="left" width="230">Time</th>
-    <th align="left" width="230">Level</th>
-    <th align="left" width="540">You need</th>
-  </tr>
-  <tr>
-    <td>25 min</td>
-    <td>Beginner, no code to write</td>
-    <td>OpenCode, Ollama and the model, installed in the <a href="../../01-0-what-is-ai/lab/README.md#set-up">lab of lesson 1.0</a>. A text editor</td>
-  </tr>
-</table>
-
 ## Goal
 
 A laboratory has four microphones, and a measurement sheet for each one. The microphone Delta has two sheets: an old one of 2023, and the current one of
@@ -63,6 +50,8 @@ sampling frequency.
 </p>
 
 ## Set up
+
+This lab uses OpenCode, Ollama and the model, installed in the [lab of lesson 1.0](../../01-0-what-is-ai/lab/README.md#set-up).
 
 1. Copy the folder `courses/06-context-engineering/lab/starter` to your desktop, and name the copy `context-lab`.
 2. Open a terminal in `context-lab`, and start OpenCode:

@@ -2,20 +2,6 @@
 
 **Run two models of different sizes on your own computer, and choose one for a task.**
 
-<table>
-  <tr>
-    <th align="left" width="230">Time</th>
-    <th align="left" width="230">Level</th>
-    <th align="left" width="540">You need</th>
-  </tr>
-  <tr>
-    <td>25 min, plus one download</td>
-    <td>Beginner, no code to write</td>
-    <td>OpenCode, Ollama and the first model, installed in the <a href="../../01-0-what-is-ai/lab/README.md#set-up">lab of lesson 1.0</a>.
-      2 GB of free disk space for the second model</td>
-  </tr>
-</table>
-
 ## Goal
 
 A laboratory records sounds, and its recordings must stay on its own computers. It wants an assistant that answers questions
@@ -74,6 +60,9 @@ The files that you download are a little larger, 2.7 GB and 1.3 GB, because they
 </p>
 
 ## Set up
+
+This lab uses OpenCode, Ollama and the first model, installed in the [lab of lesson 1.0](../../01-0-what-is-ai/lab/README.md#set-up).
+The second model needs 2 GB of free disk space.
 
 1. Copy the folder `courses/01-2-run-and-choose-an-llm/lab/starter` to your desktop, and name the copy `model-lab`.
 2. Open a terminal in `model-lab`. Download the second model (1.3 GB), then start OpenCode:
