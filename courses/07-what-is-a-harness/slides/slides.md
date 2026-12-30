@@ -99,10 +99,10 @@ We rarely write a whole harness. We take an existing one, then we adapt it. In a
 | OpenCode (Anomaly) | `AGENTS.md` or `CLAUDE.md` | None |
 | Mistral Vibe (Mistral AI) | `AGENTS.md` | None described |
 
-The names change, but the parts are almost the same.
+Several harnesses read the same `AGENTS.md` file.
 
 <!--
-A sandbox is an isolated environment that limits what a program can do. The next part explains it. All four have project skills and a way to run commands automatically: hooks, or plugins in OpenCode. The sandbox of Claude Code covers shell commands. Several harnesses read the same AGENTS.md file, so a team can change its tool and keep a large part of its work. This table describes December 2026, from the documentation of each product.
+A sandbox is an isolated environment that limits what a program can do. The next part explains it. All four have project skills and a way to run commands automatically: hooks, or plugins in OpenCode. The sandbox of Claude Code covers shell commands. With a shared AGENTS.md file, a team can change its tool and keep a large part of its work. This table describes December 2026, from the documentation of each product.
 -->
 
 ---

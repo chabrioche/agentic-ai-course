@@ -2,9 +2,8 @@
 
 **What do you need to run an LLM, and how do you choose one?**
 
-An LLM is a file of `parameters`. To use it, we need an `application` and a computer that is powerful enough. 
-This lesson follows [What is an LLM?](../01-1-what-is-an-llm/README.md), and presents these two needs. 
-It then compares the types of models, and what they cost.
+An LLM is a file of `parameters`. To use it, we need an `application` and a computer that is powerful enough. This
+lesson presents these two needs, then compares the types of models and their cost.
 
 ## What you will learn
 
@@ -32,8 +31,7 @@ A model only reads and writes tokens. An application calls the model, and adds t
 
 ### The role of each part
 
-For example, ChatGPT is not a model. It is an application that calls a model, and adds instructions, memory and tools. 
-The diagram shows the role of each part.
+For example, ChatGPT is not a model. It is an application that calls a model, and adds instructions, memory and tools.
 
 <div align="center">
 
@@ -43,10 +41,10 @@ The diagram shows the role of each part.
 </div>
 
 1. **User**: writes a request in the application, not directly to the model.
-2. **Model**: receives tokens and produces tokens. It does nothing else.
+2. **Model**: receives tokens and produces tokens.
 3. **Memory**: text saved by the application. The application adds it to the text sent to the model when it is useful.
-4. **Tools**: functions run by the application, such as a web search. The model asks for a tool, the application runs it, 
-   and the result is added to the text that the model reads.
+4. **Tools**: functions run by the application, such as a web search. The model asks for a tool, the application runs
+   it, and the result is added to the text that the model reads.
 
 ### A model without memory
 
@@ -64,9 +62,8 @@ second, in hertz (Hz).
 </div>
 
 1. **First request**: the model receives the first message, and answers.
-2. **Between the requests**: the model keeps nothing, not even its own answer.
-3. **Second request**: the application sends the old messages again, with the new question at the end. The model finds 
-   the answer in this text.
+2. **Between the requests**: the model keeps nothing.
+3. **Second request**: the model finds the answer in the old messages, sent again with the new question.
 
 > [!NOTE]
 > An application can change its model without changing its interface. The user does not always know which model answers.
@@ -128,7 +125,7 @@ This is useful twice:
 
 > [!NOTE]
 > GPUs are not the only solution. Some companies design chips only for AI, such as the TPU (tensor processing unit) of
-> Google. The principle is the same: many calculations at the same time, and a fast memory.
+> Google. The principle is the same.
 
 ### The calculations behind one answer
 
@@ -200,8 +197,9 @@ applications of the PC use memory too.
 
 ### Why it is difficult on a PC
 
-The first limit is the `size` of the memory, as the table shows. The second limit is its `speed`. For each token, the processor
-must read the parameters from the memory. On a PC, the processor often waits for the memory. The diagram compares a PC with the RTX 5090, which has its own memory of 32 GB.
+The first limit is the `size` of the memory, as the table shows. The second limit is its `speed`. For each token, the
+processor must read the parameters from the memory. On a PC, it often waits for the memory. The diagram compares a PC
+with the RTX 5090, which has its own memory of 32 GB.
 
 <div align="center">
 
@@ -211,7 +209,7 @@ must read the parameters from the memory. On a PC, the processor often waits for
 </div>
 
 1. **Memory**: it contains all the parameters of the model.
-2. **Transfer**: the parameters go to the processor again for each token. The speed is in gigabytes per second (GB/s)
+2. **Transfer**: the speed is in gigabytes per second (GB/s)
    ([Corsair](https://www.corsair.com/explorer/diy-builder/how-tos/cpu-vs-gpu-for-local-ai-what-actually-makes-it-faster/),
    [Vast.ai](https://vast.ai/article/nvidia-geforce-rtx-5090-specs-everything-you-need-to-know)).
 3. **Processor**: it calculates the next token with these parameters.
@@ -231,8 +229,8 @@ of GPU memory ([NVIDIA](https://docs.nvidia.com/dgx/dgxb300-user-guide/introduct
 > token. DeepSeek-V4-Pro uses 49 billion of its 1.6 trillion parameters. The model is then faster, but all the parameters must
 > still be in memory.
 
-A small model can run on a PC, without a graphics card. In the [lab](lab/README.md), we run Qwen2.5 1.5B, the first model of the
-table. It is much less capable than the models of ChatGPT or Claude, but it works in the same way.
+A small model can run on a PC, without a graphics card. In the [lab](lab/README.md), we run Qwen2.5 1.5B, the first
+model of the table. It is much less capable than the models of ChatGPT or Claude.
 
 > [!TIP]
 > **Go further**
@@ -296,19 +294,18 @@ the ability to complete a task in many steps without help, and the `computing po
 
 </div>
 
-Each dot is one step that the model completes without help. The number of dots and the length of the bars are only an 
-illustration.
+Each dot is one step that the model completes without help. The numbers of dots and the bars are only an illustration.
 
 #### How we pay for computing power
 
 The way we pay depends on where the model runs:
 
-- **Through an API**: the provider runs the model, and we pay a `price per token`. Closed-weight models always 
-  run on the hardware of a provider.
-- **On our own servers**: we run an open-weight model, so there is no price per token. We pay for the `hardware`, the 
+- **Through an API**: the provider runs the model, and we pay a `price per token`. This is the only way for
+  closed-weight models.
+- **On our own servers**: we run an open-weight model, so there is no price per token. We pay for the `hardware`, the
   electricity and the people who maintain it, even when nobody uses the model.
 
-An open-weight model can also be used through the API of a provider. We then pay a price per token.
+Many open-weight models are also available through the API of a provider.
 
 #### Low-tier models
 
@@ -341,10 +338,7 @@ closed-weight models of two providers in December 2026, in dollars per million t
 ([OpenAI](https://developers.openai.com/api/docs/models), 
 [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing)).
 
-In the same tier, prices can be different from one provider to another. Some models also cost more for very long requests.
-
-> [!NOTE]
-> These prices are only an indication, and they change often. They are here to give an idea of how much AI costs.
+Some models also cost more for very long requests.
 
 <table>
   <tr>
@@ -384,10 +378,9 @@ In the same tier, prices can be different from one provider to another. Some mod
   </tr>
 </table>
 
-Many open-weight models are also available through an API. This table gives the tier of four of them, and their price on the 
-API of the provider that created each model ([Mistral AI](https://docs.mistral.ai/inference/pricing), 
-[DeepSeek](https://api-docs.deepseek.com/quick_start/pricing), [Z.ai](https://docs.z.ai/guides/overview/pricing), 
-[Moonshot AI](https://platform.kimi.ai/)).
+This table gives the tier of four open-weight models, and their price on the API of the provider that created each one
+([Mistral AI](https://docs.mistral.ai/inference/pricing), [DeepSeek](https://api-docs.deepseek.com/quick_start/pricing),
+[Z.ai](https://docs.z.ai/guides/overview/pricing), [Moonshot AI](https://platform.kimi.ai/)).
 
 <table>
   <tr>
@@ -434,8 +427,7 @@ API of the provider that created each model ([Mistral AI](https://docs.mistral.a
   </tr>
 </table>
 
-Another company can also run these models, at a different price. DeepSeek costs half as much outside peak hours. On our own 
-servers, there is no price per token.
+Another company can also run these models, at a different price. DeepSeek costs half as much outside peak hours.
 
 To choose the tier, we used an independent index of capability, in December 2026 
 ([Artificial Analysis](https://artificialanalysis.ai/leaderboards/models)). Each open-weight model has the tier of the 
@@ -446,9 +438,8 @@ closed-weight model with the `closest score`:
 - **Frontier**: the closed-weight models score from 54 to 65. No open-weight model reaches this level.
 
 > [!NOTE]
-> These tiers are not an official standard, and they depend on the point of view. For example, we can place Claude Opus and
-> Claude Fable in the same frontier tier, or in two different tiers, as in this table. A frontier model of today can
-> also be a mid-tier model next year.
+> These tiers are not an official standard, and they depend on the point of view. For example, we can also place Claude
+> Opus and Claude Fable in the same tier. A frontier model of today can also be a mid-tier model next year.
 
 > [!TIP]
 > **Go further**

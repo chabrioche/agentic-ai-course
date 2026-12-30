@@ -2,9 +2,8 @@
 
 **What is a skill, and why do we need one?**
 
-A skill is a folder of instructions that teaches an agent how to do one type of task.
-This lesson explains what a skill contains, why it is useful, and how an agent decides to use it.
-It then shows how to write a good skill, and which risks to check.
+A skill is a folder of instructions that teaches an agent how to do one type of task. This lesson explains what it
+contains, how an agent uses it, how to write a good one, and which risks to check.
 
 ## What you will learn
 
@@ -27,16 +26,13 @@ Read these lessons first:
 
 ## What is a skill?
 
-A skill gives an agent the method for one type of task. This section defines it, shows an example from work, then 
-describes the files that it contains.
+A skill gives an agent the method for one type of task. The agent reads it only when a task needs it.
 
 ### Definition
 
-A **skill** is a folder that contains `instructions` for one type of task. The agent reads these instructions when it 
-needs them, then follows them.
+A **skill** is a folder that contains `instructions` for one type of task.
 
-A skill does not change the model. The parameters stay the same, and the instructions are only `text` added to the context 
-window.
+A skill does not change the model. Its instructions are only `text` added to the context window.
 
 > For example, a model already knows what a measurement report is. However, it does not know how our team writes them. A 
 > skill gives it this information.
@@ -70,7 +66,7 @@ The skill is a text file, in a format called Markdown. We do not need to know ho
 
 ### The content of a skill
 
-Only one file is required: `SKILL.md`. A skill can also contain other files. The diagram shows the parts of a skill.
+Only one file is required: `SKILL.md`. A skill can also contain other files.
 
 <div align="center">
 
@@ -79,8 +75,8 @@ Only one file is required: `SKILL.md`. A skill can also contain other files. The
 
 </div>
 
-1. **Description**: helps the agent to decide when to use the skill.
-2. **Instructions**: the steps to follow. The agent reads them when it uses the skill.
+1. **Description**: says when to use the skill.
+2. **Instructions**: the steps to follow.
 3. **Scripts**: programs that the agent runs, for a step that must always be done in the same way.
 4. **References**: longer documents, which the agent reads only if it needs them.
 5. **Assets**: files to use in the result, such as a template or a logo.
@@ -96,8 +92,7 @@ This course is written with an agent, and its skills are public. For example, th
 - **`SKILL.md`**: the commands to run, what to look at on each page, and what to do if the export fails.
 - **`scripts/`**: the programs that create the PDF.
 
-The agent does not write a new program for each export. It runs the same scripts each time, then follows the instructions to 
-check the result.
+The agent runs the same scripts each time, then follows the instructions to check the result.
 
 > [!NOTE]
 > The four other skills of this repository contain only a `SKILL.md` file. A short text is often enough.
@@ -157,8 +152,8 @@ method, and the context stays small.
 
 ### The same method each time
 
-A model keeps nothing between two conversations. Without a skill, we must explain our method again, or accept a result that 
-changes each time. The diagram compares three measurements, without and with a skill.
+Without a skill, we must explain our method in each conversation, or accept a result that changes each time. The diagram
+compares three measurements.
 
 <div align="center">
 
@@ -167,7 +162,7 @@ changes each time. The diagram compares three measurements, without and with a s
 
 </div>
 
-- **Without a skill**: the agent chooses a format for each measurement. Each result can be correct, but they are all different.
+- **Without a skill**: the agent chooses a format for each measurement. The results are all different.
 - **With a skill**: the agent receives the same method each time. The three documents have the same parts.
 
 The content still changes with the notes, and the text is never exactly the same. A skill makes the `method` regular, not each 
@@ -183,11 +178,12 @@ can read and correct. A team can store it in a `Git repository`, like a program,
 
 ### A smaller context
 
-We could put all our methods in one long text, sent to the model in each conversation. However, this text takes space in the 
-context window, and most of it is not useful for the current task.
+We could put all our methods in one long text, sent in each conversation. However, most of this text is not useful for
+the current task.
 
-With skills, the agent first receives only the `names and descriptions`. It reads the instructions of a skill `on demand`, when a task 
-needs them. This principle is called **progressive disclosure**. The diagram compares the two solutions, with five skills.
+With skills, the agent first receives only the `names and descriptions`. It reads the instructions of a skill `on
+demand`, when a task needs them. This principle is called **progressive disclosure**. The diagram compares the two
+solutions, with five skills.
 
 <div align="center">
 
@@ -199,8 +195,7 @@ needs them. This principle is called **progressive disclosure**. The diagram com
 1. **Names and descriptions**: always in the context, for the five skills. They are short.
 2. **Instructions**: only those of the skill that is used. They are longer.
 
-On demand, the model reads fewer tokens. The difference grows with the number of skills: a hundred skills can be available, and 
-only one is loaded.
+The difference grows with the number of skills: a hundred skills can be available, and only one is loaded.
 
 ### What tests show
 
@@ -249,7 +244,7 @@ this skill to the context.
 
 ### From the request to the result
 
-The diagram shows what happens when we ask for the report of a measurement.
+Here is what happens when we ask for the report of a measurement.
 
 <div align="center">
 
@@ -270,8 +265,7 @@ Once loaded, the instructions usually stay in the context until the end of the c
 
 ### The role of the description
 
-The description often decides if the skill is used. When the model chooses, it has not read the instructions yet. The table compares two 
-descriptions.
+When the model chooses a skill, it has read only the description. The table compares two of them.
 
 <table>
   <tr>
@@ -344,12 +338,12 @@ The table shows the role of each element.
   </tr>
 </table>
 
-A tool gives the `ability` to act, and a skill gives the `method`. They work together.
+A tool gives the `ability` to act, and a skill gives the `method`.
 
 > For example, a tool can read a file with the values of a signal. The skill says which values the report needs, and where to save it.
 
-In Claude Code, the project rules are in the file `CLAUDE.md`, and many other agents use `AGENTS.md`. The lesson
-[What is a harness?](../07-what-is-a-harness/README.md), shows how these elements form one system.
+In Claude Code, the project rules are in the file `CLAUDE.md`, and many other agents use `AGENTS.md`. The lesson [What
+is a harness?](../07-what-is-a-harness/README.md) shows how these elements form one system.
 
 > [!TIP]
 > **Go further**
@@ -411,7 +405,7 @@ give the exact steps, or a script.
 
 ### Test the skill
 
-The first version of a skill is rarely good. We test it on real cases, as in the diagram.
+The first version of a skill is rarely good, so we test it on real cases.
 
 <div align="center">
 
@@ -451,8 +445,7 @@ A skill guides the agent, but it does not control it. It can also become old, or
 
 ### Instructions are not a guarantee
 
-The model reads the instructions as text, then predicts its answer. It usually follows them, but it can `forget a step`, or not load 
-the skill at all.
+The model usually follows the instructions, but it can `forget a step`, or not load the skill at all.
 
 For a rule that must never be broken, use a control `outside the model`: a permission, an automatic test, or the approval of a person.
 
@@ -481,7 +474,7 @@ Two studies from 2026 looked at public skills:
 - Snyk, a company that sells security tools, examined 3,984 skills. It confirmed 76 `malicious` ones, for example to steal passwords 
   ([Snyk, 2026](https://research.snyk.io/blog/agent-skills-threat-landscape/)).
 
-Before we use a skill made by someone else, three checks reduce the risk:
+Three checks reduce the risk:
 
 1. Read the whole folder, including the scripts. If we do not understand a script, we do not use it.
 2. Look for instructions that download a file, ask for a password, or send data to a website.
@@ -508,8 +501,8 @@ Before we use a skill made by someone else, three checks reduce the risk:
 - A good skill covers one type of task, comes from real work, and is tested on real cases.
 - A skill guides the agent without any guarantee. Read a skill completely before you use it.
 
-The next lesson, [What is context engineering?](../06-context-engineering/README.md), explains how to choose everything that an agent
-reads, with the skills, the documents and the notes.
+The next lesson, [What is context engineering?](../06-context-engineering/README.md), explains how to choose everything
+that an agent reads.
 
 ## Sources
 

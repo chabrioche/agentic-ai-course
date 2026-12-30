@@ -189,7 +189,7 @@ The note to classify: "A hiss at 12 kHz covers the voice." The answer is reasona
 This is **few-shot**: the model continues the pattern of the examples.
 
 <!--
-We never explained the list of categories or the format. The parameters of the model do not change: nothing stays for the next request. We sent this request 8 times, and the model gave the same right answer 8 times. This note looks like the examples. With a note that is more different, the same prompt fails more often: we see it in the last part.
+We never explained the list of categories or the format. We sent this request 8 times, and the model gave the same right answer 8 times. This note looks like the examples. With a note that is more different, the same prompt fails more often: we see it in the last part.
 -->
 
 ---
