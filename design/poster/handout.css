@@ -356,11 +356,15 @@ img,
 
 /* The export uses this only when it saves a page that would be almost empty. */
 .tight {
-  line-height: 1.4;
+  line-height: 1.36;
 }
 
 .tight .diagram {
-  width: 74%;
+  width: 68%;
+}
+
+.tight img[src*='opencode'] {
+  max-width: 76%;
 }
 
 .tight :is(pre, table, details, .markdown-alert, .check) {

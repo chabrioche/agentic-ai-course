@@ -136,7 +136,7 @@ For example, we ask for three articles about a precise subject. The model gives 
 
 ![An example of a session in OpenCode. We ask in which journal, volume and pages Shannon published Communication in the Presence of Noise. The model answers: Bell System Technical Journal, volume 27, pages 379 to 403, in 1948](../../../docs/images/02-characteristics-of-an-llm/opencode-hallucination.png "0 628")
 
-**Example of a session.** The answer is precise, and **false**: this article is in the *Proceedings of the IRE*, volume 37, 1949.
+**Example of a session.** The answer is precise, and **false**. The real article is in the *Proceedings of the IRE*, volume 37, 1949.
 
 <!--
 An example of a session in OpenCode, with Qwen3.5 2B. The right reference is Proceedings of the IRE, volume 37, pages 10 to 21, 1949. The model gave the journal, the volume and the year of another article of Shannon, A Mathematical Theory of Communication. Nothing in the answer shows the error.
@@ -247,7 +247,7 @@ Image: a scan. Patches: small squares. Vectors: one per patch. Question: tokens,
 
 ![A scanned report contains a period of 20 ms, and a frequency of 50 Hz with a stain on the 5. The model extracts a frequency of 80 Hz. The check calculates 1 / 20 ms = 50 Hz, which is not equal to 80 Hz](../../../docs/images/02-characteristics-of-an-llm/report-check.svg)
 
-**Figure.** A reading error, found by a check. The stain hides a digit, the model writes 80 Hz, and a calculation shows that it should be 50 Hz.
+**Figure.** A reading error, found by a check. The stain hides a digit, and the model writes 80 Hz. A calculation gives 50 Hz.
 
 <!--
 Scan: a stain covers one digit. Model: writes the most likely text. Fields: the frequency is wrong. Check: a program finds the error. Nothing in the answer shows the error. The frequency is 1 divided by the period, which is the duration of one repetition of the signal. The program calculates it again, the two values are different, and a person looks at the report. Three types of errors are frequent: a character is misread, a line is missing, or a value is invented when the field is empty. A 2026 study on 2,000 images of receipts observed invented values, such as an invoice number (ReceiptBench).

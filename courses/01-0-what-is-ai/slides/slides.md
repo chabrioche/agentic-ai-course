@@ -61,7 +61,7 @@ The definition describes the task, and not the method. A program that follows ru
 
 ![Four boxes, one inside the other: artificial intelligence, with chess and route planning; machine learning, with spam filters and film suggestions; deep learning, with driverless cars and AlphaFold; and large language models, with GPT, Claude, Gemini and Mistral](../../../docs/images/01-0-what-is-ai/ai-family.svg)
 
-**Figure.** Large language models are one part of deep learning, itself one part of machine learning and of AI. A box inside another is a part of it.
+**Figure.** Each field is inside the one before. Large language models are the smallest field. A box inside another is a part of it.
 
 <!--
 Machine learning learns from data, not from written rules. Deep learning uses neural networks with many layers. Artificial intelligence is any program that performs a task associated with human intelligence. An LLM is a deep network trained on very large amounts of text. Go from the outside to the inside. The example of each field is on the right.
