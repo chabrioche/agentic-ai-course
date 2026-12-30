@@ -67,7 +67,7 @@ the incident of 9 November, it gives no cause: "The problem disappeared before t
 
 <div align="center">
 
-![An example of a session in OpenCode. We attach the file incidents.txt and ask what caused the incident of 9 November. The model answers: a sensor cable was damaged](../../docs/images/09-recommendations/opencode-invented-cause.png)
+<img alt="An example of a session in OpenCode. We attach the file incidents.txt and ask what caused the incident of 9 November. The model answers: a sensor cable was damaged" src="../../docs/images/09-recommendations/opencode-invented-cause.png" width="720">
 
 </div>
 

@@ -123,7 +123,7 @@ A sine wave has a frequency of 50 Hz. What is its period in milliseconds?
 
 <div align="center">
 
-![A session in OpenCode. The model answers that the period is 20 milliseconds, and it gives the formula T = 1/f](../../../docs/images/01-0-what-is-ai/lab-opencode-period.png)
+<img alt="A session in OpenCode. The model answers that the period is 20 milliseconds, and it gives the formula T = 1/f" src="../../../docs/images/01-0-what-is-ai/lab-opencode-period.png" width="720">
 
 </div>
 
@@ -181,7 +181,7 @@ Type `/new`, and send the same question again. Do it three times, and write each
 
 <div align="center">
 
-![A session in OpenCode. To the question about 1234 hertz and 3.7 seconds, the model answers a wrong number](../../../docs/images/01-0-what-is-ai/lab-opencode-wrong.png)
+<img alt="A session in OpenCode. To the question about 1234 hertz and 3.7 seconds, the model answers a wrong number" src="../../../docs/images/01-0-what-is-ai/lab-opencode-wrong.png" width="720">
 
 </div>
 

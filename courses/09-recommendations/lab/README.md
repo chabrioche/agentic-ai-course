@@ -139,7 +139,7 @@ other tests, it said that the weak signal was the cause, but this is the problem
 
 <div align="center">
 
-![A session in OpenCode. The model answers that the signal was very weak on 9 November because the power supply failed](../../../docs/images/09-recommendations/lab-opencode-incident.png)
+<img alt="A session in OpenCode. The model answers that the signal was very weak on 9 November because the power supply failed" src="../../../docs/images/09-recommendations/lab-opencode-incident.png" width="720">
 
 </div>
 
