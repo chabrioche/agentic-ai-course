@@ -1,6 +1,6 @@
 <h1><img alt="Lab: Run and choose an LLM" src="../../../docs/images/01-2-run-and-choose-an-llm/lab-header.svg" width="100%"></h1>
 
-**Ask questions to a small LLM on your own computer, and observe how it works.**
+**Run two models of different sizes on your own computer, and choose one for a task.**
 
 <table>
   <tr>
@@ -9,159 +9,140 @@
     <th align="left" width="540">You need</th>
   </tr>
   <tr>
-    <td>45 min, plus the downloads</td>
+    <td>25 min, plus one download</td>
     <td>Beginner, no code to write</td>
-    <td>A computer with 8 GB of memory, about 8 GB of free disk space, and a terminal. No account, no cost, no graphics
-      card</td>
+    <td>OpenCode, Ollama and the first model, installed in the <a href="../../01-0-what-is-ai/lab/README.md#set-up">lab of lesson 1.0</a>.
+      2 GB of free disk space for the second model</td>
   </tr>
 </table>
 
 ## Goal
 
-A company measures the vibration of its machines. It wants to know if a model can run on its own computers, so that its 
-measurement reports stay there. You test this with a small [open-weight model](../README.md#closed--and-open-weight-models), in two applications:
+A laboratory records sounds, and its recordings must stay on its own computers. It wants an assistant that answers questions
+about the quality of a recording. You test two [open-weight models](../README.md#closed--and-open-weight-models) of the same family, Qwen3.5 0.8B and
+Qwen3.5 2B, and you decide which one fits.
 
-- **Ollama** downloads a model and runs it on your computer.
-- **OpenCode** is a coding agent for the terminal. It shows how many tokens a conversation uses.
-
-Read [lesson 1.1](../../01-1-what-is-an-llm/README.md) and [lesson 1.2](../README.md) first. Each step of this lab links to the
-part that explains what you observe.
-
-You only need three ideas about signals:
-
-- A **signal** is a quantity that changes over time, such as a sound or a vibration. Its **frequency** is the number of
-  vibrations per second, in hertz (Hz).
-- The **sampling rate** is the number of values that we record per second.
-- **Noise** is the part of the signal that we do not want. A **filter** reduces some frequencies, for example to remove noise.
+Read the [lesson](../README.md) first.
 
 <p>
   <img alt="" src="../../../docs/images/sections/section-1.svg" width="100%">
 </p>
 
-## Set up
+## Notions used in this lab
 
-1. Install [Ollama](https://ollama.com/download), then open it.
-2. Install OpenCode with the instructions for your system on [opencode.ai/docs](https://opencode.ai/docs/). If you
-   already have Node.js, this command works too: `npm install -g @opencode/cli`.
-3. Download this repository, and open a terminal in the folder `courses/01-2-run-and-choose-an-llm/lab/starter`.
-4. Download the model, then create the two versions used in this lab:
+**Signal processing: the signal-to-noise ratio.** A recording contains the **signal** that we want and **noise** that we do not
+want. The **signal-to-noise ratio** (SNR) compares the power of the two. A high SNR means a clean recording.
 
-```bash
-ollama pull qwen2.5:1.5b
-ollama create course-llm -f Modelfile
-ollama create course-llm-small -f Modelfile-small
-ollama list
+The ratio can be very large, so we write it in **decibels** (dB), with a logarithm:
+
+```math
+\text{SNR} = 10 \times \log_{10}\left(\frac{P_{\text{signal}}}{P_{\text{noise}}}\right)
 ```
 
-The model is Qwen2.5 1.5B, the first model of the [table in the lesson](../README.md#the-memory-that-a-model-needs). The two
-versions use the same file, with different settings.
+<table>
+  <tr>
+    <th align="center" width="500">Power of the signal, compared with the noise</th>
+    <th align="center" width="500">SNR</th>
+  </tr>
+  <tr>
+    <td align="center">10 times larger</td>
+    <td align="center">10 dB</td>
+  </tr>
+  <tr>
+    <td align="center">100 times larger</td>
+    <td align="center">20 dB</td>
+  </tr>
+  <tr>
+    <td align="center">1,000 times larger</td>
+    <td align="center">30 dB</td>
+  </tr>
+</table>
 
-**Check:** `ollama list` shows `course-llm` and `course-llm-small`.
+Each time the power is multiplied by 10, the SNR increases by 10 dB.
 
-> [!WARNING]
-> Always start OpenCode from the `starter/` folder. Its file `opencode.json` allows only the models of your computer. In 
-> another folder, OpenCode can choose a model on the internet, and your text then leaves your computer.
+**Computer science: bits and bytes.** A **bit** is a 0 or a 1. A **byte** is 8 bits, and a gigabyte (GB) is one billion
+bytes. A model is a list of numbers, its **parameters**. Its size in memory is the number of parameters multiplied by the
+number of bits of each one:
+
+- Qwen3.5 2B: 1.9 billion parameters × 8 bits = 15.2 billion bits = 1.9 GB.
+- Qwen3.5 0.8B: 0.75 billion parameters × 8 bits = 6 billion bits = 0.75 GB.
+
+The files that you download are a little larger, 2.7 GB and 1.3 GB, because they also contain the part that reads images.
 
 <p>
   <img alt="" src="../../../docs/images/sections/section-2.svg" width="100%">
 </p>
 
-## Step 1: ask your first questions
+## Set up
 
-*In lesson 1.2: [the role of each part](../README.md#the-role-of-each-part) and
-[the memory that a model needs](../README.md#the-memory-that-a-model-needs).*
-
-Start a conversation with the model:
+1. Copy the folder `courses/01-2-run-and-choose-an-llm/lab/starter` to your desktop, and name the copy `model-lab`.
+2. Open a terminal in `model-lab`. Download the second model (1.3 GB), then start OpenCode:
 
 ```bash
-ollama run course-llm
+ollama pull qwen3.5:0.8b
+opencode
 ```
 
-Ollama is the application, and Qwen2.5 is the model. Ask three questions about a subject that you know well. For example:
+**Check:** the line under the text field shows `Chat · qwen3.5:2b`.
 
-```text
-What is a low-pass filter? Answer in two sentences.
-```
-
-A low-pass filter keeps the low frequencies and reduces the high ones. Compare this definition with the answer.
-
-Then turn off your internet connection, and ask another question. Turn it on again, and type `/show info` to see the
-characteristics of the model.
-
-**Check:** the model still answers without internet. `/show info` displays `parameters 1.5B`, and a `quantization` that
-starts with `Q4`: the parameters are stored in about 4 bits.
-
-> [!NOTE]
-> This model is very small, so it makes many mistakes, even when its text looks correct. Do not use its answers without
-> checking them.
+> [!WARNING]
+> Always start OpenCode from `model-lab`. Its file `opencode.json` allows only the models of your computer.
 
 <p>
   <img alt="" src="../../../docs/images/sections/section-3.svg" width="100%">
 </p>
 
-## Step 2: change the temperature
+## Step 1: find the model and the application
 
-*In lesson 1.1: [from scores to probabilities](../../01-1-what-is-an-llm/README.md#from-scores-to-probabilities).*
+*In the lesson: [the role of each part](../README.md#the-role-of-each-part) and
+[closed- and open-weight models](../README.md#closed--and-open-weight-models).*
 
-In the same conversation, set the temperature to 0. The command `/clear` removes the previous messages, so that each
-test starts from the same point.
+OpenCode is the application: it shows the conversation, and it sends your text to a model. Type `/models` to see the models
+that it can use here.
+
+<div align="center">
+
+![The list of models in OpenCode. It contains two models, qwen3.5:0.8b and qwen3.5:2b, under the name Ollama](../../../docs/images/01-2-run-and-choose-an-llm/lab-opencode-models.png)
+
+</div>
+
+The image is a screenshot of a real session on our computer.
+
+The two models are under `Ollama`, the program that runs them on your computer. Press Esc to close the list.
+
+Now turn off your internet connection, and ask:
 
 ```text
-/set parameter temperature 0
-/clear
-Suggest a name for a noise filter. Answer with the name only.
+What is noise in a recording? Answer in two sentences.
 ```
 
-Repeat the last two lines three times. Then type `/set parameter temperature 1.5`, and do the same.
-
-**Check:** the answers are the same, or almost, at temperature 0, and they vary at 1.5. We obtained "NoiseXpert" three
-times at 0, then "NoiseX Shield", "SoundGuard" and "DigitalEchoFilter" at 1.5.
-
-<details>
-<summary>Hint</summary>
-
-If the answers do not vary at 1.5, check that you typed `/clear` before each question. Without it, the model reads its
-previous answers.
-
-</details>
+**Check:** the model answers without internet. Its parameters are in a file on your disk, so your text does not leave your
+computer. Turn the connection on again.
 
 <p>
   <img alt="" src="../../../docs/images/sections/section-4.svg" width="100%">
 </p>
 
-## Step 3: count the tokens
+## Step 2: test the memory
 
-*In lesson 1.1: [tokenization](../../01-1-what-is-an-llm/README.md#tokenization). In lesson 1.2: [why it is difficult on a PC](../README.md#why-it-is-difficult-on-a-pc).*
+*In the lesson: [a model without memory](../README.md#a-model-without-memory).*
 
-Ollama can display the number of tokens after each answer:
+Type `/new` to start a new conversation. Send these two messages, one after the other:
 
 ```text
-/set parameter temperature 0
-/set verbose
-/clear
-The signal is noisy, so it needs a filter.
+The signal-to-noise ratio of my recording is 20 dB.
 ```
 
-Three lines are important:
+```text
+What is the signal-to-noise ratio of my recording?
+```
 
-- `prompt eval count`: the tokens that the model `reads`.
-- `eval count`: the tokens that the model `writes`.
-- `eval rate`: the number of tokens written per second.
+After each answer, read the number of tokens at the bottom right of the screen. Then type `/new`, and send only the second
+message.
 
-Type `/clear`, then send the same sentence in another language. Compare the two numbers of tokens that the model reads.
-
-**Check:** the two numbers are different. We obtained 40 tokens in English and 43 in French, at about 20 tokens per second
-without a graphics card.
-
-<details>
-<summary>Hint</summary>
-
-About 30 tokens are not in your message. Ollama adds a short instruction for the model, and marks that separate the
-messages. They are the same in both tests.
-
-`prompt eval cached` counts the tokens that Ollama already processed. It reuses these calculations to save time.
-
-</details>
+**Check:** the model answers 20 dB in the same conversation, and it does not know the value after `/new`. The number of
+tokens grows with each message, because OpenCode sends the whole conversation again. We obtained 251 tokens, then 368. The
+memory is in the application, and not in the model.
 
 <!-- page break -->
 
@@ -169,168 +150,92 @@ messages. They are the same in both tests.
   <img alt="" src="../../../docs/images/sections/section-5.svg" width="100%">
 </p>
 
-## Step 4: test the memory
+## Step 3: compare two sizes
 
-*In lesson 1.2: [a model without memory](../README.md#a-model-without-memory).*
+*In the lesson: [the memory that a model needs](../README.md#the-memory-that-a-model-needs) and
+[three questions before choosing](../README.md#three-questions-before-choosing).*
 
-Keep the token counter on. Send these two messages, one after the other, as in the example of the lesson:
+Send the three questions of the table to Qwen3.5 2B, with `/new` before each one. Then type `/models`, choose `qwen3.5:0.8b`,
+and send them again. The correct answers come from the notions above.
 
-```text
-/clear
-The main frequency of my recording is 25 Hz.
-What is the main frequency of my recording?
-```
+1. `Which recording has less noise: recording A with a signal-to-noise ratio of 12 dB, or recording B with 35 dB? Answer with one letter.`
+2. `The signal-to-noise ratio is 20 dB. How many times is the power of the signal larger than the power of the noise? Answer with the number only.`
+3. `The power of a signal is 1000 times the power of the noise. What is the signal-to-noise ratio in dB? Answer with the number only.`
 
-Look at the `prompt eval count` of each answer. Then type `/clear`, and ask only the second question again.
+<table>
+  <tr>
+    <th align="left" width="160">Question</th>
+    <th align="center" width="180">Correct answer</th>
+    <th align="center" width="220">Our Qwen3.5 2B</th>
+    <th align="center" width="220">Our Qwen3.5 0.8B</th>
+    <th align="center" width="220">Your two models</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td align="center">B</td>
+    <td align="center">B, B, B</td>
+    <td align="center">B, B, B</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td align="center">100</td>
+    <td align="center">100, 100, 100</td>
+    <td align="center">50, 16.5, 816,645</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td align="center">30</td>
+    <td align="center">12, 93, 30</td>
+    <td align="center">60, 60, 60</td>
+    <td></td>
+  </tr>
+</table>
 
-**Check:** the second message makes the model read more tokens, because Ollama sends the whole conversation again. We
-obtained 41 tokens, then 157. After `/clear`, the model reads 38 tokens and does not know the frequency.
+We sent each question three times. The image shows question 2 with the small model.
 
-Type `/bye` to leave Ollama.
+<div align="center">
+
+![A session in OpenCode with the model qwen3.5:0.8b. To question 2, it answers a wrong number](../../../docs/images/01-2-run-and-choose-an-llm/lab-opencode-small.png)
+
+</div>
+
+**Check:** the two models answer the first question. Only the larger model answers the second one. For the third one, the two
+models are not reliable.
+
+Now decide for the laboratory:
+
+- To compare two recordings, the small model is enough, and it uses less memory.
+- To convert decibels, the laboratory needs the larger model, and a check of each result.
+- For the third calculation, no model of this lab is enough. The formula in a spreadsheet is a better tool.
+
+> [!NOTE]
+> After each answer, OpenCode shows the speed in tokens per second (`tok/s`). Write the speed of each model for the same
+> question. A smaller model is usually faster, but the result depends on the computer, so measure it on the computer that will
+> run the model.
+
+> [!TIP]
+> **Go further**
+>
+> Ask each model `Explain what the signal-to-noise ratio is, in five sentences.` Count the sentences, and check each one with
+> the notions above. In our test, the small model wrote more than five sentences, and one of them was false.
+>
+> To remove a model from your computer, use `ollama rm`, followed by its name.
 
 <p>
   <img alt="" src="../../../docs/images/sections/section-6.svg" width="100%">
 </p>
 
-## Step 5: watch the context window
-
-*In lesson 2: [what is a context window?](../../02-characteristics-of-an-llm/README.md#what-is-a-context-window)*
-
-The **context window** is the text that the model can read at one time. Its size is limited, and counted in tokens. For
-`course-llm`, we set it to 8,192 tokens.
-
-In the `starter/` folder, start OpenCode:
-
-```bash
-opencode
-```
-
-The line under the text field must show `Chat · course-llm:latest`. Then do three tests:
-
-1. **A short question.** Ask `What is a token in a language model? Answer in one sentence.` The number of tokens and the
-   percentage of the window appear at the bottom of the screen.
-2. **A question with a document.** Type `@vibration`, and press Enter to attach the file `vibration.txt`, a fictional
-   report of about 700 words on the vibration of a pump. In the same message, ask `Which filter does the team prefer, and
-   why?`
-3. **The same short question, with an agent.** Type `/new` to start a new conversation, and press Shift+Tab until the line
-   shows `Build`. Ask the first question again. The answer can take one minute.
-
-The image shows the second test on our computer. The number of tokens is highlighted at the bottom.
-
-<div align="center">
-
-![A session in OpenCode. With the report, the conversation uses 1,200 tokens, 15% of the window](../../../docs/images/01-2-run-and-choose-an-llm/lab-opencode-tokens.svg#gh-light-mode-only)
-![A session in OpenCode. With the report, the conversation uses 1,200 tokens, 15% of the window](../../../docs/images/01-2-run-and-choose-an-llm/lab-opencode-tokens-dark.svg#gh-dark-mode-only)
-
-</div>
-
-> [!NOTE]
-> The image comes from a real session. We changed the colors, so your screen looks different.
-> Here, the answer is correct: the report prefers the low-pass filter.
-
-`Build` is the coding agent of OpenCode. With each request, it sends long instructions and the description of its tools.
-`Chat` is a simple agent that we made for this lab, without tools.
-
-<table>
-  <tr>
-    <th align="left" width="400">Test</th>
-    <th align="center" width="300">Our result</th>
-    <th align="center" width="300">Your result</th>
-  </tr>
-  <tr>
-    <td>1. Chat, short question</td>
-    <td align="center">195 tokens, 2%</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>2. Chat, with the report</td>
-    <td align="center">about 1,200 tokens, 15%</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>3. Build, short question</td>
-    <td align="center">about 4,500 tokens, 55%</td>
-    <td></td>
-  </tr>
-</table>
-
-**Check:** the short question uses much more of the window with `Build` than with `Chat`.
-
-> [!NOTE]
-> If the model asks for permission to do something, refuse. A model this small does not use tools reliably.
-
-<p>
-  <img alt="" src="../../../docs/images/sections/section-7.svg" width="100%">
-</p>
-
-## Step 6: fill the context window
-
-Use the second version of the model, with a window of only 2,048 tokens. In OpenCode:
-
-1. Type `/new`, and press Shift+Tab until the line shows `Chat`.
-2. Type `/models`, and choose `course-llm-small:latest`.
-3. Send these four messages, one after the other. For the second and the third, attach the report with `@vibration`:
-
-```text
-My name is Lina.
-@vibration.txt What was the sampling rate?
-@vibration.txt What is the main risk?
-What is my name?
-```
-
-Look at the percentage after each message. Then do the same with `course-llm:latest`, in a new conversation. The diagram
-shows the difference.
-
-<div align="center">
-
-![In the large window, the name and two reports fit, with free space. In the small window, only the last report fits. The name and the first report are left out](../../../docs/images/01-2-run-and-choose-an-llm/lab-context-window.svg#gh-light-mode-only)
-![In the large window, the name and two reports fit, with free space. In the small window, only the last report fits. The name and the first report are left out](../../../docs/images/01-2-run-and-choose-an-llm/lab-context-window-dark.svg#gh-dark-mode-only)
-
-</div>
-
-1. **Large window**: all the messages fit, so the model can read the name.
-2. **Small window**: the messages do not fit. Ollama leaves out the oldest ones, and does not show a warning.
-
-**Check:** the small version does not find the name, and the large version finds it. With the small version, we saw 9%, 57%,
-59%, then 60%. The third message adds a whole report, but the percentage stays almost the same, because Ollama leaves out the
-oldest messages.
-
-<details>
-<summary>Hint</summary>
-
-Attach the file with Enter, and do not only type its name. OpenCode then displays `file vibration.txt` under your
-message.
-
-</details>
-
-> [!TIP]
-> **Go further**
->
-> - Compare with a [base model](../../01-1-what-is-an-llm/README.md#pre-training), which had no post-training. Run `ollama run qwen2.5:0.5b-base`
->   (398 MB), and ask `What is the capital of France?` It continues the text, and it does not always stop. Press Ctrl+C to
->   interrupt it. This model is also smaller, so the training is not the only difference.
-> - Open `Modelfile`, change `num_ctx` to `4096`, and create the model again. Change the `context` value in
->   `opencode.json` too. Then compare the percentages.
->
-> To remove a model from your computer, use `ollama rm`, followed by its name.
-
-<p>
-  <img alt="" src="../../../docs/images/sections/section-8.svg" width="100%">
-</p>
-
 ## Key points
 
-- A small open-weight model runs on a PC, without internet and without a graphics card. Its answers are often wrong.
-- The same question can receive different answers, because the model draws each token. A low temperature reduces this.
-- The memory of a conversation comes from the application, which sends the earlier messages again.
-- The instructions, the documents and the messages share the context window. When it is full, a part of the text is lost,
-  and the model does not say so.
+- The application and the model are two parts. An open-weight model can run on your computer, without internet.
+- The memory of a conversation is in the application, which sends the earlier messages again.
+- The size of a model in memory is its number of parameters multiplied by the bits of each one.
+- Test the models on your own task. Choose the smallest one that does it well, and keep a check for its results.
 
 ## Sources
 
-- [Ollama for Windows](https://docs.ollama.com/windows), [macOS](https://docs.ollama.com/macos) and
-  [Linux](https://docs.ollama.com/linux), checked on 2026-12-27
-- [Context length, by Ollama](https://docs.ollama.com/context-length), checked on 2026-12-27
-- [Qwen2.5 on Ollama](https://ollama.com/library/qwen2.5/tags), checked on 2026-12-27
-- [OpenCode documentation: installation](https://opencode.ai/docs/), [providers](https://opencode.ai/docs/providers/) and
-  [agents](https://opencode.ai/docs/agents/), checked on 2026-12-27
+- [Qwen3.5 on Ollama](https://ollama.com/library/qwen3.5/tags), checked on 2026-12-30
+- [OpenCode documentation: models](https://opencode.ai/docs/models/) and [providers](https://opencode.ai/docs/providers/),
+  checked on 2026-12-30

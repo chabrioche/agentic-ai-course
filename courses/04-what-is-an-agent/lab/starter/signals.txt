@@ -1,5 +1,0 @@
-Recorded signals
-
-S-101, microphone, 8000 Hz, status: raw
-S-102, vibration sensor, 1000 Hz, status: raw
-S-103, temperature sensor, 10 Hz, status: raw

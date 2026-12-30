@@ -28,16 +28,53 @@ The full example: [slides](example/slides.pdf), [lesson](example/handout.pdf) an
 
 ## Colors
 
-| Name | Value | Use |
-| --- | --- | --- |
-| Page | `#FFFFFF` | Background of slides and of the booklets |
-| Ink | `#101A33` | Text, titles, and the background of covers and openings |
-| Blue | `#0B4FA8` | Links, bullets, large numbers, defined terms, "Note", "Tip", checks and the `statement` layout |
-| Blue tint | `#EEF4FC` | Background of notes and of the `activity` layout |
-| Light blue | `#8FB8F2` | Small labels on ink, and the outline of tips |
-| Muted | `#5A6680` | Footers, page numbers and code comments |
-| Line | `#D5DBE5` | Table lines |
-| Surface | `#F2F5FA` | Background of code and of the key points |
+<table>
+  <tr>
+    <th align="left" width="180">Name</th>
+    <th align="left" width="180">Value</th>
+    <th align="left" width="640">Use</th>
+  </tr>
+  <tr>
+    <td>Page</td>
+    <td><code>#FFFFFF</code></td>
+    <td>Background of slides and of the booklets</td>
+  </tr>
+  <tr>
+    <td>Ink</td>
+    <td><code>#101A33</code></td>
+    <td>Text, titles, and the background of covers and openings</td>
+  </tr>
+  <tr>
+    <td>Blue</td>
+    <td><code>#0B4FA8</code></td>
+    <td>Links, bullets, large numbers, defined terms, "Note", "Tip", checks and the <code>statement</code> layout</td>
+  </tr>
+  <tr>
+    <td>Blue tint</td>
+    <td><code>#EEF4FC</code></td>
+    <td>Background of notes and of the <code>activity</code> layout</td>
+  </tr>
+  <tr>
+    <td>Light blue</td>
+    <td><code>#8FB8F2</code></td>
+    <td>Small labels on ink, and the outline of tips</td>
+  </tr>
+  <tr>
+    <td>Muted</td>
+    <td><code>#5A6680</code></td>
+    <td>Footers, page numbers and code comments</td>
+  </tr>
+  <tr>
+    <td>Line</td>
+    <td><code>#D5DBE5</code></td>
+    <td>Table lines</td>
+  </tr>
+  <tr>
+    <td>Surface</td>
+    <td><code>#F2F5FA</code></td>
+    <td>Background of code and of the key points</td>
+  </tr>
+</table>
 
 The gradients go from ink to pale blue `#CFE1FB`, or from white to blue at the end of a presentation.
 
@@ -47,14 +84,43 @@ A palette is a list of nine colors, from ink to a pale color. On GitHub, the hea
 its square in the main README share one palette, and the box and the sign take the same colors. The lessons take the
 palettes in order, so two lessons side by side never have the same colors.
 
-| Palette | From ink and blue to | Lessons |
-| --- | --- | --- |
-| `violet` | violet, then pink | 1.0 and 5 |
-| `teal` | turquoise, then pale green | 1.1 and 6, and the banner of the main README |
-| `amber` | amber, only for the two palest bands | 1.2 and 7 |
-| `lime` | cyan, then pale yellow | 2 and 8 |
-| `dusk` | violet, coral, then amber | 3 and 9 |
-| `blue` | pale blue | 4, the preface, the slides and the booklets |
+<table>
+  <tr>
+    <th align="left" width="180">Palette</th>
+    <th align="left" width="450">From ink and blue to</th>
+    <th align="left" width="370">Lessons</th>
+  </tr>
+  <tr>
+    <td><code>violet</code></td>
+    <td>violet, then pink</td>
+    <td>1.0 and 5</td>
+  </tr>
+  <tr>
+    <td><code>teal</code></td>
+    <td>turquoise, then pale green</td>
+    <td>1.1 and 6, the banner of the main README, and the AI news</td>
+  </tr>
+  <tr>
+    <td><code>amber</code></td>
+    <td>amber, only for the two palest bands</td>
+    <td>1.2 and 7</td>
+  </tr>
+  <tr>
+    <td><code>lime</code></td>
+    <td>cyan, then pale yellow</td>
+    <td>2 and 8</td>
+  </tr>
+  <tr>
+    <td><code>dusk</code></td>
+    <td>violet, coral, then amber</td>
+    <td>3 and 9</td>
+  </tr>
+  <tr>
+    <td><code>blue</code></td>
+    <td>pale blue</td>
+    <td>4, the preface, the slides and the booklets</td>
+  </tr>
+</table>
 
 The colors are in `PALETTES`, in `gradients.mjs`. Do not choose the colors of one picture by hand: add a palette there.
 

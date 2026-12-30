@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="313" viewBox="-48 -48 1232 536" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <style>
+    .diagram { fill: #f0f6fc; }
+    .diagram .back { fill: #0d1117; stroke: #56637f; }
+    .diagram .box { fill: #18243f; stroke: #8492b0; }
+    .diagram .box-main { fill: #1f5fbf; stroke: none; }
+    .diagram .box-you { fill: #14305f; stroke: #8fb8f2; }
+    .diagram .box-tool { fill: #3b4660; stroke: none; }
+    .diagram .line { stroke: #f0f6fc; }
+  </style>
+  <rect class="back" x="-46" y="-46" width="1228" height="532" fill="#ffffff" stroke="#c3ccdb" stroke-width="3"/>
+  <text x="568" y="30" font-size="36" font-weight="700">3 bits: 8 levels</text>
+  <path d="M200 360H1040" fill="none" stroke="#a9b5ca" stroke-width="2"/>
+  <text x="180" y="370.0" text-anchor="end">000</text>
+  <path d="M200 320H1040" fill="none" stroke="#a9b5ca" stroke-width="2"/>
+  <text x="180" y="330.0" text-anchor="end">001</text>
+  <path d="M200 280H1040" fill="none" stroke="#a9b5ca" stroke-width="2"/>
+  <text x="180" y="290.0" text-anchor="end">010</text>
+  <path d="M200 240H1040" fill="none" stroke="#a9b5ca" stroke-width="2"/>
+  <text x="180" y="250.0" text-anchor="end">011</text>
+  <path d="M200 200H1040" fill="none" stroke="#a9b5ca" stroke-width="2"/>
+  <text x="180" y="210.0" text-anchor="end">100</text>
+  <path d="M200 160H1040" fill="none" stroke="#a9b5ca" stroke-width="2"/>
+  <text x="180" y="170.0" text-anchor="end">101</text>
+  <path d="M200 120H1040" fill="none" stroke="#a9b5ca" stroke-width="2"/>
+  <text x="180" y="130.0" text-anchor="end">110</text>
+  <path d="M200 80H1040" fill="none" stroke="#a9b5ca" stroke-width="2"/>
+  <text x="180" y="90.0" text-anchor="end">111</text>
+  <path class="line" d="M200 220.0L204 215.4L208 210.7L212 206.1L216 201.6L220 197.0L224 192.6L228 188.1L232 183.8L236 179.5L240 175.3L244 171.3L248 167.3L252 163.4L256 159.6L260 156.0L264 152.5L268 149.1L272 145.9L276 142.8L280 139.8L284 137.0L288 134.3L292 131.8L296 129.4L300 127.2L304 125.0L308 123.1L312 121.2L316 119.5L320 117.9L324 116.5L328 115.1L332 113.9L336 112.8L340 111.7L344 110.8L348 110.0L352 109.2L356 108.6L360 108.0L364 107.5L368 107.0L372 106.6L376 106.2L380 106.0L384 105.7L388 105.5L392 105.3L396 105.2L400 105.1L404 105.0L408 105.0L412 105.0L416 105.0L420 105.1L424 105.2L428 105.3L432 105.5L436 105.7L440 106.0L444 106.2L448 106.6L452 107.0L456 107.5L460 108.0L464 108.6L468 109.2L472 110.0L476 110.8L480 111.7L484 112.8L488 113.9L492 115.1L496 116.5L500 117.9L504 119.5L508 121.2L512 123.1L516 125.0L520 127.2L524 129.4L528 131.8L532 134.3L536 137.0L540 139.8L544 142.8L548 145.9L552 149.1L556 152.5L560 156.0L564 159.6L568 163.4L572 167.3L576 171.3L580 175.3L584 179.5L588 183.8L592 188.1L596 192.6L600 197.0L604 201.6L608 206.1L612 210.7L616 215.4L620 220.0L624 224.6L628 229.3L632 233.9L636 238.4L640 243.0L644 247.4L648 251.9L652 256.2L656 260.5L660 264.7L664 268.7L668 272.7L672 276.6L676 280.4L680 284.0L684 287.5L688 290.9L692 294.1L696 297.2L700 300.2L704 303.0L708 305.7L712 308.2L716 310.6L720 312.8L724 315.0L728 316.9L732 318.8L736 320.5L740 322.1L744 323.5L748 324.9L752 326.1L756 327.2L760 328.3L764 329.2L768 330.0L772 330.8L776 331.4L780 332.0L784 332.5L788 333.0L792 333.4L796 333.8L800 334.0L804 334.3L808 334.5L812 334.7L816 334.8L820 334.9L824 335.0L828 335.0L832 335.0L836 335.0L840 334.9L844 334.8L848 334.7L852 334.5L856 334.3L860 334.0L864 333.8L868 333.4L872 333.0L876 332.5L880 332.0L884 331.4L888 330.8L892 330.0L896 329.2L900 328.3L904 327.2L908 326.1L912 324.9L916 323.5L920 322.1L924 320.5L928 318.8L932 316.9L936 315.0L940 312.8L944 310.6L948 308.2L952 305.7L956 303.0L960 300.2L964 297.2L968 294.1L972 290.9L976 287.5L980 284.0L984 280.4L988 276.6L992 272.7L996 268.7L1000 264.7L1004 260.5L1008 256.2L1012 251.9L1016 247.4L1020 243.0L1024 238.4L1028 233.9L1032 229.3L1036 224.6L1040 220.0" fill="none" stroke="#101a33" stroke-width="2" stroke-dasharray="10 8"/>
+  <path class="line" d="M200 200H260L260 120H320L320 120H380L380 120H440L440 120H500L500 120H560L560 200H620L620 240H680L680 320H740L740 320H800L800 320H860L860 320H920L920 320H980L980 240H1040" fill="none" stroke="#101a33" stroke-width="5"/>
+  <text x="568" y="420">Dashed line: the real signal. Staircase: the recorded values.</text>
+</svg>

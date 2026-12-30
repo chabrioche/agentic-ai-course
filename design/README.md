@@ -3,9 +3,16 @@
 Each folder is a complete visual style (a "charte graphique"). The slides and the PDF booklets take
 their colors, fonts and pictures from it.
 
-| Design | Style |
-| --- | --- |
-| [`pixel/`](pixel) | Pixel gradients that start from blue, thin lines, dark blue and white. The default design |
+<table>
+  <tr>
+    <th align="left" width="250">Design</th>
+    <th align="left" width="750">Style</th>
+  </tr>
+  <tr>
+    <td><a href="pixel"><code>pixel/</code></a></td>
+    <td>Pixel gradients that start from blue, thin lines, dark blue and white. The default design</td>
+  </tr>
+</table>
 
 A design contains:
 

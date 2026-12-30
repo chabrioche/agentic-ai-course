@@ -1,3 +1,0 @@
-Low-pass filters
-
-Thursday: signal S-103 was filtered.

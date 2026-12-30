@@ -57,12 +57,33 @@ The model never goes back to correct a token. If it starts a sentence badly, it 
 
 A common word is often one token. Rare words, code and numbers are cut into more pieces.
 
-| Text | Words | Tokens |
-| --- | --- | --- |
-| What is a token? | 4 | 5 |
-| The meeting is on Monday. | 5 | 6 |
-| electroencephalogram | 1 | 5 |
-| invoice_total = 1250.75 | 3 | 8 |
+<table>
+  <tr>
+    <th align="left" width="500">Text</th>
+    <th align="center" width="250">Words</th>
+    <th align="center" width="250">Tokens</th>
+  </tr>
+  <tr>
+    <td>What is a token?</td>
+    <td align="center">4</td>
+    <td align="center">5</td>
+  </tr>
+  <tr>
+    <td>The meeting is on Monday.</td>
+    <td align="center">5</td>
+    <td align="center">6</td>
+  </tr>
+  <tr>
+    <td>electroencephalogram</td>
+    <td align="center">1</td>
+    <td align="center">5</td>
+  </tr>
+  <tr>
+    <td>invoice_total = 1250.75</td>
+    <td align="center">3</td>
+    <td align="center">8</td>
+  </tr>
+</table>
 
 > [!WARNING]
 > These counts come from `o200k_base`. Another model can give other numbers for the same text.

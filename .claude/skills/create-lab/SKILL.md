@@ -30,6 +30,14 @@ In a lab, students practise the lesson by doing. It lives in `courses/NN-topic/l
 
 ## Format
 
+- Students work in OpenCode only, with a small model on their own computer. The only other command is `ollama pull`. The
+  installation is in the lab of lesson 1.0, and the other labs link to it.
+- The examples come from signal processing, with one more notion of another field: mathematics, RTL, physics, biology.
+  Keep them simple. The section "Notions used in this lab" explains each notion before the set-up, with a formula or a small
+  diagram and one example with numbers.
+- Show real screenshots of OpenCode, as PNG files named `docs/images/NN-topic/lab-opencode-*.png`. Never redraw the
+  interface. The results written in the lab come from sessions that we ran.
+- A lab that only asks questions has no `solution/` folder: the expected result is in each "Check".
 - A lab takes 30 to 60 minutes, with 3 to 6 steps.
 - Every step ends with a "Check" that students can do alone.
 - A model's answer changes between runs, so a check describes what to look for, not the exact text.

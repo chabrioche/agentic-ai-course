@@ -16,7 +16,10 @@ Claude helps the author write lessons, slides, PDF handouts, code examples and l
   - `lab/`: hands-on work, with the instructions in `README.md`, the files to begin with in
     `starter/`, and the answer in `solution/`. Solutions are visible to students. `lab.pdf` is
     generated from the instructions.
-- `templates/`: starting points for lessons, slides, labs and code instructions.
+- `ai-news/`: short notes about what is new in AI, added from time to time. One note is one file, `YYYY-MM-DD-title.md`,
+  copied from `templates/news.md`, with its line at the top of the table in `ai-news/README.md`. A note has no slides, lab or
+  PDF, and it is not updated later. Its images go in `docs/images/ai-news/`.
+- `templates/`: starting points for lessons, slides, labs, code instructions and news.
 - `design/`: slide layouts, diagrams and one folder per visual style. `design/pixel/` is the default.
 - `docs/images/NN-topic/`: images used by a topic's lesson and slides.
 - `.claude/skills/`: how to write a lesson, make slides, create a lab, write clearly and export PDFs.

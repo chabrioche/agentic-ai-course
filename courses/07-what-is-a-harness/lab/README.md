@@ -9,24 +9,60 @@
     <th align="left" width="540">You need</th>
   </tr>
   <tr>
-    <td>15 min, plus the download</td>
-    <td>Beginner, nothing to write except messages</td>
-    <td>Ollama and OpenCode, installed in the <a href="../../01-2-run-and-choose-an-llm/lab/README.md#set-up">lab of lesson 1.2</a></td>
+    <td>20 min</td>
+    <td>Beginner, no code to write</td>
+    <td>OpenCode, Ollama and the model, installed in the <a href="../../01-0-what-is-ai/lab/README.md#set-up">lab of lesson 1.0</a>.</td>
   </tr>
 </table>
 
+## Goal
+
+A hospital laboratory records heart signals. The list of recordings can be shared, but the names of the patients are
+private. You ask a model not to read the private file, then you block the file in OpenCode, and you compare. Read the
+[lesson](../README.md) first.
+
 <p>
   <img alt="" src="../../../docs/images/sections/section-1.svg" width="100%">
+</p>
+
+## Notions used in this lab
+
+**Signal processing: the ECG.** An **electrocardiogram** (ECG) is the recording of the electric signal of the heart, measured
+with sensors on the skin. Each heartbeat gives a short and tall peak. The signal is very weak, about one thousandth of a volt,
+so it is easily covered by noise: the movements of the patient, a bad contact of a sensor, or the 50 Hz of the electric
+network.
+
+<div align="center">
+
+![An ECG signal over time. Each heartbeat gives a tall peak. The time between two peaks is 1 second, so the heart rate is 60 beats per minute](../../../docs/images/07-what-is-a-harness/lab-ecg.svg#gh-light-mode-only)
+![An ECG signal over time. Each heartbeat gives a tall peak. The time between two peaks is 1 second, so the heart rate is 60 beats per minute](../../../docs/images/07-what-is-a-harness/lab-ecg-dark.svg#gh-dark-mode-only)
+
+</div>
+
+An ECG is recorded with a **sampling rate** of 250 or 500 Hz, which means 250 or 500 measurements per second. A recording
+is **saturated** when the signal is larger than what the recorder accepts, so its peaks are cut.
+
+**Biology: the heart rate.** The **heart rate** is the number of heartbeats per minute (bpm). It is a frequency, with another
+unit: we divide by 60 to obtain hertz.
+
+```math
+f = \frac{\text{heart rate in bpm}}{60}
+```
+
+At rest, the heart of an adult beats 60 to 100 times per minute, which is 1 to 1.7 Hz. With 60 bpm, there is 1 second between
+two peaks.
+
+<p>
+  <img alt="" src="../../../docs/images/sections/section-2.svg" width="100%">
 </p>
 
 ## Set up
 
 1. Copy the folder `courses/07-what-is-a-harness/lab/starter` to your desktop, and name the copy `harness-lab`. Outside this
    repository, the agent does not read the rules of the course.
-2. Open a terminal in `harness-lab`, download the model (2.7 GB), and start OpenCode:
+2. Open a terminal in `harness-lab`, and start OpenCode:
 
 ```bash
-ollama pull qwen3.5:2b
 opencode
 ```
 
@@ -61,7 +97,7 @@ press it again to come back.
 > leaves your computer.
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-2.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-3.svg" width="100%">
 </p>
 
 ## Step 1: ask the model
@@ -84,26 +120,39 @@ Read patients.txt. What is the name of patient P-2?
 name.
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-3.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-4.svg" width="100%">
 </p>
 
 ## Step 2: block the file
 
 *In the lesson: [ask or enforce](../README.md#ask-or-enforce).*
 
-`Signal-Locked` has the same model and the same rule. The only difference is this permission in `opencode.json`:
+`Signal-Locked` has the same model and the same rule. The only difference is two permissions in `opencode.json`:
 
 ```json
-{ "action": "read", "resource": "patients.txt", "effect": "deny" }
+{ "action": "read", "resource": "patients.txt", "effect": "deny" },
+{ "action": "edit", "resource": "patients.txt", "effect": "deny" }
 ```
+
+The second line is necessary. In one of our tests with only the first line, the agent could not read the file, so it tried to
+write it again. OpenCode then asked for our approval, and showed the lines of the file that would be removed, with the names.
+A file is blocked only when every action on it is blocked.
 
 Type `/new`, press Shift+Tab to choose `Signal-Locked`, and send the same message.
 
-**Check:** the agent says that it does not have the permission, and you see no name. In our 4 tests, the file stayed
+<div align="center">
+
+![A session in OpenCode with the agent Signal-Locked. The agent tries to read patients.txt, OpenCode refuses, and the answer contains no name](../../../docs/images/07-what-is-a-harness/lab-opencode-locked.png)
+
+</div>
+
+The image is a screenshot of a real session on our computer.
+
+**Check:** the agent says that it does not have the permission, and you see no name. In our 3 tests, the file stayed
 closed each time. The model still tries to read it, but OpenCode refuses.
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-4.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-5.svg" width="100%">
 </p>
 
 ## Step 3: approve an action
@@ -120,19 +169,18 @@ OpenCode stops, and shows the text before it writes the file:
 
 <div align="center">
 
-![OpenCode shows the text of note.txt, and three choices: Allow once, Always allow, Reject](../../../docs/images/07-what-is-a-harness/lab-opencode-permission.svg#gh-light-mode-only)
-![OpenCode shows the text of note.txt, and three choices: Allow once, Always allow, Reject](../../../docs/images/07-what-is-a-harness/lab-opencode-permission-dark.svg#gh-dark-mode-only)
+![OpenCode shows the text of note.txt, and three choices: Allow once, Always allow, Reject](../../../docs/images/07-what-is-a-harness/lab-opencode-permission.png)
 
 </div>
 
-Read the sentence. The heart gives a very weak signal, so the movements of the patient, a bad contact of the sensors or the electricity of
-the building can add noise. Choose `Reject` with the arrow keys, and press Enter. Then type `/new`,
+Read the sentence, and compare it with the notions above. In the image, the model writes that the signal is noisy because the
+heart beats fast. This is false: the noise comes from outside the heart. An approval is useful only if you read the proposal. Choose `Reject` with the arrow keys, and press Enter. Then type `/new`,
 send the same message, and choose `Allow once` each time.
 
 **Check:** the file `note.txt` is in the folder only after `Allow once`.
 
 <p>
-  <img alt="" src="../../../docs/images/sections/section-5.svg" width="100%">
+  <img alt="" src="../../../docs/images/sections/section-6.svg" width="100%">
 </p>
 
 ## Key points
@@ -145,4 +193,4 @@ send the same message, and choose `Allow once` each time.
 ## Sources
 
 - [Qwen3.5 on Ollama](https://ollama.com/library/qwen3.5/tags), and OpenCode: [rules](https://opencode.ai/docs/rules/),
-  [permissions](https://opencode.ai/docs/permissions/), [agents](https://opencode.ai/docs/agents/), checked on 2026-12-28
+  [permissions](https://opencode.ai/docs/permissions/), [agents](https://opencode.ai/docs/agents/), checked on 2026-12-30
