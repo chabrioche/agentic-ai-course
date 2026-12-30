@@ -1,6 +1,6 @@
 # Pixel
 
-Blue pixel gradients, thin lines and a lot of empty space. The style is made for a lecture hall: it is quiet, professional and
+Pixel gradients that start from blue, thin lines and a lot of empty space. The style is made for a lecture hall: it is quiet, professional and
 easy to read from far away.
 
 ![Every slide layout](preview-slides.jpg)
@@ -16,8 +16,9 @@ The full example: [slides](example/slides.pdf), [lesson](example/handout.pdf) an
    Every diagram comes with its explanation. If the content does not fit, make two slides.
 2. **The gradient frames, the content explains.** Gradients are for covers, openings and separations. Text, tables, code and
    diagrams stay on a plain white background.
-3. **The style is neutral.** Everything is blue, white or gray. Do not use yellow, orange or red: some vendors use a ramp of
-   these colors as their brand.
+3. **The style is neutral.** Text, diagrams, slides and booklets are blue, white or gray. On GitHub, each lesson has its
+   own colors: see "Palettes". Every palette starts from the same dark blue, so a picture never has only yellow, orange and
+   red: some vendors use a ramp of these colors as their brand.
 4. **No characters, objects or emoji.** The only decoration is a gradient. The logo, with its small agent, and the signs of the
    lessons are the only drawings: see "Logo". A real photo is possible when it shows an example of
    the text: see "Photos" in [`design/README.md`](../README.md).
@@ -39,6 +40,23 @@ The full example: [slides](example/slides.pdf), [lesson](example/handout.pdf) an
 | Surface | `#F2F5FA` | Background of code and of the key points |
 
 The gradients go from ink to pale blue `#CFE1FB`, or from white to blue at the end of a presentation.
+
+### Palettes
+
+A palette is a list of nine colors, from ink to a pale color. On GitHub, the header of a lesson, the header of its lab and
+its square in the main README share one palette, and the box and the sign take the same colors. The lessons take the
+palettes in order, so two lessons side by side never have the same colors.
+
+| Palette | From ink and blue to | Lessons |
+| --- | --- | --- |
+| `violet` | violet, then pink | 1.0 and 5 |
+| `teal` | turquoise, then pale green | 1.1 and 6, and the banner of the main README |
+| `amber` | amber, only for the two palest bands | 1.2 and 7 |
+| `lime` | cyan, then pale yellow | 2 and 8 |
+| `dusk` | violet, coral, then amber | 3 and 9 |
+| `blue` | pale blue | 4, the preface, the slides and the booklets |
+
+The colors are in `PALETTES`, in `gradients.mjs`. Do not choose the colors of one picture by hand: add a palette there.
 
 In diagrams, blue `#8FB8F2` is the model or the main part, pale blue `#DCEAFE` with a blue outline is people and inputs, and gray
 `#E3E8F1` is tools and results. The dark version uses `#1F5FBF`, `#14305F` with a light outline, and `#3B4660`, behind light text.
@@ -94,9 +112,11 @@ inside. Here the box is open: the courses open it and show what is inside.
 
 ## Pictures
 
-The pictures are drawn by a script, square by square, so there is no image to look for. Each square takes the color of its place
-in the gradient, with a small random difference from its neighbors. The result is the same each time the script runs. Pictures
-do not move, except the logo.
+The pictures are drawn by a script, square by square, so there is no image to look for. There are two kinds of gradient.
+In the slides, the booklets and the strips, the squares are large and each one takes the color of its place, with a small
+random difference from its neighbors. In the headers, the squares are small and the colors make flat bands, one above the
+other: the edge of a band goes up and down by steps, and no square stands alone. The result is the same each time the script
+runs. Pictures do not move, except the logo.
 
 - **Openings**: each part of a presentation opens on a gradient that comes from another side. The export chooses them in order.
 - **Covers**: the gradient rises from the bottom, on the title slide and on the booklets.
@@ -107,13 +127,14 @@ do not move, except the logo.
 - **Headers**: on GitHub, a lesson or a lab opens with a picture that carries the box and the sign of the lesson, then its
   title, without any other text. The Markdown is
   `<h1><img alt="The title" src="..." width="100%"></h1>`, on the first line. The script reads the title and the name of the file
-  there, and the booklet uses the `alt` text as its title. The brightest place moves from left to right, from the first
-  lesson to the last.
-- **The main README**: a banner with the logo and the title, a square with the sign of each lesson, and a strip at the end.
+  there, and the booklet uses the `alt` text as its title. The picture has the palette of its lesson, and the place where
+  the bands are highest moves from left to right, from the first lesson to the last.
+- **The main README**: a banner with the logo and the title, a square with the sign of each lesson in its palette, and a
+  strip at the end.
 
 The strips, headers and squares have their own background, so one file works in the light and dark modes of GitHub.
 
-`npm run pictures` draws all of them again. In `.claude/skills/export-pdf/scripts/`, `gradients.mjs` contains the colors and the
-gradient, `logo.mjs` contains the logo and the signs, and `pictures.mjs` contains the shape of each picture.
+`npm run pictures` draws all of them again. In `.claude/skills/export-pdf/scripts/`, `gradients.mjs` contains the colors, the palettes
+and the gradients, `logo.mjs` contains the logo and the signs, and `pictures.mjs` contains the shape of each picture.
 
 Badges are blue or gray, with a label in ink. They are files in `docs/images/badges/`.

@@ -13,6 +13,15 @@ const COLORS = {
     rim: '#8fb8f2', edge: null, spark: '#8fb8f2', node: '#eef4fc', main: '#8fb8f2', wire: '#5a8fdd', hole: '#101a33',
   },
 }
+// Half way between two colors
+const between = (a, b) => `#${[1, 3, 5].map((i) => Math.round((parseInt(a.slice(i, i + 2), 16) + parseInt(b.slice(i, i + 2), 16)) / 2).toString(16).padStart(2, '0')).join('')}`
+function tinted(palette) {
+  const pale = between(palette[8], '#ffffff')
+  return {
+    left: [palette[4], palette[5]], right: [palette[5], palette[6]], insideLeft: [palette[8], pale], insideRight: [pale, '#ffffff'],
+    rim: palette[7], edge: null, spark: palette[7], node: pale, main: palette[7], wire: palette[6], hole: palette[0],
+  }
+}
 // An ordered pattern: a face becomes lighter when more of its squares pass the threshold.
 const PATTERN = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 const threshold = (x, y) => (PATTERN[y & 3][x & 3] + 0.5) / 16
@@ -165,8 +174,9 @@ function squares(grid) {
 
 // The squares of the logo. `dark` is for a dark background. `sign` is the number of a lesson, or nothing for the agent.
 // The agent moves, unless `still` is true. One picture can contain only one moving logo.
-export function logo({ dark = false, sign, still = false } = {}) {
-  const colors = COLORS[dark ? 'dark' : 'light']
+// `palette` gives the logo the colors of a lesson, on a dark background: see PALETTES in gradients.mjs.
+export function logo({ dark = false, sign, still = false, palette } = {}) {
+  const colors = palette ? tinted(palette) : COLORS[dark ? 'dark' : 'light']
   const drawing = SIGNS[sign]
   // The box of a lesson is smaller, to leave room for the sign above it.
   const [half, top, height, center] = drawing ? [12, 22, 12, 24] : [14, 20, 12, 24]

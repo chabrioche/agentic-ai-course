@@ -4,7 +4,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { DEFAULT_DESIGN, designFolder, lessonNumber, ROOT } from './design.mjs'
-import { gradient, NIGHT, ON_PAPER, PAPER, picture, QUIET, rect, rise } from './gradients.mjs'
+import { bands, gradient, NIGHT, ON_PAPER, PALETTES, PAPER, paletteOf, picture, QUIET, rect, rise } from './gradients.mjs'
 import { LETTERS } from './letters.mjs'
 import { GRID, logo, mark } from './logo.mjs'
 
@@ -51,18 +51,18 @@ function letters(text, x, baseline, size, room = 1140) {
   return `<g fill="${PAPER}" shape-rendering="auto" transform="translate(${x} ${baseline}) scale(${scale.toFixed(3)})">${paths.join('')}</g>`
 }
 
-// The colors of a header rise at another place for each lesson: `peak` goes from 0 (left) to 1 (right).
-// The logo stands before the title, with the sign of the lesson. `cell` is the width of one square of the logo.
-function header(title, peak, seed, { sign, size = 1.1, height = 360, cell = 3 } = {}) {
-  const shape = (u, v) => rise(v, 0.5 + 0.35 * Math.abs(u - peak), 1.05)
+// A header has the colors of its lesson, and its bands are highest at another place for each lesson: `peak` goes from
+// 0 (left) to 1 (right). The logo stands before the title, in the same colors, with the sign of the lesson. `cell` is
+// the width of one square of the logo.
+function header(title, peak, seed, { palette = PALETTES.blue, sign, size = 1.1, height = 360, cell = 3 } = {}) {
   const [side, x] = [GRID * cell, 60 + GRID * cell + 30]
   const text = letters(title, x, 40 + side / 2 + 36 * size, size, 1220 - x)
-  const content = rect(0, 0, 1280, height, NIGHT) + gradient({ width: 1280, height, cell: 20, seed, shape }) + mark(60, 40, cell, { dark: true, sign }) + text
+  const content = rect(0, 0, 1280, height, NIGHT) + bands({ width: 1280, height, colors: palette, peak, seed }) + mark(60, 40, cell, { palette, sign }) + text
   return picture(1280, height, content, title)
 }
 
 // The sign of a lesson, in the table of the main README
-const tile = (lesson) => picture(160, 160, rect(0, 0, 160, 160, NIGHT) + mark(6.5, 6.5, 3, { dark: true, sign: lesson }), `Lesson ${lesson}`)
+const tile = (lesson, palette) => picture(160, 160, rect(0, 0, 160, 160, NIGHT) + mark(6.5, 6.5, 3, { palette, sign: lesson }), `Lesson ${lesson}`)
 
 function write(folder, pictures) {
   mkdirSync(folder, { recursive: true })
@@ -73,21 +73,21 @@ function write(folder, pictures) {
 write(join(designFolder(DEFAULT_DESIGN), 'backgrounds'), BACKGROUNDS)
 write(join(ROOT, 'docs/images/sections'), Object.fromEntries(STRIP_SHAPES.map((shape, i) => [`section-${i + 1}`, strip(shape, i + 1)])))
 
-const readme = { banner: header('Agentic AI Course', 0.85, 3, { size: 1.3, height: 400, cell: 4 }), footer: strip((u) => 1 - Math.abs(2 * u - 1), 12, 60) }
+const readme = { banner: header('Agentic AI Course', 0.85, 3, { palette: PALETTES.teal, size: 1.3, height: 400, cell: 4 }), footer: strip((u) => 1 - Math.abs(2 * u - 1), 12, 60) }
 // In the order of the lessons: 1.0, 1.1, 1.2, 2, 3...
 const PREFACE = '00-preface' // it has a header, but no number
 const topics = readdirSync(join(ROOT, 'courses')).filter((name) => name !== PREFACE && existsSync(join(ROOT, 'courses', name, 'README.md')))
   .sort((a, b) => lessonNumber(a) - lessonNumber(b))
 topics.forEach((topic, i) => {
-  const lesson = lessonNumber(topic)
-  readme[`lesson-${lesson.replace('.', '-')}`] = tile(lesson)
+  const [lesson, palette] = [lessonNumber(topic), paletteOf(i)]
+  readme[`lesson-${lesson.replace('.', '-')}`] = tile(lesson, palette)
   // The title and the file of a header come from the first line of the lesson or of the lab.
   for (const [name, isLab] of [['README.md', false], ['lab/README.md', true]]) {
     const source = join(ROOT, 'courses', topic, name)
     const [, title, file] = (existsSync(source) && readFileSync(source, 'utf8').match(/^<h1><img alt="([^"]+)" src="([^"]+)"/)) || []
     if (!title) continue
     const peak = topics.length > 1 ? i / (topics.length - 1) : 0.5
-    writeFileSync(resolve(dirname(source), file), header(title, isLab ? 1 - peak : peak, i * 2 + (isLab ? 2 : 1), { sign: lesson }))
+    writeFileSync(resolve(dirname(source), file), header(title, isLab ? 1 - peak : peak, i * 2 + (isLab ? 2 : 1), { palette, sign: lesson }))
     console.log(`Wrote the header "${title}"`)
   }
 })
