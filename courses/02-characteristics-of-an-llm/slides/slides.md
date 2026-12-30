@@ -41,27 +41,13 @@ The text that the model can read at one time. Its size is limited.
 
 ---
 
-## Parameters and context window
-
-The model uses two sources of information.
-
-| | Parameters | Context window |
-| :--- | :--- | :--- |
-| Content | Patterns learned in training | Text of the current request |
-| Updated | Only by new training | At each request |
-| Precision | Approximate, without a source | The exact text is available |
-
-<!--
-The context window is the maximum amount of text that the model can use for one request. It is counted in tokens, and the answer also takes space in it. The text inside the window is called the context. For example, a model can explain from its parameters what a sampling rate is: the number of measurements of a signal per second. It can only give the sampling rate of our recording if this value is in the context window.
--->
-
----
-
 <!-- _class: diagram-slide -->
 
 ## What the context window contains
 
 ![The context window contains the instructions, the earlier messages, the documents and the question. The model reads all of it](../../../docs/images/02-characteristics-of-an-llm/context-window.svg)
+
+**Figure.** What the context window contains.
 
 1. **Instructions**: the system prompt.
 2. **Earlier messages**: sent again.
@@ -92,20 +78,6 @@ December 2026. One million tokens are about 750,000 English words. The models ar
 
 ---
 
-## Long contexts
-
-The quality can decrease when the context becomes longer. This is called **context rot**.
-
-- **Position**: a fact in the middle is found less often.
-- **Length**: a short, relevant text gives better answers.
-- **Task**: connecting three facts is harder than finding one.
-
-<!--
-Position: in a 2023 test with 20 documents, GPT-3.5 was correct in 76% of cases when the useful document came first, and in 54% when it was in the middle (Liu et al.). Length: all the models did better with about 300 useful tokens than with the whole conversation of about 113,000 tokens (Chroma, 2025). Task: with 1 million tokens, three models out of five found one fact every time, but only one connected three facts without a mistake. This is a small test (Chow, 2026). Recent models are better, but the principle remains: provide the relevant text, not all the available text.
--->
-
----
-
 <!-- _class: section -->
 
 # What happens in the context when you talk to an agent?
@@ -119,6 +91,8 @@ Each step is added to the context, even when the user writes nothing.
 ## The context grows at each step
 
 ![Three requests of one agent. The first contains the instructions and the request of the user. The second also contains the action “Read the file” and the file. The third also contains the action “Run the tests” and the test results. The free space becomes smaller each time](../../../docs/images/02-characteristics-of-an-llm/context-growth.svg)
+
+**Figure.** The context window of an agent during three requests.
 
 1. **Request 1**: instructions and request.
 2. **Request 2**: also the file.
@@ -136,27 +110,10 @@ An agent is a model that uses tools, in several steps, to reach a goal: this is 
 
 ![Before: the window contains the instructions, the old messages and tool results, and the latest messages, and it is almost full. After: it contains the instructions and a short summary, and most of the window is free](../../../docs/images/02-characteristics-of-an-llm/compaction.svg)
 
-**Compaction** replaces the conversation with a summary. The agent can continue, but details are lost.
+**Figure.** The context window before and after compaction. A short summary takes the place of a long conversation.
 
 <!--
-A model cannot read more than its window. Three common solutions: stop, and start a new conversation; forget the oldest messages; or summarize, which is compaction. Many agents do it automatically. In the session of Claude Code, about 14,000 tokens become a summary of 1,725 tokens. If an exact value or a rule is only in the conversation, it can disappear. We can keep an important rule in the instructions of the project: see the lesson on the harness.
--->
-
----
-
-## What can go wrong in the context
-
-| Problem | Example |
-| :--- | :--- |
-| Missing | The request does not give the unit of the frequency |
-| Old | The file changed after the agent read it |
-| Contradictory | Two instructions ask for different languages |
-| False | An early answer contains an error |
-
-The model rarely stops to ask. It **fills the gap** with a likely assumption.
-
-<!--
-The model has no other view of the situation than its context. Missing: the model chooses a format, and does not always say so. Old: it works on the old version. Contradictory: it follows one of the instructions, and we do not know which one in advance. False: the next steps read the error as a fact. Researchers gave the same tasks to 15 models in one complete message, or in several messages with one detail in each. With several messages, the performance was 39% lower on average (Laban et al., 2025). Two habits: give all the important details at the beginning, and start a new conversation when it goes in a wrong direction.
+Compaction replaces the conversation with a summary. The agent can continue, but details are lost. A model cannot read more than its window. Three common solutions: stop, and start a new conversation; forget the oldest messages; or summarize, which is compaction. Many agents do it automatically. In the session of Claude Code, about 14,000 tokens become a summary of 1,725 tokens. If an exact value or a rule is only in the conversation, it can disappear. We can keep an important rule in the instructions of the project: see the lesson on the harness.
 -->
 
 ---
@@ -189,7 +146,7 @@ For example, we ask for three articles about a precise subject. The model gives 
 
 ![An example of a session in OpenCode. We ask in which journal, volume and pages Shannon published Communication in the Presence of Noise. The model answers: Bell System Technical Journal, volume 27, pages 379 to 403, in 1948](../../../docs/images/02-characteristics-of-an-llm/opencode-hallucination.png "0 628")
 
-The answer is precise, and **false**: this article is in the *Proceedings of the IRE*, volume 37, 1949.
+**Example of a session.** The answer is precise, and **false**: this article is in the *Proceedings of the IRE*, volume 37, 1949.
 
 <!--
 An example of a session in OpenCode, with Qwen3.5 2B. The right reference is Proceedings of the IRE, volume 37, pages 10 to 21, 1949. The model gave the journal, the volume and the year of another article of Shannon, A Mathematical Theory of Communication. Nothing in the answer shows the error.
@@ -203,6 +160,8 @@ An example of a session in OpenCode, with Qwen3.5 2B. The right reference is Pro
 
 ![Three cases enter the model. A fact in the context, such as a value in the datasheet, gives a usually correct answer. A fact that is frequent in training, such as the unit of frequency, also does. A rare or missing fact, such as the birthday of a colleague, brings a risk of hallucination](../../../docs/images/02-characteristics-of-an-llm/fact-sources.svg)
 
+**Figure.** Three places where a fact can be, and the risk for the answer.
+
 1. **In the context**: the most reliable.
 2. **Frequent**: a strong pattern.
 3. **Rare or missing**: no pattern to learn.
@@ -213,26 +172,13 @@ A model has no separate list of facts. 1. The exact text is available, but the m
 
 ---
 
-## Why models guess
-
-Most tests give no credit for “I don’t know”, so a model that guesses gets a better score.
-
-| Model | No answer | Correct | Wrong |
-| :--- | :---: | :---: | :---: |
-| gpt-5-thinking-mini | 52% | 22% | 26% |
-| o4-mini | 1% | 24% | 75% |
-
-<!--
-Two models of OpenAI, on difficult factual questions. They give almost the same number of correct answers, but o4-mini is wrong almost three times as often. These questions were chosen to be difficult, so the rates do not describe ordinary use. The tendency to guess is a characteristic of the model. Source: OpenAI, 2025.
--->
-
----
-
 <!-- _class: diagram-slide -->
 
 ## Knowledge cutoff
 
 ![A timeline. The training data stops at the knowledge cutoff. Recent facts come after it, and the model does not know them. The question comes today. A source, such as a document or the web, gives the recent facts with the question](../../../docs/images/02-characteristics-of-an-llm/knowledge-cutoff.svg)
+
+**Figure.** The knowledge cutoff on a time line.
 
 1. **Training data**: learned.
 2. **Knowledge cutoff**: its end.
@@ -242,21 +188,6 @@ Two models of OpenAI, on difficult factual questions. They give almost the same 
 
 <!--
 Dates given by the providers: March 2026 for Gemini 4 Neon, June 2026 for GPT-6.2 Sol, October 2026 for Claude Opus 5.6. Without a source, the model can give an old answer as if it were still true. A document or a web search brings the recent facts.
--->
-
----
-
-## Bias
-
-A **bias** is a systematic difference in the way a model treats people. It comes from the training data.
-
-| Names on the same résumés | Preferred by the models |
-| :--- | :---: |
-| Associated with white people | 85% |
-| Associated with Black people | 9% |
-
-<!--
-University of Washington, 2024: three LLMs, more than 550 real résumés, and only the names were changed. The models learn the stereotypes of the texts, and some groups are less present in the data. One answer does not show a bias. Change one detail, such as the name, and compare the results on many examples. For a decision about a person, a human must make the choice.
 -->
 
 ---
@@ -271,20 +202,6 @@ University of Washington, 2024: three LLMs, more than 550 real résumés, and on
 
 <!--
 People often prefer an answer that confirms their opinion, so training on human feedback can reinforce this tendency. OpenAI withdrew a version of GPT-4o in April 2025 for this reason. A neutral question reduces the risk.
--->
-
----
-
-<!-- _class: picture side -->
-
-## Unreliable explanations
-
-- An explanation is also generated text.
-- It does not always describe the real computation.
-- We must check the result itself.
-
-<!--
-Researchers asked Claude how it added 36 and 59. Claude described the method taught at school, but the analysis of its internal computation showed a different process (Anthropic, 2025). A convincing explanation is not a proof.
 -->
 
 ---
@@ -336,6 +253,8 @@ December 2026. A modality is a type of data. An application can hide these diffe
 
 ![The image of a measurement report is cut into patches, and each patch becomes a vector. The question becomes tokens, then vectors. All the vectors enter the same model](../../../docs/images/02-characteristics-of-an-llm/image-tokens.svg)
 
+**Figure.** An image becomes patches, then vectors.
+
 1. **Image**: a scan.
 2. **Patches**: small squares.
 3. **Vectors**: one per patch.
@@ -348,28 +267,13 @@ A neural network converts the patches into vectors, of the same size as the vect
 
 ---
 
-## How an image becomes tokens: the calculation
-
-For Claude, one patch is a square of 28 pixels:
-
-```math
-\text{tokens} = \left\lceil \frac{\text{width}}{28} \right\rceil \times \left\lceil \frac{\text{height}}{28} \right\rceil
-```
-
-- 1,000 × 1,000 pixels: 36 × 36 patches, so **1,296 tokens**.
-- This is about the same as 970 English words.
-
-<!--
-The number of patches is rounded up on each side. When an image is very large, the provider makes it smaller, so small characters can become impossible to read. The calculation changes with the provider. For Gemini, one second of sound is 32 tokens, so one hour is 115,200 tokens. Sources: documentation of Anthropic and Google.
--->
-
----
-
 <!-- _class: diagram-slide -->
 
 ## Example: a scanned report
 
 ![A scanned report contains a period of 20 ms, and a frequency of 50 Hz with a stain on the 5. The model extracts a frequency of 80 Hz. The check calculates 1 / 20 ms = 50 Hz, which is not equal to 80 Hz](../../../docs/images/02-characteristics-of-an-llm/report-check.svg)
+
+**Figure.** A reading error, found by a check.
 
 1. **Scan**: a stain covers one digit.
 2. **Model**: writes the most likely text.
@@ -382,26 +286,6 @@ Nothing in the answer shows the error. The frequency is 1 divided by the period,
 
 ---
 
-<!-- _class: compare -->
-
-## The limits of visual understanding
-
-### Reading a clock
-
-- People: about **90%** correct
-- Best model of the test: **50.6%**
-
-### Counting legs
-
-- Normal photos: no mistake
-- One leg added or removed: only **2%** correct
-
-<!--
-Clocks: the best model of the test was GPT-5.4 High (AI Index, 2026). Legs: five models in 2025 (Vo et al.). The second result has the same cause as a hallucination: the models answer with what is likely, "a dog has four legs", instead of what is in the image. Recent models may do better.
--->
-
----
-
 <!-- _class: section -->
 
 # What are the cognitive capabilities of an LLM?
@@ -410,28 +294,13 @@ The ability to succeed at tasks that ask a person to think, such as reasoning or
 
 ---
 
-## The main capabilities
-
-| Capability | Example at work |
-| :--- | :--- |
-| Reasoning | Find why a total is wrong |
-| Planning | Prepare the update of a program, file after file |
-| Following instructions | Write five lines, without the names of the clients |
-| Using tools | Search the database before writing an email |
-
-A model can be strong in one capability and **weak in another**.
-
-<!--
-These words describe results. They do not say that a model thinks as a person does. Reasoning: combining several facts to reach a conclusion. Planning: dividing a goal into steps, and changing the plan when a step fails. An agent needs all four. With 500 simple instructions at the same time, the best models of a 2025 test respected only 68% of them (Jaroslawicz et al.).
--->
-
----
-
 <!-- _class: diagram-slide -->
 
 ## Reasoning models and effort
 
 ![With a low effort, the model writes one step, then the answer: fast, with fewer tokens. With a high effort, it writes five steps, then the answer: slower, with more tokens](../../../docs/images/02-characteristics-of-an-llm/reasoning-effort.svg)
+
+**Figure.** Low and high reasoning effort.
 
 1. **Low effort**: for a simple task, such as sorting an email.
 2. **High effort**: for a difficult task, such as finding an error in a program.
@@ -455,18 +324,6 @@ A **benchmark** is a standard test: the same tasks and the same scoring for ever
 
 <!--
 Each benchmark measures only a part of the capabilities. SWE-bench Pro: using tools and planning. ARC-AGI-3: reasoning and planning, without instructions. IFScale: following instructions. AA-Omniscience: knowledge and hallucination, with 6,000 questions, and a wrong answer loses points. Before we use a score, we ask two questions: what does the test measure, and is it close to our task?
--->
-
----
-
-## The limits of benchmarks
-
-- **Contamination**: the answers can be in the training data.
-- **Application**: one model reached 56% alone, and 100% with an application.
-- **Jagged intelligence**: very good at mathematics, weak at reading a clock.
-
-<!--
-Contamination: in February 2026, OpenAI stopped using SWE-bench Verified, because the frontier models that it tested could write some solutions from memory. It also found important defects in 59.4% of the 138 difficult problems that it checked. Application: GPT-6.2 Astra on ARC-AGI-3 (ARC Prize, 2026). Jagged intelligence: in 2025, a model of Google reached the level of a gold medal at the International Mathematical Olympiad (AI Index, 2026). Benchmarks also become too easy: on ARC-AGI-3, the best models were near zero in March 2026, and Claude Opus 5 reached 30% in July.
 -->
 
 ---

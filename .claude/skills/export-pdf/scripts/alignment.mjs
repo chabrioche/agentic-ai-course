@@ -51,12 +51,19 @@ export function findDifferences(lesson, slides) {
   }
   for (const [index, { level, title }] of lessonTitles.entries()) {
     const isShown = slideTitles.some((slide) => position(slide.title) === index)
-    if (level < 4 && !isShown) differences.push(`This part of the lesson has no slide: ${title}`)
+    // The slides support a talk: a subsection of the lesson can have no slide.
+    if (level < 3 && !isShown) differences.push(`This part of the lesson has no slide: ${title}`)
   }
 
+  // The slides show a choice of the lesson's diagrams, in the order of the lesson.
   const [expected, actual] = [diagrams(lesson), diagrams(slides)]
-  if (expected.join() !== actual.join()) {
-    differences.push(`The diagrams are not the same. Lesson: ${expected.join(', ')}. Slides: ${actual.join(', ')}`)
+  let from = 0
+  for (const diagram of actual) {
+    const index = expected.indexOf(diagram, from)
+    if (index < 0) {
+      const reason = expected.includes(diagram) ? 'is not in the order of the lesson' : 'is not in the lesson'
+      differences.push(`This diagram ${reason}: ${diagram}`)
+    } else from = index + 1
   }
   const known = numbers(lesson)
   const added = [...numbers(slides)].filter((number) => !known.has(number))

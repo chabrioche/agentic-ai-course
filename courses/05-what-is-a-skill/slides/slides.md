@@ -82,6 +82,8 @@ The text is shorter here than in the lesson. Between the two lines of dashes: th
 
 ![The folder of the skill signal-report. The file SKILL.md contains a description, which says when to use the skill, and instructions, which say how to do the task. Three optional parts are next to it: scripts to run, references to read, and assets to copy](../../../docs/images/05-what-is-a-skill/skill-folder.svg)
 
+**Figure.** The folder of a skill.
+
 - Only the file `SKILL.md` is **required**.
 - The agent opens the other files only if it needs them.
 
@@ -105,23 +107,6 @@ RTL (register-transfer level) is a text that says how the values in a digital ci
 
 ---
 
-## One format for many agents
-
-| Agent | Folder of the skills in a project | To call a skill |
-| :--- | :--- | :--- |
-| Claude Code | `.claude/skills/` | `/name` |
-| Codex | `.agents/skills/` | `$name` |
-| Mistral Vibe | `.vibe/skills/`, `.agents/skills/` | `/name` |
-| OpenCode | `.opencode/skills/`, `.claude/skills/`, `.agents/skills/` | `@name` |
-
-The `SKILL.md` format is an **open standard**, so several agents can use the same skill.
-
-<!--
-Anthropic presented skills in October 2025, then published the format as an open standard in December 2025. The table was checked in December 2026. Some options work with only one agent, and the result also depends on the model. Sources: the documentation of each agent.
--->
-
----
-
 <!-- _class: section -->
 
 # Why do we need skills?
@@ -136,22 +121,10 @@ The results are more regular, a team can share the method, and the context stays
 
 ![Two rows. Without a skill, an agent receives the notes of three measurements and writes one long text, a list and a table. With a skill, it writes three documents with the same parts: settings, results and problems](../../../docs/images/05-what-is-a-skill/same-method.svg)
 
-A skill makes the **method** regular, not each word.
+**Figure.** The same task done three times, without a skill and with a skill. Only the skill gives three documents with the same parts.
 
 <!--
-A model keeps nothing between two conversations. Without a skill, we must explain our method again, or accept a result that changes each time. Each result can be correct, but they are all different. With a skill, the three documents have the same parts. The content still changes with the notes.
--->
-
----
-
-## A method shared by a team
-
-- The method is **written down**, not known by only a few people.
-- Everyone can read it and correct it.
-- In a Git repository, each change can be **reviewed**.
-
-<!--
-A skill is a folder of files, so a team can store it like a program. For example, a new colleague asks the agent for the report of a measurement. They get the format of the team, even if they have never seen it before.
+A skill makes the method regular, not each word. A model keeps nothing between two conversations. Without a skill, we must explain our method again, or accept a result that changes each time. Each result can be correct, but they are all different. With a skill, the three documents have the same parts. The content still changes with the notes.
 -->
 
 ---
@@ -162,10 +135,10 @@ A skill is a folder of files, so a team can store it like a program. For example
 
 ![Two bars. All the skills loaded: the instructions of the five skills fill the context. Loaded on demand: only the five short descriptions and the instructions of one skill are in the context](../../../docs/images/05-what-is-a-skill/context-size.svg)
 
-The agent loads the instructions **on demand**. This is called **progressive disclosure**.
+**Figure.** Skills loaded all at once, or on demand. In the second case, the context receives only a short list (1) and one skill (2).
 
 <!--
-The diagram uses five skills as an example. 1. Names and descriptions: always in the context, and short. 2. Instructions: only those of the skill that is used. One long text with all our methods would take space in the context window, and most of it is not useful for the current task. On demand, the model reads fewer tokens, and the difference grows with the number of skills.
+The agent loads the instructions on demand. This is called progressive disclosure. The diagram uses five skills as an example. 1. Names and descriptions: always in the context, and short. 2. Instructions: only those of the skill that is used. One long text with all our methods would take space in the context window, and most of it is not useful for the current task. On demand, the model reads fewer tokens, and the difference grows with the number of skills.
 -->
 
 ---
@@ -185,18 +158,6 @@ Source: SkillsBench, 2026. Each agent did the tasks without a skill, then with s
 
 ---
 
-## What tests show: three limits
-
-- For 13 of the 87 tasks, the results were **worse** with skills.
-- A **few skills** are better than many.
-- Skills that a model wrote alone, before the task, made the results **worse**.
-
-<!--
-The gain was 19.0 points with two or three skills, and 10.1 points with four or more. When a model wrote its own skills before the task, the results were 8.1 to 11.5 points lower than without a skill. In real use, the agent must also find the right skill. In another study, one model succeeded in 51.2% of cases with the right skills, but 40.1% when it had to search for them among 34,000 skills. Without a skill, it reached 35.4%. Sources: SkillsBench, 2026, and Liu et al., 2026.
--->
-
----
-
 <!-- _class: section -->
 
 # How does an agent use a skill?
@@ -210,6 +171,8 @@ The model compares our request with the descriptions of the skills.
 ## From the request to the result
 
 ![The model receives the descriptions of all the skills and the request. It chooses a skill, and the instructions of its SKILL.md file are loaded. The model then writes the result](../../../docs/images/05-what-is-a-skill/loading.svg)
+
+**Figure.** How a skill is loaded.
 
 1. **Descriptions**: given at the start.
 2. **Request**: our message.
@@ -229,24 +192,10 @@ The application gives the model the name and the description of each skill. The 
 
 ![An example of a session in OpenCode. We ask for the report of a measurement, with a file of notes. OpenCode loads the skill signal-report, then the model starts the report with the part Settings](../../../docs/images/05-what-is-a-skill/opencode-skill.png "0 848")
 
-We write “Write the report of this measurement.” The model **chooses the skill** from its description.
+**Example of a session.** We write “Write the report of this measurement.” The model **chooses the skill** from its description.
 
 <!--
 An example of a session in OpenCode, with Qwen3.5 2B, a small model on our own computer. We did not name the skill in the request. The line Skill "signal-report" shows when OpenCode loads it.
--->
-
----
-
-<!-- _class: diagram-slide -->
-
-## From the request to the result: the report
-
-![The end of the same report, with the parts Results and Problems](../../../docs/images/05-what-is-a-skill/opencode-skill.png "858 1354")
-
-The report **follows the three parts** of the skill: Settings, Results, Problems.
-
-<!--
-This is the end of the same answer. The part Settings is on the slide before.
 -->
 
 ---
@@ -273,26 +222,6 @@ When the model chooses, it has not read the instructions yet. A good description
 
 ---
 
-<!-- _class: compare -->
-
-## Two ways to start a skill
-
-### The model chooses it
-
-- We write a normal request.
-- We do not need to know that the skill exists.
-
-### We call it by its name
-
-- For example, `/signal-report` in Claude Code
-- The skill is loaded, even if its description is not precise.
-
-<!--
-Many agents let us block the first way. This is useful when a skill has an effect outside the conversation, such as programming a circuit board or deleting recordings. A person then decides when it starts.
--->
-
----
-
 ## Prompt, project rules, skill and tool
 
 | Element | What it gives |
@@ -306,24 +235,6 @@ A tool gives the **ability** to act, and a skill gives the **method**.
 
 <!--
 Examples. Prompt: "Write the report of this measurement." Project rules: "Give all frequencies in hertz." Skill: how our team writes reports. Tool: read a file, run a program. A tool can read a file with the values of a signal, and the skill says which values the report needs, and where to save it. In Claude Code, the project rules are in CLAUDE.md, and many other agents use AGENTS.md. The lesson on the harness shows how these elements form one system.
--->
-
----
-
-<!-- _class: diagram-slide -->
-
-## Prompt, project rules, skill and tool: when they arrive
-
-![A timeline of one conversation. At the start: the full text of the project rules, and the names and descriptions of the tools and skills. When we write: the prompt. When needed: the instructions of one skill](../../../docs/images/05-what-is-a-skill/when-they-arrive.svg)
-
-1. **Project rules**: always there.
-2. **Tools**: always visible.
-3. **Skills**: only names and descriptions.
-4. **Prompt**: when we write.
-5. **One skill**: when the task needs it.
-
-<!--
-The instructions of a skill are long, so they arrive only when the task needs them. The project rules stay in the context of every conversation, so they must be short.
 -->
 
 ---
@@ -365,23 +276,13 @@ The corrections show what the model did not know. The agent can write the first 
 
 ---
 
-## Write clear instructions
-
-- **One type of task**, with numbered steps
-- **One choice by default**, and an example of the result
-- **A check at the end**, so that the agent finds its own errors
-
-<!--
-The rules are the same as for a text written for a colleague. "Use this template" is clearer than a list of five templates. The format recommends fewer than 500 lines. Longer documents go in other files. The level of detail depends on the risk: if several solutions are good, give the goal and let the agent choose. If a mistake is serious, give the exact steps, or a script.
--->
-
----
-
 <!-- _class: diagram-slide -->
 
 ## Test the skill
 
 ![A loop of four steps: the skill gives instructions, the agent does a real task, it produces a result, and a person checks it. An arrow goes back to the skill, to correct it and test it again](../../../docs/images/05-what-is-a-skill/test-loop.svg)
+
+**Figure.** The loop to test a skill.
 
 - Test in a **new conversation**, with and without the skill.
 - Start with two or three different cases.
@@ -412,18 +313,6 @@ The model reads the instructions as text, then predicts its answer. "Never chang
 
 ---
 
-## Old instructions
-
-- A skill does not update itself, and an old method can still **look correct**.
-- Give each skill to **one responsible person**.
-- Test it again after a new version of the model.
-
-<!--
-Change the skill as soon as the method changes. After a new version of the model, some instructions may no longer be useful. Delete the skills that nobody uses.
--->
-
----
-
 ## Skills from an unknown source
 
 | Study from 2026 | Public skills | Result |
@@ -435,20 +324,6 @@ Installing a skill is like installing a **program**.
 
 <!--
 A skill can contain programs, and the agent follows its instructions with our files and our permissions. In the first study, the analysis was automatic, and 5.2% of the skills have weaknesses that suggest a malicious intent. Snyk is a company that sells security tools. The malicious skills try, for example, to steal passwords.
--->
-
----
-
-<!-- _class: steps -->
-
-## Skills from an unknown source: three checks
-
-1. **Read** the whole folder, with the scripts
-2. **Look for** downloads, passwords, and data sent to a website
-3. **Limit** the permissions of the agent
-
-<!--
-If we do not understand a script, we do not use it. A high number of downloads does not prove that a skill is safe. In a company, also ask which skills are allowed.
 -->
 
 ---
