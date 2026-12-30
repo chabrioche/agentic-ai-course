@@ -2,15 +2,16 @@
 
 **What do you need to run an LLM, and how do you choose one?**
 
-An LLM is a file of `parameters`. To use it, we need an `application` and a computer that is powerful enough. This
-lesson presents these two needs, then compares the types of models and their cost.
+To use an LLM, we need an `application` around it, and a computer that is powerful enough. This lesson presents these two 
+needs, then compares the levels of models and their cost.
 
 ## What you will learn
 
 1. Separate the model from the application around it
-2. Explain why an LLM needs a GPU and a lot of memory
-3. Estimate if a model can run on a PC
-4. Compare the types of models and their cost
+2. Distinguish closed-weight and open-weight models
+3. Explain why an LLM needs a GPU and a lot of memory
+4. Estimate if a model can run on a PC
+5. Choose a model by its access, its level and its cost
 
 ## Before you start
 
@@ -46,6 +47,9 @@ For example, ChatGPT is not a model. It is an application that calls a model, an
 4. **Tools**: functions run by the application, such as a web search. The model asks for a tool, the application runs
    it, and the result is added to the text that the model reads.
 
+The part of the application that connects the model to its memory and its tools is the **harness**. Lesson 1.0 shows why it matters, and 
+gives examples of applications (see [The harness and the clients](../01-0-what-is-ai/README.md#the-harness-and-the-clients)).
+
 ### A model without memory
 
 The model is **stateless**: it keeps nothing between two requests. This is why the application usually sends the 
@@ -78,6 +82,58 @@ second, in hertz (Hz).
 
 <p>
   <img alt="" src="../../docs/images/sections/section-2.svg" width="100%">
+</p>
+
+## Where does a model run?
+
+A model runs on the hardware of a provider, or on our own. This depends on the access to its parameters.
+
+### Closed- and open-weight models
+
+The parameters of a model are stored in files. There are roughly `two categories` of models:
+
+- `Closed-weight` models: the parameters stay with the provider. We can only use the model through an application or an 
+  API (a service that our programs can call), on the provider's hardware.
+- `Open-weight` models: we can download the parameters, and run the model on our own hardware. We can also continue the 
+  training on our own data, which is called **fine-tuning**. The original training data is not always provided.
+
+### Examples of providers
+
+The best-known models are closed-weight, such as GPT from `OpenAI` and Claude from `Anthropic`. Other models are less 
+well-known to the general public, but increasingly used in development and automation. Examples include DeepSeek and Qwen 
+(China), and Mistral (Europe).
+
+The diagram classifies examples of providers by their main language models, in December 2026. One provider can offer both 
+categories: OpenAI, for example, published the open-weight model gpt-oss 
+([OpenAI, 2025](https://openai.com/index/introducing-gpt-oss/)).
+
+<div align="center">
+
+![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../docs/images/01-2-run-and-choose-an-llm/open-and-closed.svg#gh-light-mode-only)
+![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../docs/images/01-2-run-and-choose-an-llm/open-and-closed-dark.svg#gh-dark-mode-only)
+
+</div>
+
+> [!NOTE]
+> This classification can change with each new model. Each open-weight model also has its own `license`, and some licenses
+> limit commercial use. We must read the license before we use a model in a company.
+
+> [!IMPORTANT]
+> Open-weight does not mean small. Gemma 4 E2B can run on a laptop
+> ([Google](https://developers.google.com/edge/litert-lm/models/gemma-4)). DeepSeek-V4-Pro has 1.6 trillion parameters
+> ([DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro)), and needs very expensive hardware. However, models and
+> processors are `increasingly optimized`, so running a model ourselves becomes easier.
+
+> [!TIP]
+> **Go further**
+>
+> - [Open-weight models are not enough, by Stanford HAI](https://hai.stanford.edu/news/open-weight-models-arent-enough-we-need-truly-open-source-ai-models-for-science-and-society): the difference between
+>   a model that we can download and a model that is really open source. It defends one point of view.
+> - [The Open Source AI Definition, by the Open Source Initiative](https://opensource.org/ai): the four freedoms that an open source AI
+>   system must give.
+
+<p>
+  <img alt="" src="../../docs/images/sections/section-3.svg" width="100%">
 </p>
 
 ## Why does an LLM need so much computing power?
@@ -213,50 +269,16 @@ of these four models. It is much less capable than the models of ChatGPT or Clau
 >   speed of an LLM. This article is technical.
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-3.svg" width="100%">
+  <img alt="" src="../../docs/images/sections/section-4.svg" width="100%">
 </p>
 
-## Which types of models exist?
+## How do we choose a model?
 
-We can compare models in two ways: by access to their parameters, and by their level of capability.
-
-### Closed- and open-weight models
-
-There are roughly `two categories` of models:
-
-- `Closed-weight` models: the parameters stay with the provider. We can only use the model through an application or an 
-  API (a service that our programs can call), on the provider's hardware.
-- `Open-weight` models: we can download the parameters, and run the model on our own hardware. We can also continue the 
-  training on our own data, which is called **fine-tuning**. The original training data is not always provided.
-
-The best-known models are closed-weight, such as GPT from `OpenAI` and Claude from `Anthropic`. Other models are less 
-well-known to the general public, but increasingly used in development and automation. Examples include DeepSeek and Qwen 
-(China), and Mistral (Europe).
-
-The diagram classifies examples of providers by their main language models, in December 2026. One provider can offer both 
-categories: OpenAI, for example, published the open-weight model gpt-oss 
-([OpenAI, 2025](https://openai.com/index/introducing-gpt-oss/)).
-
-<div align="center">
-
-![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../docs/images/01-2-run-and-choose-an-llm/open-and-closed.svg#gh-light-mode-only)
-![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../docs/images/01-2-run-and-choose-an-llm/open-and-closed-dark.svg#gh-dark-mode-only)
-
-</div>
-
-> [!NOTE]
-> This classification can change with each new model. Each open-weight model also has its own `license`, and some licenses
-> limit commercial use. We must read the license before we use a model in a company.
-
-> [!IMPORTANT]
-> Open-weight does not mean small. Gemma 4 E2B can run on a laptop
-> ([Google](https://developers.google.com/edge/litert-lm/models/gemma-4)). DeepSeek-V4-Pro has 1.6 trillion parameters
-> ([DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro)), and needs very expensive hardware. However, models, CPUs
-> and GPUs are `increasingly optimized`, so running a model ourselves becomes easier.
+We look at our data, our hardware and our task. The models differ by their level of capability, and a higher level costs more.
 
 ### Low-tier, mid-tier and frontier models
 
-We can also classify models into three levels, called tiers. The main differences are the **autonomy**, which is 
+We can classify models into three levels, called tiers. The main differences are the **autonomy**, which is 
 the ability to complete a task in many steps without help, and the `computing power` that the model needs.
 
 <div align="center">
@@ -268,7 +290,21 @@ the ability to complete a task in many steps without help, and the `computing po
 
 Each dot is one step that the model completes without help. The numbers of dots and the bars are only an illustration.
 
-#### How we pay for computing power
+- **Low-tier models** are `fast`, and need little computing power. They are effective for simple tasks that do not require much 
+  autonomy.
+- **Mid-tier models** offer `greater autonomy`, for example for the daily tasks of a developer. They are not always at the top of 
+  benchmarks, which are standard tests used to compare models.
+- **Frontier models** are the `flagship` models of the providers. They are the most capable and the most autonomous, and they need the 
+  most computing power.
+
+Some providers offer several frontier models. We can then call the most powerful ones `Frontier+`: they are made for the
+hardest and longest tasks, and they cost more than the other frontier models.
+
+> [!NOTE]
+> These tiers are not an official standard, and they depend on the point of view. For example, we can also place Claude
+> Opus and Claude Fable in the same tier. A frontier model of today can also be a mid-tier model next year.
+
+### How we pay for computing power
 
 The way we pay depends on where the model runs:
 
@@ -279,31 +315,10 @@ The way we pay depends on where the model runs:
 
 Many open-weight models are also available through the API of a provider.
 
-#### Low-tier models
+In both cases, the cost increases with the tier. On our own servers, many low-tier models can run on small-scale hardware, but the 
+mid-tier ones need very expensive hardware.
 
-These models are `fast`, and need little computing power. They are effective for simple tasks that do 
-not require much autonomy. Many open-weight ones can run on small-scale hardware.
-
-#### Mid-tier models
-
-These models offer `greater autonomy`, but they are not always at the top of benchmarks, which are standard tests used to 
-compare models.
-
-- They are useful for the daily tasks of a developer.
-- Through an API, they cost much more than low-tier models, but remain affordable.
-- On our own servers, the open-weight ones need very expensive hardware.
-
-#### Frontier models
-
-These models are the `flagship` models of the providers.
-
-- They are the most capable and the most autonomous.
-- They also need the most computing power, so they are the most expensive, through an API or on our own servers.
-
-Some providers offer several frontier models. We can then call the most powerful ones `Frontier+`: they are made for the
-hardest and longest tasks, and they cost more than the other frontier models.
-
-#### Examples of prices through an API
+### Examples of prices through an API
 
 The tokens that the model writes (output) cost more than the tokens that it reads (input). The table compares the 
 closed-weight models of two providers in December 2026, in dollars per million tokens ($/Mtk) 
@@ -409,31 +424,33 @@ closed-weight model with the `closest score`:
 - **Mid**: Kimi K3.1 Pro scores 43. The closest model is GPT-6.1 Terra, with 47.
 - **Frontier**: the closed-weight models score from 54 to 65. No open-weight model reaches this level.
 
-> [!NOTE]
-> These tiers are not an official standard, and they depend on the point of view. For example, we can also place Claude
-> Opus and Claude Fable in the same tier. A frontier model of today can also be a mid-tier model next year.
+### Three questions before choosing
 
-> [!TIP]
-> **Go further**
->
-> - [Open-weight models are not enough, by Stanford HAI](https://hai.stanford.edu/news/open-weight-models-arent-enough-we-need-truly-open-source-ai-models-for-science-and-society): the difference between
->   a model that we can download and a model that is really open source. It defends one point of view.
-> - [The Open Source AI Definition, by the Open Source Initiative](https://opensource.org/ai): the four freedoms that an open source AI
->   system must give.
+The ideas of this lesson give three questions to ask, in this order:
+
+1. **Our data**: can we send it to a provider? If not, we need an open-weight model on our own hardware.
+2. **Our hardware**: if we run the model ourselves, does it fit in memory, and is it fast enough? This limits the size of the model.
+3. **Our task**: how many steps must the model complete alone? We start with the lowest tier that can do it, because it costs less.
+
+> For example, we want to summarize confidential measurement reports on a PC with 16 GB of memory. The data must stay on the PC, so we
+> choose an open-weight model. Llama 3.1 8B fits in 4 bits. A summary needs only one step, so we can start with a small model.
+
+These questions reduce the list, but they do not prove that a model is good enough. The next lesson adds 
+[other criteria](../02-characteristics-of-an-llm/README.md#how-to-choose-a-model-for-a-task), and tests on our own examples.
 
 <p>
-  <img alt="" src="../../docs/images/sections/section-4.svg" width="100%">
+  <img alt="" src="../../docs/images/sections/section-5.svg" width="100%">
 </p>
 
 ## Key points
 
-- A model only reads and writes tokens. Memory and tools come from the application.
+- A model only reads and writes tokens. The harness of the application adds memory and tools.
 - The model keeps nothing between two requests, so the application sends the whole conversation again.
+- Open-weight models can be downloaded and run on our own hardware. Closed-weight models stay with their provider.
 - An LLM repeats billions of simple calculations for each token. A GPU does many of them at the same time, and needs a large 
   and fast memory.
 - The number of parameters and their precision give the memory that a model needs.
-- Open-weight models can be downloaded, and closed-weight models cannot. A higher tier brings more autonomy, but needs 
-  more computing power.
+- A higher tier brings more autonomy, but needs more computing power. We start with the lowest tier that can do the task.
 
 In the [lab](lab/README.md), we run a small LLM on our own computer. The next lesson, 
 [How do you characterize an LLM?](../02-characteristics-of-an-llm/README.md), explains the context window and the limits of LLMs.

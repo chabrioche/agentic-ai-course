@@ -16,7 +16,7 @@ What is artificial intelligence, and what do we use it for?
 Pierre Chabriel
 
 <!--
-This course is about large language models (LLMs): programs that learned from a very large amount of text, and that can read and write text. The next session explains how they work. This one starts with the field that they belong to. It defines AI and its fields, explains how a program learns from data, helps to choose a type of AI for a task, and ends with a short history.
+This course is about large language models (LLMs): programs that learned from a very large amount of text, and that can read and write text. The next session explains how they work. This one starts with the field that they belong to. It defines AI and its fields, explains how a program learns from data, presents generative AI, helps to choose a type of AI for a task, and ends with a short history.
 -->
 
 ---
@@ -27,8 +27,9 @@ This course is about large language models (LLMs): programs that learned from a 
 
 1. Define AI, machine learning and deep learning
 2. Explain how a program learns from data
-3. Choose a type of AI adapted to a task
-4. Place LLMs in the history of AI
+3. Distinguish generative AI from the other types
+4. Choose a type of AI adapted to a task
+5. Place LLMs in the history of AI
 
 ---
 
@@ -110,52 +111,6 @@ In December 2026, Waymo gives more than 925,000 rides per week without a driver,
 
 ---
 
-<!-- _class: diagram-slide -->
-
-## Generative AI
-
-![Two uses of a model. Analyze: an X-ray image enters a model, which gives a label, cancer: yes or no. Create: the request to write a report enters a generative model, which gives a new report](../../../docs/images/01-0-what-is-ai/analyze-or-create.svg)
-
-- **Analyze**: a label, a number or a decision.
-- **Create**: text, images, sound or video.
-
-<!--
-LLMs are the type of generative AI dedicated to text. Images are often created by a diffusion model, which starts from random noise and removes a part of it at each step.
--->
-
----
-
-## Generative AI: examples
-
-| Content | Example |
-| :--- | :--- |
-| **Text** | The notes of a medical visit |
-| **Code** | A function and its tests |
-| **Image** | An object added to a photo |
-| **Voice** | The copy of a voice lost to a disease |
-| **Molecule** | A new medicine for the lungs |
-
-<!--
-Medical notes: in a trial with 238 doctors, one tool reduced the writing time by 9.5%, and another one made no clear difference. Medicine: rentosertib gave encouraging results in a first trial with 71 patients, but larger trials are needed. A generative model produces content that is plausible, and not always true. The same tools can also copy a voice or a face without permission.
--->
-
----
-
-<!-- _class: diagram-slide -->
-
-## The harness and the clients
-
-![A client contains an interface and a harness. Four groups of clients. Chat assistants: ChatGPT, Claude, Gemini, Mistral Vibe. Agents of model providers: Claude Code, Codex, Antigravity, Mistral Vibe. Chat with local models: LM Studio, Open WebUI. Agents for many models: OpenCode, Hermes Agent, goose, GitHub Copilot. The client sends the context to a model, which returns an answer or an action](../../../docs/images/01-0-what-is-ai/clients.svg)
-
-- **Harness**: the software that lets the model act.
-- **Client**: the application that we use.
-
-<!--
-An LLM alone only receives text and writes text. The harness gives it the right information, runs the actions that it asks for, and can refuse a dangerous one. In a study of 2026 with three models and three harnesses, changing the harness moved the score by 8.5 to 13 points, and changing the model by 2.5 to 5 points. The list of clients changes quickly: in 2026, Antigravity replaced Gemini CLI for individual users, and Cursor became Grok Build. Lesson 7 explains the harness in detail.
--->
-
----
-
 <!-- _class: compare -->
 
 ## Narrow AI and general AI
@@ -207,7 +162,7 @@ The program receives the signal of a sensor: a quantity that changes over time, 
 | **Reinforcement** | A reward or a penalty |
 
 <!--
-Examples: vibrations marked fault or normal; groups of recordings that look similar; a text, where the answer is the next token; a program that learns to win a game. The correct answer of an example is called a label. The training of an LLM combines several of them: self-supervised learning first, then examples of good answers, and often reinforcement learning.
+Examples: vibrations marked fault or normal; groups of recordings that look similar; a text, where the answer is the next word; a program that learns to win a game. The correct answer of an example is called a label. The training of an LLM combines several of them: self-supervised learning first, then examples of good answers, and often reinforcement learning.
 -->
 
 ---
@@ -225,6 +180,60 @@ Examples: vibrations marked fault or normal; groups of recordings that look simi
 
 <!--
 A good result on known examples proves nothing. Using the model is called inference. When a model learns its examples by heart, it succeeds in training and fails on new cases: this is overfitting. Example: all the faults of the training were recorded with the same sensor, which adds a constant hum. The model learns the hum, and then finds a fault in every recording of this sensor.
+-->
+
+---
+
+<!-- _class: section -->
+
+# What is generative AI?
+
+It is the part of AI that creates content, such as a text or an image.
+
+---
+
+<!-- _class: diagram-slide -->
+
+## Analyze or create
+
+![Two uses of a model. Analyze: an X-ray image enters a model, which gives a label, cancer: yes or no. Create: the request to write a report enters a generative model, which gives a new report](../../../docs/images/01-0-what-is-ai/analyze-or-create.svg)
+
+- **Analyze**: a label, a number or a decision.
+- **Create**: text, images, sound or video.
+
+<!--
+The model that finds a fault in a motor analyzes. A generative model learned from many examples of a type of content, and it produces new content of the same type. LLMs are the type of generative AI dedicated to text. Images are often created by a diffusion model, which starts from random noise and removes a part of it at each step.
+-->
+
+---
+
+## Examples of created content
+
+| Content | Example |
+| :--- | :--- |
+| **Text** | The notes of a medical visit |
+| **Code** | A function and its tests |
+| **Image** | An object added to a photo |
+| **Voice** | The copy of a voice lost to a disease |
+| **Molecule** | A new medicine for the lungs |
+
+<!--
+Medical notes: in a trial with 238 doctors, one tool reduced the writing time by 9.5%, and another one made no clear difference. Medicine: rentosertib gave encouraging results in a first trial with 71 patients, but larger trials are needed. A generative model produces content that is plausible, and not always true. The same tools can also copy a voice or a face without permission.
+-->
+
+---
+
+<!-- _class: diagram-slide -->
+
+## The harness and the clients
+
+![Three groups of clients use a model. Chat: ChatGPT, Claude, Gemini. Agents, one provider: Claude Code, Codex, Mistral Vibe. Agents, many models: OpenCode, Hermes Agent, goose. An arrow goes from each group to the model](../../../docs/images/01-0-what-is-ai/clients.svg)
+
+- **Harness**: the software that lets the model act.
+- **Client**: the application that we use.
+
+<!--
+An LLM alone only receives text and writes text. The harness gives it the right information, runs the actions that it asks for, and can refuse a dangerous one. In a study of 2026 with three models and three harnesses, changing the harness moved the score by 8.5 to 13 points, and changing the model by 2.5 to 5 points. The list of clients changes quickly: in 2026, Antigravity replaced Gemini CLI for individual users, and Cursor became Grok Build. Lesson 7 explains the harness in detail.
 -->
 
 ---
@@ -298,8 +307,8 @@ The space between two dates is not proportional to the time. The term "artificia
 - In machine learning, the behavior comes from examples.
 - We test a model on examples that it has never seen.
 - An LLM is not the best choice for every task.
-- A client adds a harness to the model, so that it can act.
+- Generative AI creates content, and the other types analyze.
 
 <!--
-Next lesson: what is an LLM? It explains how a large language model works.
+A harness lets a generative model act. Next lesson: what is an LLM? It explains how a large language model works.
 -->

@@ -477,7 +477,7 @@ we need more examples, with difficult and unusual cases.
 
 ### Closed-weight or open-weight models for a company
 
-A company can compare the [two categories](../01-2-run-and-choose-an-llm/README.md#which-types-of-models-exist) with the
+A company can compare the [two categories](../01-2-run-and-choose-an-llm/README.md#where-does-a-model-run) with the
 same four criteria.
 
 <table>
