@@ -7,7 +7,8 @@ Claude helps the author write lessons, slides, PDF handouts, code examples and l
 
 - `courses/NN-topic/`: one folder per topic, numbered in the order of the course.
   `01-0-what-is-ai` is lesson 1.0, `01-1-what-is-an-llm` is lesson 1.1, and
-  `01-2-run-and-choose-an-llm` is lesson 1.2.
+  `01-2-run-and-choose-an-llm` is lesson 1.2. `00-preface` contains the author's personal convictions, in the first person,
+  and has no slides or lab.
   - `README.md`: the lesson. It is the source of truth for the other materials.
   - `slides/slides.md`: Marp source. `slides/slides.pdf` is generated from it.
   - `handout.pdf`: generated from the lesson's `README.md`.

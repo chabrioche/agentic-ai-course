@@ -72,7 +72,8 @@ write(join(ROOT, 'docs/images/sections'), Object.fromEntries(STRIP_SHAPES.map((s
 
 const readme = { banner: header('Agentic AI Course', 0.85, 3, 1.3, 400), footer: strip((u) => 1 - Math.abs(2 * u - 1), 12, 60) }
 // In the order of the lessons: 1.0, 1.1, 1.2, 2, 3...
-const topics = readdirSync(join(ROOT, 'courses')).filter((name) => existsSync(join(ROOT, 'courses', name, 'README.md')))
+const PREFACE = '00-preface' // it has a header, but no number
+const topics = readdirSync(join(ROOT, 'courses')).filter((name) => name !== PREFACE && existsSync(join(ROOT, 'courses', name, 'README.md')))
   .sort((a, b) => lessonNumber(a) - lessonNumber(b))
 topics.forEach((topic, i) => {
   const lesson = lessonNumber(topic)
@@ -87,4 +88,5 @@ topics.forEach((topic, i) => {
     console.log(`Wrote the header "${title}"`)
   }
 })
+write(join(ROOT, `docs/images/${PREFACE}`), { header: header('Preface', 0.5, 40) })
 write(join(ROOT, 'docs/images/readme'), readme)
