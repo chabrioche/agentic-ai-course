@@ -18,7 +18,8 @@ The full example: [slides](example/slides.pdf), [lesson](example/handout.pdf) an
    diagrams stay on a plain white background.
 3. **The style is neutral.** Everything is blue, white or gray. Do not use yellow, orange or red: some vendors use a ramp of
    these colors as their brand.
-4. **No characters, objects or emoji.** The only decoration is a gradient. A real photo is possible when it shows an example of
+4. **No characters, objects or emoji.** The only decoration is a gradient. The logo and the signs of the lessons are the only
+   drawings: see "Logo". A real photo is possible when it shows an example of
    the text: see "Photos" in [`design/README.md`](../README.md).
 5. **Everything is flat and square.** A gradient is a grid of flat squares, never a smooth transition. No shadow, no rounded
    box. Thin lines hold the page.
@@ -71,6 +72,21 @@ case and aligned left.
 | `> [!TIP]` | White with a blue outline | An example, something to try, or the "Go further" references at the end of a section |
 | `> [!WARNING]` | Gray with a dark line | A limit or a risk |
 
+## Logo
+
+<img alt="The logo on a light page" src="../../docs/images/logo/logo-light.svg" width="160"> <img alt="The logo on a dark page" src="../../docs/images/logo/logo-dark.svg" width="160">
+
+The logo is a glass box with a small neural network inside. A **black box** is a system that we use without knowing what happens
+inside. This box is transparent: the courses open the box and show how it works.
+
+- **The sign of a lesson**: each lesson has the same box with its own sign inside, such as a prompt for prompt engineering or a
+  loop for loop engineering. The sign is in the header of the lesson and of its lab, and in the table of the main README.
+- **Two files**: `docs/images/logo/logo-light.svg` is for a light page and `logo-dark.svg` for a dark page. In a header, the
+  logo is on the dark background of the picture, so one file works in both modes of GitHub.
+- **Size**: show the logo at 64 px or more. Below this size, the pattern of the faces is not readable.
+- **Do not change it by hand**: the logo is drawn square by square by `logo.mjs`, like the other pictures. To add a lesson,
+  add its sign to `SIGNS` in this file, in a square of 19 by 19. A lesson without a sign shows the neural network.
+
 ## Pictures
 
 The pictures are drawn by a script, square by square, so there is no image to look for. Each square takes the color of its place
@@ -83,15 +99,16 @@ do not move.
 - **Strips**: on GitHub, a thin gradient separates the sections of a lesson or a lab. Lessons share the same files, in order:
   `docs/images/sections/section-1.svg` to `section-8.svg`. The booklet does not show them, because each section starts
   a new page.
-- **Headers**: on GitHub, a lesson or a lab opens with a picture that carries its title, without any other text. The Markdown is
+- **Headers**: on GitHub, a lesson or a lab opens with a picture that carries the sign of the lesson and its title, without any
+  other text. The Markdown is
   `<h1><img alt="The title" src="..." width="100%"></h1>`, on the first line. The script reads the title and the name of the file
   there, and the booklet uses the `alt` text as its title. The brightest place moves from left to right, from the first
   lesson to the last.
-- **The main README**: a banner with the title, a square with the number of each lesson, and a strip at the end.
+- **The main README**: a banner with the logo and the title, a square with the sign of each lesson, and a strip at the end.
 
 The strips, headers and squares have their own background, so one file works in the light and dark modes of GitHub.
 
 `npm run pictures` draws all of them again. In `.claude/skills/export-pdf/scripts/`, `gradients.mjs` contains the colors and the
-gradient, and `pictures.mjs` contains the shape of each picture.
+gradient, `logo.mjs` contains the logo and the signs, and `pictures.mjs` contains the shape of each picture.
 
 Badges are blue or gray, with a label in ink. They are files in `docs/images/badges/`.

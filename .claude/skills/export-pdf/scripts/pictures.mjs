@@ -1,11 +1,12 @@
 // Draw every picture of the design: the backgrounds of the slides, the covers of the booklets, the strips between
-// sections, the headers of the lessons and labs, and the pictures of the main README.
+// sections, the headers of the lessons and labs, the pictures of the main README and the logo.
 //   npm run pictures
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { DEFAULT_DESIGN, designFolder, lessonNumber, ROOT } from './design.mjs'
 import { gradient, NIGHT, ON_PAPER, PAPER, picture, QUIET, rect, rise } from './gradients.mjs'
 import { LETTERS } from './letters.mjs'
+import { GRID, logo, mark } from './logo.mjs'
 
 const night = (width, height, options, label) => picture(width, height, rect(0, 0, width, height, NIGHT) + gradient({ width, height, ...options }), label)
 
@@ -37,7 +38,7 @@ const STRIP_SHAPES = [
 ]
 const strip = (shape, seed, height = 40) => night(1280, height, { cell: 20, seed, noise: 0.1, shape: (u) => 0.05 + 0.85 * Math.max(0, shape(u)) })
 
-function letters(text, x, baseline, size) {
+function letters(text, x, baseline, size, room = 1140) {
   let at = 0
   const paths = [...text].map((letter) => {
     if (!LETTERS[letter]) throw new Error(`No outline for "${letter}" in letters.mjs`)
@@ -46,20 +47,22 @@ function letters(text, x, baseline, size) {
     at += width - 3
     return path
   })
-  const scale = Math.min(size, 1140 / at)
+  const scale = Math.min(size, room / at)
   return `<g fill="${PAPER}" shape-rendering="auto" transform="translate(${x} ${baseline}) scale(${scale.toFixed(3)})">${paths.join('')}</g>`
 }
 
 // The colors of a header rise at another place for each lesson: `peak` goes from 0 (left) to 1 (right).
-function header(title, peak, seed, size = 1.1, height = 360) {
+// The logo stands before the title, with the sign of the lesson. `cell` is the width of one square of the logo.
+function header(title, peak, seed, { sign, size = 1.1, height = 360, cell = 3 } = {}) {
   const shape = (u, v) => rise(v, 0.5 + 0.35 * Math.abs(u - peak), 1.05)
-  const content = rect(0, 0, 1280, height, NIGHT) + gradient({ width: 1280, height, cell: 20, seed, shape }) + letters(title, 60, 140, size)
+  const [side, x] = [GRID * cell, 60 + GRID * cell + 30]
+  const text = letters(title, x, 40 + side / 2 + 36 * size, size, 1220 - x)
+  const content = rect(0, 0, 1280, height, NIGHT) + gradient({ width: 1280, height, cell: 20, seed, shape }) + mark(60, 40, cell, { dark: true, sign }) + text
   return picture(1280, height, content, title)
 }
 
-// The number of a lesson, in the table of the main README
-const number = (text, seed) =>
-  picture(160, 160, rect(0, 0, 160, 160, NIGHT) + gradient({ width: 160, height: 160, cell: 20, seed, shape: (u, v) => rise(v * 0.8 + u * 0.3, 0.55, 1.1) }) + letters(text, 18, 78, 0.8), `Lesson ${text}`)
+// The sign of a lesson, in the table of the main README
+const tile = (lesson) => picture(160, 160, rect(0, 0, 160, 160, NIGHT) + mark(6.5, 6.5, 3, { dark: true, sign: lesson }), `Lesson ${lesson}`)
 
 function write(folder, pictures) {
   mkdirSync(folder, { recursive: true })
@@ -70,23 +73,26 @@ function write(folder, pictures) {
 write(join(designFolder(DEFAULT_DESIGN), 'backgrounds'), BACKGROUNDS)
 write(join(ROOT, 'docs/images/sections'), Object.fromEntries(STRIP_SHAPES.map((shape, i) => [`section-${i + 1}`, strip(shape, i + 1)])))
 
-const readme = { banner: header('Agentic AI Course', 0.85, 3, 1.3, 400), footer: strip((u) => 1 - Math.abs(2 * u - 1), 12, 60) }
+const readme = { banner: header('Agentic AI Course', 0.85, 3, { size: 1.3, height: 400, cell: 4 }), footer: strip((u) => 1 - Math.abs(2 * u - 1), 12, 60) }
 // In the order of the lessons: 1.0, 1.1, 1.2, 2, 3...
 const PREFACE = '00-preface' // it has a header, but no number
 const topics = readdirSync(join(ROOT, 'courses')).filter((name) => name !== PREFACE && existsSync(join(ROOT, 'courses', name, 'README.md')))
   .sort((a, b) => lessonNumber(a) - lessonNumber(b))
 topics.forEach((topic, i) => {
   const lesson = lessonNumber(topic)
-  readme[`lesson-${lesson.replace('.', '-')}`] = number(lesson, i + 1)
+  readme[`lesson-${lesson.replace('.', '-')}`] = tile(lesson)
   // The title and the file of a header come from the first line of the lesson or of the lab.
   for (const [name, isLab] of [['README.md', false], ['lab/README.md', true]]) {
     const source = join(ROOT, 'courses', topic, name)
     const [, title, file] = (existsSync(source) && readFileSync(source, 'utf8').match(/^<h1><img alt="([^"]+)" src="([^"]+)"/)) || []
     if (!title) continue
     const peak = topics.length > 1 ? i / (topics.length - 1) : 0.5
-    writeFileSync(resolve(dirname(source), file), header(title, isLab ? 1 - peak : peak, i * 2 + (isLab ? 2 : 1)))
+    writeFileSync(resolve(dirname(source), file), header(title, isLab ? 1 - peak : peak, i * 2 + (isLab ? 2 : 1), { sign: lesson }))
     console.log(`Wrote the header "${title}"`)
   }
 })
-write(join(ROOT, `docs/images/${PREFACE}`), { header: header('Preface', 0.5, 40) })
+write(join(ROOT, `docs/images/${PREFACE}`), { header: header('Preface', 0.5, 40, { sign: 'preface' }) })
 write(join(ROOT, 'docs/images/readme'), readme)
+// The logo alone has no background, so it has one file for a light page and one for a dark page.
+const alone = (dark) => picture(GRID * 10, GRID * 10, `<g transform="scale(10)">${logo({ dark })}</g>`, 'Agentic AI Course')
+write(join(ROOT, 'docs/images/logo'), { 'logo-light': alone(false), 'logo-dark': alone(true) })
