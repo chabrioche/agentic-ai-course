@@ -59,16 +59,10 @@ For example, a developer asks an agent to correct a program. The tests fail, so 
 
 ![Two loops, one inside the other. A goal enters the agent, which works in its inner loop: decide, act, observe. When the agent stops, a check reads the result. If it fails, the errors start a new round. If it passes, the result goes out](../../../docs/images/08-loop-engineering/two-loops.svg)
 
-**Figure.** Two loops.
-
-1. **Goal**: the expected result.
-2. **Agent**: its own inner loop.
-3. **Check**: independent of the agent.
-4. **Errors**: start a new round.
-5. **Result**: the loop stops.
+**Figure.** Two loops. The inner loop is inside the agent, and the outer loop goes from the check back to the agent.
 
 <!--
-The inner loop is the one of the lesson on agents: decide, act, observe. The outer loop is what we add. A round is one turn of the outer loop. The important difference is who decides that the work is finished. In the inner loop, it is the model. In the outer loop, it is the check.
+Goal: the expected result. Agent: its own inner loop. Check: independent of the agent. Errors: start a new round. Result: the loop stops. The inner loop is the one of the lesson on agents: decide, act, observe. The outer loop is what we add. A round is one turn of the outer loop. The important difference is who decides that the work is finished. In the inner loop, it is the model. In the outer loop, it is the check.
 -->
 
 ---
@@ -101,16 +95,10 @@ A trigger, an agent, a check, a memory and stop conditions.
 
 ![The five parts of a loop. The trigger starts the agent. The agent gives its result to the check. The check leads to the stop conditions, which end the loop or start a new round. Below, the memory keeps the progress between the rounds](../../../docs/images/08-loop-engineering/loop-parts.svg)
 
-**Figure.** The five parts of a loop.
-
-1. **Trigger**: starts the loop.
-2. **Agent**: does the work.
-3. **Check**: is the result correct?
-4. **Stop conditions**: end or new round.
-5. **Memory**: files between the rounds.
+**Figure.** The five parts of a loop. The check and the stop rule write in the memory, and the next round reads it.
 
 <!--
-If one part is missing, the loop does not start, does not improve, or does not stop. The next slides explain each part, except the agent, which has its own lesson.
+Trigger: starts the loop. Agent: does the work. Check: is the result correct?. Stop conditions: end or new round. Memory: files between the rounds. If one part is missing, the loop does not start, does not improve, or does not stop. The next slides explain each part, except the agent, which has its own lesson.
 -->
 
 ---
@@ -121,15 +109,10 @@ If one part is missing, the loop does not start, does not improve, or does not s
 
 ![What the next round receives. Three inputs enter the model, whose context is empty: the goal, the last result, and the errors of the check. The model then writes a new result](../../../docs/images/08-loop-engineering/next-round.svg)
 
-**Figure.** What a new round receives.
-
-1. **Goal**: does not change.
-2. **Last result**: text or files.
-3. **Errors**: message of the check.
-4. **New round**: an empty context.
+**Figure.** What a new round receives. The three texts on the left are all that the agent knows.
 
 <!--
-If one conversation continues during the whole loop, its context grows. It costs more, and old attempts can disturb the model. For a long task, the loop also needs a progress file, saved outside the conversation: what is done, what remains, what failed. Limit of an empty context: the new round does not know what was already tried.
+Goal: does not change. Last result: text or files. Errors: message of the check. New round: an empty context. If one conversation continues during the whole loop, its context grows. It costs more, and old attempts can disturb the model. For a long task, the loop also needs a progress file, saved outside the conversation: what is done, what remains, what failed. Limit of an empty context: the new round does not know what was already tried.
 -->
 
 ---
@@ -239,15 +222,10 @@ The request contains the task, the check and the limit. The next slide shows wha
 
 ![Four steps to build a loop. 1, by hand: we ask and we read. 2, check: a program finds the errors. 3, loop: the errors start a new round. 4, schedule: the loop starts alone](../../../docs/images/08-loop-engineering/start-small.svg)
 
-**Figure.** Four steps to build a loop.
-
-1. **By hand**: note the errors.
-2. **Check**: find them with a program.
-3. **Loop**: send them back.
-4. **Schedule**: only if somebody reads.
+**Figure.** Four steps to build a loop. At each step, a person does less, and the loop does more.
 
 <!--
-Each step adds only one part. At step 3, we watch the rounds. Many useful loops stay at step 3. We go to step 4 when we trust the check and the limits, and only if somebody reads the results.
+By hand: note the errors. Check: find them with a program. Loop: send them back. Schedule: only if somebody reads. Each step adds only one part. At step 3, we watch the rounds. Many useful loops stay at step 3. We go to step 4 when we trust the check and the limits, and only if somebody reads the results.
 -->
 
 ---

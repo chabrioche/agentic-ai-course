@@ -61,14 +61,10 @@ The context is all the text that the model receives for one request. The prompt 
 
 ![The context contains six blocks. Two of them are written in advance: the system prompt and our request. Four others arrive from the application: the descriptions of the tools, the documents, the earlier messages and the results of the tools. The model reads all of it](../../../docs/images/06-context-engineering/prompt-and-context.svg)
 
-**Figure.** The prompt is one part of the context.
-
-1. **We write it**: prompt engineering.
-2. **It arrives during the work**.
-3. **Everything together**: context engineering.
+**Figure.** The prompt is one part of the context. The model reads the whole frame.
 
 <!--
-The text that arrives during the work quickly takes most of the space. Prompt engineering asks: how do we write the request? Context engineering asks: what must the model know now? A clear request with the wrong document gives a wrong answer.
+We write it: prompt engineering. It arrives during the work. Everything together: context engineering. The text that arrives during the work quickly takes most of the space. Prompt engineering asks: how do we write the request? Context engineering asks: what must the model know now? A clear request with the wrong document gives a wrong answer.
 -->
 
 ---
@@ -139,14 +135,10 @@ At the start for every step, on demand for the rest.
 
 ![Two rows. At the start: all the documents enter the model, which answers. On demand: the model receives the names of the files, asks for one file, reads it, then answers](../../../docs/images/06-context-engineering/when-to-load.svg)
 
-**Figure.** Documents loaded at the start, or on demand.
-
-1. **All the documents**, useful or not.
-2. **Names of the files**: a short list.
-3. **One file**: only this text enters.
+**Figure.** Documents loaded at the start, or on demand. In the second case, the model reads a list, then opens one file.
 
 <!--
-A reference is a short text that tells where the information is: the name of a file, a link, the number of a recording. It costs a few tokens. Skills use the same principle, called progressive disclosure.
+All the documents, useful or not. Names of the files: a short list. One file: only this text enters. A reference is a short text that tells where the information is: the name of a file, a link, the number of a recording. It costs a few tokens. Skills use the same principle, called progressive disclosure.
 -->
 
 ---
@@ -234,14 +226,10 @@ In a file, which stays when the context is reduced.
 
 ![Two sessions of one task. Session 1 finishes a part of the work and writes a progress file. Session 2 starts with an empty context, reads the progress file and continues](../../../docs/images/06-context-engineering/sessions.svg)
 
-**Figure.** A progress file links two sessions.
-
-1. **Session 1**: writes what is done.
-2. **Progress file**: stays on the disk.
-3. **Session 2**: reads the file first.
+**Figure.** A progress file links two sessions. The second session knows only what is written in the file.
 
 <!--
-A session is one conversation with the agent. A new session starts with an empty context.
+Session 1: writes what is done. Progress file: stays on the disk. Session 2: reads the file first. A session is one conversation with the agent. A new session starts with an empty context.
 -->
 
 ---

@@ -83,15 +83,10 @@ The text is cut into tokens, and each token becomes a list of numbers.
 
 ![The word demodulation is cut into three tokens: dem, od and ulation. Each token becomes a number, then a vector](../../../docs/images/01-1-what-is-an-llm/tokens.svg)
 
-**Figure.** From a word to vectors.
-
-1. **Text**: one word.
-2. **Tokens**: three pieces.
-3. **Numbers**: positions in a fixed list.
-4. **Vectors**: lists of numbers.
+**Figure.** From a word to vectors. Read from top to bottom: each line shows the same word in a new form.
 
 <!--
-Demodulation is the recovery of a message from a radio signal. Each token is replaced by its position in a fixed list. This number has no meaning in itself. It is then replaced by a vector, and the model computes with these vectors. The tokens and numbers are real, from the o200k_base vocabulary of OpenAI. The values of the vectors are invented.
+Text: one word. Tokens: three pieces. Numbers: positions in a fixed list. Vectors: lists of numbers. Demodulation is the recovery of a message from a radio signal. Each token is replaced by its position in a fixed list. This number has no meaning in itself. It is then replaced by a vector, and the model computes with these vectors. The tokens and numbers are real, from the o200k_base vocabulary of OpenAI. The values of the vectors are invented.
 -->
 
 ---
@@ -124,15 +119,10 @@ Many layers combine the information of the text. The last one gives a probabilit
 
 ![A small neural network. The words "The filter removes the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: noise 67%, echo 24%, peak 9%. Thick lines show the strongest connections](../../../docs/images/01-1-what-is-an-llm/neural-network.svg)
 
-**Figure.** A small neural network that predicts the next token.
-
-1. **Text**: tokens enter as numbers.
-2. **Connections**: each one has a **weight**.
-3. **Neurons**: they add what they receive.
-4. **Next token**: one probability each.
+**Figure.** A small neural network that predicts the next token. Read from left to right: each circle in the middle is a neuron, and each line is a connection.
 
 <!--
-Each line sends a number to the next layer, and multiplies it by its weight. Each neuron adds the numbers that it receives, and sends a result to the next layer. The thick lines contribute the most to "noise". The model does not choose one path. It computes all the connections, and some of them count more than others. The weights are parameters of the model: this small network has 60 of them. A simple digital filter does the same calculation: it multiplies each measurement by a weight, then adds the results. For example, it replaces 4, 8 and 6 by their average, with a weight of 1/3 for each, and the result is 6. An engineer often chooses the weights of a filter, but an LLM learns its weights from data. A neuron also applies one more function to its result. The diagram is simplified and its values are invented. In the diagrams of a process, pale blue with an outline enters the model, darker blue is the model, and gray is what the model or the application produces.
+Text: tokens enter as numbers. Connections: each one has a weight. Neurons: they add what they receive. Next token: one probability each. Each line sends a number to the next layer, and multiplies it by its weight. Each neuron adds the numbers that it receives, and sends a result to the next layer. The thick lines contribute the most to "noise". The model does not choose one path. It computes all the connections, and some of them count more than others. The weights are parameters of the model: this small network has 60 of them. A simple digital filter does the same calculation: it multiplies each measurement by a weight, then adds the results. For example, it replaces 4, 8 and 6 by their average, with a weight of 1/3 for each, and the result is 6. An engineer often chooses the weights of a filter, but an LLM learns its weights from data. A neuron also applies one more function to its result. The diagram is simplified and its values are invented. In the diagrams of a process, pale blue with an outline enters the model, darker blue is the model, and gray is what the model or the application produces.
 -->
 
 ---
@@ -143,16 +133,10 @@ Each line sends a number to the next layer, and multiplies it by its weight. Eac
 
 ![Tokens become vectors, pass through many layers made of attention and a feed-forward network, and give probabilities](../../../docs/images/01-1-what-is-an-llm/transformer.svg)
 
-**Figure.** The path of the vectors in a Transformer, from left to right.
-
-1. **Vectors**: one per token.
-2. **Attention**: tokens share information.
-3. **Feed-forward**: each token alone.
-4. **Repetition**: many layers.
-5. **Softmax**: the final probabilities.
+**Figure.** The path of the vectors in a Transformer, from left to right. The large box is one layer.
 
 <!--
-In attention, each vector receives information from the previous tokens. The feed-forward network transforms each vector separately. Steps 2 and 3 form one layer. Softmax converts the last vector into one probability for each token of the vocabulary. Introduced by researchers at Google in 2017. Each layer has the same structure, but its own parameters.
+Vectors: one per token. Attention: tokens share information. Feed-forward: each token alone. Repetition: many layers. Softmax: the final probabilities. In attention, each vector receives information from the previous tokens. The feed-forward network transforms each vector separately. Steps 2 and 3 form one layer. Softmax converts the last vector into one probability for each token of the vocabulary. Introduced by researchers at Google in 2017. Each layer has the same structure, but its own parameters.
 -->
 
 ---
@@ -177,13 +161,10 @@ Attention computes how much each token should use the previous ones. Here, “it
 
 ![Three bar charts for three tokens. At temperature 0.5: noise 87%, echo 12%, peak 2%. At 1: noise 67%, echo 24%, peak 9%. At 2: noise 51%, echo 31%, peak 19%](../../../docs/images/01-1-what-is-an-llm/temperature.svg)
 
-**Figure.** Probabilities of the same three tokens for three temperatures T.
-
-- **Low temperature**: more stable answers.
-- **High temperature**: more varied answers.
+**Figure.** Probabilities of the same three tokens for three temperatures T. When T increases, the bars become closer to each other.
 
 <!--
-The three tokens have the same scores in the three charts: 3, 2 and 1. Only the temperature changes.
+Low temperature: more stable answers. High temperature: more varied answers. The three tokens have the same scores in the three charts: 3, 2 and 1. Only the temperature changes.
 -->
 
 ---
@@ -194,15 +175,10 @@ The three tokens have the same scores in the three charts: 3, 2 and 1. Only the 
 
 ![The model reads the text, gives a probability to each token, and one is chosen. The new token joins the text and the loop starts again](../../../docs/images/01-1-what-is-an-llm/writing-loop.svg)
 
-**Figure.** The model writes one token at each pass.
-
-1. **Text**: all the text so far.
-2. **Model**: one score per token.
-3. **Probabilities**: “noise” is first.
-4. **Addition**: one token is drawn, then added.
+**Figure.** The model writes one token at each pass. The arrow at the bottom sends this token back to the text.
 
 <!--
-Softmax converts the scores into probabilities. Drawing a token is called sampling. In signal processing, this word has another meaning: we measure a signal at regular intervals, for example 1,000 times per second. The loop starts again, until a special end token. This is autoregressive generation: each output becomes a part of the next input.
+Text: all the text so far. Model: one score per token. Probabilities: “noise” is first. Addition: one token is drawn, then added. Softmax converts the scores into probabilities. Drawing a token is called sampling. In signal processing, this word has another meaning: we measure a signal at regular intervals, for example 1,000 times per second. The loop starts again, until a special end token. This is autoregressive generation: each output becomes a part of the next input.
 -->
 
 ---
@@ -235,15 +211,10 @@ Pre-training teaches the model to predict text. Post-training turns it into an a
 
 ![Pre-training turns raw text into a base model, which continues a text. Post-training uses examples and feedback to produce an assistant, which follows instructions](../../../docs/images/01-1-what-is-an-llm/training.svg)
 
-**Figure.** The two stages of training.
-
-1. **Raw text**: web, books and code.
-2. **Base model**: it continues a text.
-3. **Feedback**: good answers, rankings.
-4. **Assistant**: it follows instructions.
+**Figure.** The two stages of training. Each stage gives new data to the model, and the second one starts with the result of the first.
 
 <!--
-The feedback is made of examples of good answers, and rankings of several answers to the same question. A base model may continue a question with other questions.
+Raw text: web, books and code. Base model: it continues a text. Feedback: good answers, rankings. Assistant: it follows instructions. The feedback is made of examples of good answers, and rankings of several answers to the same question. A base model may continue a question with other questions.
 -->
 
 ---
@@ -254,15 +225,10 @@ The feedback is made of examples of good answers, and rankings of several answer
 
 ![Loop of pre-training. The text The filter removes the enters the model. The model gives only 5% to the token noise. The loss compares this answer with the real next token, noise. An arrow goes back to the model and adjusts its parameters, so that noise gets more than 5% next time](../../../docs/images/01-1-what-is-an-llm/pre-training-loop.svg)
 
-**Figure.** One step of pre-training.
-
-1. **Text**: the beginning of a real text.
-2. **Prediction**: “noise” gets only 5%.
-3. **Error**: measured by the **loss**.
-4. **Adjustment**: by **gradient descent**.
+**Figure.** One step of pre-training. The arrow at the bottom shows that the error changes the model.
 
 <!--
-The loss is high when the real token had a low probability. Gradient descent is an algorithm that adjusts the parameters to reduce the loss. The real text is "The filter removes the noise". The value of 5% is invented. The steps are repeated on very large amounts of text.
+Text: the beginning of a real text. Prediction: “noise” gets only 5%. Error: measured by the loss. Adjustment: by gradient descent. The loss is high when the real token had a low probability. Gradient descent is an algorithm that adjusts the parameters to reduce the loss. The real text is "The filter removes the noise". The value of 5% is invented. The steps are repeated on very large amounts of text.
 -->
 
 ---
@@ -295,13 +261,10 @@ LLMs have existed since 2017-2018, but their roots go back to the 1950s.
 
 ![Timeline of LLMs. 1950 to 1997: foundations. 2013: Word2Vec. 2017: Transformer. 2018 to 2020: first LLMs. End of 2022: ChatGPT. 2024 to 2026: generalization. 2027, with a dashed line: expected](../../../docs/images/01-1-what-is-an-llm/history.svg)
 
-**Figure.** From the first ideas to the models of today.
-
-- **2017**: the Transformer reads all the words in parallel.
-- **End of 2022**: ChatGPT opens LLMs to everyone.
+**Figure.** From the first ideas to the models of today. The axis is cut between 1997 and 2012.
 
 <!--
-1950 to 1997: first programs, such as ELIZA. 2013: Word2Vec represents the meaning of a word with a vector. 2018 to 2020: the first LLMs, such as GPT-3. 2024 to 2026: models also read images or sound, and reason in steps. GPT-3 has 175 billion parameters. BERT predicts hidden words, so it analyzes texts but does not write answers. The axis is cut between 1997 and 2012, and the dashed part is still to come. ELIZA is a chatbot that follows written rules. LSTM is a network that reads a text word after word. ChatGPT is easy to use thanks to post-training, also called alignment. Open-weight models come from many companies, including Mistral AI in Europe.
+2017: the Transformer reads all the words in parallel. End of 2022: ChatGPT opens LLMs to everyone. 1950 to 1997: first programs, such as ELIZA. 2013: Word2Vec represents the meaning of a word with a vector. 2018 to 2020: the first LLMs, such as GPT-3. 2024 to 2026: models also read images or sound, and reason in steps. GPT-3 has 175 billion parameters. BERT predicts hidden words, so it analyzes texts but does not write answers. The axis is cut between 1997 and 2012, and the dashed part is still to come. ELIZA is a chatbot that follows written rules. LSTM is a network that reads a text word after word. ChatGPT is easy to use thanks to post-training, also called alignment. Open-weight models come from many companies, including Mistral AI in Europe.
 -->
 
 ---

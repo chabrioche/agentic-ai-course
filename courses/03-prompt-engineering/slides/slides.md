@@ -86,15 +86,10 @@ Give the model what a new colleague would need.
 
 ![Four boxes enter the model. Context: for the recording team. Task: summarize the 6 recordings. Constraints: only facts from the file. Format: a table with 3 columns. The model produces a usable result](../../../docs/images/03-prompt-engineering/request-parts.svg)
 
-**Figure.** The four parts of a request, with an example on the right of each one.
-
-1. **Context**: for whom, and why.
-2. **Task**: one precise action.
-3. **Constraints**: the limits to respect.
-4. **Format**: the form of the result.
+**Figure.** The four parts of a request, with an example on the right of each one. The model receives them in one text.
 
 <!--
-The model cannot guess what we do not write. A short question does not need the four parts. They become useful when the task is long, or when a mistake has a cost.
+Context: for whom, and why. Task: one precise action. Constraints: the limits to respect. Format: the form of the result. The model cannot guess what we do not write. A short question does not need the four parts. They become useful when the task is long, or when a mistake has a cost.
 -->
 
 ---
@@ -163,15 +158,10 @@ The rules that are true for the whole conversation.
 
 ![The system prompt, with rules for every message, and the user prompt, one message, both enter the model. The model reads both, and its answer follows the rules](../../../docs/images/03-prompt-engineering/system-prompt.svg)
 
-**Figure.** The model reads the system prompt and the user prompt together.
-
-1. **System prompt**: written by the developer.
-2. **User prompt**: the current message.
-3. **Model**: reads the two together.
-4. **Answer**: respects the rules.
+**Figure.** The model reads the system prompt and the user prompt together. The first stays the same, and the second changes with each message.
 
 <!--
-The user usually does not see the system prompt. If the two texts are in conflict, providers train their models to give priority to the system prompt (Wallace et al., 2024). OpenAI calls it the developer message in its recent documentation.
+System prompt: written by the developer. User prompt: the current message. Model: reads the two together. Answer: respects the rules. The user usually does not see the system prompt. If the two texts are in conflict, providers train their models to give priority to the system prompt (Wallace et al., 2024). OpenAI calls it the developer message in its recent documentation.
 -->
 
 ---
@@ -271,15 +261,10 @@ Try it on several real cases. One good answer proves nothing.
 
 ![A loop. Version 1 of the prompt goes to the model with 20 real cases. The 20 answers are compared with the right answers. An arrow goes back to the prompt: change one thing, then test all the cases again](../../../docs/images/03-prompt-engineering/test-loop.svg)
 
-**Figure.** The loop to test a prompt.
-
-1. **Prompt**: save each version.
-2. **Model**: the same 20 cases.
-3. **Answers**: keep them all.
-4. **Compare**: count the correct ones.
+**Figure.** The loop to test a prompt. The arrow at the bottom starts a new version of the prompt.
 
 <!--
-The right answers were written by a person, before the test. Include some difficult cases. If we change two things together, we do not know which one helped. We test all the cases again, because a correction for one case can create an error in another one. Example with our prompt and the note "We hear only the speaker, without any problem": version 1 gave the right label 6 times out of 8. We added one line, "If the voice has no problem, answer: no noise", and version 2 gave it 8 times out of 8.
+Prompt: save each version. Model: the same 20 cases. Answers: keep them all. Compare: count the correct ones. The right answers were written by a person, before the test. Include some difficult cases. If we change two things together, we do not know which one helped. We test all the cases again, because a correction for one case can create an error in another one. Example with our prompt and the note "We hear only the speaker, without any problem": version 1 gave the right label 6 times out of 8. We added one line, "If the voice has no problem, answer: no noise", and version 2 gave it 8 times out of 8.
 -->
 
 ---

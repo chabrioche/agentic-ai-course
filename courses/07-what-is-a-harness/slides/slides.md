@@ -63,15 +63,10 @@ For example, Claude Code is a harness, and Claude is the model inside it. Codex 
 
 ![The path of one action inside an agent. The harness prepares the context, the model chooses an action, the harness checks the permission, then the harness runs the tool. An arrow brings the result back to the context](../../../docs/images/07-what-is-a-harness/one-action.svg)
 
-**Figure.** The path of one action in a harness.
-
-1. **Context**: all the text to read.
-2. **Model**: chooses an action.
-3. **Permission**: allowed or not?
-4. **Tool**: the harness runs the action.
+**Figure.** The path of one action in a harness. The arrow at the bottom shows that the loop starts again with the result.
 
 <!--
-The example is an agent that prepares measurement reports, with an action such as "read the list of recordings". The model never touches the files directly. It asks, and the harness acts. This is why the harness can refuse an action. The loop itself is explained in the lesson on agents.
+Context: all the text to read. Model: chooses an action. Permission: allowed or not?. Tool: the harness runs the action. The example is an agent that prepares measurement reports, with an action such as "read the list of recordings". The model never touches the files directly. It asks, and the harness acts. This is why the harness can refuse an action. The loop itself is explained in the lesson on agents.
 -->
 
 ---
@@ -82,14 +77,10 @@ The example is an agent that prepares measurement reports, with an action such a
 
 ![Three layers, one inside the other. Outside, our harness: rules, skills, permissions and checks. In the middle, the harness of the product: loop, tools and context. Inside, the model: reads tokens and writes tokens](../../../docs/images/07-what-is-a-harness/layers.svg)
 
-**Figure.** The model, the harness of the product and our harness.
-
-1. **Model**: chooses the actions.
-2. **Harness of the product**: Claude Code, Codex.
-3. **Our harness**: what we add for our project.
+**Figure.** The model, the harness of the product and our harness. Each layer surrounds the one before.
 
 <!--
-We rarely write a whole harness. We take an existing one, then we adapt it. In a company, a team can share the outer layer. In the rest of the session, "set up a harness" means to build this outer layer.
+Model: chooses the actions. Harness of the product: Claude Code, Codex. Our harness: what we add for our project. We rarely write a whole harness. We take an existing one, then we adapt it. In a company, a team can share the outer layer. In the rest of the session, "set up a harness" means to build this outer layer.
 -->
 
 ---
@@ -138,15 +129,10 @@ The harness reads the permission rules before each action. A sandbox then limits
 
 ![The model changes a file. The harness runs a check. When the check fails, the error goes back to the model. When the check passes, the result goes to a person](../../../docs/images/07-what-is-a-harness/check-loop.svg)
 
-**Figure.** A check sends its errors back to the model.
-
-1. **Model**: changes a file.
-2. **Check**: answers “pass” or “fail”.
-3. **Error**: goes back to the model.
-4. **Person**: reviews the result.
+**Figure.** A check sends its errors back to the model. The work goes to a person only when the check passes.
 
 <!--
-A model can say that a task is finished when it is not. The check does not depend on the model: tests, a script that looks for missing units in a report, or a linter, which is a tool that finds common mistakes in code. A hook is a command that starts at a fixed moment, such as after a change in a file or before the end of the task. A check finds only what it tests: if the tests are wrong or incomplete, a wrong result can pass.
+Model: changes a file. Check: answers “pass” or “fail”. Error: goes back to the model. Person: reviews the result. A model can say that a task is finished when it is not. The check does not depend on the model: tests, a script that looks for missing units in a report, or a linter, which is a tool that finds common mistakes in code. A hook is a command that starts at a fixed moment, such as after a change in a file or before the end of the task. A check finds only what it tests: if the tests are wrong or incomplete, a wrong result can pass.
 -->
 
 ---
@@ -264,15 +250,10 @@ The circuit is described in RTL (register-transfer level): a text that says how 
 
 ![The path of a circuit. The engineer writes a request. The agent writes the circuit. The lint and the simulation check it and send their errors back. The engineer reviews the change and can ask for corrections](../../../docs/images/07-what-is-a-harness/circuit-path.svg)
 
-**Figure.** The path of a circuit, from the request to the review.
-
-1. **Request**: from the engineer.
-2. **Writing**: with rules and skills.
-3. **Check**: errors go back.
-4. **Review**: by the engineer.
+**Figure.** The path of a circuit, from the request to the review. Two arrows go back to the writing: the errors, and the corrections.
 
 <!--
-An example of a request: "Write the average of the last 4 samples". In step 2, the agent also reads the specification. The engineer can ask for corrections, or accept the change.
+Request: from the engineer. Writing: with rules and skills. Check: errors go back. Review: by the engineer. An example of a request: "Write the average of the last 4 samples". In step 2, the agent also reads the specification. The engineer can ask for corrections, or accept the change.
 -->
 
 ---

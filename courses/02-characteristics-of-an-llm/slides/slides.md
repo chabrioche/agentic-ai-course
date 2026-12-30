@@ -47,16 +47,10 @@ The text that the model can read at one time. Its size is limited.
 
 ![The context window contains the instructions, the earlier messages, the documents and the question. The model reads all of it](../../../docs/images/02-characteristics-of-an-llm/context-window.svg)
 
-**Figure.** What the context window contains.
-
-1. **Instructions**: the system prompt.
-2. **Earlier messages**: sent again.
-3. **Documents**: files or tool results.
-4. **Question**: the last message.
-5. **Model**: reads everything.
+**Figure.** What the context window contains. The model reads the four parts together.
 
 <!--
-The question of the user is only one part of what the model reads. The developers of the application write the system prompt, and the user usually does not see it. The model reads all of this text to compute each token of its answer. The earlier messages are sent again because the model keeps nothing between two requests: see lesson 1.
+Instructions: the system prompt. Earlier messages: sent again. Documents: files or tool results. Question: the last message. Model: reads everything. The question of the user is only one part of what the model reads. The developers of the application write the system prompt, and the user usually does not see it. The model reads all of this text to compute each token of its answer. The earlier messages are sent again because the model keeps nothing between two requests: see lesson 1.
 -->
 
 ---
@@ -92,14 +86,10 @@ Each step is added to the context, even when the user writes nothing.
 
 ![Three requests of one agent. The first contains the instructions and the request of the user. The second also contains the action “Read the file” and the file. The third also contains the action “Run the tests” and the test results. The free space becomes smaller each time](../../../docs/images/02-characteristics-of-an-llm/context-growth.svg)
 
-**Figure.** The context window of an agent during three requests.
-
-1. **Request 1**: instructions and request.
-2. **Request 2**: also the file.
-3. **Request 3**: also the test results.
+**Figure.** The context window of an agent during three requests. Each request contains all the text of the one before.
 
 <!--
-An agent is a model that uses tools, in several steps, to reach a goal: this is the subject of lesson 4. Our request: "Correct the unit error in the program that filters the signal". At each request, the model reads everything from the beginning. Pale blue comes from the developers and the user. Gray is produced during the work. In a typical session of Claude Code, the context contains 7,850 tokens before the user writes anything, and 22,225 at the end. The two requests of the user are only 85 of them. These values are an illustration from its documentation.
+Request 1: instructions and request. Request 2: also the file. Request 3: also the test results. An agent is a model that uses tools, in several steps, to reach a goal: this is the subject of lesson 4. Our request: "Correct the unit error in the program that filters the signal". At each request, the model reads everything from the beginning. Pale blue comes from the developers and the user. Gray is produced during the work. In a typical session of Claude Code, the context contains 7,850 tokens before the user writes anything, and 22,225 at the end. The two requests of the user are only 85 of them. These values are an illustration from its documentation.
 -->
 
 ---
@@ -160,14 +150,10 @@ An example of a session in OpenCode, with Qwen3.5 2B. The right reference is Pro
 
 ![Three cases enter the model. A fact in the context, such as a value in the datasheet, gives a usually correct answer. A fact that is frequent in training, such as the unit of frequency, also does. A rare or missing fact, such as the birthday of a colleague, brings a risk of hallucination](../../../docs/images/02-characteristics-of-an-llm/fact-sources.svg)
 
-**Figure.** Three places where a fact can be, and the risk for the answer.
-
-1. **In the context**: the most reliable.
-2. **Frequent**: a strong pattern.
-3. **Rare or missing**: no pattern to learn.
+**Figure.** Three places where a fact can be, and the risk for the answer. Each line is one case.
 
 <!--
-A model has no separate list of facts. 1. The exact text is available, but the model can still misread it, or miss it in a long text. 2. The model saw the fact many times. 3. There is no pattern between a person and a birthday. The model can still produce a date, because a date is the likely type of text here. Post-training teaches the model to answer "I don't know", but this does not always work. Anthropic observed a mechanism that refuses by default, and that is turned off when the model recognizes a name (2025).
+In the context: the most reliable. Frequent: a strong pattern. Rare or missing: no pattern to learn. A model has no separate list of facts. 1. The exact text is available, but the model can still misread it, or miss it in a long text. 2. The model saw the fact many times. 3. There is no pattern between a person and a birthday. The model can still produce a date, because a date is the likely type of text here. Post-training teaches the model to answer "I don't know", but this does not always work. Anthropic observed a mechanism that refuses by default, and that is turned off when the model recognizes a name (2025).
 -->
 
 ---
@@ -178,16 +164,10 @@ A model has no separate list of facts. 1. The exact text is available, but the m
 
 ![A timeline. The training data stops at the knowledge cutoff. Recent facts come after it, and the model does not know them. The question comes today. A source, such as a document or the web, gives the recent facts with the question](../../../docs/images/02-characteristics-of-an-llm/knowledge-cutoff.svg)
 
-**Figure.** The knowledge cutoff on a time line.
-
-1. **Training data**: learned.
-2. **Knowledge cutoff**: its end.
-3. **Recent facts**: never read.
-4. **Question**: asked today.
-5. **Source**: it adds the facts.
+**Figure.** The knowledge cutoff on a time line. The model knows only what is on the left of the dashed line.
 
 <!--
-Dates given by the providers: March 2026 for Gemini 4 Neon, June 2026 for GPT-6.2 Sol, October 2026 for Claude Opus 5.6. Without a source, the model can give an old answer as if it were still true. A document or a web search brings the recent facts.
+Training data: learned. Knowledge cutoff: its end. Recent facts: never read. Question: asked today. Source: it adds the facts. Dates given by the providers: March 2026 for Gemini 4 Neon, June 2026 for GPT-6.2 Sol, October 2026 for Claude Opus 5.6. Without a source, the model can give an old answer as if it were still true. A document or a web search brings the recent facts.
 -->
 
 ---
@@ -253,16 +233,10 @@ December 2026. A modality is a type of data. An application can hide these diffe
 
 ![The image of a measurement report is cut into patches, and each patch becomes a vector. The question becomes tokens, then vectors. All the vectors enter the same model](../../../docs/images/02-characteristics-of-an-llm/image-tokens.svg)
 
-**Figure.** An image becomes patches, then vectors.
-
-1. **Image**: a scan.
-2. **Patches**: small squares.
-3. **Vectors**: one per patch.
-4. **Question**: tokens, then vectors.
-5. **Model**: receives all the vectors.
+**Figure.** An image becomes patches, then vectors. The question, at the bottom, also becomes vectors, and the model reads them all together.
 
 <!--
-A neural network converts the patches into vectors, of the same size as the vectors of the text. The diagram is simplified, and its values are invented.
+Image: a scan. Patches: small squares. Vectors: one per patch. Question: tokens, then vectors. Model: receives all the vectors. A neural network converts the patches into vectors, of the same size as the vectors of the text. The diagram is simplified, and its values are invented.
 -->
 
 ---
@@ -273,15 +247,10 @@ A neural network converts the patches into vectors, of the same size as the vect
 
 ![A scanned report contains a period of 20 ms, and a frequency of 50 Hz with a stain on the 5. The model extracts a frequency of 80 Hz. The check calculates 1 / 20 ms = 50 Hz, which is not equal to 80 Hz](../../../docs/images/02-characteristics-of-an-llm/report-check.svg)
 
-**Figure.** A reading error, found by a check.
-
-1. **Scan**: a stain covers one digit.
-2. **Model**: writes the most likely text.
-3. **Fields**: the frequency is wrong.
-4. **Check**: a program finds the error.
+**Figure.** A reading error, found by a check. The stain hides a digit, the model writes 80 Hz, and a calculation shows that it should be 50 Hz.
 
 <!--
-Nothing in the answer shows the error. The frequency is 1 divided by the period, which is the duration of one repetition of the signal. The program calculates it again, the two values are different, and a person looks at the report. Three types of errors are frequent: a character is misread, a line is missing, or a value is invented when the field is empty. A 2026 study on 2,000 images of receipts observed invented values, such as an invoice number (ReceiptBench).
+Scan: a stain covers one digit. Model: writes the most likely text. Fields: the frequency is wrong. Check: a program finds the error. Nothing in the answer shows the error. The frequency is 1 divided by the period, which is the duration of one repetition of the signal. The program calculates it again, the two values are different, and a person looks at the report. Three types of errors are frequent: a character is misread, a line is missing, or a value is invented when the field is empty. A 2026 study on 2,000 images of receipts observed invented values, such as an invoice number (ReceiptBench).
 -->
 
 ---
@@ -300,13 +269,10 @@ The ability to succeed at tasks that ask a person to think, such as reasoning or
 
 ![With a low effort, the model writes one step, then the answer: fast, with fewer tokens. With a high effort, it writes five steps, then the answer: slower, with more tokens](../../../docs/images/02-characteristics-of-an-llm/reasoning-effort.svg)
 
-**Figure.** Low and high reasoning effort.
-
-1. **Low effort**: for a simple task, such as sorting an email.
-2. **High effort**: for a difficult task, such as finding an error in a program.
+**Figure.** Low and high reasoning effort. With a high effort, the model writes more steps before the answer.
 
 <!--
-A reasoning model writes intermediate steps before its answer: see lesson 1.1. The effort changes how many tokens it uses for these steps. They are paid as output tokens, they take time, and they use space in the context window. Start with a low or medium effort, and increase it if the results are not good enough. The steps do not always show the real reasons of the model: Claude 3.7 Sonnet mentioned a hint that it used in only 25% of cases, and DeepSeek R1 in 39% (Anthropic, 2025).
+Low effort: for a simple task, such as sorting an email. High effort: for a difficult task, such as finding an error in a program. A reasoning model writes intermediate steps before its answer: see lesson 1.1. The effort changes how many tokens it uses for these steps. They are paid as output tokens, they take time, and they use space in the context window. Start with a low or medium effort, and increase it if the results are not good enough. The steps do not always show the real reasons of the model: Claude 3.7 Sonnet mentioned a hint that it used in only 25% of cases, and DeepSeek R1 in 39% (Anthropic, 2025).
 -->
 
 ---

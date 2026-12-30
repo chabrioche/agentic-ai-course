@@ -82,13 +82,10 @@ The text is shorter here than in the lesson. Between the two lines of dashes: th
 
 ![The folder of the skill signal-report. The file SKILL.md contains a description, which says when to use the skill, and instructions, which say how to do the task. Three optional parts are next to it: scripts to run, references to read, and assets to copy](../../../docs/images/05-what-is-a-skill/skill-folder.svg)
 
-**Figure.** The folder of a skill.
-
-- Only the file `SKILL.md` is **required**.
-- The agent opens the other files only if it needs them.
+**Figure.** The folder of a skill. SKILL.md contains the description and the instructions.
 
 <!--
-1. Description: helps the agent to decide when to use the skill. 2. Instructions: the steps to follow. 3. Scripts: programs that the agent runs, for a step that must always be done in the same way. 4. References: longer documents. 5. Assets: files to use in the result, such as a template or a logo. For example, we can add the Word template of our team, and a script that checks the units.
+Only the file `SKILL.md` is required. The agent opens the other files only if it needs them. 1. Description: helps the agent to decide when to use the skill. 2. Instructions: the steps to follow. 3. Scripts: programs that the agent runs, for a step that must always be done in the same way. 4. References: longer documents. 5. Assets: files to use in the result, such as a template or a logo. For example, we can add the Word template of our team, and a script that checks the units.
 -->
 
 ---
@@ -172,16 +169,10 @@ The model compares our request with the descriptions of the skills.
 
 ![The model receives the descriptions of all the skills and the request. It chooses a skill, and the instructions of its SKILL.md file are loaded. The model then writes the result](../../../docs/images/05-what-is-a-skill/loading.svg)
 
-**Figure.** How a skill is loaded.
-
-1. **Descriptions**: given at the start.
-2. **Request**: our message.
-3. **Model**: asks for the right skill.
-4. **SKILL.md**: added to the context.
-5. **Result**: follows the instructions.
+**Figure.** How a skill is loaded. The model first sees only the descriptions (1), then asks for one skill (4).
 
 <!--
-The application gives the model the name and the description of each skill. The model sees that the request matches signal-report, and asks for this skill. The application reads the file, and adds the instructions to the context. If the instructions mention another file, the agent opens it only when it reaches this step. Once loaded, the instructions usually stay in the context until the end of the conversation, so a skill must stay short.
+Descriptions: given at the start. Request: our message. Model: asks for the right skill. SKILL.md: added to the context. Result: follows the instructions. The application gives the model the name and the description of each skill. The model sees that the request matches signal-report, and asks for this skill. The application reads the file, and adds the instructions to the context. If the instructions mention another file, the agent opens it only when it reaches this step. Once loaded, the instructions usually stay in the context until the end of the conversation, so a skill must stay short.
 -->
 
 ---
@@ -282,13 +273,10 @@ The corrections show what the model did not know. The agent can write the first 
 
 ![A loop of four steps: the skill gives instructions, the agent does a real task, it produces a result, and a person checks it. An arrow goes back to the skill, to correct it and test it again](../../../docs/images/05-what-is-a-skill/test-loop.svg)
 
-**Figure.** The loop to test a skill.
-
-- Test in a **new conversation**, with and without the skill.
-- Start with two or three different cases.
+**Figure.** The loop to test a skill. The arrow at the bottom starts a new version of the skill.
 
 <!--
-In the old conversation, the context already contains our explanations. In the check, find which instruction is missing, unclear or useless. Also test the description. "Can you clean up my notes from this morning's measurement?" must start signal-report. "Which sensor do I need for the next measurement?" must not.
+Test in a new conversation, with and without the skill. Start with two or three different cases. In the old conversation, the context already contains our explanations. In the check, find which instruction is missing, unclear or useless. Also test the description. "Can you clean up my notes from this morning's measurement?" must start signal-report. "Which sensor do I need for the next measurement?" must not.
 -->
 
 ---

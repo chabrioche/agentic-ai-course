@@ -47,15 +47,10 @@ A model only reads and writes tokens. An application calls it, and adds the rest
 
 ![The application surrounds the model and adds memory and tools](../../../docs/images/01-2-run-and-choose-an-llm/model-and-app.svg)
 
-**Figure.** The application around the model.
-
-1. **User**: writes to the application.
-2. **Model**: reads and writes tokens.
-3. **Memory**: text saved for later.
-4. **Tools**: functions, such as a web search.
+**Figure.** The application around the model. The double arrows show that text goes in both directions.
 
 <!--
-The application adds the memory to the text sent to the model when it is useful. The model asks for a tool, the application runs it and adds the result to the text. The harness is the part of the application that connects the model to its memory and its tools. ChatGPT is not a model. It is an application that calls a model.
+User: writes to the application. Model: reads and writes tokens. Memory: text saved for later. Tools: functions, such as a web search. The application adds the memory to the text sent to the model when it is useful. The model asks for a tool, the application runs it and adds the result to the text. The harness is the part of the application that connects the model to its memory and its tools. ChatGPT is not a model. It is an application that calls a model.
 -->
 
 ---
@@ -124,13 +119,10 @@ An API is a service that our programs can call. A closed-weight model runs on th
 
 ![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../../docs/images/01-2-run-and-choose-an-llm/open-and-closed.svg)
 
-**Figure.** Providers of closed-weight and open-weight models.
-
-- Each open-weight model has its own **license**.
-- Open-weight does not mean small.
+**Figure.** Providers of closed-weight and open-weight models. In the middle column, each provider has the two types.
 
 <!--
-Some licenses limit commercial use: read the license before you use a model in a company. Gemma 4 E2B can run on a laptop, but DeepSeek-V4-Pro has 1.6 trillion parameters and needs very expensive hardware. Examples of providers by their main language models, in December 2026. This classification can change with each new model. Models and processors are increasingly optimized, so running a model ourselves becomes easier.
+Each open-weight model has its own license. Open-weight does not mean small. Some licenses limit commercial use: read the license before you use a model in a company. Gemma 4 E2B can run on a laptop, but DeepSeek-V4-Pro has 1.6 trillion parameters and needs very expensive hardware. Examples of providers by their main language models, in December 2026. This classification can change with each new model. Models and processors are increasingly optimized, so running a model ourselves becomes easier.
 -->
 
 ---
@@ -177,14 +169,10 @@ Quantization stores each parameter with fewer bits. The model is smaller, but it
 
 ![The path of the parameters for each token. On a PC, a thin arrow goes from the memory to the CPU, at 50 to 90 GB per second. On a graphics card, a thick arrow goes from the memory to the GPU, at 1,792 GB per second](../../../docs/images/01-2-run-and-choose-an-llm/memory-speed.svg)
 
-**Figure.** Speed of the memory on a PC and on a graphics card.
-
-1. **Memory**: contains all the parameters.
-2. **Transfer**: happens again for each token.
-3. **Processor**: calculates the next token.
+**Figure.** Speed of the memory on a PC and on a graphics card. The parameters go from the memory to the processor for each token.
 
 <!--
-Two limits: the size of the memory, and its speed. On a PC, the processor often waits for the memory. The graphics card is the RTX 5090, with 32 GB of memory. Maximum speed = speed of the memory divided by the size of the model. Llama 3.1 8B in 4 bits takes 4 GB: at most 12 to 22 tokens per second on the PC, and 448 on the graphics card. These are calculated maximums, not measurements.
+Memory: contains all the parameters. Transfer: happens again for each token. Processor: calculates the next token. Two limits: the size of the memory, and its speed. On a PC, the processor often waits for the memory. The graphics card is the RTX 5090, with 32 GB of memory. Maximum speed = speed of the memory divided by the size of the model. Llama 3.1 8B in 4 bits takes 4 GB: at most 12 to 22 tokens per second on the PC, and 448 on the graphics card. These are calculated maximums, not measurements.
 The largest models run on servers with several GPUs. The files of DeepSeek-V4-Pro take 865 GB. A DGX B300 server has 8 GPUs and 2,300 GB of GPU memory. Some models, called mixture of experts, use only a part of their parameters for each token, but all the parameters must be in memory.
 In the lab, we run Qwen2.5 1.5B on a PC, without a graphics card.
 -->

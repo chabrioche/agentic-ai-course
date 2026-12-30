@@ -64,13 +64,10 @@ The definition has three parts. The goal is the result that the user wants. The 
 
 ![Two paths for the same request. Chatbot: the request goes to the model, which gives an answer without access to the files. Agent: the request goes to the model, which exchanges with its tools, the files, and gives a result, the updated file](../../../docs/images/04-what-is-an-agent/chatbot-and-agent.svg)
 
-**Figure.** The same request with a chatbot and with an agent.
-
-- The **chatbot** cannot read the files.
-- The **agent** reads the files and updates the list.
+**Figure.** The same request with a chatbot and with an agent. The difference is at the bottom: the agent uses tools.
 
 <!--
-The request: "Read filters.txt, then update the status of the filtered signals in signals.txt." The model is the same for both. The folder contains a list of recorded signals, and the filters applied this week. A low-pass filter keeps the low frequencies of a signal, and removes the high ones. A signal is raw before this step, and filtered after it.
+The chatbot cannot read the files. The agent reads the files and updates the list. The request: "Read filters.txt, then update the status of the filtered signals in signals.txt." The model is the same for both. The folder contains a list of recorded signals, and the filters applied this week. A low-pass filter keeps the low frequencies of a signal, and removes the high ones. A signal is raw before this step, and filtered after it.
 -->
 
 ---
@@ -106,16 +103,10 @@ The model decides, the application acts, and the result goes back to the model.
 
 ![The loop of an agent. The user gives a goal. The model decides on an action, the application acts, and the result is observed and added to the context. The model then decides again. When the goal is reached, the model answers](../../../docs/images/04-what-is-an-agent/agent-loop.svg)
 
-**Figure.** The loop of an agent.
-
-1. **Goal**: the result we want.
-2. **Decide**: the model chooses.
-3. **Act**: a tool runs.
-4. **Observe**: the result joins the context.
-5. **Answer**: no more action, the loop stops.
+**Figure.** The loop of an agent. Steps 2, 3 and 4 repeat until the goal is reached, then the model goes to step 5.
 
 <!--
-A model only reads and writes tokens, so the application runs the loop. The context is the text that the model reads. The ReAct method (2022) showed the value of this loop: the model writes a short reasoning before each action, and succeeds more often than a model that acts without reasoning.
+Goal: the result we want. Decide: the model chooses. Act: a tool runs. Observe: the result joins the context. Answer: no more action, the loop stops. A model only reads and writes tokens, so the application runs the loop. The context is the text that the model reads. The ReAct method (2022) showed the value of this loop: the model writes a short reasoning before each action, and succeeds more often than a model that acts without reasoning.
 -->
 
 ---
@@ -182,15 +173,10 @@ The agent replaced microphone and temperature sensor with the word filtered. We 
 
 ![The user gives a goal to a lead agent. The lead agent gives one part of the work to each of three agents: sound, vibration and temperature. Each agent has its own context, and returns only its result](../../../docs/images/04-what-is-an-agent/several-agents.svg)
 
-**Figure.** A lead agent and three agents.
-
-1. **Goal**: given to the lead agent.
-2. **Lead agent**: divides the work.
-3. **Agents**: each has its own context.
-4. **Results**: short, then combined.
+**Figure.** A lead agent and three agents. Each agent receives one task, and sends back one result.
 
 <!--
-This is a multi-agent system. An agent that works for another agent is called a subagent. It helps when the parts are independent, or when the information is too large for one context window. It is a poor choice when each part depends on the others. A vague task leads to the same work twice, or to a gap. The term agentic AI has no single definition: IBM uses it for several agents that work together, and many people use it for any system with an agent.
+Goal: given to the lead agent. Lead agent: divides the work. Agents: each has its own context. Results: short, then combined. This is a multi-agent system. An agent that works for another agent is called a subagent. It helps when the parts are independent, or when the information is too large for one context window. It is a poor choice when each part depends on the others. A vague task leads to the same work twice, or to a gap. The term agentic AI has no single definition: IBM uses it for several agents that work together, and many people use it for any system with an agent.
 -->
 
 ---
@@ -209,15 +195,10 @@ The model asks for a tool, and the application runs it.
 
 ![The path of a tool call. 1: the model sends a tool call to the application. 2: the application runs the action on the software, such as files, web or email. 3: the software returns data to the application. 4: the application gives the result to the model](../../../docs/images/04-what-is-an-agent/tool-call.svg)
 
-**Figure.** The path of a tool call.
-
-1. **Tool call**: a name and arguments.
-2. **Action**: the application runs it.
-3. **Data**: a content or an error.
-4. **Result**: added to the context.
+**Figure.** The path of a tool call. The request goes from left to right at the top, and the result comes back at the bottom.
 
 <!--
-A tool is a function that the application offers to the model. A tool call is a text with a fixed format, for example read with filters.txt. The application stays in control: it can refuse a call, change it, or ask the user first. An error is also useful, because the model can read it and try another action.
+Tool call: a name and arguments. Action: the application runs it. Data: a content or an error. Result: added to the context. A tool is a function that the application offers to the model. A tool call is a text with a fixed format, for example read with filters.txt. The application stays in control: it can refuse a call, change it, or ask the user first. An error is also useful, because the model can read it and try another action.
 -->
 
 ---
@@ -228,14 +209,10 @@ A tool is a function that the application offers to the model. A tool call is a 
 
 ![An application contains the model. It connects with MCP to three servers: a file server that reads documents, a calendar server that creates meetings, and a signal server that searches recordings. The tools of the servers join the list of the model](../../../docs/images/04-what-is-an-agent/mcp.svg)
 
-**Figure.** One application connected to three MCP servers.
-
-1. **Application**: it contains the model.
-2. **MCP**: the format of the messages.
-3. **MCP server**: tools for one software.
+**Figure.** One application connected to three MCP servers. The three connections use the same format of messages.
 
 <!--
-MCP is an open standard that connects AI applications to external systems. Without a standard, each application needs its own code for each software. The application asks for the list of tools, then asks the server to run one of them. For the model, nothing changes. A server can also provide resources and prompts. Published by Anthropic in 2024, given to the Linux Foundation in December 2025. ChatGPT, Claude, Gemini, Microsoft Copilot and Visual Studio Code support it. This is the version of 28 July 2026.
+Application: it contains the model. MCP: the format of the messages. MCP server: tools for one software. MCP is an open standard that connects AI applications to external systems. Without a standard, each application needs its own code for each software. The application asks for the list of tools, then asks the server to run one of them. For the model, nothing changes. A server can also provide resources and prompts. Published by Anthropic in 2024, given to the Linux Foundation in December 2025. ChatGPT, Claude, Gemini, Microsoft Copilot and Visual Studio Code support it. This is the version of 28 July 2026.
 -->
 
 ---

@@ -61,13 +61,10 @@ The definition describes the task, and not the method. A program that follows ru
 
 ![Four boxes, one inside the other: artificial intelligence, with chess and route planning; machine learning, with spam filters and film suggestions; deep learning, with driverless cars and AlphaFold; and large language models, with GPT, Claude, Gemini and Mistral](../../../docs/images/01-0-what-is-ai/ai-family.svg)
 
-**Figure.** Large language models are one part of deep learning, itself one part of machine learning and of AI.
-
-- **Machine learning** learns from data, not from written rules.
-- **Deep learning** uses neural networks with many layers.
+**Figure.** Large language models are one part of deep learning, itself one part of machine learning and of AI. A box inside another is a part of it.
 
 <!--
-Artificial intelligence is any program that performs a task associated with human intelligence. An LLM is a deep network trained on very large amounts of text. Go from the outside to the inside. The example of each field is on the right.
+Machine learning learns from data, not from written rules. Deep learning uses neural networks with many layers. Artificial intelligence is any program that performs a task associated with human intelligence. An LLM is a deep network trained on very large amounts of text. Go from the outside to the inside. The example of each field is on the right.
 -->
 
 ---
@@ -133,13 +130,10 @@ An algorithm adjusts a model with examples. We then test it on new examples.
 
 ![Two ways to detect a fault in a motor. Rules: a person writes the rules, the program applies them, and a recording shows a fault or is normal. Learning: examples of recordings with their label enter the training, which produces a model, and the model sorts a new recording](../../../docs/images/01-0-what-is-ai/rules-or-learning.svg)
 
-**Figure.** Two ways to detect a fault.
-
-- **Rules**: written by a person.
-- **Learning**: the behavior comes from the data.
+**Figure.** Two ways to detect a fault. At the top, a person writes the rules.
 
 <!--
-The program receives the signal of a sensor: a quantity that changes over time, here the vibration of the motor. Example of a rule: if the vibration is above 7 mm/s, there is a fault. We can read each rule, but some faults do not follow it. Learning is useful when nobody can write all the rules. The model depends on its examples: if they contain errors, the model learns the errors.
+Rules: written by a person. Learning: the behavior comes from the data. The program receives the signal of a sensor: a quantity that changes over time, here the vibration of the motor. Example of a rule: if the vibration is above 7 mm/s, there is a fault. We can read each rule, but some faults do not follow it. Learning is useful when nobody can write all the rules. The model depends on its examples: if they contain errors, the model learns the errors.
 -->
 
 ---
@@ -150,15 +144,10 @@ The program receives the signal of a sensor: a quantity that changes over time, 
 
 ![The examples are divided in two. Most of them are used for training, which produces a model. The others are kept for the test. The test gives a score on examples that the model has never seen. If the score is good enough, the model is used](../../../docs/images/01-0-what-is-ai/training-and-test.svg)
 
-**Figure.** Training uses most of the examples.
-
-1. **Examples**: two groups.
-2. **Training**: with the first group.
-3. **Test**: with the second group.
-4. **Use**: on real cases.
+**Figure.** Training uses most of the examples. The test uses the examples kept apart, so the model sees them for the first time.
 
 <!--
-A good result on known examples proves nothing. Using the model is called inference. When a model learns its examples by heart, it succeeds in training and fails on new cases: this is overfitting. Example: all the faults of the training were recorded with the same sensor, which adds a constant hum. The model learns the hum, and then finds a fault in every recording of this sensor.
+Examples: two groups. Training: with the first group. Test: with the second group. Use: on real cases. A good result on known examples proves nothing. Using the model is called inference. When a model learns its examples by heart, it succeeds in training and fails on new cases: this is overfitting. Example: all the faults of the training were recorded with the same sensor, which adds a constant hum. The model learns the hum, and then finds a fault in every recording of this sensor.
 -->
 
 ---
@@ -177,13 +166,10 @@ It is the part of AI that creates content, such as a text or an image.
 
 ![Two uses of a model. Analyze: an X-ray image enters a model, which gives a label, cancer: yes or no. Create: the request to write a report enters a generative model, which gives a new report](../../../docs/images/01-0-what-is-ai/analyze-or-create.svg)
 
-**Figure.** Two types of model.
-
-- **Analyze**: a label, a number or a decision.
-- **Create**: text, images, sound or video.
+**Figure.** Two types of model. At the top, the model gives a label.
 
 <!--
-The model that finds a fault in a motor analyzes. A generative model learned from many examples of a type of content, and it produces new content of the same type. LLMs are the type of generative AI dedicated to text. Images are often created by a diffusion model, which starts from random noise and removes a part of it at each step.
+Analyze: a label, a number or a decision. Create: text, images, sound or video. The model that finds a fault in a motor analyzes. A generative model learned from many examples of a type of content, and it produces new content of the same type. LLMs are the type of generative AI dedicated to text. Images are often created by a diffusion model, which starts from random noise and removes a part of it at each step.
 -->
 
 ---
@@ -194,13 +180,10 @@ The model that finds a fault in a motor analyzes. A generative model learned fro
 
 ![Three groups of clients use a model. Chat: ChatGPT, Claude, Gemini. Agents, one provider: Claude Code, Codex, Mistral Vibe. Agents, many models: OpenCode, Hermes Agent, goose. An arrow goes from each group to the model](../../../docs/images/01-0-what-is-ai/clients.svg)
 
-**Figure.** Three groups of clients, one in each column.
-
-- **Harness**: the software that lets the model act.
-- **Client**: the application that we use.
+**Figure.** Three groups of clients, one in each column. Under all of them, a model does the work.
 
 <!--
-An LLM alone only receives text and writes text. The harness gives it the right information, runs the actions that it asks for, and can refuse a dangerous one. In a study of 2026 with three models and three harnesses, changing the harness moved the score by 8.5 to 13 points, and changing the model by 2.5 to 5 points. The list of clients changes quickly: in 2026, Antigravity replaced Gemini CLI for individual users, and Cursor became Grok Build. Lesson 7 explains the harness in detail.
+Harness: the software that lets the model act. Client: the application that we use. An LLM alone only receives text and writes text. The harness gives it the right information, runs the actions that it asks for, and can refuse a dangerous one. In a study of 2026 with three models and three harnesses, changing the harness moved the score by 8.5 to 13 points, and changing the model by 2.5 to 5 points. The list of clients changes quickly: in 2026, Antigravity replaced Gemini CLI for individual users, and Cursor became Grok Build. Lesson 7 explains the harness in detail.
 -->
 
 ---
@@ -219,14 +202,10 @@ The type depends on the data and on the result that we need.
 
 ![Three questions in order. Does an exact rule exist? If yes, a program with rules. If no: is the data numbers or images? If yes, a specialized model. If no: is the data a text? If yes, an LLM](../../../docs/images/01-0-what-is-ai/choose-type.svg)
 
-**Figure.** Three questions to choose between a program, a specialized model and an LLM.
-
-1. **An exact rule**: a normal program.
-2. **Numbers or images**: a specialized model.
-3. **Text**: an LLM.
+**Figure.** Three questions to choose between a program, a specialized model and an LLM. Start at the top, and stop at the first "yes".
 
 <!--
-A normal program is cheaper, faster and always gives the same result: for example, an alarm when the temperature of a motor is above 80 degrees. Numbers can be a table or a signal. Without examples to train a specialized model, we can try an LLM that reads images.
+An exact rule: a normal program. Numbers or images: a specialized model. Text: an LLM. A normal program is cheaper, faster and always gives the same result: for example, an alarm when the temperature of a motor is above 80 degrees. Numbers can be a table or a signal. Without examples to train a specialized model, we can try an LLM that reads images.
 -->
 
 ---

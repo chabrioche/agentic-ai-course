@@ -205,14 +205,10 @@ At each step, the application sends the whole context again. The model keeps not
 
 ![Three requests. The first contains only new text, at the normal price. The second and the third read their beginning from the cache, at a much lower price, and only their end is new text](../../../docs/images/09-recommendations/prompt-cache.svg)
 
-**Figure.** Three requests of the same conversation.
-
-1. **Request 1**: all is new.
-2. **Request 2**: its beginning is in the cache.
-3. **Request 3**: the cached part grows.
+**Figure.** Three requests of the same conversation. The beginning is read from the cache, and only the end has the normal price.
 
 <!--
-The provider keeps the beginning of a request. The next request starts with the same text, so the provider reads it from the cache, and charges much less for it. If one word changes at the beginning, the cache does not work for what follows.
+Request 1: all is new. Request 2: its beginning is in the cache. Request 3: the cached part grows. The provider keeps the beginning of a request. The next request starts with the same text, so the provider reads it from the cache, and charges much less for it. If one word changes at the beginning, the cache does not work for what follows.
 -->
 
 ---
@@ -279,15 +275,10 @@ METR, early 2025: 16 experienced developers, 246 real tasks. The study is small,
 
 ![Four levels of risk, from the smallest box to the largest. Unacceptable: forbidden. High: strict obligations. Transparency: people must know. Minimal: no specific rule](../../../docs/images/09-recommendations/risk-levels.svg)
 
-**Figure.** The four levels of risk of the EU AI Act.
-
-1. **Unacceptable**: social scoring.
-2. **High**: sorting résumés.
-3. **Transparency**: a chatbot.
-4. **Minimal**: a spam filter.
+**Figure.** The four levels of risk of the EU AI Act. The higher the level, the stricter the rules.
 
 <!--
-The level depends on the use, and not on the model. The same LLM has a minimal risk when it corrects a text, and a high risk when it sorts candidates for a job. For these high-risk uses, the obligations apply from 2 December 2027. Source: European Commission.
+Unacceptable: social scoring. High: sorting résumés. Transparency: a chatbot. Minimal: a spam filter. The level depends on the use, and not on the model. The same LLM has a minimal risk when it corrects a text, and a high risk when it sorts candidates for a job. For these high-risk uses, the obligations apply from 2 December 2027. Source: European Commission.
 -->
 
 ---
