@@ -86,18 +86,11 @@ what they can access.
 
 ### Where the data goes
 
-When we use an LLM, our text is processed on a computer somewhere. The diagram shows the two main cases.
-
-<div align="center">
-
-![Two ways to use an LLM. Local: our text goes to a model on our own computer, and the data stays with us. Online: our text goes to a model in a data center, and the data goes to a provider](../../docs/images/00-preface/where-data-goes.svg#gh-light-mode-only)
-![Two ways to use an LLM. Local: our text goes to a model on our own computer, and the data stays with us. Online: our text goes to a model in a data center, and the data goes to a provider](../../docs/images/00-preface/where-data-goes-dark.svg#gh-dark-mode-only)
-
-</div>
+When we use an LLM, our text is processed on a computer somewhere:
 
 - **Local**: the model runs on our own computer. This is called **local inference**, because inference is the use of a trained model. The model does not need to 
   send our text to anyone, but our computer limits the size of the model.
-- **Online**: the model runs in a **data center**, a building that contains many servers, with their electricity and their cooling. We can use 
+- **Online/Cloud**: the model runs in a **data center**, a building that contains many servers, with their electricity and their cooling. We can use 
   larger models, but our text goes to a company.
 
 In the online case, a few questions help us to choose:
