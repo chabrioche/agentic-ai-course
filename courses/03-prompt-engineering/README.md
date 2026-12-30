@@ -14,7 +14,7 @@ text, how to add examples and permanent rules, and how to test the result.
 5. Test a prompt on real cases, and improve it
 
 > [!NOTE]
-> The animations of OpenCode are recordings of real sessions, on 30 December 2026. Only the waiting time is shorter. The model is Qwen3.5 2B, a small model that runs on our own computer.
+> The pictures of OpenCode are examples written for this lesson: they show what a typical session looks like, in a terminal on macOS. The numbers in the text come from our own tests with Qwen3.5 2B, a small model that runs on our own computer.
 
 ## Before you start
 
@@ -182,7 +182,7 @@ information.
 
 <div align="center">
 
-![A real session of OpenCode. We ask the model to classify a note about a voice recording. It writes a long text: a classification, noise floor or interference, then its reasoning and some advice](../../docs/images/03-prompt-engineering/opencode-no-example.gif)
+![An example of a session in OpenCode. We ask the model to classify a note about a voice recording. It writes a long text: a classification, noise floor or interference, then its reasoning and some advice](../../docs/images/03-prompt-engineering/opencode-no-example.png)
 
 </div>
 
@@ -196,14 +196,14 @@ We now show four notes with the expected answer, then the note to classify.
 
 <div align="center">
 
-![The same model receives four notes with their answer, such as hum, low frequency. For the last note, it answers: hiss, high frequency](../../docs/images/03-prompt-engineering/opencode-examples.gif)
+![The same model receives four notes with their answer, such as hum, low frequency. For the last note, it answers: hiss, high frequency](../../docs/images/03-prompt-engineering/opencode-examples.png)
 
 </div>
 
 The model answers `hiss, high frequency`. It found the categories and the format in the examples. A request with a few
 examples is called **few-shot**.
 
-> For example, we sent this request 8 times, and the model answered `hiss, high frequency` 8 times. This note looks like the examples. With a note that is
+> For example, in our tests, we sent this request 8 times, and the model answered `hiss, high frequency` 8 times. This note looks like the examples. With a note that is
 > more different, the same prompt fails more often: the [last part](#testing-on-real-cases) of this lesson shows it.
 
 ### Choosing the examples
@@ -270,7 +270,7 @@ This is the answer in OpenCode:
 
 <div align="center">
 
-![A real session of OpenCode with the system prompt. The model gives the rule in two sentences, but it also gives the final value, 8 kHz](../../docs/images/03-prompt-engineering/opencode-system-prompt.gif)
+![An example of a session in OpenCode with the system prompt. The model gives the rule in two sentences, but it also gives the final value, 8 kHz](../../docs/images/03-prompt-engineering/opencode-system-prompt.png)
 
 </div>
 
@@ -471,7 +471,7 @@ To practise, do the [lab](lab/README.md). The next lesson, [What is an agent?](.
 ## Sources
 
 All the links were checked on 2026-12-29. The numbers about our sessions come from OpenCode 2.7.0, on
-the same day, and the animations from 30 December 2026.
+the same day. The pictures of OpenCode are examples.
 
 - [The Prompt Report, by Schulhoff et al.](https://arxiv.org/pdf/2406.06608v5), checked on 2026-12-29
 - [Prompting best practices, by Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct), checked on 2026-12-29

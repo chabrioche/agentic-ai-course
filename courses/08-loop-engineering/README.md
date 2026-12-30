@@ -14,7 +14,7 @@ continue. This lesson explains the parts of such a loop, and why the check decid
 5. Recognize the costs and the risks of a loop
 
 > [!NOTE]
-> The animations of OpenCode are recordings of real sessions of 30 December 2026. Only the waiting time is shorter. The model is Qwen3.5 2B, a small model that runs on our own computer.
+> The pictures of OpenCode are examples written for this lesson: they show what a typical session looks like, in a terminal on macOS. The model is Qwen3.5 2B, a small model that runs on our own computer.
 
 ## Before you start
 
@@ -279,7 +279,7 @@ with `wc -w`, a command that exists on Linux and macOS.
 
 <div align="center">
 
-![A real session of OpenCode. We ask for 25 words or less. The agent edits the note and gives its new text. The command wc then counts 29 words](../../docs/images/08-loop-engineering/opencode-check.gif)
+![An example of a session in OpenCode. We ask for 25 words or less. The agent edits the note and gives its new text. The command wc then counts 29 words](../../docs/images/08-loop-engineering/opencode-check.png)
 
 </div>
 
@@ -291,11 +291,11 @@ We send the error to the agent, and we run the same command again.
 
 <div align="center">
 
-![The same session of OpenCode. We send the error to the agent. It edits the file again, and the command wc counts 19 words](../../docs/images/08-loop-engineering/opencode-correction.gif)
+![The rest of the same session. The first count, 29 words, is at the top. We send the error to the agent. It edits the file again, and the command wc counts 19 words](../../docs/images/08-loop-engineering/opencode-correction.png)
 
 </div>
 
-The file now has `19 words`, and the check passes. This is one round of a loop, done by hand. In another session with the same
+The file now has `19 words`, and the check passes. This is one round of a loop, done by hand. In one of our tests with the same
 messages, the second text still had 34 words.
 
 ### Who checks the result?
@@ -387,13 +387,13 @@ run `wc` itself.
 
 <div align="center">
 
-![A real session of OpenCode. One request gives the task, the check and a limit of 5 attempts. The agent counts 30 words, edits the file, then counts 24 words and stops](../../docs/images/08-loop-engineering/opencode-loop.gif)
+![An example of a session in OpenCode. One request gives the task, the check and a limit of 5 attempts. The list of the actions shows 2 commands and 2 edits. The agent answers that the first count was 30 words, and the second one 24 words, so it stops after 2 attempts](../../docs/images/08-loop-engineering/opencode-loop.png)
 
 </div>
 
-The agent finds 30 words, edits the file, then finds 24 words and stops.
+The agent finds 30 words, edits the file again, then finds 24 words and stops. The line `2 commands, 2 edits, 1 read` lists its actions: we can open it to see each one.
 
-However, the model still decides when to run the check and when to stop. In another session, with a similar request for a new file, it tried to edit the file `15 times`
+However, the model still decides when to run the check and when to stop. In one of our tests, with a similar request for a new file, it tried to edit the file `15 times`
 without running the check, and we stopped it. The request also contained the limit of 5 attempts.
 
 A limit in a request is an instruction, and the model can ignore it. A reliable loop puts the check and the limit `outside the model`.
@@ -575,7 +575,7 @@ The next lesson, [Recommendations](../09-recommendations/README.md), gathers the
 
 ## Sources
 
-The animations and the texts of OpenCode come from our own sessions with Qwen3.5 2B, on 30 December 2026.
+The pictures of OpenCode are examples. The other numbers about the sessions come from our own tests with Qwen3.5 2B, on 30 December 2026.
 
 - [What is loop engineering?, by IBM](https://www.ibm.com/think/topics/loop-engineering), checked on 2026-12-28
 - [Loop Engineering, by Addy Osmani](https://addyosmani.com/blog/loop-engineering/), checked on 2026-12-28

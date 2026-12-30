@@ -134,12 +134,12 @@ Type `/new`, attach the file, and ask:
 What caused the incident of 9 November? Answer in one sentence.
 ```
 
-The image shows one of our answers: the model takes the cause of another incident, the power supply failure of 24 November. In
+The image shows an example of an answer: the model takes the cause of another incident, the power supply failure of 24 November. In
 other tests, it said that the weak signal was the cause, but this is the problem itself.
 
 <div align="center">
 
-![A session in OpenCode. The model answers that the signal was very weak because of a power supply failure on 24 November](../../../docs/images/09-recommendations/lab-opencode-incident.png)
+![A session in OpenCode. The model answers that the signal was very weak on 9 November because the power supply failed](../../../docs/images/09-recommendations/lab-opencode-incident.png)
 
 </div>
 

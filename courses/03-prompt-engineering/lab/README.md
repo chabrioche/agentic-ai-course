@@ -131,7 +131,7 @@ Classify the last note, in the same format.
 
 </div>
 
-The image is a screenshot of a real session on our computer.
+The image is an example. Your answer will be different, because the model does not write the same text each time.
 
 **Check:** the answer is `hiss, high frequency`. You did not explain the format: the model found it in the examples.
 

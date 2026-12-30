@@ -1,0 +1,42 @@
+{
+  "topic": "02-characteristics-of-an-llm",
+  "pictures": {
+    "opencode-hallucination": {
+      "folder": "lesson",
+      "title": "Shannon article reference",
+      "agent": "Chat",
+      "context": "262 (6%)",
+      "items": [
+        {
+          "user": "In which journal, volume and pages did Shannon publish \"Communication in the Presence of Noise\"?"
+        },
+        {
+          "answer": "Claude Shannon published \"Communication in the Presence of Noise\" in the **Bell System Technical Journal**, volume 27, pages 379 to 403, in 1948."
+        },
+        {
+          "done": "4.7s · 13.2 tok/s"
+        }
+      ]
+    },
+    "lab-opencode-file": {
+      "folder": "Desktop/window-lab",
+      "title": "Sampling rate of the BX-20",
+      "agent": "Chat",
+      "context": "358 (9%)",
+      "items": [
+        {
+          "user": "What is the sampling rate of the Brindlemoor BX-20? @recorder.txt",
+          "files": [
+            "recorder.txt"
+          ]
+        },
+        {
+          "answer": "The sampling rate of the Brindlemoor BX-20 is **800 Hz**: it measures the signal 800 times per second."
+        },
+        {
+          "done": "3.4s · 12.8 tok/s"
+        }
+      ]
+    }
+  }
+}

@@ -129,7 +129,7 @@ We attach the five files in OpenCode, and we ask for this value. The model is Qw
 
 <div align="center">
 
-![A real session of OpenCode. We attach five sheets, then we ask for the sampling frequency of Delta. The model answers 8 kHz, the value of the old sheet. The context has 1.9K tokens](../../docs/images/06-context-engineering/opencode-all-files.gif)
+![An example of a session in OpenCode. We attach five sheets, then we ask for the sampling frequency of Delta. The model answers 8 kHz, the value of the old sheet. The context has 1.9K tokens](../../docs/images/06-context-engineering/opencode-all-files.png)
 
 </div>
 
@@ -137,11 +137,11 @@ The model took the value of the old sheet. We then attach only the current sheet
 
 <div align="center">
 
-![The same question with one sheet attached. The model answers that the sampling frequency is 32 kHz. The context has 536 tokens](../../docs/images/06-context-engineering/opencode-one-file.gif)
+![The same question with one sheet attached. The model answers that the sampling frequency is 32 kHz. The context has 536 tokens](../../docs/images/06-context-engineering/opencode-one-file.png)
 
 </div>
 
-The answer is correct, and the context is more than three times smaller. We repeated each test 8 times.
+The answer is correct, and the context is more than three times smaller. The two pictures are examples. We did each test 8 times with this model.
 
 <table>
   <tr>
@@ -585,7 +585,7 @@ The next lesson, [What is a harness?](../07-what-is-a-harness/README.md), presen
 ## Sources
 
 All the links were checked on 2026-12-29. The numbers about our sessions come from OpenCode 2.7.0, on
-the same day, and the animations from 30 December 2026.
+the same day. The pictures of OpenCode are examples.
 
 - [Effective context engineering for AI agents, by Anthropic](https://anthropic.com/engineering/effective-context-engineering-for-ai-agents), checked on 2026-12-29
 - [Context engineering, by Simon Willison](https://simonwillison.net/2025/Jun/27/context-engineering/), checked on 2026-12-29

@@ -16,7 +16,7 @@ What is an agent, and how is it different from a chatbot?
 Pierre Chabriel
 
 <!--
-The session compares an agent with a chatbot, then explains the loop and the tools of an agent. It ends with the tasks for which an agent is useful, and its limits. The images come from real sessions of OpenCode, an application for the terminal, with Qwen3.5 2B, a small open-weight model that runs on our own computer.
+The session compares an agent with a chatbot, then explains the loop and the tools of an agent. It ends with the tasks for which an agent is useful, and its limits. The images show examples of sessions in OpenCode, an application for the terminal, with Qwen3.5 2B, a small open-weight model that runs on our own computer.
 -->
 
 ---
@@ -62,12 +62,12 @@ The definition has three parts. The goal is the result that the user wants. The 
 
 ## The same request, two results: the chatbot
 
-![A real session of OpenCode without tools. The model answers that it cannot read the files or modify signals.txt, and offers to write a script.](../../../docs/images/04-what-is-an-agent/opencode-chatbot.png "90 792")
+![An example of a session in OpenCode without tools. The model answers that it cannot read the files or modify signals.txt, and offers to write a script.](../../../docs/images/04-what-is-an-agent/opencode-chatbot.png "0 674")
 
 Without tools, the user must do the work.
 
 <!--
-A real session in OpenCode, without tools. The model says that it cannot read files or modify data. The request: "Read filters.txt, then update the status of the filtered signals in signals.txt."
+An example of a session in OpenCode, without tools. The model says that it cannot read files or modify data. The request: "Read filters.txt, then update the status of the filtered signals in signals.txt."
 -->
 
 ---
@@ -148,19 +148,19 @@ A model only reads and writes tokens, so the application runs the loop. The cont
 
 <!-- _class: diagram-slide -->
 
-## A real run, step by step: read, then edit
+## A run, step by step: read, then edit
 
-![A real session of OpenCode. The agent reads the files, then asks for permission to change the status of S-101, then of S-103, from raw to filtered. We accept twice. It answers that both signals have been updated](../../../docs/images/04-what-is-an-agent/opencode-run.png "540 1240")
+![An example of a session in OpenCode. In signals.txt, the status of S-101 and of S-103 goes from raw to filtered. The agent answers that the two signals have been updated](../../../docs/images/04-what-is-an-agent/opencode-run.png "628 1400")
 
 The agent **reads** the files, **edits** two lines after our approval, then **answers**.
 
 <!--
-A real session in OpenCode. The animation is in the lesson on GitHub. The line with - is removed, and the line with + is added. The request does not say which signals were filtered: the agent finds them in filters.txt. The number of steps is not the same in each session. This small model read some files several times. The next slide describes a shorter session, with the same result.
+An example of a session in OpenCode. The line with - is removed, and the line with + is added. The request does not say which signals were filtered: the agent finds them in filters.txt. The number of steps is not the same in each session. In our tests, this small model sometimes read a file several times. The next slide describes a session of five steps.
 -->
 
 ---
 
-## A real run, step by step
+## A run, step by step
 
 | Step | Action chosen by the model | Result added to the context |
 | :--- | :--- | :--- |
@@ -208,7 +208,7 @@ The limit is set by the developer. An approval is needed before an important act
 
 ## Check the result
 
-![A real session of OpenCode. The agent changes the status of S-101 and S-103 to filtered, but it also replaces microphone and temperature sensor with the word filtered. It answers that the filters have been applied to signals.txt](../../../docs/images/04-what-is-an-agent/opencode-false-answer.png "540 1220")
+![An example of a session in OpenCode. The agent changes the status of S-101 and S-103 to filtered, but it also replaces microphone and temperature sensor with the word filtered. It answers that the filters have been applied to signals.txt](../../../docs/images/04-what-is-an-agent/opencode-false-answer.png "628 1354")
 
 The agent also **deletes the names** of the sensors. Its last message does not mention it.
 
@@ -312,12 +312,12 @@ Examples that cannot be undone: send an email, pay an invoice, delete data. The 
 
 ## Read access and write access: permission
 
-![OpenCode asks for permission to edit signals.txt. The status of S-101 goes from raw to filtered. The choices are Allow once, Always allow and Reject](../../../docs/images/04-what-is-an-agent/opencode-permission.png)
+![OpenCode asks for permission to edit signals.txt. The status of S-101 and of S-103 goes from raw to filtered. The choices are Allow once, Always allow and Reject](../../../docs/images/04-what-is-an-agent/opencode-permission.png "536 1253")
 
 We read the proposal, then we accept or reject the change.
 
 <!--
-In our sessions, the agent reads files freely, but OpenCode asks for our permission before each change. If we reject it, the file does not change.
+In this example, the agent reads files freely, but OpenCode asks for our permission before a change. If we reject it, the file does not change.
 -->
 
 ---

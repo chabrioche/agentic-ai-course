@@ -1,0 +1,69 @@
+{
+  "topic": "06-context-engineering",
+  "pictures": {
+    "opencode-all-files": {
+      "folder": "sheets",
+      "title": "Delta microphone sampling frequency",
+      "agent": "Chat",
+      "context": "1.9K (23%)",
+      "items": [
+        {
+          "user": "@atlas-2026.txt @delta-2023.txt @delta-2026.txt @nova-2026.txt @orion-2025.txt What is the sampling frequency of the microphone Delta? Answer in one short sentence.",
+          "files": [
+            "atlas-2026.txt",
+            "delta-2023.txt",
+            "delta-2026.txt",
+            "nova-2026.txt",
+            "orion-2025.txt"
+          ]
+        },
+        {
+          "answer": "The sampling frequency of the microphone Delta is **8 kHz**."
+        },
+        {
+          "done": "14.9s · 11.6 tok/s"
+        }
+      ]
+    },
+    "opencode-one-file": {
+      "folder": "sheets",
+      "title": "Delta microphone sampling frequency",
+      "agent": "Chat",
+      "context": "536 (7%)",
+      "items": [
+        {
+          "user": "@delta-2026.txt What is the sampling frequency of the microphone Delta? Answer in one short sentence.",
+          "files": [
+            "delta-2026.txt"
+          ]
+        },
+        {
+          "answer": "The sampling frequency of the microphone Delta is **32 kHz**."
+        },
+        {
+          "done": "4.2s · 12.9 tok/s"
+        }
+      ]
+    },
+    "lab-opencode-one-file": {
+      "folder": "Desktop/context-lab",
+      "title": "Delta microphone sampling frequency",
+      "agent": "Chat",
+      "context": "536 (7%)",
+      "items": [
+        {
+          "user": "@delta-2026.txt What is the sampling frequency of the microphone Delta? Answer in one short sentence.",
+          "files": [
+            "delta-2026.txt"
+          ]
+        },
+        {
+          "answer": "The sampling frequency of the microphone Delta is **32 kHz**."
+        },
+        {
+          "done": "4.4s · 12.6 tok/s"
+        }
+      ]
+    }
+  }
+}

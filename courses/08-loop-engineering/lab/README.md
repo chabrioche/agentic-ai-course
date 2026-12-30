@@ -147,11 +147,11 @@ pass: a loop needs a limit.
 
 <div align="center">
 
-![A session in OpenCode. After the first request, the command wc counts 131 words. We send this error to the agent. It rewrites the file, and the command counts 42 words](../../../docs/images/08-loop-engineering/lab-opencode-loop.png)
+![The end of a session in OpenCode. After the first request, the command wc counts 131 words. We send this error to the agent. It rewrites the file, and the command counts 42 words](../../../docs/images/08-loop-engineering/lab-opencode-loop.png)
 
 </div>
 
-The image is a screenshot of a real session on our computer.
+The image is an example. Your answer will be different, because the model does not write the same text each time.
 
 **Check:** the count is between 40 and 50, or you stopped after 4 rounds. In the image, the agent says "exactly 40 words", and
 the command counts 42. The check passes, but only the command gives the true number.

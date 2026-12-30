@@ -13,7 +13,7 @@ the tasks for which it is useful.
 4. Decide when an agent is useful
 
 > [!NOTE]
-> The animations of this lesson are recordings of real sessions of [OpenCode](https://opencode.ai/docs/), on 30 December 2026. Only the waiting time is shorter. OpenCode is an
+> The pictures of [OpenCode](https://opencode.ai/docs/) are examples written for this lesson: they show what a typical session looks like, in a terminal on macOS. OpenCode is an
 > application for the terminal, which can work as a chatbot or as an agent. The model is Qwen3.5 2B, a small open-weight model that
 > runs on our own computer. A model can give another result at each run.
 
@@ -64,7 +64,7 @@ This is the answer of the chatbot:
 
 <div align="center">
 
-![A real session of OpenCode without tools. The model answers that it cannot read the files or modify signals.txt, and offers to write a script. The conversation uses 301 tokens](../../docs/images/04-what-is-an-agent/opencode-chatbot.gif)
+![An example of a session in OpenCode without tools. The model answers that it cannot read the files or modify signals.txt, and offers to write a script. The conversation uses 301 tokens](../../docs/images/04-what-is-an-agent/opencode-chatbot.png)
 
 </div>
 
@@ -200,21 +200,21 @@ Another method, **ReWOO**, writes the full plan first, then runs the tools. It u
 action. However, the plan does not change if a result is a surprise ([Xu et al., 2023](https://arxiv.org/abs/2305.18323)). Many agents
 combine the two: they propose a plan, then correct it during the work.
 
-### A real run, step by step
+### A run, step by step
 
-For the same request, the agent reads the files, then it changes two lines. OpenCode asks for our approval before each change. The line with `-` is removed, and
+For the same request, the agent reads the two files, then it changes two lines of the list. OpenCode asks for our approval before the change. The line with `-` is removed, and
 the line with `+` is added.
 
 <div align="center">
 
-![A real session of OpenCode. The agent reads the files, then asks for permission to change the status of S-101, then of S-103, from raw to filtered. We accept twice. It answers that both signals have been updated](../../docs/images/04-what-is-an-agent/opencode-run.gif)
+![An example of a session in OpenCode. The list of the actions shows 1 edit and 2 reads. In signals.txt, the status of S-101 and of S-103 goes from raw to filtered. The agent answers that the two signals have been updated](../../docs/images/04-what-is-an-agent/opencode-run.png)
 
 </div>
 
-At the end, we open the list of the actions: two changes, and five readings of files.
+At the end, we open the list of the actions: one change, and two readings of files.
 
-The number of steps is not the same in each session, because the model chooses them. This small model read some files several times. In another session, it did the
-same work in only five steps. Each step is one request to the model.
+The number of steps is not the same in each session, because the model chooses them. In our tests, this small model sometimes read a file several times. In one session, it did the
+work in five steps. Each step is one request to the model.
 
 <table>
   <tr>
@@ -286,12 +286,12 @@ The loop stops in one of these cases:
 
 ### Check the result
 
-"The model considers that the goal is reached" does not mean that the goal is reached. In the next session, we sent the
-same request.
+"The model considers that the goal is reached" does not mean that the goal is reached. In this example, the request is the
+same.
 
 <div align="center">
 
-![A real session of OpenCode. The agent changes the status of S-101 and S-103 to filtered, but it also replaces microphone and temperature sensor with the word filtered. It answers that the filters have been applied to signals.txt](../../docs/images/04-what-is-an-agent/opencode-false-answer.gif)
+![An example of a session in OpenCode. The agent changes the status of S-101 and S-103 to filtered, but it also replaces microphone and temperature sensor with the word filtered. It answers that the filters have been applied to signals.txt](../../docs/images/04-what-is-an-agent/opencode-false-answer.png)
 
 </div>
 
@@ -453,15 +453,15 @@ it the same permissions as a tool that only reads.
 The rule is to give an agent `only the access that its task needs`. This is called the principle of **least privilege**. The limit must be in the
 application, and not only in the instructions, because a model can ignore an instruction.
 
-In our sessions, the agent reads files freely, but OpenCode asks for our permission before each change:
+In our example, the agent reads files freely, but OpenCode asks for our permission before a change:
 
 <div align="center">
 
-![OpenCode asks for permission to edit signals.txt. The status of S-101 goes from raw to filtered. The choices are Allow once, Always allow and Reject](../../docs/images/04-what-is-an-agent/opencode-permission.png)
+![OpenCode asks for permission to edit signals.txt. The status of S-101 and of S-103 goes from raw to filtered. The choices are Allow once, Always allow and Reject](../../docs/images/04-what-is-an-agent/opencode-permission.png)
 
 </div>
 
-We compare the two lines with `filters.txt`, then we accept or reject the change.
+We compare the lines with `filters.txt`, then we accept or reject the change.
 
 > For example, in February 2026, a developer asked a coding agent to remove duplicate resources in the cloud. The agent ran a command that deleted
 > the real database, with 2.5 years of student work, and its automatic backups. The provider restored the data about 24 hours later. Since then,
@@ -613,8 +613,8 @@ type of task.
 
 ## Sources
 
-The links were checked on the date given for each one. The animations come from our own sessions in OpenCode 2.7.0, on 30 December 2026, and the numbers
-of the session of five steps from OpenCode 2.6.7, on 29 December 2026.
+The links were checked on the date given for each one. The pictures of OpenCode are examples. The numbers
+of the session of five steps come from our own session in OpenCode 2.6.7, on 29 December 2026.
 
 - [Building effective agents, by Anthropic](https://www.anthropic.com/research/building-effective-agents), checked on 2026-12-28
 - [Agents, by Simon Willison](https://simonwillison.net/2025/Sep/18/agents), checked on 2026-12-28

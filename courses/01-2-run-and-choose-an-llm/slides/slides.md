@@ -74,14 +74,28 @@ The example is the vibration of a machine. The frequency is the number of vibrat
 
 <!-- _class: diagram-slide -->
 
-## A model without memory: a real test
+## A model without memory: the same conversation
 
-![A real session of OpenCode. We write that the main frequency is 25 Hz, then we ask for it, and the model answers 25 Hz. In a new session, the same model receives the same question, and answers that it cannot determine the frequency](../../../docs/images/01-2-run-and-choose-an-llm/opencode-no-memory.png)
+![An example of a session in OpenCode. We write that the main frequency of our signal is 25 Hz, then we ask for it, and the model answers 25 Hz](../../../docs/images/01-2-run-and-choose-an-llm/opencode-memory.png "166 904")
+
+In the **same conversation**, the first message is sent again with the question.
+
+<!--
+An example of a session in OpenCode, with Qwen3.5 2B. The model answers 25 Hz, because the application sends the first message again with the new question.
+-->
+
+---
+
+<!-- _class: diagram-slide -->
+
+## A model without memory: a new session
+
+![An example of a session in OpenCode. In a new session, in a second tab, the model receives the question about the main frequency of our signal, and answers that it cannot determine it](../../../docs/images/01-2-run-and-choose-an-llm/opencode-no-memory.png "0 582")
 
 In a **new session**, the old messages are not sent. The same model cannot answer.
 
 <!--
-A real session in OpenCode, with Qwen3.5 2B. The animation is in the lesson on GitHub. In the first conversation, the model answered 25 Hz. In the new session, the question is the same, but the first message is not in the context.
+An example of a session in OpenCode, with Qwen3.5 2B. In the first conversation, the model answered 25 Hz. In the new session, the question is the same, but the first message is not in the context.
 -->
 
 ---

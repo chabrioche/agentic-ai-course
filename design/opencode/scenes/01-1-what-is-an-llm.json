@@ -1,0 +1,53 @@
+{
+  "topic": "01-1-what-is-an-llm",
+  "pictures": {
+    "opencode-generation": {
+      "folder": "lesson",
+      "title": "New session",
+      "agent": "Chat",
+      "busy": true,
+      "items": [
+        {
+          "user": "What does a low-pass filter remove from a signal? Answer in two sentences."
+        },
+        {
+          "answer": "A low-pass filter removes the high-frequency components of a signal, and it lets the low frequencies pass. It is often used to"
+        }
+      ]
+    },
+    "lab-opencode-tokens": {
+      "folder": "Desktop/llm-lab",
+      "title": "Noisy signal mean",
+      "agent": "Count",
+      "context": "183 (4%)",
+      "items": [
+        {
+          "user": "The signal is noisy, so we compute the mean of ten measurements."
+        },
+        {
+          "answer": "OK"
+        },
+        {
+          "done": "1.2s · 9.8 tok/s"
+        }
+      ]
+    },
+    "lab-opencode-mean": {
+      "folder": "Desktop/llm-lab",
+      "title": "Mean of five values",
+      "agent": "Chat",
+      "context": "198 (5%)",
+      "items": [
+        {
+          "user": "What is the mean of 12.4, 11.8, 12.1, 12.9 and 11.3? Answer with the number only."
+        },
+        {
+          "answer": "12.0"
+        },
+        {
+          "done": "1.6s · 12.9 tok/s"
+        }
+      ]
+    }
+  }
+}

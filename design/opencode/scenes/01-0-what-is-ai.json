@@ -1,0 +1,39 @@
+{
+  "topic": "01-0-what-is-ai",
+  "pictures": {
+    "lab-opencode-period": {
+      "folder": "Desktop/ai-lab",
+      "title": "Period of a 50 Hz sine wave",
+      "agent": "Chat",
+      "context": "214 (5%)",
+      "items": [
+        {
+          "user": "A sine wave has a frequency of 50 Hz. What is its period in milliseconds?"
+        },
+        {
+          "answer": "The period is **20 milliseconds**.\n\nThe formula is T = 1 / f. Here, T = 1 / 50 = 0.02 seconds."
+        },
+        {
+          "done": "5.8s · 13.4 tok/s"
+        }
+      ]
+    },
+    "lab-opencode-wrong": {
+      "folder": "Desktop/ai-lab",
+      "title": "Periods of a 1234 Hz sine wave",
+      "agent": "Chat",
+      "context": "203 (5%)",
+      "items": [
+        {
+          "user": "A sine wave has a frequency of 1234 Hz. How many periods does it complete in 3.7 seconds? Answer with the number only."
+        },
+        {
+          "answer": "518"
+        },
+        {
+          "done": "1.9s · 12.7 tok/s"
+        }
+      ]
+    }
+  }
+}

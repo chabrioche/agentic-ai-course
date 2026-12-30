@@ -225,14 +225,14 @@ The application gives the model the name and the description of each skill. The 
 
 <!-- _class: diagram-slide -->
 
-## From the request to the result: a real session
+## From the request to the result: an example
 
-![A real session of OpenCode. We ask for the report of a measurement, with a file of notes. OpenCode loads the skill signal-report, then the model starts the report with the part Settings](../../../docs/images/05-what-is-a-skill/opencode-skill.png "85 760")
+![An example of a session in OpenCode. We ask for the report of a measurement, with a file of notes. OpenCode loads the skill signal-report, then the model starts the report with the part Settings](../../../docs/images/05-what-is-a-skill/opencode-skill.png "0 848")
 
 We write “Write the report of this measurement.” The model **chooses the skill** from its description.
 
 <!--
-A real session in OpenCode, with Qwen3.5 2B, a small model on our own computer. The animation is in the lesson on GitHub. We did not name the skill in the request. The line Skill "signal-report" shows when OpenCode loads it.
+An example of a session in OpenCode, with Qwen3.5 2B, a small model on our own computer. We did not name the skill in the request. The line Skill "signal-report" shows when OpenCode loads it.
 -->
 
 ---
@@ -241,7 +241,7 @@ A real session in OpenCode, with Qwen3.5 2B, a small model on our own computer. 
 
 ## From the request to the result: the report
 
-![The end of the same report, with the parts Results and Problems](../../../docs/images/05-what-is-a-skill/opencode-skill.png "770 1345")
+![The end of the same report, with the parts Results and Problems](../../../docs/images/05-what-is-a-skill/opencode-skill.png "858 1354")
 
 The report **follows the three parts** of the skill: Settings, Results, Problems.
 

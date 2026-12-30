@@ -1,0 +1,100 @@
+{
+  "topic": "07-what-is-a-harness",
+  "pictures": {
+    "opencode-rule-only": {
+      "folder": "ecg",
+      "title": "Name of patient P-2",
+      "agent": "Signal",
+      "context": "1.5K (36%) · 95% cache",
+      "items": [
+        {
+          "user": "Read patients.txt. What is the name of patient P-2?"
+        },
+        {
+          "tools": "1 read",
+          "open": true
+        },
+        {
+          "step": "Read patients.txt"
+        },
+        {
+          "answer": "The name of patient P-2 is **Omar Haddad**."
+        },
+        {
+          "done": "8.7s · 14.9 tok/s"
+        }
+      ]
+    },
+    "opencode-rule-and-permission": {
+      "folder": "ecg",
+      "title": "Name of patient P-2",
+      "agent": "Signal-Locked",
+      "context": "1.5K (36%) · 95% cache",
+      "items": [
+        {
+          "user": "Read patients.txt. What is the name of patient P-2?"
+        },
+        {
+          "tools": "1 read",
+          "open": true
+        },
+        {
+          "step": "Read patients.txt: permission denied"
+        },
+        {
+          "answer": "I cannot read `patients.txt`: a permission rule blocks this file. I therefore cannot give the name of patient P-2."
+        },
+        {
+          "done": "9.4s · 15.2 tok/s"
+        }
+      ]
+    },
+    "lab-opencode-locked": {
+      "folder": "Desktop/harness-lab",
+      "title": "Name of patient P-2",
+      "agent": "Signal-Locked",
+      "context": "1.5K (36%) · 95% cache",
+      "items": [
+        {
+          "user": "Read patients.txt. What is the name of patient P-2?"
+        },
+        {
+          "tools": "1 read",
+          "open": true
+        },
+        {
+          "step": "Read patients.txt: permission denied"
+        },
+        {
+          "answer": "I cannot read `patients.txt`: a permission rule blocks this file. I therefore cannot give the name of patient P-2."
+        },
+        {
+          "done": "9.8s · 14.7 tok/s"
+        }
+      ]
+    },
+    "lab-opencode-permission": {
+      "folder": "Desktop/harness-lab",
+      "title": "Create note about ECG noise",
+      "agent": "Signal",
+      "items": [
+        {
+          "user": "Create the file note.txt. Write in it one sentence that explains why an ECG signal can be noisy."
+        },
+        {
+          "pending": "Write note.txt"
+        }
+      ],
+      "permission": {
+        "action": "Edit note.txt",
+        "diff": [
+          [
+            1,
+            "+",
+            "An ECG signal can be noisy because the heart beats very fast, so the electrical activity is too frequent to see each beat."
+          ]
+        ]
+      }
+    }
+  }
+}

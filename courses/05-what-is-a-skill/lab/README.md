@@ -104,11 +104,11 @@ The answer takes about one minute without a graphics card.
 
 <div align="center">
 
-![A session in OpenCode with the agent Signal. The line "+ 2 tools" shows that the model used tools, among them the skill. The answer has three parts: Settings, Results, Problems](../../../docs/images/05-what-is-a-skill/lab-opencode-skill.png)
+![A session in OpenCode with the agent Signal. The line "1 tool" is open, and shows that the model loaded the skill signal-report. The answer has three parts: Settings, Results, Problems](../../../docs/images/05-what-is-a-skill/lab-opencode-skill.png)
 
 </div>
 
-The image is a screenshot of a real session on our computer.
+The image is an example. Your answer will be different, because the model does not write the same text each time.
 
 **Check:** you see `→ Skill "signal-report"`, and the answer has three parts: Settings, Results, Problems. Sometimes, the
 model loads the skill twice.

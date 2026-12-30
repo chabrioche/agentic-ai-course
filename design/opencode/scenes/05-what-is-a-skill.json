@@ -1,0 +1,59 @@
+{
+  "topic": "05-what-is-a-skill",
+  "pictures": {
+    "opencode-skill": {
+      "folder": "measurements",
+      "title": "Measurement report from notes",
+      "agent": "Signal",
+      "context": "1.4K (35%) · 85% cache",
+      "items": [
+        {
+          "user": "Write the report of this measurement. @notes.txt",
+          "files": [
+            "notes.txt"
+          ]
+        },
+        {
+          "tools": "1 tool",
+          "open": true
+        },
+        {
+          "step": "Skill \"signal-report\""
+        },
+        {
+          "answer": "**Settings**\n- **Sensor:** on the motor of the pump\n- **Sampling rate:** 1000 Hz\n- **Duration:** 60 seconds\n\n**Results**\n- **Main peak:** 50 Hz, strong\n- **Second peak:** 120 Hz, small\n\n**Problems**\n- **Noise:** the signal is very noisy between 20 and 25 seconds. The cause is unknown.\n- **Filter:** the cutoff frequency of the low-pass filter is not written."
+        },
+        {
+          "done": "28.9s · 15.2 tok/s"
+        }
+      ]
+    },
+    "lab-opencode-skill": {
+      "folder": "Desktop/skill-lab",
+      "title": "Measurement report from notes",
+      "agent": "Signal",
+      "context": "1.4K (35%) · 85% cache",
+      "items": [
+        {
+          "user": "Write the report of this measurement. @notes.txt",
+          "files": [
+            "notes.txt"
+          ]
+        },
+        {
+          "tools": "1 tool",
+          "open": true
+        },
+        {
+          "step": "Skill \"signal-report\""
+        },
+        {
+          "answer": "**Settings**\n- **Sensor:** on the motor of the pump\n- **Sampling rate:** 1000 Hz\n- **Duration:** 60 seconds\n\n**Results**\n- **Main peak:** 50 Hz, strong\n- **Second peak:** 120 Hz, small\n\n**Problems**\n- **Noise:** the signal is very noisy between 20 and 25 seconds. The cause is unknown.\n- **Filter:** the cutoff frequency of the low-pass filter is not written."
+        },
+        {
+          "done": "31.2s · 14.1 tok/s"
+        }
+      ]
+    }
+  }
+}

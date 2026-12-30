@@ -1,0 +1,77 @@
+{
+  "topic": "01-2-run-and-choose-an-llm",
+  "pictures": {
+    "opencode-memory": {
+      "folder": "lesson",
+      "title": "Frequency 25 Hz",
+      "agent": "Chat",
+      "context": "248 (6%)",
+      "items": [
+        {
+          "user": "The main frequency of my signal is 25 Hz."
+        },
+        {
+          "answer": "Noted: the main frequency of your signal is 25 Hz."
+        },
+        {
+          "done": "2.1s · 13.6 tok/s"
+        },
+        {
+          "user": "What is the main frequency of my signal? Answer in one short sentence."
+        },
+        {
+          "answer": "The main frequency of your signal is 25 Hz."
+        },
+        {
+          "done": "1.8s · 13.9 tok/s"
+        }
+      ]
+    },
+    "opencode-no-memory": {
+      "folder": "lesson",
+      "tabs": [
+        "Frequency 25 Hz"
+      ],
+      "title": "Main frequency of a signal",
+      "agent": "Chat",
+      "context": "206 (5%)",
+      "items": [
+        {
+          "user": "What is the main frequency of my signal? Answer in one short sentence."
+        },
+        {
+          "answer": "I do not have access to your signal, so I cannot determine its main frequency."
+        },
+        {
+          "done": "3.0s · 13.0 tok/s"
+        }
+      ]
+    },
+    "lab-opencode-models": {
+      "folder": "Desktop/model-lab",
+      "models": [
+        "qwen3.5:0.8b",
+        "qwen3.5:2b"
+      ],
+      "model": "qwen3.5:2b"
+    },
+    "lab-opencode-small": {
+      "folder": "Desktop/model-lab",
+      "title": "Signal-to-noise ratio of 20 dB",
+      "agent": "Chat",
+      "model": "qwen3.5:0.8b",
+      "context": "212 (5%)",
+      "items": [
+        {
+          "user": "The signal-to-noise ratio is 20 dB. How many times is the power of the signal larger than the power of the noise? Answer with the number only."
+        },
+        {
+          "answer": "50"
+        },
+        {
+          "done": "1.1s · 24.3 tok/s"
+        }
+      ]
+    }
+  }
+}

@@ -108,7 +108,7 @@ The file `recorder.txt` describes the recorder. Type `/new`, then ask the same q
 
 </div>
 
-The image is a screenshot of a real session on our computer.
+The image is an example. Your answer will be different, because the model does not write the same text each time.
 
 **Check:** the model answers 800 Hz. Open `recorder.txt`: the answer is in the file.
 
