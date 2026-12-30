@@ -5,7 +5,7 @@ their colors, fonts and pictures from it.
 
 | Design | Style |
 | --- | --- |
-| [`pixel/`](pixel) | Blue pixel gradients, thin lines, dark blue and white. The default design |
+| [`pixel/`](pixel) | Pixel gradients that start from blue, thin lines, dark blue and white. The default design |
 
 A design contains:
 

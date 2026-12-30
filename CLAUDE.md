@@ -46,7 +46,8 @@ requests. In conversation, reply in the language the author uses.
 
 Before making slides, a handout, a diagram or an image, read `design/README.md` for the layouts,
 booklets and diagrams, then `design/pixel/README.md` for the style. The only
-decoration is a blue pixel gradient, without characters, objects or emoji. Real photos, with a free license and a credit, can
+decoration is a pixel gradient, without characters, objects or emoji. It is blue in the slides and the PDFs, and each lesson has its own palette on GitHub. The logo is a small agent
+that comes out of an open box, and each lesson has its own sign above the same box: they are the only drawings. Real photos, with a free license and a credit, can
 show an example. The style stays neutral: it must not look like the brand of an LLM vendor. Change a style in the design folder, never in one lesson or one deck.
 
 ## Accuracy
