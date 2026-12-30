@@ -74,16 +74,15 @@ case and aligned left.
 
 ## Logo
 
-<img alt="The logo on a light page" src="../../docs/images/logo/logo-light.svg" width="160"> <img alt="The logo on a dark page" src="../../docs/images/logo/logo-dark.svg" width="160">
+<img alt="The logo on a light page" src="../../docs/images/logo/logo-light.svg" width="120"> <img alt="The logo on a dark page" src="../../docs/images/logo/logo-dark.svg" width="120">
 
-The logo is a glass box with a small neural network inside. A **black box** is a system that we use without knowing what happens
-inside. This box is transparent: the courses open the box and show how it works.
+The logo is a small neural network, drawn with squares: two inputs, three neurons in the middle and two outputs.
 
-- **The sign of a lesson**: each lesson has the same box with its own sign inside, such as a prompt for prompt engineering or a
+- **The sign of a lesson**: each lesson has its own sign in the same style, such as a prompt for prompt engineering or a
   loop for loop engineering. The sign is in the header of the lesson and of its lab, and in the table of the main README.
 - **Two files**: `docs/images/logo/logo-light.svg` is for a light page and `logo-dark.svg` for a dark page. In a header, the
-  logo is on the dark background of the picture, so one file works in both modes of GitHub.
-- **Size**: show the logo at 64 px or more. Below this size, the pattern of the faces is not readable.
+  sign is on the dark background of the picture, so one file works in both modes of GitHub.
+- **Three colors**: dark blue or white for the main squares, blue for the part to notice, and a lighter blue for the lines.
 - **Do not change it by hand**: the logo is drawn square by square by `logo.mjs`, like the other pictures. To add a lesson,
   add its sign to `SIGNS` in this file, in a square of 19 by 19. A lesson without a sign shows the neural network.
 

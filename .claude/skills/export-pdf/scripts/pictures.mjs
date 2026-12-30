@@ -52,17 +52,17 @@ function letters(text, x, baseline, size, room = 1140) {
 }
 
 // The colors of a header rise at another place for each lesson: `peak` goes from 0 (left) to 1 (right).
-// The logo stands before the title, with the sign of the lesson. `cell` is the width of one square of the logo.
-function header(title, peak, seed, { sign, size = 1.1, height = 360, cell = 3 } = {}) {
+// The sign of the lesson stands before the title. `cell` is the width of one square of the sign.
+function header(title, peak, seed, { sign, size = 1.1, height = 360, cell = 6 } = {}) {
   const shape = (u, v) => rise(v, 0.5 + 0.35 * Math.abs(u - peak), 1.05)
   const [side, x] = [GRID * cell, 60 + GRID * cell + 30]
-  const text = letters(title, x, 40 + side / 2 + 36 * size, size, 1220 - x)
-  const content = rect(0, 0, 1280, height, NIGHT) + gradient({ width: 1280, height, cell: 20, seed, shape }) + mark(60, 40, cell, { dark: true, sign }) + text
+  const text = letters(title, x, 46 + side / 2 + 36 * size, size, 1220 - x)
+  const content = rect(0, 0, 1280, height, NIGHT) + gradient({ width: 1280, height, cell: 20, seed, shape }) + mark(60, 46, cell, { dark: true, sign }) + text
   return picture(1280, height, content, title)
 }
 
 // The sign of a lesson, in the table of the main README
-const tile = (lesson) => picture(160, 160, rect(0, 0, 160, 160, NIGHT) + mark(6.5, 6.5, 3, { dark: true, sign: lesson }), `Lesson ${lesson}`)
+const tile = (lesson) => picture(160, 160, rect(0, 0, 160, 160, NIGHT) + mark(17, 17, 6, { dark: true, sign: lesson }), `Lesson ${lesson}`)
 
 function write(folder, pictures) {
   mkdirSync(folder, { recursive: true })
@@ -73,7 +73,7 @@ function write(folder, pictures) {
 write(join(designFolder(DEFAULT_DESIGN), 'backgrounds'), BACKGROUNDS)
 write(join(ROOT, 'docs/images/sections'), Object.fromEntries(STRIP_SHAPES.map((shape, i) => [`section-${i + 1}`, strip(shape, i + 1)])))
 
-const readme = { banner: header('Agentic AI Course', 0.85, 3, { size: 1.3, height: 400, cell: 4 }), footer: strip((u) => 1 - Math.abs(2 * u - 1), 12, 60) }
+const readme = { banner: header('Agentic AI Course', 0.85, 3, { size: 1.3, height: 400, cell: 8 }), footer: strip((u) => 1 - Math.abs(2 * u - 1), 12, 60) }
 // In the order of the lessons: 1.0, 1.1, 1.2, 2, 3...
 const PREFACE = '00-preface' // it has a header, but no number
 const topics = readdirSync(join(ROOT, 'courses')).filter((name) => name !== PREFACE && existsSync(join(ROOT, 'courses', name, 'README.md')))
@@ -94,5 +94,5 @@ topics.forEach((topic, i) => {
 write(join(ROOT, `docs/images/${PREFACE}`), { header: header('Preface', 0.5, 40, { sign: 'preface' }) })
 write(join(ROOT, 'docs/images/readme'), readme)
 // The logo alone has no background, so it has one file for a light page and one for a dark page.
-const alone = (dark) => picture(GRID * 10, GRID * 10, `<g transform="scale(10)">${logo({ dark })}</g>`, 'Agentic AI Course')
+const alone = (dark) => picture(GRID * 20, GRID * 20, `<g transform="scale(20)">${logo({ dark })}</g>`, 'Agentic AI Course')
 write(join(ROOT, 'docs/images/logo'), { 'logo-light': alone(false), 'logo-dark': alone(true) })
