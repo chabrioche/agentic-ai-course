@@ -480,3 +480,12 @@ div[align="center"] > p:not(:has(img, svg)) {
   margin-top: 0.4em;
   text-align: center;
 }
+
+/* A figure and its caption stay on the same page. */
+div[align="center"]:has(.diagram) {
+  break-inside: avoid;
+}
+
+div[align="center"] > p:not(:has(img, svg)) {
+  break-before: avoid;
+}
