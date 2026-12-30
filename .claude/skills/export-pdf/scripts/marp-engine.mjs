@@ -45,7 +45,7 @@ function cropDiagrams(md) {
   md.renderer.rules.image = (...args) =>
     showImage(...args).replace(/(<svg[^>]*class="diagram"[^>]*viewBox=")([^"]+)"/, (_, start, box) => {
       const [x, y, width, height] = box.split(/[\s,]+/).map(Number)
-      return `${start}${x + 36} ${y + 36} ${width - 72} ${height - 72}"`
+      return `${start}${x + 24} ${y + 24} ${width - 48} ${height - 48}"`
     })
 }
 

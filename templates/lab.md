@@ -5,9 +5,18 @@
 > [!NOTE]
 > In preparation. This lab is not written yet.
 
-| Time | Level | You need |
-| --- | --- | --- |
-| <!-- TODO: 45 min --> | <!-- TODO: beginner --> | <!-- TODO: tools, accounts and expected cost --> |
+<table>
+  <tr>
+    <th align="left" width="250">Time</th>
+    <th align="left" width="250">Level</th>
+    <th align="left" width="500">You need</th>
+  </tr>
+  <tr>
+    <td><!-- TODO: 45 min --></td>
+    <td><!-- TODO: beginner --></td>
+    <td><!-- TODO: tools, accounts and expected cost --></td>
+  </tr>
+</table>
 
 ## Goal
 
