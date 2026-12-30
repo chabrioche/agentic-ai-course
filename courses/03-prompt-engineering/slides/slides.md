@@ -166,13 +166,15 @@ The frequency is the number of vibrations per second, in hertz (Hz). This positi
 
 ---
 
-<!-- _class: diagram-slide -->
+<!-- _class: split -->
 
 ## A request without an example
 
 ![A real session of OpenCode. We ask the model to classify a note about a voice recording. It writes a long text: a classification, noise floor or interference, then its reasoning and some advice](../../../docs/images/03-prompt-engineering/opencode-no-example.png)
 
-This is **zero-shot**: the model invents its own categories.
+- This is **zero-shot**: the request has no example.
+- The model invents its own categories.
+- The answer is long, and a program cannot use it.
 
 <!--
 The note to classify: "A hiss at 12 kHz covers the voice." The answer is reasonable, but a program cannot use it. The categories can change with the next note.

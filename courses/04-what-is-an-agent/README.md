@@ -13,7 +13,7 @@ the tasks for which it is useful.
 4. Decide when an agent is useful
 
 > [!NOTE]
-> The images of this lesson come from real sessions of [OpenCode](https://opencode.ai/docs/), on 29 December 2026. OpenCode is an
+> The animations of this lesson are recordings of real sessions of [OpenCode](https://opencode.ai/docs/), on 30 December 2026. Only the waiting time is shorter. OpenCode is an
 > application for the terminal, which can work as a chatbot or as an agent. The model is Qwen3.5 2B, a small open-weight model that
 > runs on our own computer. A model can give another result at each run.
 
@@ -64,8 +64,7 @@ This is the answer of the chatbot:
 
 <div align="center">
 
-![Without tools, the model answers that it cannot read files or modify data. The conversation uses 307 tokens](../../docs/images/04-what-is-an-agent/opencode-chatbot.svg#gh-light-mode-only)
-![Without tools, the model answers that it cannot read files or modify data. The conversation uses 307 tokens](../../docs/images/04-what-is-an-agent/opencode-chatbot-dark.svg#gh-dark-mode-only)
+![A real session of OpenCode without tools. The model answers that it cannot read the files or modify signals.txt, and offers to write a script. The conversation uses 301 tokens](../../docs/images/04-what-is-an-agent/opencode-chatbot.gif)
 
 </div>
 
@@ -81,7 +80,7 @@ The diagram compares the chatbot with the agent:
 - **The chatbot** cannot open the files. The user must do the work, or paste the data in the conversation.
 - **The agent** reads the two files, and changes the status of two signals in `signals.txt`.
 
-You can repeat this comparison in the [lab](lab/README.md).
+You can do the same comparison with another file in the [lab](lab/README.md).
 
 ### Between a chatbot and an agent
 
@@ -203,26 +202,19 @@ combine the two: they propose a plan, then correct it during the work.
 
 ### A real run, step by step
 
-For the same request, the agent first reads the two files, then it changes one line. The line with `-` is removed, and
+For the same request, the agent reads the files, then it changes two lines. OpenCode asks for our approval before each change. The line with `-` is removed, and
 the line with `+` is added.
 
 <div align="center">
 
-![The agent reads filters.txt and signals.txt, then changes the status of signal S-101 from raw to filtered](../../docs/images/04-what-is-an-agent/opencode-run-start.svg#gh-light-mode-only)
-![The agent reads filters.txt and signals.txt, then changes the status of signal S-101 from raw to filtered](../../docs/images/04-what-is-an-agent/opencode-run-start-dark.svg#gh-dark-mode-only)
+![A real session of OpenCode. The agent reads the files, then asks for permission to change the status of S-101, then of S-103, from raw to filtered. We accept twice. It answers that both signals have been updated](../../docs/images/04-what-is-an-agent/opencode-run.gif)
 
 </div>
 
-Then it changes a second line, and writes its answer:
+At the end, we open the list of the actions: two changes, and five readings of files.
 
-<div align="center">
-
-![The agent changes the status of signal S-103 from raw to filtered, then answers that both signals are updated. The context has 1.8K tokens](../../docs/images/04-what-is-an-agent/opencode-run-end.svg#gh-light-mode-only)
-![The agent changes the status of signal S-103 from raw to filtered, then answers that both signals are updated. The context has 1.8K tokens](../../docs/images/04-what-is-an-agent/opencode-run-end-dark.svg#gh-dark-mode-only)
-
-</div>
-
-This run has five steps. Each step is one request to the model.
+The number of steps is not the same in each session, because the model chooses them. This small model read some files several times. In another session, it did the
+same work in only five steps. Each step is one request to the model.
 
 <table>
   <tr>
@@ -263,7 +255,7 @@ second one.
 ### The context grows at each step
 
 At each step, the application sends `everything again`: the instructions, the goal, the earlier actions and their
-results. The diagram shows the number of tokens that the model read in our run, as recorded by OpenCode.
+results. The diagram shows the number of tokens that the model read in the session of five steps, as recorded by OpenCode.
 
 <div align="center">
 
@@ -274,7 +266,7 @@ results. The diagram shows the number of tokens that the model read in our run, 
 
 This has two consequences:
 
-- **Cost**: the model reads the same text several times. In our run, it read 7,562 tokens in total, but the context had
+- **Cost**: the model reads the same text several times. In this session, it read 7,562 tokens in total, but the context had
   only about 1,800 tokens at the end.
 - **Quality**: the model can use some parts of a [long context](../02-characteristics-of-an-llm/README.md#long-contexts)
   less well.
@@ -299,14 +291,13 @@ same request.
 
 <div align="center">
 
-![The agent wants to change a day in filters.txt. At the end of the session, it answers that the status of the filtered signals has been updated successfully](../../docs/images/04-what-is-an-agent/opencode-false-answer.svg#gh-light-mode-only)
-![The agent wants to change a day in filters.txt. At the end of the session, it answers that the status of the filtered signals has been updated successfully](../../docs/images/04-what-is-an-agent/opencode-false-answer-dark.svg#gh-dark-mode-only)
+![A real session of OpenCode. The agent changes the status of S-101 and S-103 to filtered, but it also replaces microphone and temperature sensor with the word filtered. It answers that the filters have been applied to signals.txt](../../docs/images/04-what-is-an-agent/opencode-false-answer.gif)
 
 </div>
 
-The last message is false. The agent changed `filters.txt`, the file that it only had to read, and it invented a filter on Sunday. In
-`signals.txt`, the three signals were still `raw`. We must therefore check the `result itself`, here the two files, and not only the last
-message.
+The agent says that the work is done, and the two statuses are correct. But it also replaced `microphone` and `temperature sensor` with the word `filtered`: the list
+no longer says which sensor made the recording. The last message does not mention it. We must therefore check the `result itself`, here the
+lines with `+`, and not only the last message.
 
 > For example, we sent the first request five times to this agent. It updated the two signals once, only one signal twice, and none
 > twice.
@@ -466,8 +457,7 @@ In our sessions, the agent reads files freely, but OpenCode asks for our permiss
 
 <div align="center">
 
-![OpenCode asks for permission to edit signals.txt. The status of S-103 goes from raw to filtered. The choices are Allow once, Always allow and Reject](../../docs/images/04-what-is-an-agent/opencode-permission.svg#gh-light-mode-only)
-![OpenCode asks for permission to edit signals.txt. The status of S-103 goes from raw to filtered. The choices are Allow once, Always allow and Reject](../../docs/images/04-what-is-an-agent/opencode-permission-dark.svg#gh-dark-mode-only)
+![OpenCode asks for permission to edit signals.txt. The status of S-101 goes from raw to filtered. The choices are Allow once, Always allow and Reject](../../docs/images/04-what-is-an-agent/opencode-permission.png)
 
 </div>
 
@@ -623,8 +613,8 @@ type of task.
 
 ## Sources
 
-The links were checked on the date given for each one. The images and the numbers about our agent come from our own sessions in OpenCode
-2.6.7, on 29 December 2026.
+The links were checked on the date given for each one. The animations come from our own sessions in OpenCode 2.7.0, on 30 December 2026, and the numbers
+of the session of five steps from OpenCode 2.6.7, on 29 December 2026.
 
 - [Building effective agents, by Anthropic](https://www.anthropic.com/research/building-effective-agents), checked on 2026-12-28
 - [Agents, by Simon Willison](https://simonwillison.net/2025/Sep/18/agents), checked on 2026-12-28

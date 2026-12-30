@@ -17,17 +17,18 @@ ollama pull qwen3.5:2b
 
 ## Make an animation
 
-1. Copy the `lab/starter/` folder of a lesson to a short path, in an empty folder. The parent folder becomes the home folder of OpenCode.
+1. Copy the `lab/starter/` folder of a lesson to a short path, in an empty folder. The example uses lesson 4. The parent folder becomes the home folder of OpenCode.
 2. Write the steps of the session in a JSON file, like [`example.json`](example.json).
 3. Record the session, draw its screens, then assemble them:
 
 ```bash
-node record.mjs /tmp/demo/signals example.json session.json
+node record.mjs /tmp/demo/divider example.json session.json
 node draw.mjs session.json /tmp/screens
 python3 assemble.py /tmp/screens ../../docs/images/04-what-is-an-agent/opencode-run.gif
 ```
 
-The last command writes the GIF, and a PNG of the last screen for the slides and the PDF.
+The last command writes the GIF, and a PNG of the last screen for the slides and the PDF. If the text of the PNG is too small on a slide, add two
+numbers to keep only a part of its height, for example `470 1780`, in pixels. The animation always shows the full screen.
 
 | Step | Effect |
 | :--- | :--- |

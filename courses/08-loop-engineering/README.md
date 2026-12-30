@@ -14,7 +14,7 @@ continue. This lesson explains the parts of such a loop, and why the check decid
 5. Recognize the costs and the risks of a loop
 
 > [!NOTE]
-> The images of OpenCode come from real sessions of 29 December 2026. The model is Qwen3.5 2B, a small model that runs on our own computer.
+> The animations of OpenCode are recordings of real sessions of 30 December 2026. Only the waiting time is shorter. The model is Qwen3.5 2B, a small model that runs on our own computer.
 
 ## Before you start
 
@@ -273,18 +273,17 @@ A loop improves a result only if something recognizes a correct one. We first do
 
 ### The request and its check
 
-The file `note.txt` describes the measurement of a vibration in 123 words. We ask the agent to rewrite it in 30 words or less, and to
+The file `note.txt` describes the measurement of a vibration in 59 words. We ask the agent to rewrite it in 25 words or less, and to
 keep two values: the sampling rate and the frequency of the peak, which is the strongest frequency of the signal. We then count the words
 with `wc -w`, a command that exists on Linux and macOS.
 
 <div align="center">
 
-![A real session of OpenCode. We ask for 30 words or less. The agent says that it rewrote the note. The command wc then counts 38 words](../../docs/images/08-loop-engineering/opencode-check.svg#gh-light-mode-only)
-![A real session of OpenCode. We ask for 30 words or less. The agent says that it rewrote the note. The command wc then counts 38 words](../../docs/images/08-loop-engineering/opencode-check-dark.svg#gh-dark-mode-only)
+![A real session of OpenCode. We ask for 25 words or less. The agent edits the note and gives its new text. The command wc then counts 29 words](../../docs/images/08-loop-engineering/opencode-check.gif)
 
 </div>
 
-The agent presents its work as finished, but the file has `38 words`. Only the command shows the error.
+The agent presents its work as finished, but the file has `29 words`. Only the command shows the error.
 
 ### The error goes back to the agent
 
@@ -292,14 +291,12 @@ We send the error to the agent, and we run the same command again.
 
 <div align="center">
 
-![The same session of OpenCode. We send the error to the agent. It rewrites the file again, and the command wc counts 28 words](../../docs/images/08-loop-engineering/opencode-correction.svg#gh-light-mode-only)
-![The same session of OpenCode. We send the error to the agent. It rewrites the file again, and the command wc counts 28 words](../../docs/images/08-loop-engineering/opencode-correction-dark.svg#gh-dark-mode-only)
+![The same session of OpenCode. We send the error to the agent. It edits the file again, and the command wc counts 19 words](../../docs/images/08-loop-engineering/opencode-correction.gif)
 
 </div>
 
-The file now has `28 words`, and the check passes. The message of the agent says "exactly 30 words", which is also
-wrong. This is one round of a loop, done by hand. In another session with the same messages, the second text still had
-44 words.
+The file now has `19 words`, and the check passes. This is one round of a loop, done by hand. In another session with the same
+messages, the second text still had 34 words.
 
 ### Who checks the result?
 
@@ -320,17 +317,16 @@ If a loop does not progress, we can therefore start again from zero.
 
 ### What the check does not see
 
-Here is the final file of our session, which passed the check:
+Here is the final file of another session, with the same request. It has 24 words, so it passed the check:
 
 ```text
-Dear Ms Martin, the 1000 Hz signal shows a 50 Hz peak at 2 V
-amplitude. The 60-second recording had no noise for calculations.
-
-Kind regards, Paul Bernard.
+We measured a pump's vibration using an off-motor sensor for
+60 seconds at 1000 Hz sampling to calculate its dominant peak
+at 50 Hz.
 ```
 
-The first note said the opposite: between 20 and 25 seconds, the signal is `very noisy`, and we must not use this part for the calculations.
-The short text is false, and dangerous for the person who uses the data. The command only counts words, so it `did not see the problem`.
+The first note said the opposite: the sensor was `on the side of the motor`. The short text is false, and a person who repeats the
+measurement could put the sensor in the wrong place. The command only counts words, so it `did not see the problem`.
 
 > [!WARNING]
 > A loop optimizes what the check measures, and nothing else. A result that passes is a result that follows the tested rules. A person still
@@ -386,17 +382,16 @@ The guides of OpenAI and Anthropic recommend almost the same elements
 
 ### The loop in one request
 
-The simplest loop is a request that contains the task, the check and the limit. We start again from the note of 123 words, in a new session. This time, the agent can
+The simplest loop is a request that contains the task, the check and the limit. We start again from the note of 59 words, in a new session. This time, the agent can
 run `wc` itself.
 
 <div align="center">
 
-![A real session of OpenCode. One request gives the task, the check and a limit of 5 attempts. The agent counts 32 words, rewrites the file, then counts 28 words and stops](../../docs/images/08-loop-engineering/opencode-loop.svg#gh-light-mode-only)
-![A real session of OpenCode. One request gives the task, the check and a limit of 5 attempts. The agent counts 32 words, rewrites the file, then counts 28 words and stops](../../docs/images/08-loop-engineering/opencode-loop-dark.svg#gh-dark-mode-only)
+![A real session of OpenCode. One request gives the task, the check and a limit of 5 attempts. The agent counts 30 words, edits the file, then counts 24 words and stops](../../docs/images/08-loop-engineering/opencode-loop.gif)
 
 </div>
 
-The agent finds 32 words, rewrites the file, then finds 28 words and stops.
+The agent finds 30 words, edits the file, then finds 24 words and stops.
 
 However, the model still decides when to run the check and when to stop. In another session, with a similar request for a new file, it tried to edit the file `15 times`
 without running the check, and we stopped it. The request also contained the limit of 5 attempts.
@@ -580,7 +575,7 @@ The next lesson, [Recommendations](../09-recommendations/README.md), gathers the
 
 ## Sources
 
-The images and the texts of OpenCode come from our own sessions with Qwen3.5 2B, on 29 December 2026.
+The animations and the texts of OpenCode come from our own sessions with Qwen3.5 2B, on 30 December 2026.
 
 - [What is loop engineering?, by IBM](https://www.ibm.com/think/topics/loop-engineering), checked on 2026-12-28
 - [Loop Engineering, by Addy Osmani](https://addyosmani.com/blog/loop-engineering/), checked on 2026-12-28

@@ -96,8 +96,8 @@ Rules:
 A recording shows a real session of OpenCode with a local model. Use one when the reader must see something happen: an answer that
 grows, a tool that runs, a check that fails. For a structure or a comparison, a diagram is better.
 
-- Record the real interface, with the script of [`recordings/`](recordings). It also explains the settings. Never draw or edit a screen. The only change allowed is to
-  shorten the time when the model computes and nothing new appears.
+- Record the real interface, with the script of [`recordings/`](recordings). It also explains the settings. Never draw or edit a screen. Two changes are allowed: shorten the time
+  when the model computes and nothing new appears, and cut the height of the still picture, so that its text stays readable on a slide.
 - Each recording is two files in `docs/images/NN-topic/`: `opencode-name.gif`, the animation, and `opencode-name.png`, its last screen.
 - In a lesson, show the GIF, one version for the light and the dark modes of GitHub:
 
