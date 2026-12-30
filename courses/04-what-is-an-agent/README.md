@@ -64,7 +64,7 @@ This is the answer of the chatbot:
 
 <div align="center">
 
-![An example of a session in OpenCode without tools. The model answers that it cannot read the files or modify signals.txt, and offers to write a script. The conversation uses 301 tokens](../../docs/images/04-what-is-an-agent/opencode-chatbot.png)
+<img alt="An example of a session in OpenCode without tools. The model answers that it cannot read the files or modify signals.txt, and offers to write a script. The conversation uses 301 tokens" src="../../docs/images/04-what-is-an-agent/opencode-chatbot.png" width="720">
 
 </div>
 
@@ -211,7 +211,7 @@ the line with `+` is added.
 
 <div align="center">
 
-![An example of a session in OpenCode. The list of the actions shows 1 edit and 2 reads. In signals.txt, the status of S-101 and of S-103 goes from raw to filtered. The agent answers that the two signals have been updated](../../docs/images/04-what-is-an-agent/opencode-run.png)
+<img alt="An example of a session in OpenCode. The list of the actions shows 1 edit and 2 reads. In signals.txt, the status of S-101 and of S-103 goes from raw to filtered. The agent answers that the two signals have been updated" src="../../docs/images/04-what-is-an-agent/opencode-run.png" width="720">
 
 </div>
 
@@ -297,7 +297,7 @@ same.
 
 <div align="center">
 
-![An example of a session in OpenCode. The agent changes the status of S-101 and S-103 to filtered, but it also replaces microphone and temperature sensor with the word filtered. It answers that the filters have been applied to signals.txt](../../docs/images/04-what-is-an-agent/opencode-false-answer.png)
+<img alt="An example of a session in OpenCode. The agent changes the status of S-101 and S-103 to filtered, but it also replaces microphone and temperature sensor with the word filtered. It answers that the filters have been applied to signals.txt" src="../../docs/images/04-what-is-an-agent/opencode-false-answer.png" width="720">
 
 </div>
 
@@ -469,7 +469,7 @@ In our example, the agent reads files freely, but OpenCode asks for our permissi
 
 <div align="center">
 
-![OpenCode asks for permission to edit signals.txt. The status of S-101 and of S-103 goes from raw to filtered. The choices are Allow once, Always allow and Reject](../../docs/images/04-what-is-an-agent/opencode-permission.png)
+<img alt="OpenCode asks for permission to edit signals.txt. The status of S-101 and of S-103 goes from raw to filtered. The choices are Allow once, Always allow and Reject" src="../../docs/images/04-what-is-an-agent/opencode-permission.png" width="720">
 
 </div>
 

@@ -106,7 +106,7 @@ The file `recorder.txt` describes the recorder. Type `/new`, then ask the same q
 
 <div align="center">
 
-![A session in OpenCode. With the file recorder.txt attached, the model answers that the sampling rate is 800 Hz. The bottom of the screen shows 358 tokens, 9% of the window](../../../docs/images/02-characteristics-of-an-llm/lab-opencode-file.png)
+<img alt="A session in OpenCode. With the file recorder.txt attached, the model answers that the sampling rate is 800 Hz. The bottom of the screen shows 358 tokens, 9% of the window" src="../../../docs/images/02-characteristics-of-an-llm/lab-opencode-file.png" width="720">
 
 </div>
 

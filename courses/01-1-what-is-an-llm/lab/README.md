@@ -117,7 +117,7 @@ Send each message of the table. Type `/new` before each one, to start a new conv
 
 <div align="center">
 
-![A session in OpenCode with the agent Count. The message is the English sentence, the answer is OK, and the bottom of the screen shows 183 tokens](../../../docs/images/01-1-what-is-an-llm/lab-opencode-tokens.png)
+<img alt="A session in OpenCode with the agent Count. The message is the English sentence, the answer is OK, and the bottom of the screen shows 183 tokens" src="../../../docs/images/01-1-what-is-an-llm/lab-opencode-tokens.png" width="720">
 
 </div>
 
@@ -202,7 +202,7 @@ Then set the temperature back to 0, as in step 2, and send the question three ti
 
 <div align="center">
 
-![A session in OpenCode. At temperature 0, the model answers 12.0 to the question about the mean. The correct value is 12.1](../../../docs/images/01-1-what-is-an-llm/lab-opencode-mean.png)
+<img alt="A session in OpenCode. At temperature 0, the model answers 12.0 to the question about the mean. The correct value is 12.1" src="../../../docs/images/01-1-what-is-an-llm/lab-opencode-mean.png" width="720">
 
 </div>
 

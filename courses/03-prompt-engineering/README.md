@@ -186,7 +186,7 @@ information.
 
 <div align="center">
 
-![An example of a session in OpenCode. We ask the model to classify a note about a voice recording. It writes a long text: a classification, noise floor or interference, then its reasoning and some advice](../../docs/images/03-prompt-engineering/opencode-no-example.png)
+<img alt="An example of a session in OpenCode. We ask the model to classify a note about a voice recording. It writes a long text: a classification, noise floor or interference, then its reasoning and some advice" src="../../docs/images/03-prompt-engineering/opencode-no-example.png" width="720">
 
 </div>
 
@@ -200,7 +200,7 @@ We now show four notes with the expected answer, then the note to classify.
 
 <div align="center">
 
-![The same model receives four notes with their answer, such as hum, low frequency. For the last note, it answers: hiss, high frequency](../../docs/images/03-prompt-engineering/opencode-examples.png)
+<img alt="The same model receives four notes with their answer, such as hum, low frequency. For the last note, it answers: hiss, high frequency" src="../../docs/images/03-prompt-engineering/opencode-examples.png" width="720">
 
 </div>
 
@@ -276,7 +276,7 @@ This is the answer in OpenCode:
 
 <div align="center">
 
-![An example of a session in OpenCode with the system prompt. The model gives the rule in two sentences, but it also gives the final value, 8 kHz](../../docs/images/03-prompt-engineering/opencode-system-prompt.png)
+<img alt="An example of a session in OpenCode with the system prompt. The model gives the rule in two sentences, but it also gives the final value, 8 kHz" src="../../docs/images/03-prompt-engineering/opencode-system-prompt.png" width="720">
 
 </div>
 

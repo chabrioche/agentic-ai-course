@@ -106,7 +106,7 @@ The answer takes about one minute without a graphics card.
 
 <div align="center">
 
-![A session in OpenCode with the agent Signal. The line "1 tool" is open, and shows that the model loaded the skill signal-report. The answer has three parts: Settings, Results, Problems](../../../docs/images/05-what-is-a-skill/lab-opencode-skill.png)
+<img alt="A session in OpenCode with the agent Signal. The line &quot;1 tool&quot; is open, and shows that the model loaded the skill signal-report. The answer has three parts: Settings, Results, Problems" src="../../../docs/images/05-what-is-a-skill/lab-opencode-skill.png" width="720">
 
 </div>
 

@@ -289,7 +289,7 @@ with `wc -w`, a command that exists on Linux and macOS.
 
 <div align="center">
 
-![An example of a session in OpenCode. We ask for 25 words or less. The agent edits the note and gives its new text. The command wc then counts 29 words](../../docs/images/08-loop-engineering/opencode-check.png)
+<img alt="An example of a session in OpenCode. We ask for 25 words or less. The agent edits the note and gives its new text. The command wc then counts 29 words" src="../../docs/images/08-loop-engineering/opencode-check.png" width="720">
 
 </div>
 
@@ -301,7 +301,7 @@ We send the error to the agent, and we run the same command again.
 
 <div align="center">
 
-![The rest of the same session. The first count, 29 words, is at the top. We send the error to the agent. It edits the file again, and the command wc counts 19 words](../../docs/images/08-loop-engineering/opencode-correction.png)
+<img alt="The rest of the same session. The first count, 29 words, is at the top. We send the error to the agent. It edits the file again, and the command wc counts 19 words" src="../../docs/images/08-loop-engineering/opencode-correction.png" width="720">
 
 </div>
 
@@ -397,7 +397,7 @@ run `wc` itself.
 
 <div align="center">
 
-![An example of a session in OpenCode. One request gives the task, the check and a limit of 5 attempts. The list of the actions shows 2 commands and 2 edits. The agent answers that the first count was 30 words, and the second one 24 words, so it stops after 2 attempts](../../docs/images/08-loop-engineering/opencode-loop.png)
+<img alt="An example of a session in OpenCode. One request gives the task, the check and a limit of 5 attempts. The list of the actions shows 2 commands and 2 edits. The agent answers that the first count was 30 words, and the second one 24 words, so it stops after 2 attempts" src="../../docs/images/08-loop-engineering/opencode-loop.png" width="720">
 
 </div>
 

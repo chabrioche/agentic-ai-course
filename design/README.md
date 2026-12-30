@@ -71,7 +71,7 @@ Rules:
   34 ([example](../docs/images/01-1-what-is-an-llm/history.svg)).
 - In a lesson or a lab, center it on GitHub. Keep the empty lines around the image:
 
-  ```md
+  ```html
   <div align="center">
 
   ![Description of the diagram](../../docs/images/NN-topic/name.svg#gh-light-mode-only)
@@ -112,10 +112,10 @@ shows: an answer, a tool that runs, a question of permission, a check that fails
 - Each picture is a file `docs/images/NN-topic/opencode-name.png` for a lesson, and `lab-opencode-name.png` for a lab. It has a
   transparent background, so one file is enough for the light and the dark modes of GitHub:
 
-  ```md
+  ```html
   <div align="center">
 
-  ![An example of a session in OpenCode. What we ask, what OpenCode does, and the result](../../docs/images/NN-topic/opencode-name.png)
+  <img alt="An example of a session in OpenCode. What we ask, what OpenCode does, and the result" src="../../docs/images/NN-topic/opencode-name.png" width="720">
 
   </div>
   ```
@@ -123,6 +123,7 @@ shows: an answer, a tool that runs, a question of permission, a check that fails
 - In slides, use the `diagram-slide` layout, with one sentence. The text is easy to read from far away when the visible part is at least
   2 times wider than high, so about 15 lines. To show only a part of a higher picture, write the top and the bottom of this part as its title, in pixels:
   `![...](opencode-run.png "628 1400")`. Cut under the answer, or show only the block that matters. For a long session, make two slides. Do not use `split`: the text becomes too small.
+- A window is smaller than a diagram on GitHub: write `width="720"`. The booklets and the slides keep their own size.
 - The window has the height of its content: an empty area would send the picture to the next page of a booklet.
 - One idea per picture. Never put two pictures side by side.
 - The text must be enough without the picture. Write in the lesson what the session shows, with the exact words and numbers of the

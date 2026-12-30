@@ -124,7 +124,7 @@ Watch the actions, in this order:
 
 <div align="center">
 
-![OpenCode asks for permission to edit divider.v. The line parameter WIDTH = 4 is removed, and the line parameter WIDTH = 6 is added](../../../docs/images/04-what-is-an-agent/lab-opencode-permission.png)
+<img alt="OpenCode asks for permission to edit divider.v. The line parameter WIDTH = 4 is removed, and the line parameter WIDTH = 6 is added" src="../../../docs/images/04-what-is-an-agent/lab-opencode-permission.png" width="720">
 
 </div>
 
@@ -159,7 +159,7 @@ The correct result: the line becomes `parameter WIDTH = 8;`, and nothing else ch
 
 <div align="center">
 
-![A session in OpenCode. The agent read two files and made one edit, then it says that WIDTH is now 8](../../../docs/images/04-what-is-an-agent/lab-opencode-goal.png)
+<img alt="A session in OpenCode. The agent read two files and made one edit, then it says that WIDTH is now 8" src="../../../docs/images/04-what-is-an-agent/lab-opencode-goal.png" width="720">
 
 </div>
 
