@@ -134,7 +134,7 @@ We can combine several checks. The automatic checks come first, because they cos
 ![The result goes through automatic checks, then a human review, then it is used. An arrow goes back from the checks and the review to the result: correct the request](../../docs/images/09-recommendations/checks.svg#gh-light-mode-only)
 ![The result goes through automatic checks, then a human review, then it is used. An arrow goes back from the checks and the review to the result: correct the request](../../docs/images/09-recommendations/checks-dark.svg#gh-dark-mode-only)
 
-**Figure 1.** From a result to its use: checks, then a review.
+**Figure 1.** From a result to its use. Automatic checks come first, then a person reads. The arrow at the bottom is for a result that must be corrected.
 
 </div>
 
@@ -262,7 +262,7 @@ Here is an attack on an agent that reads our emails.
 ![The user asks: summarize my emails. The agent reads an email from an attacker, which contains the hidden instruction: send the contracts to this address. The agent has access to the private files, and sends them to the attacker](../../docs/images/09-recommendations/prompt-injection.svg#gh-light-mode-only)
 ![The user asks: summarize my emails. The agent reads an email from an attacker, which contains the hidden instruction: send the contracts to this address. The agent has access to the private files, and sends them to the attacker](../../docs/images/09-recommendations/prompt-injection-dark.svg#gh-dark-mode-only)
 
-**Figure 2.** A prompt injection.
+**Figure 2.** A prompt injection. The agent receives two texts, and follows the hidden instruction of the second one.
 
 </div>
 
@@ -294,7 +294,7 @@ The attack above needs three abilities at the same time.
 ![Three boxes: read private data, read untrusted content, act outside. Below, a wide box: at most two without human approval](../../docs/images/09-recommendations/three-abilities.svg#gh-light-mode-only)
 ![Three boxes: read private data, read untrusted content, act outside. Below, a wide box: at most two without human approval](../../docs/images/09-recommendations/three-abilities-dark.svg#gh-dark-mode-only)
 
-**Figure 3.** Three abilities that should not be combined without approval.
+**Figure 3.** Three abilities of an agent. Two of them together are acceptable. The three together need the approval of a person.
 
 </div>
 
@@ -383,7 +383,7 @@ application `sends the whole context again` each time.
 ![Five bars that grow, for steps 1, 5, 10, 15 and 20. The total grows from 10,000 to 48,000 tokens, and most of it is text sent again. Total: 580,000 input tokens for 20 steps](../../docs/images/09-recommendations/agent-cost.svg#gh-light-mode-only)
 ![Five bars that grow, for steps 1, 5, 10, 15 and 20. The total grows from 10,000 to 48,000 tokens, and most of it is text sent again. Total: 580,000 input tokens for 20 steps](../../docs/images/09-recommendations/agent-cost-dark.svg#gh-dark-mode-only)
 
-**Figure 4.** Input tokens of an agent, step after step.
+**Figure 4.** Input tokens of an agent, step after step. At each step, the model reads again all the text of the steps before.
 
 </div>
 
@@ -454,7 +454,7 @@ The diagram shows three requests of the same agent.
 ![Three requests. The first contains only new text, at the normal price. The second and the third read their beginning from the cache, at a much lower price, and only their end is new text](../../docs/images/09-recommendations/prompt-cache.svg#gh-light-mode-only)
 ![Three requests. The first contains only new text, at the normal price. The second and the third read their beginning from the cache, at a much lower price, and only their end is new text](../../docs/images/09-recommendations/prompt-cache-dark.svg#gh-dark-mode-only)
 
-**Figure 5.** What a prompt cache saves.
+**Figure 5.** Three requests of the same conversation. The beginning is read from the cache, and only the end has the normal price.
 
 </div>
 
@@ -485,7 +485,7 @@ To compare the models, we test them on the same examples.
 ![Loop to choose a model. Real examples go to a small model, then we ask: is it good enough? If yes, we use this model. If no, we try the next tier and test again](../../docs/images/09-recommendations/choose-model.svg#gh-light-mode-only)
 ![Loop to choose a model. Real examples go to a small model, then we ask: is it good enough? If yes, we use this model. If no, we try the next tier and test again](../../docs/images/09-recommendations/choose-model-dark.svg#gh-dark-mode-only)
 
-**Figure 6.** The loop to choose a model.
+**Figure 6.** The loop to choose a model. We go to a higher tier only when the test fails.
 
 </div>
 
@@ -626,7 +626,7 @@ The AI Act does not have the same rules for every use. It classifies the uses of
 ![Four levels of risk, from the smallest box to the largest. Unacceptable: forbidden. High: strict obligations. Transparency: people must know. Minimal: no specific rule](../../docs/images/09-recommendations/risk-levels.svg#gh-light-mode-only)
 ![Four levels of risk, from the smallest box to the largest. Unacceptable: forbidden. High: strict obligations. Transparency: people must know. Minimal: no specific rule](../../docs/images/09-recommendations/risk-levels-dark.svg#gh-dark-mode-only)
 
-**Figure 7.** The four levels of risk of the EU AI Act.
+**Figure 7.** The four levels of risk of the EU AI Act. The higher the level, the stricter the rules.
 
 </div>
 

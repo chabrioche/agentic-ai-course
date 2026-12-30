@@ -48,16 +48,17 @@ the system uses it to **correct** the heating. Then it measures again.
 ![A closed loop. The setpoint and the measurement give an error. The agent uses the error to correct the file, and the check measures the file again](../../../docs/images/08-loop-engineering/lab-closed-loop.svg#gh-light-mode-only)
 ![A closed loop. The setpoint and the measurement give an error. The agent uses the error to correct the file, and the check measures the file again](../../../docs/images/08-loop-engineering/lab-closed-loop-dark.svg#gh-dark-mode-only)
 
-**Figure 1.** A closed loop.
+**Figure 1.** The closed loop of this lab. The error is the difference between the setpoint and the word count.
 
 </div>
 
 The loop of this lab has the same parts:
 
 1. **Setpoint**: 40 to 50 words.
-2. **Correction**: the agent rewrites the file.
-3. **Measurement**: a command counts the words of the file.
-4. **Error**: you compare the count with the setpoint, and you send the difference to the agent.
+2. **Error**: you compare the count with the setpoint, and you send the difference to the agent.
+3. **Agent**: it rewrites the text, to reduce the error.
+4. **File**: it contains the new text.
+5. **Check**: a command counts the words of the file. This is the measurement.
 
 <p>
   <img alt="" src="../../../docs/images/sections/section-2.svg" width="100%">

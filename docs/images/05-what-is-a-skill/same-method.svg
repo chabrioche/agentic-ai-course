@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="326" viewBox="-48 -48 1232 558" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <rect class="back" x="-46" y="-46" width="1228" height="554" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="362" viewBox="-48 -48 1232 620" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="616" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
   <text x="2" y="34" text-anchor="start" font-size="36" font-weight="700">Without a skill</text>
   <rect class="box box-you" x="2" y="58" width="230" height="144" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="117" y="140">Notes</text>
@@ -39,4 +39,13 @@
   <text x="1048" y="360">Settings</text>
   <text x="1048" y="398">Results</text>
   <text x="1048" y="436">Problems</text>
+  <text x="1134" y="34" text-anchor="end">3 runs, 3 formats</text>
+  <text x="1134" y="292" text-anchor="end">3 runs, 1 format</text>
+  <path d="M2 482H1134" fill="none" stroke="#c3ccdb" stroke-width="1.5"/>
+  <rect class="box box-you" x="281" y="504" width="40" height="28" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
+  <text x="335" y="528" text-anchor="start">input</text>
+  <rect class="box box-main" x="448" y="504" width="40" height="28" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
+  <text x="502" y="528" text-anchor="start">agent</text>
+  <rect class="box box-tool" x="624" y="504" width="40" height="28" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
+  <text x="678" y="528" text-anchor="start">one document</text>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="328" viewBox="-48 -48 1232 562" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="364" viewBox="-48 -48 1232 622" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
   <style>
     .diagram { fill: #f0f6fc; }
     .diagram .back { fill: #0d1117; stroke: #3d4861; }
@@ -9,7 +9,7 @@
     .diagram circle.box { stroke: #f0f6fc; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
-  <rect class="back" x="-46" y="-46" width="1228" height="558" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+  <rect class="back" x="-46" y="-46" width="1228" height="618" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
   <text x="235" y="112" font-weight="700" text-anchor="end">Qwen2.5 1.5B</text>
   <rect class="box box-tool" x="255" y="62" width="45" height="34" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="314" y="89" text-anchor="start">3 GB</text>
@@ -39,4 +39,10 @@
   <text x="782" y="31" text-anchor="start">16 bits</text>
   <rect class="box box-main" x="920" y="6" width="30" height="30" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
   <text x="962" y="31" text-anchor="start">4 bits</text>
+  <path d="M2 484H1134" fill="none" stroke="#c3ccdb" stroke-width="1.5"/>
+  <path class="line" d="M228 520H292" fill="none" stroke="#101a33" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <text x="306" y="530" text-anchor="start">memory of a PC</text>
+  <path class="box box-tool" d="M560 506H590L582 534H560Z" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
+  <path class="box box-tool" d="M600 506H622V534H592Z" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
+  <text x="636" y="530" text-anchor="start">bar longer than drawn</text>
 </svg>

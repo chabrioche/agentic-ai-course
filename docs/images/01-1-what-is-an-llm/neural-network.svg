@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="323" viewBox="-48 -48 1232 552" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <rect class="back" x="-46" y="-46" width="1228" height="548" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="353" viewBox="-48 -48 1232 604" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="600" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
   <path class="line" d="M230 140L480 100M230 140L480 180M230 140L480 260M230 140L480 340M230 140L480 420M230 220L480 100M230 220L480 260M230 220L480 340M230 220L480 420M230 300L480 100M230 300L480 340M230 300L480 420M230 380L480 100M230 380L480 180M230 380L480 260M230 380L480 420M480 100L700 100M480 100L700 180M480 100L700 260M480 100L700 340M480 100L700 420M480 180L700 100M480 180L700 260M480 180L700 340M480 180L700 420M480 260L700 100M480 260L700 340M480 260L700 420M480 340L700 100M480 340L700 180M480 340L700 340M480 340L700 420M480 420L700 100M480 420L700 180M480 420L700 260M480 420L700 340M480 420L700 420M700 100L900 180M700 100L900 260M700 100L900 340M700 180L900 260M700 180L900 340M700 260L900 260M700 260L900 340M700 340L900 180M700 340L900 260M700 340L900 340M700 420L900 180M700 420L900 260M700 420L900 340" fill="none" stroke="#101a33" stroke-width="1.5" opacity="0.25"/>
   <path class="line" d="M230 220L480 180M230 300L480 180M230 300L480 260M230 380L480 340M480 180L700 180M480 260L700 180M480 260L700 260M480 340L700 260M700 180L900 180M700 260L900 180" fill="none" stroke="#101a33" stroke-width="4.5"/>
   <circle class="box" cx="230" cy="140" r="24" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
@@ -41,4 +41,11 @@
   <text x="1040" y="34" font-weight="700">Next token</text>
   <circle class="box" cx="931" cy="24" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="931" y="34">4</text>
+  <path d="M2 466H1134" fill="none" stroke="#c3ccdb" stroke-width="1.5"/>
+  <circle class="box box-main" cx="61" cy="502" r="13" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
+  <text x="88" y="512" text-anchor="start">neuron that matters here</text>
+  <path class="line" d="M447 502H511" fill="none" stroke="#101a33" stroke-width="5"/>
+  <text x="525" y="512" text-anchor="start">large contribution</text>
+  <path class="line" d="M792 502H856" fill="none" stroke="#101a33" stroke-width="1.2"/>
+  <text x="870" y="512" text-anchor="start">small contribution</text>
 </svg>

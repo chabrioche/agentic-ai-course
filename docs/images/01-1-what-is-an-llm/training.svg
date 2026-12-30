@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="313" viewBox="-48 -48 1232 536" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <rect class="back" x="-46" y="-46" width="1228" height="532" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="348" viewBox="-48 -48 1232 596" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="592" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
   <text x="2" y="38" font-size="36" font-weight="700" text-anchor="start">Stage 1: pre-training</text>
   <rect class="box box-you" x="2" y="62" width="300" height="130" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="152" y="119" font-size="36" font-weight="700">Raw text</text>
@@ -31,4 +31,9 @@
   <text x="32" y="346">3</text>
   <circle class="box" cx="450" cy="336" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="450" y="346">4</text>
+  <path d="M2 458H1134" fill="none" stroke="#c3ccdb" stroke-width="1.5"/>
+  <rect class="box box-you" x="373" y="480" width="40" height="28" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
+  <text x="427" y="504" text-anchor="start">training data</text>
+  <rect class="box box-main" x="633" y="480" width="40" height="28" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
+  <text x="687" y="504" text-anchor="start">model</text>
 </svg>

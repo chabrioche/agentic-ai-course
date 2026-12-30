@@ -103,7 +103,7 @@ The diagram shows the four steps for one word.
 ![The word demodulation is cut into three tokens: dem, od and ulation. Each token becomes a number, then a vector](../../docs/images/01-1-what-is-an-llm/tokens.svg#gh-light-mode-only)
 ![The word demodulation is cut into three tokens: dem, od and ulation. Each token becomes a number, then a vector](../../docs/images/01-1-what-is-an-llm/tokens-dark.svg#gh-dark-mode-only)
 
-**Figure 1.** From a word to tokens, then to numbers and vectors.
+**Figure 1.** From a word to vectors. Read from top to bottom: each line shows the same word in a new form.
 
 </div>
 
@@ -146,7 +146,7 @@ We can see each vector as a point on a map. The diagram shows nine words.
 ![Map of nine words. The parts of a signal noise, echo and peak are in one area, the actions filter, record and measure in another, and the fruits banana, apple and orange in a third. A short line links noise and echo, and a long dashed line links noise and banana](../../docs/images/01-1-what-is-an-llm/embeddings.svg#gh-light-mode-only)
 ![Map of nine words. The parts of a signal noise, echo and peak are in one area, the actions filter, record and measure in another, and the fruits banana, apple and orange in a third. A short line links noise and echo, and a long dashed line links noise and banana](../../docs/images/01-1-what-is-an-llm/embeddings-dark.svg#gh-dark-mode-only)
 
-**Figure 2.** Words with close meanings have close vectors.
+**Figure 2.** Each point is the vector of one word. Two points are close when the words have close meanings.
 
 </div>
 
@@ -189,7 +189,7 @@ The diagram shows a very small network that predicts the token after "The filter
 ![A small neural network. The words "The filter removes the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: noise 67%, echo 24%, peak 9%. Thick lines show the strongest connections](../../docs/images/01-1-what-is-an-llm/neural-network.svg#gh-light-mode-only)
 ![A small neural network. The words "The filter removes the" enter on the left, cross two layers of neurons through many connections, and give a probability to three tokens: noise 67%, echo 24%, peak 9%. Thick lines show the strongest connections](../../docs/images/01-1-what-is-an-llm/neural-network-dark.svg#gh-dark-mode-only)
 
-**Figure 3.** A small neural network that predicts the next token.
+**Figure 3.** A small neural network that predicts the next token. Read from left to right: each circle in the middle is a neuron, and each line is a connection.
 
 </div>
 
@@ -225,7 +225,7 @@ Most LLMs use the same architecture, called the **Transformer**. Researchers at 
 ![The vectors pass through many layers, made of attention and a feed-forward network. Softmax then gives the probabilities](../../docs/images/01-1-what-is-an-llm/transformer.svg#gh-light-mode-only)
 ![The vectors pass through many layers, made of attention and a feed-forward network. Softmax then gives the probabilities](../../docs/images/01-1-what-is-an-llm/transformer-dark.svg#gh-dark-mode-only)
 
-**Figure 4.** The layers of a Transformer.
+**Figure 4.** The path of the vectors in a Transformer, from left to right. The large box is one layer.
 
 </div>
 
@@ -247,7 +247,7 @@ so it needs a filter".
 ![In the sentence "The signal is noisy, so it", a strong link goes from "it" back to "signal", and weak links go to the other words](../../docs/images/01-1-what-is-an-llm/attention.svg#gh-light-mode-only)
 ![In the sentence "The signal is noisy, so it", a strong link goes from "it" back to "signal", and weak links go to the other words](../../docs/images/01-1-what-is-an-llm/attention-dark.svg#gh-dark-mode-only)
 
-**Figure 5.** Attention links each token to the tokens that explain it.
+**Figure 5.** Attention for the token "it". The thicker the line, the more the model uses the other token.
 
 </div>
 
@@ -278,7 +278,7 @@ Here, *i* is one token, and the sum covers every token *j* of the vocabulary. Th
 ![Three bar charts for three tokens. At temperature 0.5: noise 87%, echo 12%, peak 2%. At 1: noise 67%, echo 24%, peak 9%. At 2: noise 51%, echo 31%, peak 19%](../../docs/images/01-1-what-is-an-llm/temperature.svg#gh-light-mode-only)
 ![Three bar charts for three tokens. At temperature 0.5: noise 87%, echo 12%, peak 2%. At 1: noise 67%, echo 24%, peak 9%. At 2: noise 51%, echo 31%, peak 19%](../../docs/images/01-1-what-is-an-llm/temperature-dark.svg#gh-dark-mode-only)
 
-**Figure 6.** Probabilities of three tokens with the same scores, for three temperatures T.
+**Figure 6.** Probabilities of the same three tokens for three temperatures T. When T increases, the bars become closer to each other.
 
 </div>
 
@@ -295,7 +295,7 @@ generation.
 ![The model reads the text, gives a probability to each token, and one is chosen. The new token joins the text and the loop starts again](../../docs/images/01-1-what-is-an-llm/writing-loop.svg#gh-light-mode-only)
 ![The model reads the text, gives a probability to each token, and one is chosen. The new token joins the text and the loop starts again](../../docs/images/01-1-what-is-an-llm/writing-loop-dark.svg#gh-dark-mode-only)
 
-**Figure 7.** The model writes one token at each pass.
+**Figure 7.** The model writes one token at each pass. The arrow at the bottom sends this token back to the text.
 
 </div>
 
@@ -369,7 +369,7 @@ The diagram shows what each stage produces.
 ![Pre-training turns raw text into a base model, which continues a text. Post-training uses examples and feedback to produce an assistant, which follows instructions](../../docs/images/01-1-what-is-an-llm/training.svg#gh-light-mode-only)
 ![Pre-training turns raw text into a base model, which continues a text. Post-training uses examples and feedback to produce an assistant, which follows instructions](../../docs/images/01-1-what-is-an-llm/training-dark.svg#gh-dark-mode-only)
 
-**Figure 8.** The two stages of training.
+**Figure 8.** The two stages of training. Each stage gives new data to the model, and the second one starts with the result of the first.
 
 </div>
 
@@ -388,7 +388,7 @@ of text. Here, the real text is "The filter removes the noise".
 ![Loop of pre-training. The text The filter removes the enters the model. The model gives only 5% to the token noise. The loss compares this answer with the real next token, noise. An arrow goes back to the model and adjusts its parameters, so that noise gets more than 5% next time](../../docs/images/01-1-what-is-an-llm/pre-training-loop.svg#gh-light-mode-only)
 ![Loop of pre-training. The text The filter removes the enters the model. The model gives only 5% to the token noise. The loss compares this answer with the real next token, noise. An arrow goes back to the model and adjusts its parameters, so that noise gets more than 5% next time](../../docs/images/01-1-what-is-an-llm/pre-training-loop-dark.svg#gh-dark-mode-only)
 
-**Figure 9.** One step of pre-training.
+**Figure 9.** One step of pre-training. The arrow at the bottom shows that the error changes the model.
 
 </div>
 

@@ -39,4 +39,5 @@
   <text x="992" y="264" font-size="36" font-weight="700">580,000</text>
   <text x="992" y="306">input tokens</text>
   <text x="992" y="348">for 20 steps</text>
+  <text x="2" y="14" text-anchor="start" font-weight="700">Input tokens read at this step</text>
 </svg>

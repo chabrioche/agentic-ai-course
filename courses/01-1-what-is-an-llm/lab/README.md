@@ -45,7 +45,7 @@ For example, five measurements of the same voltage give 12.4, 11.8, 12.1, 12.9 a
 ![Five measurements of the same voltage. The points are above and below a horizontal line, which is their mean, 12.1 volts](../../../docs/images/01-1-what-is-an-llm/lab-noise-and-mean.svg#gh-light-mode-only)
 ![Five measurements of the same voltage. The points are above and below a horizontal line, which is their mean, 12.1 volts](../../../docs/images/01-1-what-is-an-llm/lab-noise-and-mean-dark.svg#gh-dark-mode-only)
 
-**Figure 1.** Five measurements of one voltage, and their mean.
+**Figure 1.** Five measurements of one voltage. The horizontal line is their mean, and each vertical line is the noise of one measurement.
 
 </div>
 

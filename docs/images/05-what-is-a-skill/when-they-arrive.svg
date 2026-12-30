@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="321" viewBox="-48 -48 1232 550" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <rect class="back" x="-46" y="-46" width="1228" height="546" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="359" viewBox="-48 -48 1232 615" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="611" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
   <text x="202" y="30" font-size="36" font-weight="700">At the start</text>
   <text x="592" y="30" font-size="36" font-weight="700">When we write</text>
   <text x="958" y="30" font-size="36" font-weight="700">When needed</text>
-  <rect class="box box-tool" x="2" y="56" width="400" height="98" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
+  <rect class="box box-main" x="2" y="56" width="400" height="98" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
   <text x="202" y="98" font-size="36" font-weight="700">Project rules</text>
   <text x="202" y="136">full text</text>
   <circle class="box" cx="32" cy="86" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
@@ -18,7 +18,7 @@
   <text x="202" y="360">names, descriptions</text>
   <circle class="box" cx="32" cy="310" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="32" y="320">3</text>
-  <rect class="box box-you" x="442" y="168" width="300" height="98" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
+  <rect class="box box-main" x="442" y="168" width="300" height="98" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
   <text x="592" y="210" font-size="36" font-weight="700">Prompt</text>
   <text x="592" y="248">our request</text>
   <circle class="box" cx="472" cy="198" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
@@ -30,4 +30,9 @@
   <text x="812" y="320">5</text>
   <path class="arrow" d="M2 409H1116V400L1134 412L1116 424V415H2Z"/>
   <text x="568" y="450">time in the conversation</text>
+  <path d="M2 477H1134" fill="none" stroke="#c3ccdb" stroke-width="1.5"/>
+  <rect class="box box-main" x="266" y="499" width="40" height="28" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
+  <text x="320" y="523" text-anchor="start">full text</text>
+  <rect class="box box-tool" x="461" y="499" width="40" height="28" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
+  <text x="515" y="523" text-anchor="start">only names and descriptions</text>
 </svg>

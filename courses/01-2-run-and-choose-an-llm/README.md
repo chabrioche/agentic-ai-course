@@ -39,7 +39,7 @@ For example, ChatGPT is not a model. It is an application that calls a model, an
 ![The application surrounds the model and adds memory and tools](../../docs/images/01-2-run-and-choose-an-llm/model-and-app.svg#gh-light-mode-only)
 ![The application surrounds the model and adds memory and tools](../../docs/images/01-2-run-and-choose-an-llm/model-and-app-dark.svg#gh-dark-mode-only)
 
-**Figure 1.** The application around the model.
+**Figure 1.** The application around the model. The double arrows show that text goes in both directions.
 
 </div>
 
@@ -65,7 +65,7 @@ second, in hertz (Hz).
 ![Two requests of one conversation. In the first request, the model receives: main frequency: 25 Hz, and answers: noted. The model then keeps nothing. In the second request, it receives the first message, its own answer and the new question: what is the main frequency? It answers: 25 Hz](../../docs/images/01-2-run-and-choose-an-llm/no-memory.svg#gh-light-mode-only)
 ![Two requests of one conversation. In the first request, the model receives: main frequency: 25 Hz, and answers: noted. The model then keeps nothing. In the second request, it receives the first message, its own answer and the new question: what is the main frequency? It answers: 25 Hz](../../docs/images/01-2-run-and-choose-an-llm/no-memory-dark.svg#gh-dark-mode-only)
 
-**Figure 2.** The model keeps nothing between two requests.
+**Figure 2.** Two requests, one after the other. Between them, the model keeps nothing, so the second request contains the first one.
 
 </div>
 
@@ -134,7 +134,7 @@ categories: OpenAI, for example, published the open-weight model gpt-oss
 ![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../docs/images/01-2-run-and-choose-an-llm/open-and-closed.svg#gh-light-mode-only)
 ![Three groups of providers. Closed-weight: Anthropic with Claude, Amazon with Nova. Both: OpenAI with GPT closed and gpt-oss open, Google with Gemini closed and Gemma open, Alibaba with Qwen4-Max closed and Qwen3.8-27B open. Open-weight: Mistral AI with Mistral Large 4, DeepSeek with DeepSeek-V4-Pro, Moonshot AI with Kimi K3.1 Pro, Z.ai with GLM-5.3](../../docs/images/01-2-run-and-choose-an-llm/open-and-closed-dark.svg#gh-dark-mode-only)
 
-**Figure 3.** Providers of closed-weight and open-weight models.
+**Figure 3.** Providers of closed-weight and open-weight models. In the middle column, each provider has the two types.
 
 </div>
 
@@ -180,7 +180,7 @@ are two main types of processors:
 ![A CPU and a GPU side by side. The CPU has a few large squares: a few powerful cores, for different tasks, very fast. The GPU has many small squares: thousands of small cores, for the same calculation, many times](../../docs/images/01-2-run-and-choose-an-llm/cpu-and-gpu.svg#gh-light-mode-only)
 ![A CPU and a GPU side by side. The CPU has a few large squares: a few powerful cores, for different tasks, very fast. The GPU has many small squares: thousands of small cores, for the same calculation, many times](../../docs/images/01-2-run-and-choose-an-llm/cpu-and-gpu-dark.svg#gh-dark-mode-only)
 
-**Figure 4.** The cores of a CPU and of a GPU.
+**Figure 4.** The cores of a CPU and of a GPU. A CPU has a few large cores, and a GPU has thousands of small ones. The number of squares is only an illustration.
 
 </div>
 
@@ -241,7 +241,7 @@ one billion bytes.
 ![Memory for the parameters of four models, in 16 bits then in 4 bits, compared with a PC of 16 GB. Qwen2.5 1.5B: 3 GB and 1 GB. Llama 3.1 8B: 16 GB and 4 GB. Llama 3.1 70B: 140 GB and 35 GB. Llama 3.1 405B: 810 GB and 203 GB](../../docs/images/01-2-run-and-choose-an-llm/model-memory.svg#gh-light-mode-only)
 ![Memory for the parameters of four models, in 16 bits then in 4 bits, compared with a PC of 16 GB. Qwen2.5 1.5B: 3 GB and 1 GB. Llama 3.1 8B: 16 GB and 4 GB. Llama 3.1 70B: 140 GB and 35 GB. Llama 3.1 405B: 810 GB and 203 GB](../../docs/images/01-2-run-and-choose-an-llm/model-memory-dark.svg#gh-dark-mode-only)
 
-**Figure 5.** Memory used by the parameters, in 16 bits and in 4 bits.
+**Figure 5.** Memory used by the parameters of four models. A bar that ends before the dashed line fits in the memory of the PC.
 
 </div>
 
@@ -262,7 +262,7 @@ with the RTX 5090, which has its own memory of 32 GB.
 ![The path of the parameters for each token. On a PC, a thin arrow goes from the memory to the CPU, at 50 to 90 GB per second. On a graphics card, a thick arrow goes from the memory to the GPU, at 1,792 GB per second](../../docs/images/01-2-run-and-choose-an-llm/memory-speed.svg#gh-light-mode-only)
 ![The path of the parameters for each token. On a PC, a thin arrow goes from the memory to the CPU, at 50 to 90 GB per second. On a graphics card, a thick arrow goes from the memory to the GPU, at 1,792 GB per second](../../docs/images/01-2-run-and-choose-an-llm/memory-speed-dark.svg#gh-dark-mode-only)
 
-**Figure 6.** Speed of the memory on a PC and on a graphics card.
+**Figure 6.** Speed of the memory on a PC and on a graphics card. The parameters go from the memory to the processor for each token.
 
 </div>
 
@@ -316,7 +316,7 @@ the ability to complete a task in many steps without help, and the `computing po
 ![Comparison of three tiers. Low-tier: explains a filter, in one step, with low computing power. Mid-tier: fixes a bug in a filter, in several steps, with medium computing power. Frontier: builds a whole analysis tool for signals, in many steps, with high computing power](../../docs/images/01-2-run-and-choose-an-llm/model-tiers.svg#gh-light-mode-only)
 ![Comparison of three tiers. Low-tier: explains a filter, in one step, with low computing power. Mid-tier: fixes a bug in a filter, in several steps, with medium computing power. Frontier: builds a whole analysis tool for signals, in many steps, with high computing power](../../docs/images/01-2-run-and-choose-an-llm/model-tiers-dark.svg#gh-dark-mode-only)
 
-**Figure 7.** The three tiers of models.
+**Figure 7.** The three tiers of models, one on each line. A higher tier does more steps alone, and needs more computing power.
 
 </div>
 

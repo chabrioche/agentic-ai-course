@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="319" viewBox="-48 -48 1232 546" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <rect class="back" x="-46" y="-46" width="1228" height="542" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="348" viewBox="-48 -48 1232 595" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="591" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
   <rect class="box box-you" x="2" y="150" width="220" height="150" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="112" y="217" font-size="36" font-weight="700">Vectors</text>
   <text x="112" y="259">one per token</text>
@@ -34,4 +34,11 @@
   <text x="560" y="90">4</text>
   <circle class="box" cx="1024" cy="150" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="1024" y="160">5</text>
+  <path d="M2 457H1134" fill="none" stroke="#c3ccdb" stroke-width="1.5"/>
+  <rect class="box box-you" x="280" y="479" width="40" height="28" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
+  <text x="334" y="503" text-anchor="start">input</text>
+  <rect class="box box-main" x="447" y="479" width="40" height="28" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
+  <text x="501" y="503" text-anchor="start">part of a layer</text>
+  <rect class="box box-tool" x="724" y="479" width="40" height="28" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
+  <text x="778" y="503" text-anchor="start">output</text>
 </svg>

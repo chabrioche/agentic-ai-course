@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="328" viewBox="-48 -48 1232 562" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
   <rect class="back" x="-46" y="-46" width="1228" height="558" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
-  <rect class="box box-you" x="2" y="2" width="310" height="462" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
+  <rect class="box box-tool" x="2" y="2" width="310" height="462" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="157" y="48" font-size="32" font-weight="700">Closed-weight</text>
   <rect class="box" x="16" y="72" width="282" height="86" fill="#ffffff" stroke="#7b88a3" stroke-width="2"/>
   <text x="157" y="108" font-weight="700">Anthropic</text>
@@ -8,7 +8,7 @@
   <rect class="box" x="16" y="168" width="282" height="86" fill="#ffffff" stroke="#7b88a3" stroke-width="2"/>
   <text x="157" y="204" font-weight="700">Amazon</text>
   <text x="157" y="238">Nova</text>
-  <rect class="box box-main" x="332" y="2" width="472" height="462" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
+  <rect class="box box-tool" x="332" y="2" width="472" height="462" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="568" y="48" font-size="32" font-weight="700">Both</text>
   <text x="459.44" y="96">closed</text>
   <text x="676.56" y="96">open</text>
