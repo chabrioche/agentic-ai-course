@@ -18,8 +18,8 @@ The full example: [slides](example/slides.pdf), [lesson](example/handout.pdf) an
    diagrams stay on a plain white background.
 3. **The style is neutral.** Everything is blue, white or gray. Do not use yellow, orange or red: some vendors use a ramp of
    these colors as their brand.
-4. **No characters, objects or emoji.** The only decoration is a gradient. The logo and the signs of the lessons are the only
-   drawings: see "Logo". A real photo is possible when it shows an example of
+4. **No characters, objects or emoji.** The only decoration is a gradient. The logo, with its small agent, and the signs of the
+   lessons are the only drawings: see "Logo". A real photo is possible when it shows an example of
    the text: see "Photos" in [`design/README.md`](../README.md).
 5. **Everything is flat and square.** A gradient is a grid of flat squares, never a smooth transition. No shadow, no rounded
    box. Thin lines hold the page.
@@ -74,23 +74,29 @@ case and aligned left.
 
 ## Logo
 
-<img alt="The logo on a light page" src="../../docs/images/logo/logo-light.svg" width="120"> <img alt="The logo on a dark page" src="../../docs/images/logo/logo-dark.svg" width="120">
+<img alt="The logo on a light page" src="../../docs/images/logo/logo-light.svg" width="160"> <img alt="The logo on a dark page" src="../../docs/images/logo/logo-dark.svg" width="160">
 
-The logo is a small neural network, drawn with squares: two inputs, three neurons in the middle and two outputs.
+The logo is a small agent that comes out of an open box. A **black box** is a system that we use without knowing what happens
+inside. Here the box is open: the courses open it and show what is inside.
 
-- **The sign of a lesson**: each lesson has its own sign in the same style, such as a prompt for prompt engineering or a
-  loop for loop engineering. The sign is in the header of the lesson and of its lab, and in the table of the main README.
+- **The agent is the only character**: it is a square head with two eyes, without a mouth or an expression. Do not draw it in
+  another place, and do not add other characters.
+- **The logo moves**: the agent goes down into the box and comes out again, about every 9 seconds. It is the only picture that
+  moves. It stays still for a reader who asked their system to reduce motion, and in a PDF.
+- **The sign of a lesson**: each lesson has a smaller box with its own sign above it, such as a prompt for prompt engineering
+  or a loop for loop engineering. The sign does not move. It is in the header of the lesson and of its lab, and in the table
+  of the main README.
 - **Two files**: `docs/images/logo/logo-light.svg` is for a light page and `logo-dark.svg` for a dark page. In a header, the
-  sign is on the dark background of the picture, so one file works in both modes of GitHub.
-- **Three colors**: dark blue or white for the main squares, blue for the part to notice, and a lighter blue for the lines.
+  logo is on the dark background of the picture, so one file works in both modes of GitHub.
+- **Size**: show the logo at 48 px or more.
 - **Do not change it by hand**: the logo is drawn square by square by `logo.mjs`, like the other pictures. To add a lesson,
-  add its sign to `SIGNS` in this file, in a square of 19 by 19. A lesson without a sign shows the neural network.
+  add its sign to `SIGNS` in this file, in a square of 19 by 19. A lesson without a sign shows the agent.
 
 ## Pictures
 
 The pictures are drawn by a script, square by square, so there is no image to look for. Each square takes the color of its place
 in the gradient, with a small random difference from its neighbors. The result is the same each time the script runs. Pictures
-do not move.
+do not move, except the logo.
 
 - **Openings**: each part of a presentation opens on a gradient that comes from another side. The export chooses them in order.
 - **Covers**: the gradient rises from the bottom, on the title slide and on the booklets.
@@ -98,8 +104,8 @@ do not move.
 - **Strips**: on GitHub, a thin gradient separates the sections of a lesson or a lab. Lessons share the same files, in order:
   `docs/images/sections/section-1.svg` to `section-8.svg`. The booklet does not show them, because each section starts
   a new page.
-- **Headers**: on GitHub, a lesson or a lab opens with a picture that carries the sign of the lesson and its title, without any
-  other text. The Markdown is
+- **Headers**: on GitHub, a lesson or a lab opens with a picture that carries the box and the sign of the lesson, then its
+  title, without any other text. The Markdown is
   `<h1><img alt="The title" src="..." width="100%"></h1>`, on the first line. The script reads the title and the name of the file
   there, and the booklet uses the `alt` text as its title. The brightest place moves from left to right, from the first
   lesson to the last.

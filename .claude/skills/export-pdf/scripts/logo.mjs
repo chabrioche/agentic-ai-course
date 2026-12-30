@@ -1,19 +1,43 @@
-// The logo: a small neural network, drawn square by square. Each lesson has its own sign, drawn in the same way.
-// A sign fits in a square of 19 by 19, with an empty square around it: the grid is 21 wide.
+// The logo: a small agent that comes out of an open box. The box is not a black box: we open it and look inside.
+// A lesson has a smaller box, with its own sign above it. Everything is drawn square by square, on a grid of 49 squares.
 import { rect } from './gradients.mjs'
 
-export const GRID = 21
+export const GRID = 49
 const COLORS = {
-  light: { node: '#101a33', main: '#0b4fa8', wire: '#5a8fdd' },
-  dark: { node: '#eef4fc', main: '#8fb8f2', wire: '#2f74d6' },
+  light: {
+    left: ['#101a33', '#0b4fa8'], right: ['#0b4fa8', '#2468cc'], insideLeft: ['#8fb8f2', '#cfe1fb'], insideRight: ['#cfe1fb', '#eef4fc'],
+    rim: '#101a33', edge: '#101a33', spark: '#5a8fdd', node: '#101a33', main: '#0b4fa8', wire: '#5a8fdd', hole: '#ffffff',
+  },
+  dark: {
+    left: ['#0b4fa8', '#2468cc'], right: ['#2468cc', '#5a8fdd'], insideLeft: ['#cfe1fb', '#eef4fc'], insideRight: ['#eef4fc', '#ffffff'],
+    rim: '#8fb8f2', edge: null, spark: '#8fb8f2', node: '#eef4fc', main: '#8fb8f2', wire: '#5a8fdd', hole: '#101a33',
+  },
+}
+// An ordered pattern: a face becomes lighter when more of its squares pass the threshold.
+const PATTERN = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
+const threshold = (x, y) => (PATTERN[y & 3][x & 3] + 0.5) / 16
+
+function inside(corners, x, y) {
+  let found = false
+  for (let i = 0, j = corners.length - 1; i < corners.length; j = i++) {
+    const [ax, ay] = corners[i]
+    const [bx, by] = corners[j]
+    if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) found = !found
+  }
+  return found
 }
 
-// A sign is drawn with `box(x, y, width, height, color)` and `line(from, to, color)`, where x and y go from 0 to 18.
-// The colors are 'node' (the strongest), 'main' (blue) and 'wire' (the quietest).
-const network = ({ box, line }) => {
-  const layers = [[1, [5, 13]], [9, [0, 9, 18]], [17, [5, 13]]]
-  for (let i = 0; i < 2; i++) for (const a of layers[i][1]) for (const b of layers[i + 1][1]) line([layers[i][0], a], [layers[i + 1][0], b], 'wire')
-  layers.forEach(([x, rows], i) => rows.forEach((y) => box(x - 1, y - 1, 3, 3, i === 1 ? 'main' : 'node')))
+// A drawing fits in a square of 19 by 19. It is made with `box(x, y, width, height, color)` and `line(from, to, color)`.
+// The colors are 'node' (the strongest), 'main' (blue), 'wire' (the quietest) and 'hole' (the color of the page).
+const agent = ({ box }) => {
+  box(9, 0, 1, 3, 'wire')
+  box(8, 0, 3, 2, 'main')
+  box(3, 3, 13, 11, 'node')
+  box(6, 6, 2, 3, 'hole')
+  box(11, 6, 2, 3, 'hole')
+  box(1, 7, 2, 4, 'main')
+  box(16, 7, 2, 4, 'main')
+  box(5, 14, 9, 8, 'main')
 }
 
 // One sign per lesson, by the number of the lesson
@@ -115,40 +139,17 @@ export const SIGNS = {
   },
 }
 
-// The squares of the logo, as rectangles of 1 by 1 or wider. `dark` is for a dark background. `sign` is the number of a
-// lesson, or nothing for the neural network.
-export function logo({ dark = false, sign } = {}) {
-  const colors = COLORS[dark ? 'dark' : 'light']
-  const grid = Array.from({ length: GRID }, () => Array(GRID).fill(null))
-  const put = (x, y, color) => {
-    if (x >= 0 && y >= 0 && x < 19 && y < 19) grid[y + 1][x + 1] = colors[color]
-  }
-  const draw = SIGNS[sign] ?? network
-  draw({
-    box: (x, y, width, height, color) => {
-      for (let row = 0; row < height; row++) for (let column = 0; column < width; column++) put(x + column, y + row, color)
-    },
-    line: ([x, y], [toX, toY], color) => {
-      const [dx, dy, stepX, stepY] = [Math.abs(toX - x), Math.abs(toY - y), x < toX ? 1 : -1, y < toY ? 1 : -1]
-      let error = dx - dy
-      for (;;) {
-        put(x, y, color)
-        if (x === toX && y === toY) break
-        const twice = 2 * error
-        if (twice > -dy) {
-          error -= dy
-          x += stepX
-        }
-        if (twice < dx) {
-          error += dx
-          y += stepY
-        }
-      }
-    },
-  })
+// The agent goes down into the box, stays hidden for a moment, comes out and moves a little. Each step lasts 0.12 second.
+const HIDDEN = 22
+const STEPS = [
+  ...Array(12).fill(0), ...Array(4).fill(-1), ...Array(12).fill(0), ...Array(4).fill(-1), ...Array(12).fill(0),
+  2, 5, 8, 11, 14, 17, 20, ...Array(8).fill(HIDDEN), 20, 18, 16, 14, 12, 10, 8, 6, 4, 2, 1,
+]
+const MOVE = `<style>@keyframes agent{${STEPS.map((y, i) => `${((100 * i) / STEPS.length).toFixed(2)}%{transform:translateY(${y}px)}`).join('')}}.agent{animation:agent ${(STEPS.length * 0.12).toFixed(2)}s step-end infinite}@media (prefers-reduced-motion:reduce){.agent{animation:none}}</style>`
 
+function squares(grid) {
   let content = ''
-  for (let y = 0; y < GRID; y++) {
+  for (let y = 0; y < grid.length; y++) {
     for (let x = 0; x < GRID; ) {
       const color = grid[y][x]
       let width = 1
@@ -160,6 +161,82 @@ export function logo({ dark = false, sign } = {}) {
     }
   }
   return content
+}
+
+// The squares of the logo. `dark` is for a dark background. `sign` is the number of a lesson, or nothing for the agent.
+// The agent moves, unless `still` is true. One picture can contain only one moving logo.
+export function logo({ dark = false, sign, still = false } = {}) {
+  const colors = COLORS[dark ? 'dark' : 'light']
+  const drawing = SIGNS[sign]
+  // The box of a lesson is smaller, to leave room for the sign above it.
+  const [half, top, height, center] = drawing ? [12, 22, 12, 24] : [14, 20, 12, 24]
+  const [peak, rightUp, leftUp, middle] = [[center, top], [center + half, top + half / 2], [center - half, top + half / 2], [center, top + half]]
+  const [rightDown, leftDown, bottom] = [[center + half, top + half / 2 + height], [center - half, top + half / 2 + height], [center, top + half + height]]
+  // What is at the back, the drawing, and what is at the front: the drawing passes between the two.
+  const layer = () => Array.from({ length: GRID + 24 }, () => Array(GRID).fill(null))
+  const [back, figure, front] = [layer(), layer(), layer()]
+  const put = (grid, x, y, color) => {
+    if (color && x >= 0 && y >= 0 && x < GRID && y < grid.length) grid[y][x] = color
+  }
+  const line = (grid, [x, y], [toX, toY], color) => {
+    const [dx, dy, stepX, stepY] = [Math.abs(toX - x), Math.abs(toY - y), x < toX ? 1 : -1, y < toY ? 1 : -1]
+    let error = dx - dy
+    for (;;) {
+      put(grid, x, y, color)
+      if (x === toX && y === toY) break
+      const twice = 2 * error
+      if (twice > -dy) {
+        error -= dy
+        x += stepX
+      }
+      if (twice < dx) {
+        error += dx
+        y += stepY
+      }
+    }
+  }
+
+  for (let y = 0; y < GRID; y++) {
+    for (let x = 0; x < GRID; x++) {
+      const [px, py, level] = [x + 0.01, y + 0.01, threshold(x, y)]
+      const down = (y - leftUp[1]) / (height + half / 2)
+      if (inside([leftUp, middle, bottom, leftDown], px, py)) put(front, x, y, colors.left[level < 0.1 + 0.5 * down ? 1 : 0])
+      else if (inside([middle, rightUp, rightDown, bottom], px, py)) put(front, x, y, colors.right[level < 0.15 + (0.5 * (x - center)) / half ? 1 : 0])
+      else if (inside([leftUp, peak, rightUp, middle], px, py)) {
+        const deep = (y - top) / half
+        put(back, x, y, x < center ? colors.insideLeft[level < 0.2 + 0.6 * deep ? 1 : 0] : colors.insideRight[level < 0.3 + 0.6 * deep ? 1 : 0])
+      }
+    }
+  }
+  // The rim of the opening is two squares thick at the back.
+  line(back, leftUp, peak, colors.rim)
+  line(back, peak, rightUp, colors.rim)
+  line(back, [leftUp[0] + 2, leftUp[1]], [center, top + 1], colors.rim)
+  line(back, [center, top + 1], [rightUp[0] - 2, rightUp[1]], colors.rim)
+  line(front, rightUp, middle, colors.rim)
+  line(front, middle, leftUp, colors.rim)
+  if (colors.edge) for (const [from, to] of [[leftUp, leftDown], [leftDown, bottom], [bottom, rightDown], [rightDown, rightUp]]) line(front, from, to, colors.edge)
+  line(front, middle, bottom, colors.edge ?? colors.rim)
+
+  // The agent stands inside the box. A sign floats above it.
+  const [left, high] = [15, drawing ? 1 : 11]
+  ;(drawing ?? agent)({
+    box: (x, y, width, tall, color) => {
+      for (let row = 0; row < tall; row++) for (let column = 0; column < width; column++) put(figure, left + x + column, high + y + row, colors[color])
+    },
+    line: ([x, y], [toX, toY], color) => line(figure, [left + x, high + y], [left + toX, high + toY], colors[color]),
+  })
+  if (drawing) {
+    // A few squares rise from the box to the sign.
+    for (let y = 22; y < top + half / 2 - 2; y += 2) for (let x = center - 8; x <= center + 8; x += 2) if (!back[y][x] && threshold(x / 2, y / 2) < 0.3) put(back, x, y, colors.spark)
+    return squares(back) + squares(figure) + squares(front.slice(0, GRID))
+  }
+
+  // Only the part of the agent above the front rim is visible: one rectangle per column.
+  let opening = ''
+  for (let x = 0; x < GRID; x++) opening += rect(x, -GRID, 1, GRID + Math.ceil(top + half - Math.abs(x - center) / 2) - 1, '#000')
+  const moving = `<g clip-path="url(#opening)"><g${still ? '' : ' class="agent"'}>${squares(figure)}</g></g>`
+  return `${still ? '' : MOVE}<clipPath id="opening">${opening}</clipPath>` + squares(back) + moving + squares(front.slice(0, GRID))
 }
 
 // The logo at a place in a picture. One square of the logo is `cell` wide.
