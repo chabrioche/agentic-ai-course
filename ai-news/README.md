@@ -41,6 +41,16 @@ To add a note:
   </tr>
   <tr>
     <td>2026-12-24</td>
+    <td><a href="2026/12/2026-12-24-ls-jepa-fast-planning.md">LS-JEPA plans an action in about 11 milliseconds</a></td>
+    <td>A world model proposes the actions directly, but it was tested on simple tasks.</td>
+  </tr>
+  <tr>
+    <td>2026-12-23</td>
+    <td><a href="2026/12/2026-12-23-mv-jepa-change-of-view.md">MV-JEPA shows that a change of view can block a world model</a></td>
+    <td>If the camera or the background changes, a recent model succeeds in only 1.2% of the trials.</td>
+  </tr>
+  <tr>
+    <td>2026-12-24</td>
     <td><a href="2026/12/2026-12-24-sustainable-ai-certification.md">A French certification for sustainable AI projects</a></td>
     <td>From January 2027, the Lucie agency will evaluate the purpose of an AI project.</td>
   </tr>
@@ -48,6 +58,11 @@ To add a note:
     <td>2026-12-22</td>
     <td><a href="2026/12/2026-12-22-mistral-discovery.md">Mistral creates a research team for science</a></td>
     <td>Mistral Discovery works on mathematics and physics, with partners such as the CNRS and Inria.</td>
+  </tr>
+  <tr>
+    <td>2026-12-21</td>
+    <td><a href="2026/12/2026-12-21-gp-jepa-medical-signals.md">GP-JEPA predicts medical signals and measures its uncertainty</a></td>
+    <td>The heart rate is better predicted, but the other results are mixed.</td>
   </tr>
   <tr>
     <td>2026-12-21</td>
@@ -68,6 +83,11 @@ To add a note:
     <td>2026-11-20</td>
     <td><a href="2026/11/2026-11-20-riemann-hypothesis-proof.md">A proof of the Riemann hypothesis, made with Claude</a></td>
     <td>The proof passed the computer checks, but no human understands all of it yet.</td>
+  </tr>
+  <tr>
+    <td>2026-10-05</td>
+    <td><a href="2026/10/2026-10-05-h-jepa-hierarchical-world-model.md">H-JEPA, a world model that plans at several time scales</a></td>
+    <td>In a simulated maze, three levels of planning increase the success from 18% to 73%.</td>
   </tr>
   <tr>
     <td>2026-05-20</td>
