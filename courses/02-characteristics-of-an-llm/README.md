@@ -279,6 +279,18 @@ to notice, because the text is as fluent as a correct answer.
 > For example, we ask for three articles about a precise subject. The model gives three titles, with authors and dates. Two 
 > articles exist. The third one has a likely title and a known author, but nobody wrote it.
 
+Here is a real case in OpenCode, with Qwen3.5 2B, a small model on our own computer. We ask for the reference of a famous article on signals:
+
+<div align="center">
+
+![A real session of OpenCode. We ask in which journal, volume and pages Shannon published Communication in the Presence of Noise. The model answers: Bell System Technical Journal, volume 27, pages 379 to 403, in 1948](../../docs/images/02-characteristics-of-an-llm/opencode-hallucination.gif)
+
+</div>
+
+The answer is precise, and it is `false`. This article is in the *Proceedings of the IRE*, volume 37, pages 10 to 21, in 1949
+([IEEE](https://doi.org/10.1109/JRPROC.1949.232969)). The model gave the journal, the volume and the year of another article of Shannon,
+"A Mathematical Theory of Communication" ([IEEE](https://ieeexplore.ieee.org/abstract/document/6773024)). Nothing in the answer shows the error.
+
 ### Where the facts come from
 
 A model has no separate list of facts. It finds a fact in its context, or it rebuilds it from its parameters. There are
@@ -755,6 +767,7 @@ The next lesson, [What is prompt engineering?](../03-prompt-engineering/README.m
 
 The links of the "Go further" notes were checked on 2026-12-28.
 
+- [Communication in the Presence of Noise, by C. E. Shannon, 1949](https://doi.org/10.1109/JRPROC.1949.232969) and [A Mathematical Theory of Communication, 1948](https://ieeexplore.ieee.org/abstract/document/6773024), checked on 2026-12-30
 - [Models, by OpenAI](https://developers.openai.com/api/docs/models), checked on 2026-12-28
 - [GPT-6.2 Sol, by OpenAI](https://developers.openai.com/api/docs/models/gpt-6.2-sol), checked on 2026-12-28
 - [GPT-Image-2.6 Sunburst, by OpenAI](https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst), checked on 2026-12-28

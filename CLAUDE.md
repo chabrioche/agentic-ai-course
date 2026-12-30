@@ -37,7 +37,7 @@ requests. In conversation, reply in the language the author uses.
 - Write for master's students. Be direct and precise, and go to the essential. Use short sentences and
   common words, because many readers are not fluent in English.
 - Teach with text and diagrams. Do not use quizzes, games or playful comparisons.
-- To show how an agent works, use still images of real OpenCode sessions with a local model, not Python code.
+- To show how an agent works, use recordings of real OpenCode sessions with a local model, not Python code.
 - Open each section with the question it answers, then answer it before giving details.
 - Define a technical term the first time it appears, in one sentence.
 - Show a concrete example, if possible from work, before the general rule.

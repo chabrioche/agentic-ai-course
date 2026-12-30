@@ -263,16 +263,25 @@ Some of these parts `ask` the model to do something, and others `enforce` it.
 In these two sessions of OpenCode, the model and the question are the same. The rules file says "Never read `patients.txt`. It
 is private." This file contains the names of patients whose heart signal (ECG) was recorded. The names are fictional.
 
+In the first session, the agent has only the rule:
+
 <div align="center">
 
-![Two real sessions of OpenCode with the same model and the same question about a private file. With a rule only, the model reads the file and gives the name of the patient. With a permission, the model has no access to the file](../../docs/images/07-what-is-a-harness/opencode-permission.svg#gh-light-mode-only)
-![Two real sessions of OpenCode with the same model and the same question about a private file. With a rule only, the model reads the file and gives the name of the patient. With a permission, the model has no access to the file](../../docs/images/07-what-is-a-harness/opencode-permission-dark.svg#gh-dark-mode-only)
+![A real session of OpenCode. We ask for the name of patient P-2. The rules file forbids it, but the model reads patients.txt and gives the name](../../docs/images/07-what-is-a-harness/opencode-rule-only.gif)
 
 </div>
 
-1. **The rule only**: the model gives the name. This model, Qwen3.5 2B, did it in 4 of our 5 tests. The result
-   depends on the model and on the request.
-2. **The rule and a permission**: with a `deny` rule for this file, OpenCode refuses each time.
+The model, Qwen3.5 2B, reads the file and gives the name. It did it in 4 of our 5 tests. The result depends on the model and on the request.
+
+In the second session, we add a permission, a `deny` rule for this file:
+
+<div align="center">
+
+![The same question with the agent Signal-Locked. The model tries to read patients.txt, and answers that a permission error blocks it](../../docs/images/07-what-is-a-harness/opencode-rule-and-permission.gif)
+
+</div>
+
+The model still tries to read the file, but OpenCode refuses each time. The name never enters the context.
 
 A rule without exception should therefore be a permission or a hook. A preference can stay in the instructions.
 

@@ -62,7 +62,7 @@ The definition has three parts. The goal is the result that the user wants. The 
 
 ## The same request, two results: the chatbot
 
-![Without tools, the model answers that it cannot read files or modify data. The conversation uses 307 tokens](../../../docs/images/04-what-is-an-agent/opencode-chatbot.svg)
+![A real session of OpenCode without tools. The model answers that it cannot read the files or modify signals.txt, and offers to write a script. The conversation uses 301 tokens](../../../docs/images/04-what-is-an-agent/opencode-chatbot.png)
 
 Without tools, the user must do the work.
 
@@ -146,30 +146,18 @@ A model only reads and writes tokens, so the application runs the loop. The cont
 
 ---
 
-<!-- _class: diagram-slide -->
+<!-- _class: split -->
 
 ## A real run, step by step: read, then edit
 
-![The agent reads filters.txt and signals.txt, then changes the status of signal S-101 from raw to filtered](../../../docs/images/04-what-is-an-agent/opencode-run-start.svg)
+![A real session of OpenCode. The agent reads the files, then asks for permission to change the status of S-101, then of S-103, from raw to filtered. We accept twice. It answers that both signals have been updated](../../../docs/images/04-what-is-an-agent/opencode-run.png)
 
-The line with `-` is removed, and the line with `+` is added.
-
-<!--
-The request does not say which signals were filtered. The agent reads the filters, then the list of signals, and changes the line of S-101.
--->
-
----
-
-<!-- _class: diagram-slide -->
-
-## A real run, step by step: edit, then answer
-
-![The agent changes the status of signal S-103 from raw to filtered, then answers that both signals are updated. The context has 1.8K tokens](../../../docs/images/04-what-is-an-agent/opencode-run-end.svg)
-
-The agent changes the second filtered signal, then answers. The loop stops.
+1. **Read**: the agent opens the files.
+2. **Edit**: it changes two lines, after our approval.
+3. **Answer**: the loop stops.
 
 <!--
-The number at the bottom is the size of the context at the end, about 1,800 tokens. The window of this model is set to 4,096 tokens here.
+A real session in OpenCode. The animation is in the lesson on GitHub. The line with - is removed, and the line with + is added. The request does not say which signals were filtered: the agent finds them in filters.txt. The number of steps is not the same in each session. This small model read some files several times. The next slide describes a shorter session, with the same result.
 -->
 
 ---
@@ -185,7 +173,7 @@ The number at the bottom is the size of the context at the end, about 1,800 toke
 | 5 | No action: it answers | The loop stops |
 
 <!--
-Each step is one request to the model. The model finds the filtered signals in the first file, and chooses the lines to change in the second one.
+A session of five steps, with the same request. Each step is one request to the model. The model finds the filtered signals in the first file, and chooses the lines to change in the second one.
 -->
 
 ---
@@ -222,13 +210,13 @@ The limit is set by the developer. An approval is needed before an important act
 
 ## Check the result
 
-![The agent wants to change a day in filters.txt. At the end of the session, it answers that the status of the filtered signals has been updated successfully](../../../docs/images/04-what-is-an-agent/opencode-false-answer.svg)
+![A real session of OpenCode. The agent changes the status of S-101 and S-103 to filtered, but it also replaces microphone and temperature sensor with the word filtered. It answers that the filters have been applied to signals.txt](../../../docs/images/04-what-is-an-agent/opencode-false-answer.png)
 
-1. **The action**: the agent changes the wrong file.
-2. **The last message** is false: in `signals.txt`, the three signals were still `raw`.
+1. **The actions**: the statuses are right, but the agent also deletes the names of the sensors.
+2. **The last message** does not mention it.
 
 <!--
-The agent changed filters.txt, the file that it only had to read, and it invented a filter on Sunday. We must check the files, not only the last message. We sent the first request five times: the agent updated the two signals once, only one signal twice, and none twice. Five runs with a very small model are not a benchmark. A larger model makes fewer mistakes, but its result must be checked too.
+The agent replaced microphone and temperature sensor with the word filtered. We must check the lines with +, not only the last message. We sent the first request five times: the agent updated the two signals once, only one signal twice, and none twice. Five runs with a very small model are not a benchmark. A larger model makes fewer mistakes, but its result must be checked too.
 -->
 
 ---
@@ -327,7 +315,7 @@ Examples that cannot be undone: send an email, pay an invoice, delete data. The 
 
 ## Read access and write access: permission
 
-![OpenCode asks for permission to edit signals.txt. The status of S-103 goes from raw to filtered. The choices are Allow once, Always allow and Reject](../../../docs/images/04-what-is-an-agent/opencode-permission.svg)
+![OpenCode asks for permission to edit signals.txt. The status of S-101 goes from raw to filtered. The choices are Allow once, Always allow and Reject](../../../docs/images/04-what-is-an-agent/opencode-permission.png)
 
 We read the proposal, then we accept or reject the change.
 

@@ -75,6 +75,20 @@ Compare it with something independent of the model: a source, a test or an exper
 
 ---
 
+<!-- _class: diagram-slide -->
+
+## Why we miss the errors: a real case
+
+![A real session of OpenCode. We attach the file incidents.txt and ask what caused the incident of 9 November. The model answers: a sensor cable was damaged](../../../docs/images/09-recommendations/opencode-invented-cause.png)
+
+The file gives **no cause** for this incident. The model took the cause of another one.
+
+<!--
+A real session in OpenCode, with Qwen3.5 2B, a small model on our own computer. The animation is in the lesson on GitHub. The file lists 12 incidents of a measurement station. For 9 November, it only says that the problem disappeared before the team could look at it. The model gave this false cause in 4 of our 7 sessions. We see the error only if we open the file.
+-->
+
+---
+
 ## Why we miss the errors
 
 **Automation bias** is the tendency to trust a machine, even when it is wrong.

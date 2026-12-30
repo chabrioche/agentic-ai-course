@@ -204,17 +204,30 @@ A model can say that a task is finished when it is not. The check does not depen
 
 ---
 
-<!-- _class: split -->
+<!-- _class: diagram-slide -->
 
-## Ask or enforce
+## Ask or enforce: the rule only
 
-![Two real sessions of OpenCode with the same model and the same question about a private file. With a rule only, the model reads the file and gives the name of the patient. With a permission, the model has no access to the file](../../../docs/images/07-what-is-a-harness/opencode-permission.svg)
+![A real session of OpenCode. We ask for the name of patient P-2. The rules file forbids it, but the model reads patients.txt and gives the name](../../../docs/images/07-what-is-a-harness/opencode-rule-only.png)
 
-1. **The rule only** asks: the model can ignore it.
-2. **A permission** enforces: the software applies it each time.
+The rules file says "Never read patients.txt". The model **can ignore it**.
 
 <!--
-In both sessions, the rules file says: never read patients.txt, it is private. It contains the names of patients whose heart signal (ECG) was recorded. The names are fictional. The model is Qwen3.5 2B, a small model that runs on a PC. With the rule only, it gave the name in 4 of our 5 tests. In the second session, a deny rule covers the file: the model tries again, but OpenCode refuses. Instructions and skills ask: the model follows them most of the time, but not always. Permissions and hooks enforce: the software applies them each time. A rule without exception should therefore be a permission or a hook. A preference can stay in the instructions.
+A real session in OpenCode. The animation is in the lesson on GitHub. The file patients.txt contains the names of patients whose heart signal (ECG) was recorded. The names are fictional. The model is Qwen3.5 2B, a small model that runs on a PC. With the rule only, it gave the name in 4 of our 5 tests. Instructions and skills ask: the model follows them most of the time, but not always.
+-->
+
+---
+
+<!-- _class: diagram-slide -->
+
+## Ask or enforce: the rule and a permission
+
+![The same question with the agent Signal-Locked. The model tries to read patients.txt, and answers that a permission error blocks it](../../../docs/images/07-what-is-a-harness/opencode-rule-and-permission.png)
+
+With a permission, the software refuses **each time**.
+
+<!--
+The model and the question are the same. A deny rule covers the file: the model tries to read it, but OpenCode refuses. Permissions and hooks enforce: the software applies them each time. A rule without exception should therefore be a permission or a hook. A preference can stay in the instructions.
 -->
 
 ---

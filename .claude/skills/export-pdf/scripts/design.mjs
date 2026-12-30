@@ -46,6 +46,11 @@ export function keepLightImages(text) {
     .replaceAll('#gh-light-mode-only', '')
 }
 
+// A PDF cannot move: replace each animation with its last screen, which has the same name.
+export function stopAnimations(text) {
+  return text.replace(/(!\[[^\]]*\]\([^)]*)\.gif\)/g, '$1.png)')
+}
+
 // Put diagrams inside the page, where they take the colors and fonts of the design.
 // A diagram is an SVG file whose <svg> tag has class="diagram".
 export function inlineDiagrams(md, { folder }) {

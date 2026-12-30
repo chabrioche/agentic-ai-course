@@ -223,6 +223,22 @@ The application gives the model the name and the description of each skill. The 
 
 ---
 
+<!-- _class: split -->
+
+## From the request to the result: a real session
+
+![A real session of OpenCode. We ask for the report of a measurement, with a file of notes. OpenCode loads the skill signal-report, then the model writes the report in three parts: Settings, Results and Problems](../../../docs/images/05-what-is-a-skill/opencode-skill.png)
+
+1. **Request**: "Write the report of this measurement."
+2. **Skill**: the model chooses it from its description.
+3. **Report**: it follows the three parts of the skill.
+
+<!--
+A real session in OpenCode, with Qwen3.5 2B, a small model on our own computer. The animation is in the lesson on GitHub. We did not name the skill in the request. The line Skill "signal-report" shows when OpenCode loads it.
+-->
+
+---
+
 <!-- _class: compare -->
 
 ## The role of the description

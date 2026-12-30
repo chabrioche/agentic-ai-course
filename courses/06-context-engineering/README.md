@@ -129,8 +129,7 @@ We attach the five files in OpenCode, and we ask for this value. The model is Qw
 
 <div align="center">
 
-![A real session of OpenCode with five sheets attached. The question is about Delta. The model answers 8 kHz, the value of the old sheet. The context has 1.9K tokens](../../docs/images/06-context-engineering/opencode-all-files.svg#gh-light-mode-only)
-![A real session of OpenCode with five sheets attached. The question is about Delta. The model answers 8 kHz, the value of the old sheet. The context has 1.9K tokens](../../docs/images/06-context-engineering/opencode-all-files-dark.svg#gh-dark-mode-only)
+![A real session of OpenCode. We attach five sheets, then we ask for the sampling frequency of Delta. The model answers 8 kHz, the value of the old sheet. The context has 1.9K tokens](../../docs/images/06-context-engineering/opencode-all-files.gif)
 
 </div>
 
@@ -138,8 +137,7 @@ The model took the value of the old sheet. We then attach only the current sheet
 
 <div align="center">
 
-![The same question with one sheet attached. The model answers that the sampling frequency is 32 kHz. The context has about 540 tokens](../../docs/images/06-context-engineering/opencode-one-file.svg#gh-light-mode-only)
-![The same question with one sheet attached. The model answers that the sampling frequency is 32 kHz. The context has about 540 tokens](../../docs/images/06-context-engineering/opencode-one-file-dark.svg#gh-dark-mode-only)
+![The same question with one sheet attached. The model answers that the sampling frequency is 32 kHz. The context has 536 tokens](../../docs/images/06-context-engineering/opencode-one-file.gif)
 
 </div>
 
@@ -586,7 +584,8 @@ The next lesson, [What is a harness?](../07-what-is-a-harness/README.md), presen
 
 ## Sources
 
-All the links were checked on 2026-12-29. The images and the numbers about our sessions come from OpenCode 2.7.0, on the same day.
+All the links were checked on 2026-12-29. The numbers about our sessions come from OpenCode 2.7.0, on
+the same day, and the animations from 30 December 2026.
 
 - [Effective context engineering for AI agents, by Anthropic](https://anthropic.com/engineering/effective-context-engineering-for-ai-agents), checked on 2026-12-29
 - [Context engineering, by Simon Willison](https://simonwillison.net/2025/Jun/27/context-engineering/), checked on 2026-12-29

@@ -14,7 +14,7 @@ text, how to add examples and permanent rules, and how to test the result.
 5. Test a prompt on real cases, and improve it
 
 > [!NOTE]
-> The images of OpenCode come from real sessions of 29 December 2026. The model is Qwen3.5 2B, a small model that runs on our own computer.
+> The animations of OpenCode are recordings of real sessions, on 30 December 2026. Only the waiting time is shorter. The model is Qwen3.5 2B, a small model that runs on our own computer.
 
 ## Before you start
 
@@ -182,8 +182,7 @@ information.
 
 <div align="center">
 
-![A real session of OpenCode. We ask the model to classify a note about a voice recording. It answers with a long text: a category, a subject, a specific issue, an interpretation](../../docs/images/03-prompt-engineering/opencode-no-example.svg#gh-light-mode-only)
-![A real session of OpenCode. We ask the model to classify a note about a voice recording. It answers with a long text: a category, a subject, a specific issue, an interpretation](../../docs/images/03-prompt-engineering/opencode-no-example-dark.svg#gh-dark-mode-only)
+![A real session of OpenCode. We ask the model to classify a note about a voice recording. It writes a long text: a classification, noise floor or interference, then its reasoning and some advice](../../docs/images/03-prompt-engineering/opencode-no-example.gif)
 
 </div>
 
@@ -197,8 +196,7 @@ We now show four notes with the expected answer, then the note to classify.
 
 <div align="center">
 
-![The same model receives four notes with their answer, such as hum, low frequency. For the last note, it answers: hiss, high frequency](../../docs/images/03-prompt-engineering/opencode-examples.svg#gh-light-mode-only)
-![The same model receives four notes with their answer, such as hum, low frequency. For the last note, it answers: hiss, high frequency](../../docs/images/03-prompt-engineering/opencode-examples-dark.svg#gh-dark-mode-only)
+![The same model receives four notes with their answer, such as hum, low frequency. For the last note, it answers: hiss, high frequency](../../docs/images/03-prompt-engineering/opencode-examples.gif)
 
 </div>
 
@@ -272,8 +270,7 @@ This is the answer in OpenCode:
 
 <div align="center">
 
-![A real session of OpenCode with the system prompt. The model gives the rule in two sentences, but it also gives the final value, 8 kHz](../../docs/images/03-prompt-engineering/opencode-system-prompt.svg#gh-light-mode-only)
-![A real session of OpenCode with the system prompt. The model gives the rule in two sentences, but it also gives the final value, 8 kHz](../../docs/images/03-prompt-engineering/opencode-system-prompt-dark.svg#gh-dark-mode-only)
+![A real session of OpenCode with the system prompt. The model gives the rule in two sentences, but it also gives the final value, 8 kHz](../../docs/images/03-prompt-engineering/opencode-system-prompt.gif)
 
 </div>
 
@@ -473,7 +470,8 @@ To practise, do the [lab](lab/README.md). The next lesson, [What is an agent?](.
 
 ## Sources
 
-All the links were checked on 2026-12-29. The images and the numbers about our sessions come from OpenCode 2.7.0, on the same day.
+All the links were checked on 2026-12-29. The numbers about our sessions come from OpenCode 2.7.0, on
+the same day, and the animations from 30 December 2026.
 
 - [The Prompt Report, by Schulhoff et al.](https://arxiv.org/pdf/2406.06608v5), checked on 2026-12-29
 - [Prompting best practices, by Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct), checked on 2026-12-29
