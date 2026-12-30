@@ -1,10 +1,10 @@
 <h1><img alt="What is AI?" src="../../docs/images/01-0-what-is-ai/header.svg" width="100%"></h1>
 
-**What is artificial intelligence, and where do LLMs fit within it?**
+**What is artificial intelligence, and what do we use it for?**
 
-Artificial intelligence (AI) is much `older` and much `larger` than LLMs.
-This lesson defines AI and its main fields, then explains how a program learns from data.
-It ends with the choice of a type of AI for a task, and a short history.
+This course is about **large language models** (LLMs): programs that learned from a very large amount of text, and that can read 
+and write text. The next lesson explains how they work. This lesson starts with the field that they belong to, 
+**artificial intelligence** (AI).
 
 ## What you will learn
 
@@ -23,12 +23,12 @@ Nothing. You can start here.
 
 ## What is AI?
 
-AI is the field that makes programs able to do tasks that we associate with human intelligence. It contains several fields, one inside 
-the other, and LLMs are one of the smallest.
+AI contains several fields, one inside the other. LLMs are one of the smallest, and many other types of AI are already part of our 
+daily life.
 
 ### Definition
 
-**Artificial intelligence** (AI) is any program that performs a task associated with `human intelligence`, such as playing chess, 
+**Artificial intelligence** is any program that performs a task associated with `human intelligence`, such as playing chess, 
 recognizing a voice or translating a text.
 
 This definition describes the `task`, and not the method. A program that follows rules written by a person can be AI, even if it learns 
@@ -36,33 +36,182 @@ nothing.
 
 ### The fields of AI
 
-In the diagram, each field contains the next one, with an example on the right.
+In the diagram, each field contains the next one, with examples on the right.
 
 <div align="center">
 
-![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../docs/images/01-0-what-is-ai/ai-family.svg#gh-light-mode-only)
-![Four boxes, one inside the other: artificial intelligence, machine learning, deep learning, and large language models](../../docs/images/01-0-what-is-ai/ai-family-dark.svg#gh-dark-mode-only)
+![Four boxes, one inside the other: artificial intelligence, with chess and route planning; machine learning, with spam filters and film suggestions; deep learning, with driverless cars and AlphaFold; and large language models, with GPT, Claude, Gemini and Mistral](../../docs/images/01-0-what-is-ai/ai-family.svg#gh-light-mode-only)
+![Four boxes, one inside the other: artificial intelligence, with chess and route planning; machine learning, with spam filters and film suggestions; deep learning, with driverless cars and AlphaFold; and large language models, with GPT, Claude, Gemini and Mistral](../../docs/images/01-0-what-is-ai/ai-family-dark.svg#gh-dark-mode-only)
 
 </div>
 
-- **Artificial intelligence**: any program that performs a task associated with human intelligence.
 - **Machine learning**: the program learns from `data`, instead of following `rules written by hand`.
 - **Deep learning**: machine learning with **neural networks** that have many layers. A neural network is made of many small connected 
   calculations.
-- **Large language models** (LLMs): deep networks trained on very `large amounts of text`.
+- **Large language models**: deep networks trained on text.
 
-An LLM is therefore AI, but most types of AI are not LLMs.
+### AI in our daily life
+
+Most people used AI every day long before ChatGPT. The table gives examples from each field.
+
+<table>
+  <tr>
+    <th align="left" width="170">Field</th>
+    <th align="left" width="250">Example</th>
+    <th align="left" width="580">What it changed</th>
+  </tr>
+  <tr>
+    <td>AI without learning</td>
+    <td>Route planning</td>
+    <td>The <b>A*</b> algorithm was created for Shakey, a robot that had to avoid obstacles. The same algorithm is used today to find driving directions.</td>
+  </tr>
+  <tr>
+    <td>AI without learning</td>
+    <td>Chess</td>
+    <td>In 1997, <code>Deep Blue</code> beat the world champion by calculation.</td>
+  </tr>
+  <tr>
+    <td>Machine learning</td>
+    <td>Spam filter</td>
+    <td>Gmail blocks more than 99.9% of spam and dangerous messages, according to Google.</td>
+  </tr>
+  <tr>
+    <td>Machine learning</td>
+    <td>Film suggestions</td>
+    <td>Netflix chooses what to show to each person. With a simple list of popular titles, people would watch about 12% less, according to a study.</td>
+  </tr>
+  <tr>
+    <td>Deep learning</td>
+    <td>Reading checks</td>
+    <td>In the 1990s, banks started to use neural networks to read handwritten amounts. One of these systems read about 10% of the checks in the United States.</td>
+  </tr>
+  <tr>
+    <td>Deep learning</td>
+    <td>Biology</td>
+    <td><code>AlphaFold</code> predicts the 3D shape of proteins, the molecules that do most of the work in our cells. Finding one shape used to take months or years. More than 200 million are now available for free.</td>
+  </tr>
+  <tr>
+    <td>Deep learning</td>
+    <td>Medicine</td>
+    <td>In a Swedish trial with 106,000 women, AI helped radiologists to find breast cancer. They had 44% fewer images to read, and fewer cancers were missed.</td>
+  </tr>
+  <tr>
+    <td>Deep learning</td>
+    <td>Weather</td>
+    <td>Since 2025, the European weather center also makes forecasts with a neural network. A forecast needs about 1,000 times less energy than with the equations of physics.</td>
+  </tr>
+  <tr>
+    <td>Deep learning</td>
+    <td>Driverless cars</td>
+    <td>In December 2026, Waymo gives more than 925,000 rides per week without a driver, in 15 cities of the United States.</td>
+  </tr>
+  <tr>
+    <td>LLM</td>
+    <td>Help for blind people</td>
+    <td>The application Be My Eyes describes a photo, reads a menu or the number of a bus, and answers questions.</td>
+  </tr>
+</table>
+
+The first two photos show AI without learning, and the last two show deep learning.
+
+<table>
+  <tr>
+    <td align="center" width="500"><img alt="Shakey, a robot on wheels with a camera on top. Labels show its antenna, camera, range finder and bump detector" src="../../docs/images/01-0-what-is-ai/photos/shakey.jpg" width="260"><br><b>Route planning</b>: the robot Shakey, in 1972</td>
+    <td align="center" width="500"><img alt="A tall black computer cabinet of the Deep Blue type, in a museum" src="../../docs/images/01-0-what-is-ai/photos/deep-blue.jpg" width="260"><br><b>Chess</b>: a computer of the Deep Blue type</td>
+  </tr>
+  <tr>
+    <td align="center" width="500"><img alt="A white Waymo car with sensors on its roof, in a street of San Francisco" src="../../docs/images/01-0-what-is-ai/photos/waymo.jpg" width="440"><br><b>Driverless cars</b>: a Waymo car in San Francisco</td>
+    <td align="center" width="500"><img alt="A radiologist looks at medical images on several screens" src="../../docs/images/01-0-what-is-ai/photos/radiologist.jpg" width="440"><br><b>Medicine</b>: a radiologist reads images on a screen</td>
+  </tr>
+</table>
+
+Photos, resized or cropped: [Shakey](https://commons.wikimedia.org/wiki/File:SRI_Shakey_with_callouts.jpg) by SRI International, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/);
+[Deep Blue](https://commons.wikimedia.org/wiki/File:Deep_Blue.jpg) by James the photographer, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/);
+[Waymo](https://commons.wikimedia.org/wiki/File:Waymo_Jaguar_I-Pace_in_San_Francisco_2023_dllu.jpg) by Dllu, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
+[radiologist](https://commons.wikimedia.org/wiki/File:Radiologist_in_San_Diego_CA_2010.jpg) by Zackstarr, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+> [!NOTE]
+> These numbers often come from the company that sells the product. A result in one trial or in one city is also not a proof for every case.
 
 ### Generative AI
 
-**Generative AI** is the part of AI that creates content, such as text, images, sound or video. LLMs are the type of generative AI dedicated 
-to `text`.
+**Generative AI** is the part of AI that creates content. The other types of AI analyze: they give a label, a number or a decision.
 
-> For example, a program that detects a fault in the sound of a motor creates nothing: it is not generative AI. An LLM that 
-> writes the report about this fault is generative AI.
+<div align="center">
 
-Images are often created by another type of network, called a **diffusion model**. It starts from random noise, and removes 
-a part of the noise at each step, until an image appears ([Ho et al., 2020](https://arxiv.org/abs/2006.11239)).
+![Two uses of a model. Analyze: an X-ray image enters a model, which gives a label, cancer: yes or no. Create: the request to write a report enters a generative model, which gives a new report](../../docs/images/01-0-what-is-ai/analyze-or-create.svg#gh-light-mode-only)
+![Two uses of a model. Analyze: an X-ray image enters a model, which gives a label, cancer: yes or no. Create: the request to write a report enters a generative model, which gives a new report](../../docs/images/01-0-what-is-ai/analyze-or-create-dark.svg#gh-dark-mode-only)
+
+</div>
+
+LLMs are the type of generative AI dedicated to `text`, but the same idea works for other contents.
+
+<table>
+  <tr>
+    <th align="left" width="150">Content</th>
+    <th align="left" width="850">Example</th>
+  </tr>
+  <tr>
+    <td>Text</td>
+    <td>An assistant listens to a medical visit and writes the notes of the doctor. In a trial with 238 doctors, one tool reduced the writing time by 9.5%, and another one made no clear difference. The doctor must still correct the notes.</td>
+  </tr>
+  <tr>
+    <td>Code</td>
+    <td>A programmer describes a function in English, and an LLM writes it with its tests.</td>
+  </tr>
+  <tr>
+    <td>Image</td>
+    <td>In Photoshop, we select a part of a photo and describe what we want there. The program adds or replaces the object.</td>
+  </tr>
+  <tr>
+    <td>Voice</td>
+    <td>A person who loses their voice because of a disease can speak with a copy of it, made from old recordings.</td>
+  </tr>
+  <tr>
+    <td>Molecule</td>
+    <td><code>Rentosertib</code>, a medicine for a serious lung disease, was designed with generative AI. A first trial with 71 patients gave encouraging results, but larger trials are needed.</td>
+  </tr>
+</table>
+
+Images are often created by a **diffusion model**. It starts from random noise, and removes a part of the noise at each step, until an image 
+appears ([Ho et al., 2020](https://arxiv.org/abs/2006.11239)).
+
+> [!WARNING]
+> A generative model produces content that is `plausible`, and not always true. The same tools can also copy a voice or a face without
+> permission.
+
+### The harness and the clients
+
+An LLM alone only receives text and writes text. It cannot open a file, search the web or remember yesterday's conversation. The software 
+around the model that does this work is called the **harness**. It gives the right information to the model, runs the actions that the model 
+asks for, and can refuse a dangerous one.
+
+> For example, we ask for a report on the vibrations of a motor. The model alone can only explain how to write it. With a harness, it 
+> reads the recordings, writes the report in a file, and corrects it after a check.
+
+The harness matters as much as the choice of the model. In a study of 2026, three models solved the same 100 programming tasks with three 
+harnesses. Changing the harness moved the score by 8.5 to 13 points, and changing the model by 2.5 to 5 points 
+([The Scaffold Effect, 2026](https://arxiv.org/html/2605.23950)).
+
+We never use a model directly, but through a **client**: the application that contains the interface and the harness. There are many of them, and the diagram shows
+some examples from December 2026.
+
+<div align="center">
+
+![A client contains an interface and a harness. Four groups of clients. Chat assistants: ChatGPT, Claude, Gemini, Mistral Vibe. Agents of model providers: Claude Code, Codex, Antigravity, Mistral Vibe. Chat with local models: LM Studio, Open WebUI. Agents for many models: OpenCode, Hermes Agent, goose, GitHub Copilot. The client sends the context to a model, which returns an answer or an action](../../docs/images/01-0-what-is-ai/clients.svg#gh-light-mode-only)
+![A client contains an interface and a harness. Four groups of clients. Chat assistants: ChatGPT, Claude, Gemini, Mistral Vibe. Agents of model providers: Claude Code, Codex, Antigravity, Mistral Vibe. Chat with local models: LM Studio, Open WebUI. Agents for many models: OpenCode, Hermes Agent, goose, GitHub Copilot. The client sends the context to a model, which returns an answer or an action](../../docs/images/01-0-what-is-ai/clients-dark.svg#gh-dark-mode-only)
+
+</div>
+
+- **Chat assistants**: we ask a question, and read the answer. Mistral Vibe, which replaces Le Chat, is in two groups, because it also has a mode for 
+  code.
+- **Agents of model providers**: they read files and run commands. The provider makes both the model and the client.
+- **Chat with local models**: the model can run on our own computer. Open WebUI also connects to online models.
+- **Agents for many models**: we choose the model. OpenCode, Hermes Agent and goose are open source. Hermes Agent, by Nous Research, also keeps a memory between 
+  sessions, and we can talk to it from Telegram or Slack.
+
+This list changes quickly: in 2026, Antigravity replaced Gemini CLI for individual users, and Cursor became Grok Build. 
+[Lesson 7](../07-what-is-a-harness/README.md) explains the harness in detail.
 
 ### Narrow AI and general AI
 
@@ -70,12 +219,8 @@ a part of the noise at each step, until an image appears ([Ho et al., 2020](http
 that can do most intellectual tasks as well as a person.
 
 An LLM is between the two. It works on many subjects, but it still fails on tasks that are simple for a person. Researchers do not 
-agree on one definition of AGI, so they do not agree on how close we are 
-([Morris et al., 2023](https://arxiv.org/html/2311.02462v3)).
-
-> [!NOTE]
-> When a company announces AGI, we first look at its definition. The same model can be "general" with one definition, and
-> not with another.
+agree on one definition of AGI ([Morris et al., 2023](https://arxiv.org/html/2311.02462v3)). When a company announces AGI, we first look 
+at its definition.
 
 > [!TIP]
 > **Go further**
@@ -90,8 +235,7 @@ agree on one definition of AGI, so they do not agree on how close we are
 
 ## How does a program learn from data?
 
-A person gives examples to the program, and an algorithm adjusts a model until its answers are close to the expected ones. We then test the 
-model on examples that it has never seen.
+An algorithm adjusts a model with examples, until its answers are close to the expected ones. We then test the model on new examples.
 
 ### Rules or learning
 
@@ -114,7 +258,7 @@ Learning is useful when nobody can write all the rules. However, the model `depe
 
 ### Four ways to learn
 
-In machine learning, there are four main ways to learn. The difference is the information that the program receives.
+The four main ways to learn differ by the information that the program receives.
 
 <table>
   <tr>
@@ -144,13 +288,12 @@ In machine learning, there are four main ways to learn. The difference is the in
   </tr>
 </table>
 
-The training of an LLM combines several of them. It starts with self-supervised learning on a very large amount of text. 
-Then come examples of good answers, which is supervised learning, and often reinforcement learning. The next lesson explains these stages in
+The training of an LLM combines several of them, as the next lesson explains in 
 [How is an LLM trained?](../01-1-what-is-an-llm/README.md#how-is-an-llm-trained)
 
 ### Training, test and use
 
-A good result on known examples proves nothing. We must know if the model works on `new examples`, so we keep some of them for a test.
+A good result on known examples proves nothing. We therefore keep some examples for a test.
 
 <div align="center">
 
@@ -161,7 +304,7 @@ A good result on known examples proves nothing. We must know if the model works 
 
 1. **Examples**: we divide them into two groups before we start.
 2. **Training**: the model adjusts itself with the first group.
-3. **Test**: the model answers on the second group, which it has never seen. We compare its answers with the correct ones.
+3. **Test**: the model answers on the second group. We compare its answers with the correct ones.
 4. **Use**: if the score is good enough, we use the model on real cases. This step is called **inference**.
 
 When a model learns its examples by heart, it succeeds in training and fails on new cases. This is called **overfitting** 
@@ -182,12 +325,11 @@ When a model learns its examples by heart, it succeeds in training and fails on 
 
 ## Which type of AI fits a task?
 
-The type depends on the data and on the result that we need. An LLM is a good choice for text, but not for every problem.
+The type depends on the data and on the result that we need. An LLM is a good choice for text, but often not for the rest.
 
 ### When another type of AI is better
 
-An LLM is not the best solution for every problem. Many uses of AI in companies existed before LLMs, and do not need one 
-([IBM](https://www.ibm.com/fr-fr/think/topics/artificial-intelligence)). The table gives four tasks in a factory. 
+The table gives four tasks in a factory. 
 The **frequency** of a hum is its number of vibrations per second, and a **filter** can reduce one frequency.
 
 <table>
@@ -243,52 +385,43 @@ The diagram gives three questions to ask, in this order.
 
 ## How did AI develop?
 
-AI started in the 1950s. Learning from data became the main method much later, when enough data and computing power were available.
+AI started in the 1950s. Learning from data became the main method much later.
 
 ### A short history of AI
 
-AI is much older than LLMs. Its history alternates between two ideas: write the rules by hand, or learn from data. The table gives 
-seven dates.
+The history of AI alternates between two ideas: write the rules by hand, or learn from data. The timeline gives eight dates. The space 
+between two dates is not proportional to the time.
 
-<table>
-  <tr>
-    <th align="left" width="130">Date</th>
-    <th align="left" width="870">What happened</th>
-  </tr>
-  <tr>
-    <td>1950</td>
-    <td>Alan Turing asks if a machine can think. He proposes a test: can a person distinguish the answers of a machine from those of a human?</td>
-  </tr>
-  <tr>
-    <td>1955</td>
-    <td>John McCarthy and three other researchers use the term <code>artificial intelligence</code>, in the proposal for a summer project at Dartmouth College. The project of 1956 opens the field.</td>
-  </tr>
-  <tr>
-    <td>1958</td>
-    <td>Frank Rosenblatt presents the <code>perceptron</code>, an early neural network. It learns to tell if a card is marked on the left or on the right.</td>
-  </tr>
-  <tr>
-    <td>1969</td>
-    <td>The book <i>Perceptrons</i>, by Marvin Minsky and Seymour Papert, criticizes this approach. Interest in neural networks falls.</td>
-  </tr>
-  <tr>
-    <td>1997</td>
-    <td><code>Deep Blue</code>, by IBM, beats the chess champion Garry Kasparov. It does not learn from data: it calculates 200 million positions per second.</td>
-  </tr>
-  <tr>
-    <td>2012</td>
-    <td>A deep neural network, later called <code>AlexNet</code>, classifies photos into 1,000 categories, with far fewer errors than the earlier methods.</td>
-  </tr>
-  <tr>
-    <td>2016</td>
-    <td><code>AlphaGo</code>, by Google DeepMind, beats the Go champion Lee Sedol. It learned from human games, then by playing against itself.</td>
-  </tr>
-</table>
+<div align="center">
+
+![Timeline of AI in eight dates. 1950: Turing asks if a machine can think. 1956: Dartmouth, AI becomes a field. 1958: the perceptron, an early neural network. 1969: criticism, interest falls. 1997: Deep Blue wins at chess, without learning. 2012: AlexNet sorts photos. 2016: AlphaGo wins at Go. 2022: ChatGPT, LLMs spread](../../docs/images/01-0-what-is-ai/history.svg#gh-light-mode-only)
+![Timeline of AI in eight dates. 1950: Turing asks if a machine can think. 1956: Dartmouth, AI becomes a field. 1958: the perceptron, an early neural network. 1969: criticism, interest falls. 1997: Deep Blue wins at chess, without learning. 2012: AlexNet sorts photos. 2016: AlphaGo wins at Go. 2022: ChatGPT, LLMs spread](../../docs/images/01-0-what-is-ai/history-dark.svg#gh-dark-mode-only)
+
+</div>
+
+- **1950, Turing**: Alan Turing proposes a test. Can a person distinguish the answers of a machine from those of a human?
+- **1956, Dartmouth**: a summer project opens the field. John McCarthy and three other researchers wrote the term 
+  `artificial intelligence` in its proposal, in 1955.
+- **1958, perceptron**: this early neural network, by Frank Rosenblatt, learns to tell if a card is marked on the left or on the right.
+- **1969, criticism**: the book *Perceptrons*, by Marvin Minsky and Seymour Papert, shows the limits of this approach.
+- **1997, Deep Blue**: the computer of IBM beats the chess champion Garry Kasparov. It calculates 200 million positions per second.
+- **2012, AlexNet**: a deep neural network classifies photos into 1,000 categories, with far fewer errors than the earlier methods.
+- **2016, AlphaGo**: the program of Google DeepMind beats the Go champion Lee Sedol. It learned from human games, then by playing against 
+  itself.
+- **2022, ChatGPT**: LLMs reach the general public. The next lesson gives [their history](../01-1-what-is-an-llm/README.md#a-short-history-of-llms).
+
+The photo shows the Mark I Perceptron, a machine built from the idea of 1958. It learned to recognize letters.
+
+<div align="center">
+
+<img alt="A man works on the Mark I Perceptron, a large machine with two lamps that light a card with the letter C" src="../../docs/images/01-0-what-is-ai/photos/perceptron.jpg" width="440">
+
+</div>
+
+Photo: [Mark I Perceptron](https://commons.wikimedia.org/wiki/File:330-PSA-80-60_(USN_710739)_(20897323365).jpg), National Museum of the U.S. Navy, public domain.
 
 The networks of 2012 used old ideas. Two things had changed: much more data, and GPUs to calculate faster 
 (see [CPU and GPU](../01-2-run-and-choose-an-llm/README.md#cpu-and-gpu)).
-
-The next step is the LLM. The next lesson gives [its history](../01-1-what-is-an-llm/README.md#a-short-history-of-llms), from 2017 to today.
 
 > [!TIP]
 > **Go further**
@@ -303,10 +436,10 @@ The next step is the LLM. The next lesson gives [its history](../01-1-what-is-an
 ## Key points
 
 - AI is any program that performs a task associated with human intelligence. LLMs are a small part of it.
+- Generative AI creates content. A client adds a harness to the model, so that the model can act.
 - In machine learning, the behavior of the program comes from examples, and not from rules written by hand.
 - We test a model on examples that it has never seen.
 - For an exact rule, numbers or images, another solution is often better than an LLM.
-- The main ideas are old. Data and computing power made them useful.
 
 The next lesson, [What is an LLM?](../01-1-what-is-an-llm/README.md), explains how a large language model works.
 
@@ -326,3 +459,28 @@ The next lesson, [What is an LLM?](../01-1-what-is-an-llm/README.md), explains h
 - [Overfitting, by Google](https://developers.google.com/machine-learning/crash-course/overfitting/overfitting?hl=en), checked on 2026-12-29
 - [What is Machine Learning?, by Google](https://developers.google.com/machine-learning/intro-to-ml/what-is-ml), checked on 2026-12-29
 - [Artificial Intelligence, by the Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/artificial-intelligence/), checked on 2026-12-29
+- [Shakey and the A* algorithm, by the Computer History Museum](https://www.computerhistory.org/revolution/artificial-intelligence-robotics/13/289), checked on 2026-12-30
+- [Gmail's spam filters, by Google](https://workspace.google.com/blog/identity-and-security/an-overview-of-gmails-spam-filters), checked on 2026-12-30
+- [Study of the recommendations of Netflix](https://arxiv.org/abs/2511.07280), checked on 2026-12-30
+- [Neural networks that read checks, by Yann LeCun](http://yann.lecun.com/), checked on 2026-12-30
+- [AlphaFold: 200 million structures, by EMBL-EBI](https://www.ebi.ac.uk/about/news/technology-and-innovation/alphafold-200-million/), checked on 2026-12-30
+- [AlphaFold, by Google DeepMind](https://deepmind.google/discover/blog/alphafold-reveals-the-structure-of-the-protein-universe/), checked on 2026-12-30
+- [AI in breast cancer screening, by Lund University](https://www.lunduniversity.lu.se/article/ai-support-breast-cancer-screening-fewer-missed-cancer-cases), checked on 2026-12-30
+- [AI weather forecasts, by ECMWF](https://www.ecmwf.int/en/about/media-centre/news/2025/ecmwfs-ai-forecasts-become-operational), checked on 2026-12-30
+- [2026 year in review, by Waymo](https://waymo.com/blog/2026/12/2026-year-in-review/), checked on 2026-12-30
+- [Be My AI, by Be My Eyes](https://www.bemyeyes.com/?p=6455), checked on 2026-12-30
+- [Trial of AI assistants for medical notes](https://pubmed.ncbi.nlm.nih.gov/41497288/), checked on 2026-12-30
+- [Generative Fill in Photoshop, by Adobe](https://blog.adobe.com/en/publish/2023/05/23/future-of-photoshop-powered-by-adobe-firefly), checked on 2026-12-30
+- [Voices for people with ALS, by ElevenLabs](https://elevenlabs.io/blog/impact-program-announcement), checked on 2026-12-30
+- [Trial of rentosertib, by Insilico Medicine](https://www.eurekalert.org/news-releases/1086096), checked on 2026-12-30
+- [The Scaffold Effect in Coding Agents](https://arxiv.org/html/2605.23950), checked on 2026-12-30
+- [Mistral Vibe, by Mistral AI](https://mistral.ai/products/vibe/code/), checked on 2026-12-30
+- [OpenCode](https://opencode.ai/en), checked on 2026-12-30
+- [Hermes Agent, by Nous Research](https://hermesagent.com/docs), checked on 2026-12-30
+- [goose, by the Linux Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation), checked on 2026-12-30
+- [Models in GitHub Copilot](https://docs.github.com/en/copilot/reference/ai-models/supported-models), checked on 2026-12-30
+- [Antigravity, by Google](https://cloud.google.com/blog/topics/developers-practitioners/choosing-your-surface-antigravity-20-antigravity-cli-antigravity-ide-or-antigravity-sdk), checked on 2026-12-30
+- [From Gemini CLI to Antigravity CLI, by Google](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/), checked on 2026-12-30
+- [Cursor becomes Grok Build, by Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/cursor-name-gone-spacex-just-180245367.html), checked on 2026-12-30
+- [LM Studio](https://www.lmstudio.ai/docs), checked on 2026-12-30
+- [Open WebUI](https://docs.openwebui.com/alternatives/lm-studio.md), checked on 2026-12-30

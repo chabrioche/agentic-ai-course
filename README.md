@@ -41,7 +41,7 @@ This repository gathers learning materials to help you:
   <tr>
     <td width="80"><img alt="Lesson 1.0" src="docs/images/readme/lesson-1-0.svg" width="80"></td>
     <td><b><a href="courses/01-0-what-is-ai/README.md">What is AI?</a></b></td>
-    <td>What is artificial intelligence, and where do LLMs fit within it?</td>
+    <td>What is artificial intelligence, and what do we use it for?</td>
   </tr>
   <tr>
     <td width="80"><img alt="Lesson 1.1" src="docs/images/readme/lesson-1-1.svg" width="80"></td>
