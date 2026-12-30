@@ -101,20 +101,6 @@ Start with the **[preface](courses/00-preface/README.md)**: how to use AI as an 
 
 AI changes quickly. The **[AI news](ai-news/README.md)** folder contains short notes about what is new, added from time to time.
 
-## What you will find
-
-Each topic has its own folder in [`courses/`](courses), with the same content:
-
-- **`README.md`**: the lesson, which you can read directly on GitHub.
-- **`slides/`**: the slides.
-- **`handout.pdf`**: the lesson as a PDF, to print or read offline.
-- **`code/`**: ready-to-use code, when the topic needs it.
-- **`lab/`**: hands-on work, with instructions (also as a PDF), files to start from, and a solution when the
-  lab needs one.
-
-All the lessons are ready. The first topic has three lessons: 1.0 presents AI, 1.1 explains how an LLM works, and 1.2 explains
-how to run and choose one. Each lesson has a lab, in its `lab/` folder. A lab uses a small model on your own computer, in OpenCode.
-
 ## License
 
 - **Lessons, slides, PDFs, images and other text**: [CC BY 4.0](LICENSE). You can share and adapt them, even for
