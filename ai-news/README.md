@@ -45,14 +45,14 @@ To add a note:
     <td>A world model proposes the actions directly, but it was tested on simple tasks.</td>
   </tr>
   <tr>
-    <td>2026-12-23</td>
-    <td><a href="2026/12/2026-12-23-mv-jepa-change-of-view.md">MV-JEPA shows that a change of view can block a world model</a></td>
-    <td>If the camera or the background changes, a recent model succeeds in only 1.2% of the trials.</td>
-  </tr>
-  <tr>
     <td>2026-12-24</td>
     <td><a href="2026/12/2026-12-24-sustainable-ai-certification.md">A French certification for sustainable AI projects</a></td>
     <td>From January 2027, the Lucie agency will evaluate the purpose of an AI project.</td>
+  </tr>
+  <tr>
+    <td>2026-12-23</td>
+    <td><a href="2026/12/2026-12-23-mv-jepa-change-of-view.md">MV-JEPA shows that a change of view can block a world model</a></td>
+    <td>If the camera or the background changes, a recent model succeeds in only 1.2% of the trials.</td>
   </tr>
   <tr>
     <td>2026-12-22</td>
