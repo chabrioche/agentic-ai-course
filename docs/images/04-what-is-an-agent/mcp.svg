@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="304" viewBox="-48 -48 1232 520" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <rect class="back" x="-46" y="-46" width="1228" height="516" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="340" viewBox="-48 -48 1232 582" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="578" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
   <rect class="box" x="2" y="2" width="478" height="420" fill="#ffffff" stroke="#7b88a3" stroke-width="2"/>
   <text x="241" y="52" font-size="36" font-weight="700">Application</text>
   <rect class="box box-main" x="52" y="90" width="378" height="120" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
@@ -30,4 +30,9 @@
   <text x="622" y="72">2</text>
   <circle class="box" cx="764" cy="2" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="764" y="12">3</text>
+  <path d="M2 444H1134" fill="none" stroke="#c3ccdb" stroke-width="1.5"/>
+  <rect class="box box-main" x="376" y="466" width="40" height="28" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
+  <text x="430" y="490" text-anchor="start">model</text>
+  <rect class="box box-tool" x="558" y="466" width="40" height="28" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
+  <text x="612" y="490" text-anchor="start">MCP server</text>
 </svg>

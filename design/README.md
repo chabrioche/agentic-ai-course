@@ -65,7 +65,7 @@ Rules:
 - A line is 2.5 thick, or 1.5 for a guide line. An arrowhead is the small pointed shape of the example files.
 - For numbers, draw a real chart: an axis with ticks and values, the unit on the axis, and light gray grid lines. Name several
   charts (a), (b), (c). Write a quantity in italic serif, such as *T* or *f*, only if the lesson defines it.
-- Draw it 1136 wide and at most 470 high, plus a margin of 48 on each side, inside the frame. Text is at least 28, and
+- Draw it 1136 wide and at most 470 high, plus a margin of 48 on each side, inside the frame. The key adds about 70 to the height. Text is at least 28, and
   names of boxes are 36. Then set the `width` of the file to 720 and its `height` to match, so that it
   is easy to read on GitHub. All the diagrams have this width. A timeline needs more room: draw it 1480 wide, with text of
   34 ([example](../docs/images/01-1-what-is-an-llm/history.svg)).
@@ -77,7 +77,7 @@ Rules:
   ![Description of the diagram](../../docs/images/NN-topic/name.svg#gh-light-mode-only)
   ![Description of the diagram](../../docs/images/NN-topic/name-dark.svg#gh-dark-mode-only)
 
-  **Figure 1.** What the diagram shows.
+  **Figure 1.** What the diagram shows. How to read it.
 
   </div>
   ```
@@ -92,10 +92,18 @@ Rules:
 - Do not use an `id`, because two diagrams on the same page would share it.
 - Number the parts with small circles, and explain each number in a list under the diagram. A reader must
   understand the diagram without the speaker.
+- Add a key at the bottom of the diagram, under a thin line, when a color, a line style or a symbol has a meaning. For each one, draw a small
+  sample and write 1 to 4 words, such as "model" or "a result". The key is inside the file, so the slides show it too. Examples:
+  [colors](../docs/images/04-what-is-an-agent/agent-loop.svg), [arrows](../docs/images/04-what-is-an-agent/several-agents.svg) and
+  [lines](../docs/images/01-1-what-is-an-llm/neural-network.svg).
+- A diagram needs no key when labels next to the shapes already say everything. If a color has no meaning, do not use it: draw all the boxes in one color.
+- Use one arrow for one meaning. For an exchange, draw two arrows, one in each direction.
+- Give a title to each axis, and to each column if the boxes do not explain themselves.
 - Center the titles and the content of a diagram inside their frame.
 - Describe the diagram in the alt text.
-- In a lesson or a lab, write a caption under the two images, inside the `<div>`: `**Figure 3.** The loop of an agent.` Number the
-  figures in their order in the file. A caption is one short sentence that names what the figure shows. Slides have no caption: the title of the slide names the figure.
+- In a lesson or a lab, write a caption under the two images, inside the `<div>`: `**Figure 3.** The loop of an agent. Steps 2, 3 and 4 repeat until the goal is
+  reached.` Number the figures in their order in the file. The first sentence says what the figure shows, and one or two short sentences say how to read it or
+  what to see. Do not repeat the key. Slides have no caption: the title of the slide names the figure.
 - Diagrams do not move, because moving pictures next to a text are hard to follow.
 
 ## Pictures of OpenCode

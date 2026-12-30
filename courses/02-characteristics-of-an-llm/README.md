@@ -72,7 +72,7 @@ The question of the user is only one part of what the model reads.
 ![The context window contains the instructions, the earlier messages, the documents and the question. The model reads all of it](../../docs/images/02-characteristics-of-an-llm/context-window.svg#gh-light-mode-only)
 ![The context window contains the instructions, the earlier messages, the documents and the question. The model reads all of it](../../docs/images/02-characteristics-of-an-llm/context-window-dark.svg#gh-dark-mode-only)
 
-**Figure 1.** What the context window contains.
+**Figure 1.** What the context window contains. The model reads the four parts together.
 
 </div>
 
@@ -173,7 +173,7 @@ tests. The model receives more text at each request.
 ![Three requests of one agent. The first contains the instructions and the request of the user. The second also contains the action “Read the file” and the file. The third also contains the action “Run the tests” and the test results. The free space becomes smaller each time](../../docs/images/02-characteristics-of-an-llm/context-growth.svg#gh-light-mode-only)
 ![Three requests of one agent. The first contains the instructions and the request of the user. The second also contains the action “Read the file” and the file. The third also contains the action “Run the tests” and the test results. The free space becomes smaller each time](../../docs/images/02-characteristics-of-an-llm/context-growth-dark.svg#gh-dark-mode-only)
 
-**Figure 2.** The context grows with each request of an agent.
+**Figure 2.** The context window of an agent during three requests. Each request contains all the text of the one before.
 
 </div>
 
@@ -203,7 +203,7 @@ A model cannot read more than its window. There are three common solutions:
 ![Before: the window contains the instructions, the old messages and tool results, and the latest messages, and it is almost full. After: it contains the instructions and a short summary, and most of the window is free](../../docs/images/02-characteristics-of-an-llm/compaction.svg#gh-light-mode-only)
 ![Before: the window contains the instructions, the old messages and tool results, and the latest messages, and it is almost full. After: it contains the instructions and a short summary, and most of the window is free](../../docs/images/02-characteristics-of-an-llm/compaction-dark.svg#gh-dark-mode-only)
 
-**Figure 3.** Compaction replaces the conversation with a summary.
+**Figure 3.** The context window before and after compaction. A short summary takes the place of a long conversation.
 
 </div>
 
@@ -307,7 +307,7 @@ three cases.
 ![Three cases enter the model. A fact in the context, such as a value in the datasheet, gives a usually correct answer. A fact that is frequent in training, such as the unit of frequency, also does. A rare or missing fact, such as the birthday of a colleague, brings a risk of hallucination](../../docs/images/02-characteristics-of-an-llm/fact-sources.svg#gh-light-mode-only)
 ![Three cases enter the model. A fact in the context, such as a value in the datasheet, gives a usually correct answer. A fact that is frequent in training, such as the unit of frequency, also does. A rare or missing fact, such as the birthday of a colleague, brings a risk of hallucination](../../docs/images/02-characteristics-of-an-llm/fact-sources-dark.svg#gh-dark-mode-only)
 
-**Figure 4.** Where a fact comes from, and the risk of hallucination.
+**Figure 4.** Three places where a fact can be, and the risk for the answer. Each line is one case.
 
 </div>
 
@@ -366,7 +366,7 @@ The parameters contain nothing about events that happened after the end of the t
 ![A timeline. The training data stops at the knowledge cutoff. Recent facts come after it, and the model does not know them. The question comes today. A source, such as a document or the web, gives the recent facts with the question](../../docs/images/02-characteristics-of-an-llm/knowledge-cutoff.svg#gh-light-mode-only)
 ![A timeline. The training data stops at the knowledge cutoff. Recent facts come after it, and the model does not know them. The question comes today. A source, such as a document or the web, gives the recent facts with the question](../../docs/images/02-characteristics-of-an-llm/knowledge-cutoff-dark.svg#gh-dark-mode-only)
 
-**Figure 5.** The knowledge cutoff, and how a source gives recent facts.
+**Figure 5.** The knowledge cutoff on a time line. The model knows only what is on the left of the dashed line. A source adds the rest.
 
 </div>
 
@@ -503,7 +503,7 @@ An image becomes vectors, as a text does in lesson 1.1.
 ![The image of a measurement report is cut into patches, and each patch becomes a vector. The question becomes tokens, then vectors. All the vectors enter the same model](../../docs/images/02-characteristics-of-an-llm/image-tokens.svg#gh-light-mode-only)
 ![The image of a measurement report is cut into patches, and each patch becomes a vector. The question becomes tokens, then vectors. All the vectors enter the same model](../../docs/images/02-characteristics-of-an-llm/image-tokens-dark.svg#gh-dark-mode-only)
 
-**Figure 6.** An image becomes patches, then vectors.
+**Figure 6.** An image becomes patches, then vectors. The question, at the bottom, also becomes vectors, and the model reads them all together.
 
 </div>
 
@@ -541,7 +541,7 @@ special program for each type of report. However, a digit that is difficult to r
 ![A scanned report contains a period of 20 ms, and a frequency of 50 Hz with a stain on the 5. The model extracts a frequency of 80 Hz. The check calculates 1 / 20 ms = 50 Hz, which is not equal to 80 Hz](../../docs/images/02-characteristics-of-an-llm/report-check.svg#gh-light-mode-only)
 ![A scanned report contains a period of 20 ms, and a frequency of 50 Hz with a stain on the 5. The model extracts a frequency of 80 Hz. The check calculates 1 / 20 ms = 50 Hz, which is not equal to 80 Hz](../../docs/images/02-characteristics-of-an-llm/report-check-dark.svg#gh-dark-mode-only)
 
-**Figure 7.** A reading error, found by a check.
+**Figure 7.** A reading error, found by a check. The stain hides a digit, the model writes 80 Hz, and a calculation shows that it should be 50 Hz.
 
 </div>
 
@@ -634,7 +634,7 @@ setting, often called the **effort**, which changes `how many tokens` the model 
 ![With a low effort, the model writes one step, then the answer: fast, with fewer tokens. With a high effort, it writes five steps, then the answer: slower, with more tokens](../../docs/images/02-characteristics-of-an-llm/reasoning-effort.svg#gh-light-mode-only)
 ![With a low effort, the model writes one step, then the answer: fast, with fewer tokens. With a high effort, it writes five steps, then the answer: slower, with more tokens](../../docs/images/02-characteristics-of-an-llm/reasoning-effort-dark.svg#gh-dark-mode-only)
 
-**Figure 8.** Low and high reasoning effort.
+**Figure 8.** Low and high reasoning effort. With a high effort, the model writes more steps before the answer.
 
 </div>
 

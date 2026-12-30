@@ -75,7 +75,7 @@ The diagram compares the chatbot with the agent:
 ![Two paths for the same request. Chatbot: the request goes to the model, which gives an answer without access to the files. Agent: the request goes to the model, which exchanges with its tools, the files, and gives a result, the updated file](../../docs/images/04-what-is-an-agent/chatbot-and-agent.svg#gh-light-mode-only)
 ![Two paths for the same request. Chatbot: the request goes to the model, which gives an answer without access to the files. Agent: the request goes to the model, which exchanges with its tools, the files, and gives a result, the updated file](../../docs/images/04-what-is-an-agent/chatbot-and-agent-dark.svg#gh-dark-mode-only)
 
-**Figure 1.** The same request with a chatbot and with an agent.
+**Figure 1.** The same request with a chatbot and with an agent. The difference is at the bottom: the agent uses tools.
 
 </div>
 
@@ -186,7 +186,7 @@ The application around it therefore runs the loop.
 ![The loop of an agent. The user gives a goal. The model decides on an action, the application acts, and the result is observed and added to the context. The model then decides again. When the goal is reached, the model answers](../../docs/images/04-what-is-an-agent/agent-loop.svg#gh-light-mode-only)
 ![The loop of an agent. The user gives a goal. The model decides on an action, the application acts, and the result is observed and added to the context. The model then decides again. When the goal is reached, the model answers](../../docs/images/04-what-is-an-agent/agent-loop-dark.svg#gh-dark-mode-only)
 
-**Figure 2.** The loop of an agent.
+**Figure 2.** The loop of an agent. Steps 2, 3 and 4 repeat until the goal is reached, then the model goes to step 5.
 
 </div>
 
@@ -266,7 +266,7 @@ results. The diagram shows the number of tokens that the model read in the sessi
 ![Tokens that the model reads at each step. Step 1, read filters.txt: 1,308. Step 2, read signals.txt: 1,396. Step 3, edit S-101: 1,515. Step 4, edit S-103: 1,620. Step 5, answer: 1,723. The first 1,308 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../docs/images/04-what-is-an-agent/context-growth.svg#gh-light-mode-only)
 ![Tokens that the model reads at each step. Step 1, read filters.txt: 1,308. Step 2, read signals.txt: 1,396. Step 3, edit S-101: 1,515. Step 4, edit S-103: 1,620. Step 5, answer: 1,723. The first 1,308 tokens are the instructions, the goal and the tools. The rest is added by the steps](../../docs/images/04-what-is-an-agent/context-growth-dark.svg#gh-dark-mode-only)
 
-**Figure 3.** Tokens that the model reads at each step.
+**Figure 3.** Tokens that the model reads at each step. The white part is the same each time, and the gray part grows.
 
 </div>
 
@@ -321,7 +321,7 @@ a lead agent divides the work.
 ![The user gives a goal to a lead agent. The lead agent gives one part of the work to each of three agents: sound, vibration and temperature. Each agent has its own context, and returns only its result](../../docs/images/04-what-is-an-agent/several-agents.svg#gh-light-mode-only)
 ![The user gives a goal to a lead agent. The lead agent gives one part of the work to each of three agents: sound, vibration and temperature. Each agent has its own context, and returns only its result](../../docs/images/04-what-is-an-agent/several-agents-dark.svg#gh-dark-mode-only)
 
-**Figure 4.** A lead agent and three agents.
+**Figure 4.** A lead agent and three agents. Each agent receives one task, and sends back one result.
 
 </div>
 
@@ -364,7 +364,7 @@ which the model asks for a tool.
 ![The path of a tool call. 1: the model sends a tool call to the application. 2: the application runs the action on the software, such as files, web or email. 3: the software returns data to the application. 4: the application gives the result to the model](../../docs/images/04-what-is-an-agent/tool-call.svg#gh-light-mode-only)
 ![The path of a tool call. 1: the model sends a tool call to the application. 2: the application runs the action on the software, such as files, web or email. 3: the software returns data to the application. 4: the application gives the result to the model](../../docs/images/04-what-is-an-agent/tool-call-dark.svg#gh-dark-mode-only)
 
-**Figure 5.** The path of a tool call.
+**Figure 5.** The path of a tool call. The request goes from left to right at the top, and the result comes back at the bottom.
 
 </div>
 
@@ -417,7 +417,7 @@ then works with every compatible application.
 ![An application contains the model. It connects with MCP to three servers: a file server that reads documents, a calendar server that creates meetings, and a signal server that searches recordings. The tools of the servers join the list of the model](../../docs/images/04-what-is-an-agent/mcp.svg#gh-light-mode-only)
 ![An application contains the model. It connects with MCP to three servers: a file server that reads documents, a calendar server that creates meetings, and a signal server that searches recordings. The tools of the servers join the list of the model](../../docs/images/04-what-is-an-agent/mcp-dark.svg#gh-dark-mode-only)
 
-**Figure 6.** An application connected to three MCP servers.
+**Figure 6.** One application connected to three MCP servers. The three connections use the same format of messages.
 
 </div>
 
@@ -525,7 +525,7 @@ Face](https://huggingface.co/docs/smolagents/en/conceptual_guides/intro_agents))
 ![Three questions in order. Does an exact rule exist? If yes, a script, with no LLM. If no: is one answer enough? If yes, a chatbot. If no: are the steps known? If yes, a workflow, with fixed steps. If no, an agent, with limits](../../docs/images/04-what-is-an-agent/simplest-solution.svg#gh-light-mode-only)
 ![Three questions in order. Does an exact rule exist? If yes, a script, with no LLM. If no: is one answer enough? If yes, a chatbot. If no: are the steps known? If yes, a workflow, with fixed steps. If no, an agent, with limits](../../docs/images/04-what-is-an-agent/simplest-solution-dark.svg#gh-dark-mode-only)
 
-**Figure 7.** Three questions to choose the simplest solution.
+**Figure 7.** Three questions to choose the simplest solution. Start on the left, and go down at the first "yes".
 
 </div>
 
@@ -587,7 +587,7 @@ Here, *p* is the probability that one step is correct, and *n* is the number of 
 ![Two curves show the probability that all the steps are correct. With 99% for each step: 90% after 10 steps, 82% after 20 and 61% after 50. With 95% for each step: 60%, 36% and 8%](../../docs/images/04-what-is-an-agent/errors-accumulate.svg#gh-light-mode-only)
 ![Two curves show the probability that all the steps are correct. With 99% for each step: 90% after 10 steps, 82% after 20 and 61% after 50. With 95% for each step: 60%, 36% and 8%](../../docs/images/04-what-is-an-agent/errors-accumulate-dark.svg#gh-dark-mode-only)
 
-**Figure 8.** Probability that all the steps are correct, for two success rates.
+**Figure 8.** Probability that all the steps are correct. A small difference at each step becomes a large one after 50 steps.
 
 </div>
 

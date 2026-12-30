@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="335" viewBox="-48 -48 1232 574" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="372" viewBox="-48 -48 1232 636" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
   <style>
     .diagram { fill: #f0f6fc; }
     .diagram .back { fill: #0d1117; stroke: #3d4861; }
@@ -9,7 +9,7 @@
     .diagram circle.box { stroke: #f0f6fc; }
     .diagram .line { stroke: #f0f6fc; }
   </style>
-  <rect class="back" x="-46" y="-46" width="1228" height="570" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+  <rect class="back" x="-46" y="-46" width="1228" height="632" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
   <text x="2" y="34" text-anchor="start" font-size="36" font-weight="700">Chatbot</text>
   <rect class="box box-you" x="2" y="56" width="250" height="110" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
   <text x="127" y="124" font-size="36" font-weight="700">Request</text>
@@ -34,10 +34,17 @@
   <rect class="box box-tool" x="832" y="268" width="302" height="110" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="983" y="317" font-size="36" font-weight="700">Result</text>
   <text x="983" y="359">updated file</text>
-  <rect class="box" x="392" y="416" width="300" height="60" fill="#ffffff" stroke="#7b88a3" stroke-width="2"/>
+  <rect class="box box-tool" x="392" y="416" width="300" height="60" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="542" y="456" font-weight="700">Tools: files</text>
   <path class="line" d="M482 378V396" fill="none" stroke="#101a33" stroke-width="2.5"/>
   <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(482 414) rotate(90)"/>
   <path class="line" d="M602 416V398" fill="none" stroke="#101a33" stroke-width="2.5"/>
   <path class="arrow" d="M0 0L-22 -7.5L-18 0L-22 7.5Z" transform="translate(602 380) rotate(-90)"/>
+  <path d="M2 498H1134" fill="none" stroke="#c3ccdb" stroke-width="1.5"/>
+  <rect class="box box-you" x="265" y="520" width="40" height="28" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
+  <text x="319" y="544" text-anchor="start">input</text>
+  <rect class="box box-main" x="431" y="520" width="40" height="28" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
+  <text x="485" y="544" text-anchor="start">model</text>
+  <rect class="box box-tool" x="614" y="520" width="40" height="28" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
+  <text x="668" y="544" text-anchor="start">tools and results</text>
 </svg>

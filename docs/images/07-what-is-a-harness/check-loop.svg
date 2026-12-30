@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="224" viewBox="-48 -48 1232 384" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <rect class="back" x="-46" y="-46" width="1228" height="380" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="258" viewBox="-48 -48 1232 442" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="438" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
   <rect class="box box-main" x="2" y="2" width="300" height="196" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
   <text x="152" y="84" font-size="36" font-weight="700">Model</text>
   <text x="152" y="126">changes</text>
@@ -28,4 +28,11 @@
   <text x="372" y="264">fail: error message</text>
   <circle class="box" cx="568" cy="238" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="568" y="248">3</text>
+  <path d="M2 304H1134" fill="none" stroke="#c3ccdb" stroke-width="1.5"/>
+  <rect class="box box-you" x="304" y="326" width="40" height="28" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
+  <text x="358" y="350" text-anchor="start">person</text>
+  <rect class="box box-main" x="496" y="326" width="40" height="28" fill="#c9daf2" stroke="#101a33" stroke-width="2.5"/>
+  <text x="550" y="350" text-anchor="start">model</text>
+  <rect class="box box-tool" x="678" y="326" width="40" height="28" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
+  <text x="732" y="350" text-anchor="start">harness</text>
 </svg>

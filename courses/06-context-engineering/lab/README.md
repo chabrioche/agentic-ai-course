@@ -36,7 +36,7 @@ measurement is a **sample**, and the number of samples per second is the **sampl
 ![The same signal, sampled two times. At 8 kHz, there are few points on the curve: 8,000 values per second. At 32 kHz, there are four times more points: 32,000 values per second](../../../docs/images/06-context-engineering/sampling.svg#gh-light-mode-only)
 ![The same signal, sampled two times. At 8 kHz, there are few points on the curve: 8,000 values per second. At 32 kHz, there are four times more points: 32,000 values per second](../../../docs/images/06-context-engineering/sampling-dark.svg#gh-dark-mode-only)
 
-**Figure 1.** The same signal sampled at 8 kHz and at 32 kHz.
+**Figure 1.** The same signal sampled at 8 kHz and at 32 kHz. With more points, the recording follows the signal more closely.
 
 </div>
 

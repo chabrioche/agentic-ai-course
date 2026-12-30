@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="307" viewBox="-48 -48 1232 526" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
-  <rect class="back" x="-46" y="-46" width="1228" height="522" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" width="720" height="345" viewBox="-48 -48 1232 590" fill="#101a33" font-family="Helvetica, Arial, sans-serif" font-size="28" text-anchor="middle">
+  <rect class="back" x="-46" y="-46" width="1228" height="586" fill="#ffffff" stroke="#c3ccdb" stroke-width="2"/>
   <circle class="box" cx="24" cy="24" r="20" fill="#ffffff" stroke="#101a33" stroke-width="1.5"/>
   <text x="24" y="34">1</text>
   <text x="58" y="36" text-anchor="start" font-size="36" font-weight="700">Before: old results fill the window</text>
@@ -25,4 +25,10 @@
   <rect class="box box-tool" x="476" y="322" width="250" height="90" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
   <text x="601" y="379">Latest result</text>
   <text x="930" y="377">free space</text>
+  <path d="M2 452H1134" fill="none" stroke="#c3ccdb" stroke-width="1.5"/>
+  <text x="166" y="498" text-anchor="start">Outer frame: context window</text>
+  <rect class="box box-you" x="575" y="474" width="40" height="28" fill="#ffffff" stroke="#101a33" stroke-width="2.5"/>
+  <text x="629" y="498" text-anchor="start">stays</text>
+  <rect class="box box-tool" x="746" y="474" width="40" height="28" fill="#edf0f5" stroke="#101a33" stroke-width="2.5"/>
+  <text x="800" y="498" text-anchor="start">from the tools</text>
 </svg>

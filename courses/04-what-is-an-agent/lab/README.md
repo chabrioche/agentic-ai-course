@@ -59,7 +59,7 @@ With a clock of 256 Hz and `WIDTH = 4`, the slow clock has a frequency of 256 / 
 ![Two square signals over time. The clock clk changes fast. The signal slow_clk, the last bit of the counter, changes more slowly: one of its periods lasts several periods of clk](../../../docs/images/04-what-is-an-agent/lab-clock-divider.svg#gh-light-mode-only)
 ![Two square signals over time. The clock clk changes fast. The signal slow_clk, the last bit of the counter, changes more slowly: one of its periods lasts several periods of clk](../../../docs/images/04-what-is-an-agent/lab-clock-divider-dark.svg#gh-dark-mode-only)
 
-**Figure 1.** A clock and the last bit of a 2-bit counter.
+**Figure 1.** A clock and the last bit of a 2-bit counter. During one period of slow_clk, clk has four periods.
 
 </div>
 
