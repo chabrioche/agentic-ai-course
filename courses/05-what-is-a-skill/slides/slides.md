@@ -50,7 +50,7 @@ A **skill** is a folder that contains instructions for one type of task.
 The agent reads the instructions when it needs them, then follows them.
 
 <!--
-A skill does not change the model. The parameters stay the same, and the instructions are only text added to the context window. For example, a model already knows what a measurement report is, but it does not know how our team writes it.
+A skill does not change the model. Its instructions are only text added to the context window. For example, a model already knows what a measurement report is, but it does not know how our team writes it.
 -->
 
 ---

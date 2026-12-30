@@ -48,7 +48,7 @@ We design a system that sends the requests, checks the results and stops.
 - **Loop engineering**: design what starts the agent, checks it and stops it.
 
 <!--
-For example, a developer asks an agent to correct a program. The tests fail, so the developer copies the error message and asks again. After three exchanges, the tests pass. The person only carries messages between the tests and the agent. IBM describes loop engineering as the practice of designing loops that guide agents toward the goals of a user, with little human intervention.
+For example, a developer asks an agent to correct a program. The tests fail, so the developer copies the error message and asks again. After three exchanges, the tests pass. The person only carries messages between the tests and the agent.
 -->
 
 ---
@@ -208,7 +208,7 @@ A loop improves a result only if something recognizes a correct one.
 The agent presents its work as finished. The command counts **38 words**.
 
 <!--
-The file note.txt describes the measurement of a vibration in 123 words. We ask for 30 words or less, with the sampling rate, which is the number of measurements per second, and the frequency of the peak. The agent presents its work as finished, but the command wc counts 38 words. The command uses no model: for the same file, it always gives the same number. A real session with Qwen3.5 2B, a small model that runs on our own computer.
+The file note.txt describes the measurement of a vibration in 123 words. We ask for 30 words or less, with the sampling rate and the frequency of the peak. The agent presents its work as finished, but the command wc counts 38 words. The command uses no model: for the same file, it always gives the same number. A real session with Qwen3.5 2B, a small model that runs on our own computer.
 -->
 
 ---
@@ -222,7 +222,7 @@ The file note.txt describes the measurement of a vibration in 123 words. We ask 
 After one round, the file has **28 words**: the check passes.
 
 <!--
-This is one round of a loop. The file now has 28 words, and the check passes. The agent says "exactly 30 words", which is also wrong. Here, a person starts the command and carries the error. Loop engineering gives these two actions to a system. In another session with the same messages, the second text still had 44 words.
+This is one round of a loop. The file now has 28 words, and the check passes. The agent says "exactly 30 words", which is also wrong. Here, a person carries the error. In another session with the same messages, the second text still had 44 words.
 -->
 
 ---

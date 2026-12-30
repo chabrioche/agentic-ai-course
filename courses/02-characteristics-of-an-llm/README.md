@@ -16,7 +16,7 @@ This lesson presents the characteristics that explain these differences: the `co
 
 ## Before you start
 
-Read this lesson first:
+Read these lessons first:
 
 - [What is an LLM?](../01-1-what-is-an-llm/README.md)
 - [Run and choose an LLM](../01-2-run-and-choose-an-llm/README.md)
@@ -32,13 +32,10 @@ parts of a long text equally well.
 
 ### Parameters and context window
 
-The model uses two sources of information: the knowledge stored in its `parameters`, and the text that it receives with 
-the request. 
+The model uses two sources of information: its `parameters`, and the text that it receives with the request.
 
-The **context window** is the maximum amount of text that the model can use for one request. It is counted in tokens. The 
-answer of the model also takes space in it. The text inside the window is called the **context**.
-
-The table compares the two sources.
+The **context window** is the maximum size of this text. It is counted in tokens, and the answer of the model also takes
+space in it. The text inside the window is called the **context**.
 
 <table>
   <tr>
@@ -61,12 +58,14 @@ The table compares the two sources.
     <td>Approximate, without a source</td>
     <td>The exact text is available</td>
   </tr>
-</table> For example, a model can explain from its parameters what a sampling rate is: the number of measurements of a signal per second. However,
+</table>
+
+> For example, a model can explain from its parameters what a sampling rate is: the number of measurements of a signal per second. However,
 > it can only give the sampling rate of our recording if this value is in the context window.
 
 ### What the context window contains
 
-The question of the user is only one part of what the model reads. The diagram shows the other parts.
+The question of the user is only one part of what the model reads.
 
 <div align="center">
 
@@ -159,14 +158,13 @@ all the available text.
 
 ## What happens in the context when you talk to an agent?
 
-An **agent** is a model that uses tools, in several steps, to reach a goal. The application adds each step to the 
-context, so the context grows even when the user writes nothing. The lesson [What is an agent?](../04-what-is-an-agent/README.md) 
-explains how an agent works. Here, we only look at its context.
+An [**agent**](../04-what-is-an-agent/README.md) is a model that uses tools, in several steps, to reach a goal. The
+application adds each step to the context, so the context grows even when the user writes nothing.
 
 ### The context grows at each step
 
-We ask an agent: "Correct the unit error in the program that filters the signal". The agent reads a file, then runs the tests. The diagram 
-shows what the model receives at each request.
+We ask an agent: "Correct the unit error in the program that filters the signal". The agent reads a file, then runs the
+tests. The model receives more text at each request.
 
 <div align="center">
 
@@ -189,15 +187,12 @@ of the space.
 
 ### When the context window is full
 
-A model cannot read more than its window. The application must therefore choose what to remove. There are three common 
-solutions:
+A model cannot read more than its window. There are three common solutions:
 
 - **Stop**: the request is refused, and the user starts a new conversation.
 - **Forget**: the application removes the oldest messages.
 - **Summarize**: the application asks a model to summarize the conversation, then continues with the summary. This is called 
   **compaction**, and many agents do it automatically.
-
-The diagram shows compaction.
 
 <div align="center">
 
@@ -220,8 +215,7 @@ A summary `loses details`. If an exact value or a rule is only in the conversati
 
 ### What can go wrong in the context
 
-The model has no other view of the situation than its context. If the context is wrong, the answer is often wrong too. The 
-table gives four frequent problems.
+The model has no other view of the situation than its context. The table gives four frequent problems.
 
 <table>
   <tr>
@@ -258,9 +252,9 @@ The model rarely stops to ask. It usually `fills the gap` with a likely assumpti
 > ([Laban et al., 2025](https://arxiv.org/html/2505.06120v1)). The models assumed the missing details too early, and did not
 > correct themselves afterward.
 
-Two habits follow from this. First, give all the important details `at the beginning`. Then, if a conversation goes 
-in a wrong direction, `start a new one` with a complete request, instead of adding corrections. The lesson 
-[What is context engineering?](../06-context-engineering/README.md) gives a complete method to choose what enters the context.
+Two habits follow from this. First, give all the important details `at the beginning`. Then, if a conversation goes in a
+wrong direction, `start a new one` with a complete request, instead of adding corrections. The lesson [What is context
+engineering?](../06-context-engineering/README.md) gives a complete method.
 
 > [!TIP]
 > **Go further**
@@ -287,8 +281,8 @@ to notice, because the text is as fluent as a correct answer.
 
 ### Where the facts come from
 
-A model has no separate list of facts. It finds a fact in its context, or it rebuilds it from its parameters. The diagram 
-shows three cases.
+A model has no separate list of facts. It finds a fact in its context, or it rebuilds it from its parameters. There are
+three cases.
 
 <div align="center">
 
@@ -336,8 +330,7 @@ that guesses gets a better score. The table compares two of its models on diffic
   </tr>
 </table>
 
-The two models give almost the same number of correct answers. However, o4-mini is wrong almost `three times as often`, 
-because it almost never says that it does not know.
+The two models give almost the same number of correct answers, but o4-mini is wrong almost `three times as often`.
 
 > [!NOTE]
 > These questions were chosen to be difficult, so these rates do not describe ordinary use. They show that two models with the 
@@ -345,9 +338,8 @@ because it almost never says that it does not know.
 
 ### Knowledge cutoff
 
-The parameters contain nothing about events that happened after the end of the training data. This date is called the 
-**knowledge cutoff**. More recent information must come from the context window, for example from a document or a web 
-search.
+The parameters contain nothing about events that happened after the end of the training data. This date is called the
+**knowledge cutoff**. More recent information must come from a document or a web search.
 
 > For example, the cutoff that the provider gives is March 2026 for Gemini 4 Neon
 > ([Google](https://deepmind.google/models/model-cards/gemini-4-neon/)), June 2026 for GPT-6.2 Sol
@@ -381,14 +373,14 @@ A neutral question reduces this risk. "What are the risks of this contract?" is 
 
 ### Unreliable explanations
 
-We can ask a model to explain how it found its answer. However, this explanation is also `generated text`. It does not 
-always describe the real computation.
+When a model explains how it found its answer, this explanation is also `generated text`. It does not always describe
+the real computation.
 
 > For example, researchers asked Claude how it added 36 and 59. Claude described the method taught at school, but the
 > analysis of its internal computation showed a different process
 > ([Anthropic, 2025](https://www.anthropic.com/research/tracing-thoughts-language-model)).
 
-A convincing explanation is therefore `not a proof`. We must check the result itself.
+It is therefore `not a proof`, and we must check the result itself.
 
 ### How to reduce the risk
 
@@ -397,10 +389,10 @@ No method removes hallucinations completely. Four habits reduce them
 
 1. **Provide the source** in the context when it exists. Do not rely only on the parameters.
 2. **Allow "I don't know"**: write in the request that the model can say that the information is missing.
-3. **Ask for quotes**: the model must give the exact sentence that supports each statement. We can then find it in the document.
-4. **Verify** the figures, the references, the legal points and the recent facts in an independent source.
-
-The lesson [Recommendations](../09-recommendations/README.md) presents the methods to check a result at work.
+3. **Ask for quotes**: the model must give the exact sentence that supports each statement. We can then find it in the
+   document.
+4. **Verify** the figures, the references, the legal points and the recent facts in an independent source. The lesson
+   [Recommendations](../09-recommendations/README.md) presents the methods.
 
 > [!TIP]
 > **Go further**
@@ -420,10 +412,10 @@ converts each one into vectors, and it can make mistakes when it reads them.
 
 ### Input and output modalities
 
-We must look at the input and the output separately. Many models can `read` images, but fewer can `create` them. The table gives 
-examples from December 2026 ([OpenAI](https://developers.openai.com/api/docs/models), 
-[Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview), 
-[Mistral AI](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/f12dabdc0c1e99e7f7924461a6f308859b05af4d/README.md), 
+Many models can `read` images, but fewer can `create` them. The table gives examples from December 2026
+([OpenAI](https://developers.openai.com/api/docs/models),
+[Anthropic](https://platform.claude.com/docs/en/about-claude/models/overview), [Mistral
+AI](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/f12dabdc0c1e99e7f7924461a6f308859b05af4d/README.md),
 [Google](https://aistudio.google.com/docs/models/gemini-4-neon)).
 
 <table>
@@ -461,8 +453,7 @@ examples from December 2026 ([OpenAI](https://developers.openai.com/api/docs/mod
 
 An application can hide these differences, because it can call several models.
 
-> For example, when a chatbot creates an image, the model that writes the text can ask another model to draw it. The user sees
-> only one conversation.
+> For example, when a chatbot creates an image, the model that writes the text can ask another model to draw it.
 
 > [!NOTE]
 > A PDF is not a modality. For example, the API of Anthropic converts each page into an image, and also extracts its text
@@ -470,7 +461,7 @@ An application can hide these differences, because it can call several models.
 
 ### How an image becomes tokens
 
-In lesson 1.1, a text becomes tokens, then vectors. An image follows a similar path, shown in the diagram.
+An image becomes vectors, as a text does in lesson 1.1.
 
 <div align="center">
 
@@ -482,7 +473,7 @@ In lesson 1.1, a text becomes tokens, then vectors. An image follows a similar p
 1. **Image**: here, the scan of a report, with the curve of a signal.
 2. **Patches**: the image is cut into small squares, called **patches**.
 3. **Vectors**: a neural network converts the patches into vectors, of the same size as the vectors of the text.
-4. **Question**: the text becomes tokens, then vectors, as usual.
+4. **Question**: the text becomes tokens, then vectors.
 5. **Model**: it receives all the vectors together, and writes its answer one token at a time.
 
 The number of tokens depends on the size of the image. For Claude, one patch is a square of 28 pixels 
@@ -557,7 +548,7 @@ planning. These words describe `results`. They do not say that a model thinks as
 
 ### The main capabilities
 
-The table presents four capabilities that are important at work.
+Four capabilities are important at work.
 
 <table>
   <tr>
@@ -589,9 +580,9 @@ The table presents four capabilities that are important at work.
 
 A model can be strong in one capability and weak in another. An agent needs all four, because it works in several steps.
 
-> For example, a 2025 test asked 20 models to write a report that respects many simple instructions at the same time. With 500
-> instructions, the best models respected only 68% of them
-> ([Jaroslawicz et al., 2025](https://arxiv.org/abs/2507.11538)). A long list of rules is therefore not always followed.
+> For example, a 2025 test asked 20 models to write a report that respects many simple instructions at the same time.
+> With 500 instructions, the best models respected only 68% of them ([Jaroslawicz et al.,
+> 2025](https://arxiv.org/abs/2507.11538)).
 
 ### Reasoning models and effort
 
@@ -620,8 +611,8 @@ and increase it if the results are not good enough.
 
 ### Benchmarks
 
-A **benchmark** is a standard test: the same tasks and the same scoring for every model. It lets us compare models without 
-testing them all ourselves. Each benchmark measures only a part of the capabilities, as the table shows.
+A **benchmark** is a standard test: the same tasks and the same scoring for every model. Each benchmark measures only a
+part of the capabilities.
 
 <table>
   <tr>
@@ -668,12 +659,12 @@ A good score does not guarantee a good result on our task, for four reasons.
   International Mathematical Olympiad. However, the best models still have difficulty reading a clock. Researchers call this 
   **jagged intelligence** ([AI Index, 2026](https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf)).
 
-Benchmarks also become too easy. On ARC-AGI-3, the best models were near zero in March 2026, and Claude Opus 5 reached 30% in July. 
-Researchers must therefore create new tests regularly.
+Benchmarks also become too easy. On ARC-AGI-3, the best models were near zero in March 2026, and Claude Opus 5 reached
+30% in July.
 
 ### How to choose a model for a task
 
-We can now describe an LLM with a few characteristics. The table gives the question to ask for each one.
+The table gives the question to ask for each characteristic.
 
 <table>
   <tr>

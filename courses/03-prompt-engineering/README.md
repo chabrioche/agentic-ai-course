@@ -34,17 +34,17 @@ changing the model.
 
 ### Definition
 
-The text that we send to a model is called a **prompt**. The model reads it, then writes the text that is the most likely to follow.
-Each word that we add therefore changes the answer.
+The text that we send to a model is called a **prompt**. The model writes the text that is the most likely to follow, so
+each word that we add changes the answer.
 
-**Prompt engineering** is the method to find a prompt that gives good results. It has two parts: we `write` the prompt with a few
-principles, then we `test` it and correct it. A survey of these techniques calls it an iterative process, which means that we repeat it
-([Schulhoff et al., 2024](https://arxiv.org/pdf/2406.06608v5)).
+**Prompt engineering** has two parts: we `write` the prompt with a few principles, then we `test` it and correct it. A
+survey of these techniques calls it an iterative process, which means that we repeat it ([Schulhoff et al.,
+2024](https://arxiv.org/pdf/2406.06608v5)).
 
 ### From a vague request to a clear one
 
-A team made 6 voice recordings, and wrote a note about the noise in each one. In signal processing, a **noise** is a signal that we do not want. The team wants a
-summary of the notes. The table compares two requests for this same work.
+A team made 6 voice recordings, and wrote a note about the noise in each one. The team wants a summary of the notes. The
+table compares two requests for this same work.
 
 <table>
   <tr>
@@ -97,7 +97,7 @@ format. The model cannot guess what we do not write.
 
 ### The four parts of a request
 
-The diagram shows the four parts of a complete request, with the example of the recordings.
+The diagram uses the example of the recordings.
 
 <div align="center">
 
@@ -122,9 +122,8 @@ The guides of the providers give similar advice
 
 - **Say what to do**, rather than what not to do. "Write in full paragraphs" is clearer than "Do not use lists".
 - **Give the reason** behind an instruction. The model can then apply it to a case that we did not write.
-- **Allow the answer "unknown"**. An LLM tends to answer even when the information is missing (see
-  [How to reduce the risk](../02-characteristics-of-an-llm/README.md#how-to-reduce-the-risk)). This permission reduces the risk, but does
-  not remove it.
+- **Allow the answer "unknown"**. An LLM tends to answer even when the information is missing (see [How to reduce the
+  risk](../02-characteristics-of-an-llm/README.md#how-to-reduce-the-risk)).
 
 > For example, "Never use abbreviations" is a rule without a reason. "A machine will read this text aloud, so never use abbreviations" also
 > tells the model to avoid symbols.
@@ -169,8 +168,7 @@ We add examples when the format or the style is difficult to describe. The model
 
 ### A request without an example
 
-The team wants a short label for each note: the type of noise, and its position compared with the voice. The **frequency** is the number of vibrations per
-second, in hertz (Hz). The diagram shows where the noises are.
+The team wants a short label for each note: the type of noise, and its position compared with the voice.
 
 <div align="center">
 
@@ -189,7 +187,7 @@ information.
 
 </div>
 
-The answer is reasonable, but a program cannot use it. The model invented its own categories, and they can change with the next note.
+A program cannot use this answer. The model invented its own categories, and they can change with the next note.
 
 A request without an example is called **zero-shot**.
 
@@ -204,13 +202,11 @@ We now show four notes with the expected answer, then the note to classify.
 
 </div>
 
-The model answers `hiss, high frequency`. We never explained the list of categories or the format. The model found them in the examples. A request
-with a few examples is called **few-shot**.
+The model answers `hiss, high frequency`. It found the categories and the format in the examples. A request with a few
+examples is called **few-shot**.
 
 > For example, we sent this request 8 times, and the model answered `hiss, high frequency` 8 times. This note looks like the examples. With a note that is
 > more different, the same prompt fails more often: the [last part](#testing-on-real-cases) of this lesson shows it.
-
-The parameters of the model do not change. The model uses the examples during this request, and nothing stays for the next one.
 
 ### Choosing the examples
 
@@ -244,7 +240,7 @@ does not see it.
 
 ### System prompt and user prompt
 
-The model receives two types of instructions, as in the diagram.
+The model receives two types of instructions.
 
 <div align="center">
 
@@ -256,7 +252,7 @@ The model receives two types of instructions, as in the diagram.
 1. **System prompt**: the role, the rules and the format, sent with every request.
 2. **User prompt**: the message that the user writes now.
 3. **Model**: it reads the two texts together.
-4. **Answer**: it answers the user, and respects the rules of the system prompt.
+4. **Answer**: it answers the user, with the rules of the system prompt.
 
 If the two texts are in conflict, providers train their models to give priority to the system prompt
 ([Wallace et al., 2024](https://arxiv.org/pdf/2404.13208)). OpenAI calls it the "developer message" in its recent documentation
@@ -281,10 +277,11 @@ This is the answer in OpenCode:
 
 </div>
 
-The answer has two sentences, and it gives the rule. The model followed these instructions, although the student did not see them.
+The answer has two sentences, and it gives the rule.
 
-However, the model also gave the value, `8 kHz`. We wrote "Never give the final value", and it did not respect this instruction. We sent the question 8 times, and the value was in the 8 answers. An instruction
-guides the model, but it does not block an answer. If the value must stay hidden, the application must check the answer before the student sees it.
+However, the model also gave the value, `8 kHz`, against our last instruction. We sent the question 8 times, and the
+value was in the 8 answers. An instruction guides the model, but it does not block an answer. If the value must stay
+hidden, the application must check the answer before the student sees it.
 
 ### What to write in it
 
@@ -333,9 +330,8 @@ We put in the system prompt what does not change from one message to the next. T
 A precise rule is therefore more useful than a prestigious title.
 
 > [!WARNING]
-> A system prompt is not a secret and not a protection. A user can often make the model reveal it, so it must not contain a password
-> ([OWASP](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/)). For a rule that must never be broken, we use a control outside the
-> model.
+> A system prompt is not a secret and not a protection. A user can often make the model reveal it, so it must not
+> contain a password ([OWASP](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/)).
 
 > [!TIP]
 > **Go further**
@@ -348,12 +344,11 @@ A precise rule is therefore more useful than a prestigious title.
 
 ## How do you divide a difficult task?
 
-When a task has several parts, we can make one request for each part. We can then check each result before the next step.
+We make one request for each part, and we check each result before the next step.
 
 ### One request for each step
 
-Our summary of the recordings contains two different tasks: find the noise of each recording, then write the report. The diagram
-separates them.
+Our summary of the recordings contains two different tasks: find the noise of each recording, then write the report.
 
 <div align="center">
 
@@ -407,15 +402,16 @@ The first result is rarely perfect. We can then improve the request in a precise
 
 1. **Name the problem**: "the frequencies are missing" is more useful than "do better".
 2. **Correct the request**: add the missing information, constraint or example.
-3. **Start a new conversation** when the discussion becomes long or confused. The old mistakes stay in the context, and the
-   model continues to read them.
-4. **Save what works**: the lesson [What is a skill?](../05-what-is-a-skill/README.md) explains how to keep a method that we use often.
+3. **Start a new conversation** when the discussion becomes long or confused, because the model continues to read the
+   old mistakes.
+4. **Save what works**: the lesson [What is a skill?](../05-what-is-a-skill/README.md) explains how to keep a method
+   that we use often.
 
 This is enough for a request that we use once. A prompt that runs every day, for example to sort the notes of all the recordings, needs a real test.
 
 ### Testing on real cases
 
-The diagram shows the test of a prompt.
+We test the prompt on the same cases after each change.
 
 <div align="center">
 
@@ -429,8 +425,8 @@ The diagram shows the test of a prompt.
 3. **Answers**: we keep all the results.
 4. **Compare**: we count the correct answers. The right answers were written by a person, before the test.
 
-We change `one thing at a time`. If we change the examples and the format together, we do not know which change helped. We also test all the cases again,
-because a correction for one case can create an error in another one.
+We change `one thing at a time`, to know which change helped. We also test all the cases again, because a correction for
+one case can create an error in another one.
 
 > For example, we tested our prompt with the note "We hear only the speaker, without any problem", 8 times. Version 1 gave the right label 6 times, often with
 > other words around it. It also invented `loud, high volume` and `voice, normal frequency`. In version 2, we added one line: "If the voice has no problem, answer:
@@ -451,8 +447,8 @@ We therefore `run the test again` when the model changes, and we remove the inst
 "secret" prompts sold on many websites become old quickly.
 
 > [!NOTE]
-> At some point, the words are correct, but the model still lacks information, or has too much of it. The problem is then the context, and not the
-> sentence. This is the subject of the lesson [What is context engineering?](../06-context-engineering/README.md)
+> When the words are correct, but the model lacks information or has too much of it, the problem is the context. This is
+> the subject of the lesson [What is context engineering?](../06-context-engineering/README.md)
 
 > [!TIP]
 > **Go further**

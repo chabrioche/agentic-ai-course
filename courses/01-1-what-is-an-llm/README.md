@@ -2,9 +2,8 @@
 
 **What is a large language model, and how does it work?**
 
-A large language model (LLM) is a `neural network` trained to `predict` the `next token` of a text. 
-This lesson follows [What is AI?](../01-0-what-is-ai/README.md), and explains how an LLM reads a text, computes its answer and learns. 
-The next lesson, [Run and choose an LLM](../01-2-run-and-choose-an-llm/README.md), explains how to use one.
+A large language model (LLM) is a `neural network` trained to `predict` the `next token` of a text. This lesson follows
+[What is AI?](../01-0-what-is-ai/README.md), and explains how an LLM reads a text, computes its answer and learns.
 
 ## What you will learn
 
@@ -24,18 +23,15 @@ The next lesson, [Run and choose an LLM](../01-2-run-and-choose-an-llm/README.md
 
 ## What is an LLM?
 
-An LLM is a program that writes text by predicting what comes next. This section defines it, shows its place within AI, 
-looks inside it, then gives its history.
+An LLM is a program that writes text by predicting what comes next. It learned to do this from very large amounts of
+text.
 
 ### Definition
 
-An LLM (large language model) is a program that predicts the next piece of a text. It learned to do this from very 
-large amounts of text.
+An LLM reads and writes **tokens**. A token is a word or a part of a word.
 
-This piece of text is called a **token**. A token is a word or a part of a word.
-
-An LLM is a function based on `probabilities`. It takes a sequence of tokens, and returns a probability for every token 
-that could come next.
+The model is a function based on `probabilities`. It takes a sequence of tokens, and returns a probability for every
+token that could come next.
 
 > For example, after "The filter removes the", the token "noise" gets a high probability, and the token "banana" 
 > gets a very low one.
@@ -53,14 +49,13 @@ An LLM predicts only one token at a time. To write a full answer, it repeats the
 2. It chooses the next token from the probabilities.
 3. It adds this token to the text, and starts again.
 
-> For example, "The filter removes the" becomes "The filter removes the noise". The model then reads this longer 
-> text to predict the token after "noise".
+> For example, "The filter removes the" becomes "The filter removes the noise". The model then predicts the token after
+> "noise".
 
 ### Where LLMs fit within AI
 
-LLMs are a part of `deep learning`, the part of AI that uses neural networks with many layers. They are also a type of **generative AI**, 
-because they create content. The lesson [What is AI?](../01-0-what-is-ai/README.md) presents these fields, and the tasks for which another type of AI is 
-better.
+LLMs are a part of `deep learning`, the part of AI that uses neural networks with many layers. They are also a type of
+**generative AI**, because they create content (see [What is AI?](../01-0-what-is-ai/README.md)).
 
 An LLM is also a **foundation model**: a large model trained on general data, which can be the base of many different 
 applications.
@@ -69,8 +64,8 @@ applications.
 
 ### Inside a neural network
 
-An LLM is a neural network. A **neural network** is made of small calculation units, called **neurons**. The neurons are 
-organized in layers, and `connections` link each layer to the next one. 
+A **neural network** is made of small calculation units, called **neurons**. The neurons are organized in layers, and
+`connections` link each layer to the next one.
 
 The diagram shows a very small network that predicts the token after "The filter removes the".
 
@@ -99,39 +94,32 @@ There are two differences. An engineer often chooses the weights of a filter, bu
 neuron also applies one more function to its result, and this function lets the network learn more complex relations.
 
 > [!NOTE]
-> The diagram is simplified, and its values are invented. The real structure of an LLM is explained in
-> [How does the model compute the next token?](#how-does-the-model-compute-the-next-token)
->
-> The diagrams that show a process use the same colors in the whole lesson: pale blue with an outline for what enters the
-> model, darker blue for the model, and gray for what the model or the application produces.
+> The diagram is simplified, and its values are invented.
 
 ### Why "Large" Language Models
 
 "Large" describes two things: the `number of parameters` and the `amount of training data`.
 
-A **parameter** is a number that the model adjusts during training. The weights of the connections are parameters, so 
-the small network above has 60 of them. An LLM has billions. However, there is no official threshold.
+A **parameter** is a number that the model adjusts during training. The weights of the connections are parameters, so
+the small network above has 60 of them. An LLM has billions, but there is no official threshold.
 
 > For example, Llama 3 405B, published in 2024, has 405 billion parameters. It was trained on 15.6 trillion tokens
 > ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
 
 ### What LLMs do at work
 
-In engineering professions, an LLM can write `technical content` from what it learned during training. With the right 
-application, it can also use `tools` to check its own work and correct it.
+In engineering professions, an LLM can write `technical content` from what it learned during training. With the right
+[application](../01-2-run-and-choose-an-llm/README.md#what-is-the-difference-between-a-model-and-an-application), it can
+also use `tools` to check its own work and correct it.
 
 > For example, an LLM writes a small program that filters a signal, and its tests. The application runs the tests and sends the errors back to 
 > the model, which corrects the program.
 
-The next lesson explains the role of the application, in 
-[What is the difference between a model and an application?](../01-2-run-and-choose-an-llm/README.md#what-is-the-difference-between-a-model-and-an-application)
-
 ### A short history of LLMs
 
-LLMs in the modern sense have existed since `2017-2018`, with the **Transformer** architecture and the first large 
-pre-trained models. However, their roots in language processing go back to the `1950s`.
+LLMs in the modern sense have existed since `2017-2018`, but their roots go back to the `1950s`.
 
-The timeline shows the main steps. The years between 1997 and 2013 are cut, and the dashed box is still to come.
+In the timeline, the years between 1997 and 2013 are cut, and the dashed box is still to come.
 
 <div align="center">
 
@@ -157,7 +145,7 @@ The timeline shows the main steps. The years between 1997 and 2013 are cut, and 
 
 ### What is expected in 2027
 
-Nobody knows exactly what 2027 will bring. The table gives five expectations, from the least certain to the most certain.
+The table gives five expectations for 2027, from the least certain to the most certain.
 
 <table>
   <tr>
@@ -193,8 +181,7 @@ Nobody knows exactly what 2027 will bring. The table gives five expectations, fr
 </table>
 
 > [!NOTE]
-> This part was written in December 2026. A trend or a forecast can be wrong: only the law gives a fixed date, and it was 
-> already moved once.
+> A trend or a forecast can be wrong. Only the law gives a fixed date, and it was already moved once.
 
 > [!TIP]
 > **Go further**
@@ -256,7 +243,7 @@ changes with the vocabulary and with the `language`.
 The vector that represents a token is called an **embedding**. The model learns its values during training. As a 
 result, tokens used in similar contexts get `similar vectors`.
 
-We can see each vector as a point on a map. The diagram shows nine words on this map.
+We can see each vector as a point on a map. The diagram shows nine words.
 
 <div align="center">
 
@@ -269,10 +256,10 @@ We can see each vector as a point on a map. The diagram shows nine words on this
 2. **Distant points**: "noise" and "banana" are rarely used in the same way, so their vectors are different.
 
 > [!NOTE]
-> The positions are invented, and the map has only two dimensions. A real vector has thousands of values.
+> The positions are invented, and the map has only two dimensions. A real vector has many more.
 
-> For example, in Llama 3, this vector has 4,096 values in the 8B model and 16,384 in the 405B model
-> ([Llama 3 paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
+> For example, in Llama 3, a vector has 4,096 values in the 8B model and 16,384 in the 405B model ([Llama 3
+> paper](https://ar5iv.labs.arxiv.org/html/2407.21783)).
 
 The model also receives the `position` of each token, because the order of the words changes the meaning of a sentence.
 
@@ -311,13 +298,11 @@ Most LLMs use the same architecture, called the **Transformer**. Researchers at 
    time.
 5. **Softmax**: the last vector is converted into `one probability` for each token of the vocabulary.
 
-The next parts explain attention, then softmax.
-
 ### Attention
 
-The meaning of a word often depends on the words before it. **Attention** computes, for each token, `how much` the model 
-should use each of the previous tokens. The diagram shows this for the token "it", in the sentence "The signal is 
-noisy, so it needs a filter".
+The meaning of a word often depends on the words before it. For each token, **attention** computes `how much` the model
+should use each of the previous tokens. The diagram shows this for the token "it", in the sentence "The signal is noisy,
+so it needs a filter".
 
 <div align="center">
 
@@ -380,8 +365,8 @@ tokens, with invented scores of 3, 2 and 1. The percentages are rounded.
 
 ### Generation
 
-The model writes its answer `one token at a time`. Each new token is added to the text, and the model reads this longer 
-text to predict the next token. This process is called **autoregressive** generation.
+The model repeats the whole calculation for `each token` of its answer. This process is called **autoregressive**
+generation.
 
 <div align="center">
 
@@ -391,9 +376,9 @@ text to predict the next token. This process is called **autoregressive** genera
 </div>
 
 1. **Text**: the model receives all the text written so far.
-2. **Model**: the layers compute one score for each token of the vocabulary.
-3. **Probabilities**: softmax converts the scores. Here, "noise" is the most likely token.
-4. **Addition**: the model draws one token from the probabilities. This step is called **sampling**. The token is added 
+2. **Model**: the layers compute the scores.
+3. **Probabilities**: softmax converts these scores. Here, "noise" is the most likely token.
+4. **Addition**: the model draws one token from the probabilities. This step is called **sampling**. The token is added
    to the text, and the loop starts again.
 
 > [!NOTE]
@@ -403,8 +388,6 @@ text to predict the next token. This process is called **autoregressive** genera
 The loop stops when the model produces a `special end token`, or when the text reaches a `maximum length`.
 
 ### What this changes in practice
-
-This way of writing has two consequences for the user.
 
 **The output varies.** The model draws each token, so the same question can receive different answers. A temperature of 0 
 always takes the most likely token, but it does not guarantee identical answers.
@@ -443,7 +426,7 @@ assistant.
 
 ### The two stages of training
 
-The diagram shows the two stages, and what each one produces.
+The diagram shows what each stage produces.
 
 <div align="center">
 
@@ -459,8 +442,8 @@ The diagram shows the two stages, and what each one produces.
 
 ### Pre-training
 
-During pre-training, the model reads real text and predicts each next token. The diagram shows the four steps, which are 
-repeated on very large amounts of text. Here, the real text is "The filter removes the noise".
+The model reads real text and predicts each next token. It repeats the four steps of the diagram on very large amounts
+of text. Here, the real text is "The filter removes the noise".
 
 <div align="center">
 
@@ -483,8 +466,8 @@ The result is a **base model**. It continues a text, but it does not reliably fo
 
 ### Post-training
 
-Post-training teaches the model to behave like an assistant. The model learns from `examples of good answers`, and from 
-`feedback` that shows which answers are better.
+During post-training, the model learns from `examples of good answers`, and from `feedback` that shows which answers are
+better.
 
 A well-known method is **RLHF** (reinforcement learning from human feedback):
 
@@ -498,8 +481,8 @@ A well-known method is **RLHF** (reinforcement learning from human feedback):
 
 ### After training
 
-After training, the parameters are `fixed`. Using the model is called **inference**, and it does not change the 
-parameters. A conversation therefore teaches `nothing` to the model.
+After training, the parameters are `fixed`. Using the model is called **inference**. A conversation therefore teaches
+`nothing` to the model.
 
 > [!WARNING]
 > A provider may still store conversations, and use them to train a later model. This depends on its terms and on our
@@ -525,8 +508,7 @@ parameters. A conversation therefore teaches `nothing` to the model.
 - Pre-training teaches the model to predict text. Post-training teaches it to behave like an assistant.
 - After training, the parameters are fixed. A conversation teaches nothing to the model.
 
-The next lesson, [Run and choose an LLM](../01-2-run-and-choose-an-llm/README.md), presents the application around the model, 
-the computing power that a model needs, and the types of models. Its lab uses a small LLM on our own computer.
+The next lesson, [Run and choose an LLM](../01-2-run-and-choose-an-llm/README.md), explains what we need to use a model.
 
 ## Sources
 

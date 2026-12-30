@@ -3,7 +3,7 @@
 **What is a harness, and why is it important to set one up?**
 
 A harness is the software around the model that makes it work as an agent. This lesson explains its parts, and shows how
-they change the result of the same model. It uses this repository as a real example.
+they change the result of the same model.
 
 ## What you will learn
 
@@ -31,10 +31,8 @@ work.
 
 ### Definition
 
-A model only reads and writes tokens. To prepare a measurement report, somebody must open the list of recordings, write the
-report and save it. The software that does this work around the model is called the **harness**.
-
-We can summarize it with one formula:
+A model only reads and writes tokens. It cannot open a list of recordings or save a report. The software that does this
+work around the model is called the **harness**.
 
 ```math
 \text{agent} = \text{model} + \text{harness}
@@ -50,8 +48,8 @@ We can summarize it with one formula:
 
 ### What the harness does for one action
 
-An agent works in a loop, explained in [What is an agent?](../04-what-is-an-agent/README.md) At each turn of this loop, the
-model `asks` for an action, and the harness `acts`. The harness can therefore refuse. The diagram shows one turn, for an agent that prepares measurement reports.
+At each turn of the [loop of an agent](../04-what-is-an-agent/README.md#the-loop), the model `asks` for an action, and
+the harness `acts`. The harness can therefore refuse.
 
 <div align="center">
 
@@ -63,12 +61,11 @@ model `asks` for an action, and the harness `acts`. The harness can therefore re
 1. **Context**: the harness gathers the request, the rules and the previous results in one text.
 2. **Model**: the model reads this text and chooses an action, such as "read the list of recordings".
 3. **Permission**: the harness checks if this action is allowed.
-4. **Tool**: the harness runs the action. The result is added to the context, and the loop starts again.
+4. **Tool**: the harness runs the action, and adds the result to the context.
 
 ### Two layers of harness
 
-We rarely write a whole harness. We take an existing one, then we adapt it to our project. The diagram shows the two
-layers around the model.
+We rarely write a whole harness. We take an existing one, then we adapt it to our project.
 
 <div align="center">
 
@@ -83,49 +80,44 @@ layers around the model.
 
 ### Examples of existing harnesses
 
-The table compares four harnesses made for programming, from their documentation in December 2026. The next section explains
-the words "skill", "hook" and "sandbox".
+The table compares four harnesses made for programming, from their documentation in December 2026. The next section
+explains the words "hook" and "sandbox". The lesson [What is a
+skill?](../05-what-is-a-skill/README.md#one-format-for-many-agents) gives their folders of skills.
 
 <table>
   <tr>
-    <th align="left" width="250">Harness</th>
-    <th align="left" width="210">Rules file</th>
-    <th align="left" width="220">Project skills</th>
-    <th align="left" width="160">Automatic commands</th>
-    <th align="left" width="160">Sandbox</th>
+    <th align="left" width="280">Harness</th>
+    <th align="left" width="300">Rules file</th>
+    <th align="left" width="220">Automatic commands</th>
+    <th align="left" width="200">Sandbox</th>
   </tr>
   <tr>
     <td>Claude Code (Anthropic)</td>
     <td><code>CLAUDE.md</code> or <code>AGENTS.md</code></td>
-    <td><code>.claude/skills/</code></td>
     <td>Hooks</td>
     <td>Off by default</td>
   </tr>
   <tr>
     <td>Codex (OpenAI)</td>
     <td><code>AGENTS.md</code></td>
-    <td><code>.agents/skills/</code></td>
     <td>Hooks</td>
     <td>On by default</td>
   </tr>
   <tr>
     <td>OpenCode (Anomaly)</td>
     <td><code>AGENTS.md</code> or <code>CLAUDE.md</code></td>
-    <td><code>.opencode/skills/</code> or <code>.agents/skills/</code></td>
     <td>Plugins</td>
     <td>None</td>
   </tr>
   <tr>
     <td>Mistral Vibe (Mistral AI)</td>
     <td><code>AGENTS.md</code></td>
-    <td><code>.vibe/skills/</code> or <code>.agents/skills/</code></td>
     <td>Hooks</td>
     <td>None described</td>
   </tr>
 </table>
 
-The names change, but the parts are almost the same. Several harnesses read the same `AGENTS.md` file, so a team can change its
-tool and keep a large part of its work.
+Several harnesses read the same `AGENTS.md` file, so a team can change its tool and keep a large part of its work.
 
 > [!TIP]
 > **Go further**
@@ -180,9 +172,8 @@ The table gives the role of each part, with an example that we can open in this 
 
 ### Instructions
 
-The harness adds a `rules file` to the context at the start of each session. A **session** is one conversation with the
-agent, from its start to its end. The file contains what the agent cannot guess from the project alone: the commands to
-run, the conventions of the team, and what to avoid.
+The harness adds a `rules file` to the context at the start of each session. The file contains what the agent cannot
+guess from the project alone: the commands to run, the conventions of the team, and what to avoid.
 
 > For example, "Write good reports" does not help the agent. "Write each value with its unit, such as `250 Hz`" gives it a
 > precise rule.
@@ -193,17 +184,15 @@ recommends fewer than 200 lines, because the model follows a long file less reli
 
 ### Tools and skills
 
-`Tools` let the model act: read a file, run a command, or search the web. `Skills` give it a method for one type of task.
-They have their own lessons: [What is an agent?](../04-what-is-an-agent/README.md) and
-[What is a skill?](../05-what-is-a-skill/README.md)
+[`Tools`](../04-what-is-an-agent/README.md#tools) let the model act, and [`skills`](../05-what-is-a-skill/README.md)
+give it a method for one type of task.
 
-The role of the harness is to choose `which ones are available`. Each tool has a description that takes space in the
-context, and more tools also mean more possible errors. We only connect the tools that the project needs.
+The harness decides `which ones are available`. More tools take more space in the context and bring more possible
+errors, so we only connect those that the project needs.
 
 ### Context and memory
 
-The context window has a limited size, so somebody must choose what the model reads. The lesson [What is context
-engineering?](../06-context-engineering/README.md) explains the method. The harness does a large part of this work `automatically`:
+The harness does a large part of [context engineering](../06-context-engineering/README.md) `automatically`:
 
 - **Compaction**: when the window is almost full, it replaces the old messages with a summary.
 - **Subagents**: it starts a second agent with its own context, and gives only the result to the first one.
@@ -214,8 +203,8 @@ summary must keep.
 
 ### Permissions and sandbox
 
-A **permission** rule says if an action can run. The harness reads the rule before each action. The diagram shows the three
-possible answers.
+A **permission** rule says if an action can run. The harness reads the rule before each action. There are three possible
+answers.
 
 <div align="center">
 
@@ -254,12 +243,12 @@ common mistakes in code.
 </div>
 
 1. **Model**: the model changes a file.
-2. **Check**: the harness runs the check. Its answer is "pass" or "fail".
+2. **Check**: the harness runs the check.
 3. **Error**: when the check fails, the error message goes back to the model, which corrects its work.
 4. **Person**: when the check passes, a person reviews the result.
 
-The harness can run a check automatically with a **hook**. A hook is a command that starts at a fixed moment. For
-example, it runs after each change in a file, or before the end of the task.
+The harness can run a check automatically with a **hook**: a command that starts at a fixed moment, such as after each
+change in a file.
 
 > [!NOTE]
 > A check finds only what it tests. If the tests are wrong or incomplete, a wrong result can pass.
@@ -360,19 +349,17 @@ session then builds and tests one feature
 
 ### Rules shared by a team
 
-Without a shared harness, each person repeats the same explanations to the agent, in different words. With a harness saved in
-the project, everybody starts from the `same rules`, skills and checks. The team can review a change in these files, as it
-reviews any other document.
+With a harness saved in the project, everybody starts from the `same rules`, skills and checks. The team can review a
+change in these files, as it reviews any other document.
 
 > For example, a new person in the team asks the agent for a measurement report. The agent already knows the signature and the
 > units to use, because they are in the project.
 
 ### Limits on what the agent can do
 
-An agent can make a mistake, or follow an instruction hidden in a document that it reads. This attack is called
-**prompt injection**. The harness cannot prevent every mistake, but it can `limit the consequences`: no access to secret
-files, no deletion without a person, and a review before publication. [Recommendations](../09-recommendations/README.md)
-gives the good habits for the data of a company.
+An agent can make a mistake, or follow an instruction hidden in a document ([prompt
+injection](../09-recommendations/README.md#prompt-injection)). The harness cannot prevent every mistake, but it can
+`limit the consequences`: no access to secret files, no deletion without a person, and a review before publication.
 
 ### The cost of a harness
 
@@ -410,7 +397,7 @@ some models of documents and one script.
 
 ### The files
 
-All the parts are text files, except the script. We can open each of them on GitHub.
+All the parts are text files, except the script.
 
 ```text
 CLAUDE.md            rules for every task
@@ -450,8 +437,7 @@ Export failed: The slides do not follow the lesson:
 - These numbers are not in the lesson: 189
 ```
 
-The agent reads this message, corrects the slide and runs the script again. The message says `what is wrong`, so the agent
-does not have to search for the cause.
+The message says `what is wrong`, so the agent can correct the slide and run the script again.
 
 ### From a request to a finished lesson
 
@@ -533,7 +519,7 @@ OpenCode, they are in the file `opencode.json`:
 
 ### Choose the right place for a rule
 
-When we want to add something, the first question is where it belongs. The table gives the usual choice.
+The table gives the usual choice.
 
 <table>
   <tr>
@@ -568,13 +554,12 @@ When we want to add something, the first question is where it belongs. The table
 Many developers find that a harness grows best from `real errors`. When the agent makes a mistake, we correct the result,
 then we look for the missing part of the harness:
 
-1. **Observe**: a report ends with `[Your Name]`, and the sampling rate, which is the number of measurements per second, has no unit.
+1. **Observe**: a report ends with `[Your Name]`, and the sampling rate has no unit.
 2. **Find the cause**: no rule and no check spoke about the signature or the units.
 3. **Add one part**: a rule in the file, or better, an automatic check that refuses a report with these errors.
 4. **Try again**: we give the same task to the agent several times, and compare the results.
 
-One successful run is not a proof, because the answers of a model vary. We compare `how often` the agent succeeds, before 
-and after the change.
+One successful run is not a proof. We compare `how often` the agent succeeds, before and after the change.
 
 We also `remove` the parts that no longer help. When a new model arrives, we can try a task without one of the rules. If the
 result is the same, the rule is not necessary.

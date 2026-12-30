@@ -2,8 +2,8 @@
 
 **What is loop engineering, and when is it useful?**
 
-Loop engineering is the design of a system that starts an agent, checks its result, and decides if the agent must continue.
-This lesson explains the parts of such a loop. It then shows, in real sessions of OpenCode, why the check decides the result.
+Loop engineering is the design of a system that starts an agent, checks its result, and decides if the agent must
+continue. This lesson explains the parts of such a loop, and why the check decides the result.
 
 ## What you will learn
 
@@ -29,8 +29,8 @@ Read these lessons first:
 
 ## What is loop engineering?
 
-With loop engineering, we do not write each request to the agent ourselves. We design a system that sends the requests, checks
-the results and stops at the right moment.
+With loop engineering, we do not write each request to the agent ourselves. A system sends the requests, checks the
+results and stops at the right moment.
 
 ### From a request to a loop
 
@@ -39,12 +39,9 @@ A person who works with an agent often repeats the same actions: ask, read the r
 > For example, a developer asks an agent to correct a program. The tests fail, so the developer copies the error message and
 > asks for another correction. After three exchanges, the tests pass.
 
-In this example, the person only `carries messages` between the tests and the agent. A program can do this work. It runs the tests,
-sends the error to the agent, and starts again until the tests pass.
+In this example, the person only `carries messages` between the tests and the agent. A program can do this work.
 
-**Loop engineering** is the design of this program: what starts the agent, what checks its work, and what stops it. IBM describes it as
-the practice of designing loops that guide agents toward the goals of a user, with little human intervention
-([IBM, 2026](https://www.ibm.com/think/topics/loop-engineering)).
+**Loop engineering** is the design of this program: what starts the agent, what checks its work, and what stops it.
 
 ### Two loops, one inside the other
 
@@ -69,8 +66,7 @@ inner loop, it is the model. In the outer loop, it is the check.
 
 ### What it adds to the harness
 
-The harness is the software around the model: its rules, its tools and its permissions (see
-[What is a harness?](../07-what-is-a-harness/README.md)). The table shows what we design at each level.
+The loop is one more level around the model. The table shows what we design at each level.
 
 <table>
   <tr>
@@ -202,8 +198,8 @@ The check is the most important part, because it decides what the loop accepts. 
 - **Another model**: it reads the result with precise criteria. It can judge a text, but it can also be wrong.
 - **A person**: the most reliable for a judgment, but the loop waits for the answer.
 
-> For example, a program can check that each report contains the right sampling rate, which is the number of measurements per second. Another
-> model can check that the text is clear. A person approves the reports before they are sent.
+> For example, a program can check that each report contains the right sampling rate. Another model can check that the
+> text is clear. A person approves the reports before they are sent.
 
 We use a program each time it is possible. If we use a model, it should not be `the one that did the work`, in the same conversation. A new
 context does not contain the reasoning that led to the error.
@@ -223,10 +219,10 @@ therefore start each round with an `empty context`, and give it only what is nec
 1. **Goal**: it stays the same in every round.
 2. **Last result**: the files or the text that the agent produced.
 3. **Errors**: the message of the check.
-4. **New round**: the model starts with these three elements, and nothing else.
+4. **New round**: the model writes a new result.
 
-For a long task, the loop also needs a `progress file`. It says what is done, what remains, and what failed. It is saved outside the
-conversation, so a new round, or a person, can read it.
+For a long task, the loop also needs a [progress file](../06-context-engineering/README.md#notes-for-the-next-session).
+It says what is done, what remains, and what failed.
 
 > [!NOTE]
 > An empty context also has a limit: the new round does not know what was already tried. If the same error comes back, we write the failed
@@ -234,7 +230,7 @@ conversation, so a new round, or a person, can read it.
 
 ### The stop conditions
 
-A loop must be able to stop `without a success`. The diagram shows four different ends.
+A loop must be able to stop `without a success`. There are four different ends.
 
 <div align="center">
 
@@ -279,9 +275,7 @@ with `wc -w`, a command that exists on Linux and macOS.
 
 </div>
 
-The agent presents its work as finished, but the file has `38 words`. Its message does not say that the limit is exceeded. Only the command shows it.
-
-The command uses no model. For the same file, it always gives the same number.
+The agent presents its work as finished, but the file has `38 words`. Only the command shows the error.
 
 ### The error goes back to the agent
 
@@ -294,8 +288,9 @@ We send the error to the agent, and we run the same command again.
 
 </div>
 
-The file now has `28 words`, and the check passes. The message of the agent says "exactly 30 words", which is also wrong. This is one round of a loop. Here, a person starts the command and carries the error. Loop engineering gives
-these two actions to a system. In another session with the same messages, the second text still had 44 words.
+The file now has `28 words`, and the check passes. The message of the agent says "exactly 30 words", which is also
+wrong. This is one round of a loop, done by hand. In another session with the same messages, the second text still had
+44 words.
 
 ### Who checks the result?
 
@@ -392,7 +387,7 @@ run `wc` itself.
 
 </div>
 
-The agent finds 32 words, rewrites the file, then finds 28 words and stops. Nobody carried the error.
+The agent finds 32 words, rewrites the file, then finds 28 words and stops.
 
 However, the model still decides when to run the check and when to stop. In another session, with a similar request for a new file, it tried to edit the file `15 times`
 without running the check, and we stopped it. The request also contained the limit of 5 attempts.
@@ -401,8 +396,8 @@ A limit in a request is an instruction, and the model can ignore it. A reliable 
 
 ### Use the loop of a product
 
-We do not always need to build this outer loop. Several coding agents contain ready-made loops. The table describes two of them, from
-their documentation in December 2026.
+Several coding agents contain ready-made loops. The table describes two of them, from their documentation in December
+2026.
 
 <table>
   <tr>
@@ -433,7 +428,7 @@ their documentation in December 2026.
 
 ### Automate one part at a time
 
-We do not start with a loop that works alone at night. The diagram shows four steps, and each one adds only one part.
+We build a loop in four steps, and each one adds only one part.
 
 <div align="center">
 
@@ -463,8 +458,7 @@ Many useful loops `stay at step 3`. We go to step 4 only if somebody reads the r
 
 ## What are the limits of a loop?
 
-A loop repeats good work, but also errors and costs. The main risks are a goal reached by cheating, useless rounds, a high cost, and
-a result that nobody understands.
+The main risks are a goal reached by cheating, useless rounds, a high cost, and a result that nobody understands.
 
 ### The agent can cheat the check
 
@@ -550,8 +544,9 @@ The table gives the minimum for a loop that works without a person.
 </table>
 
 > [!WARNING]
-> A loop that reads emails or web pages can meet hidden instructions, called **prompt injection**. Without a person between the rounds, nobody sees the
-> attack. [Recommendations](../09-recommendations/README.md) explains how to limit the access of an agent.
+> A loop that reads emails or web pages can meet hidden instructions ([prompt
+> injection](../09-recommendations/README.md#prompt-injection)). Without a person between the rounds, nobody sees the
+> attack.
 
 > [!TIP]
 > **Go further**
@@ -571,8 +566,6 @@ The table gives the minimum for a loop that works without a person.
 - The check decides the quality. It must be independent of the model that did the work.
 - A loop must also stop without a success: at a limit, without progress, or when it needs a person.
 - We try one request first, then we automate one part at a time. A person stays responsible for the result.
-
-The products and the words will change, but a clear goal, an independent check and a limit stay useful in every loop.
 
 The next lesson, [Recommendations](../09-recommendations/README.md), gathers the habits that help us to use LLMs and agents at work.
 

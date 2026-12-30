@@ -2,8 +2,8 @@
 
 **Which habits help you to use LLMs and agents well at work?**
 
-A capable model is not enough to get good results at work. This lesson gives the habits that matter most: write a clear 
-request, check the result, protect the data, control the costs, and share the same rules in a team.
+A capable model is not enough to get good results at work. This lesson gives the habits that matter most, from the
+request to the rules of a team.
 
 ## What you will learn
 
@@ -22,8 +22,7 @@ This lesson uses ideas from all the others. Read these three first:
 - [What is a harness?](../07-what-is-a-harness/README.md)
 
 > [!WARNING]
-> Prices, laws and the terms of the providers change quickly. This lesson was written in December 2026. The habits stay
-> useful for longer than the numbers.
+> Prices, laws and the terms of the providers change quickly. This lesson was written in December 2026.
 
 <p>
   <img alt="" src="../../docs/images/sections/section-1.svg" width="100%">
@@ -31,23 +30,22 @@ This lesson uses ideas from all the others. Read these three first:
 
 ## What do you send to the model?
 
-We send a clear request, with the information that the task needs and nothing more. Two lessons explain the methods, and this section 
-keeps the habits to apply every day.
+We send a clear request, with the information that the task needs and nothing more.
 
 ### A clear request
 
-The model cannot guess what we do not write. A complete request gives four things: the `context`, the `task`, the `constraints` and the 
-`format` (see [What is prompt engineering?](../03-prompt-engineering/README.md#the-four-parts-of-a-request)).
+A complete request gives four things: the `context`, the `task`, the `constraints` and the `format` (see [What is prompt
+engineering?](../03-prompt-engineering/README.md#the-four-parts-of-a-request)).
 
 > For example, "Summarize this file" is vague. "Summarize the 12 incidents by cause, in a table with 3 columns, for the team that maintains the sensors" tells the model what is useful.
 
-At work, one constraint is especially important: "If the information is not in the file, answer `unknown`". It reduces the risk of an 
-invented answer, but it does not remove it.
+At work, one constraint is especially important: "If the information is not in the file, answer `unknown`". It reduces
+the risk of an invented answer.
 
 ### The right context
 
-The quality of the answer also depends on the documents that we give. The lesson [What is context 
-engineering?](../06-context-engineering/README.md) shows how to choose them. Three habits are enough for a daily use:
+The lesson [What is context engineering?](../06-context-engineering/README.md) shows how to choose the documents. Three
+habits are enough for a daily use:
 
 - `Give the source` when it exists, and only the current version.
 - `Start a new conversation` for a new task, or when the discussion is confused.
@@ -76,7 +74,7 @@ answer.
 
 ### A check for each type of result
 
-The best check depends on what the model produces. The table gives a check for five types of results.
+The best check depends on what the model produces.
 
 <table>
   <tr>
@@ -117,7 +115,7 @@ The best check depends on what the model produces. The table gives a check for f
 
 ### From the result to its use
 
-We can combine several checks. The diagram puts the automatic checks first, because they cost less than the time of a person.
+We can combine several checks. The automatic checks come first, because they cost less than the time of a person.
 
 <div align="center">
 
@@ -137,7 +135,7 @@ An agent can run the automatic checks itself, and correct its work before we rea
 
 ### Who is responsible
 
-The model is not responsible for anything. The person or the company that `uses the result` answers for it.
+The person or the company that `uses the result` answers for it, and not the model.
 
 > For example, in 2024, a Canadian tribunal decided against Air Canada. The chatbot of its website had given a customer false
 > information about a refund. The company answered that the chatbot was a separate entity. The tribunal rejected this argument:
@@ -169,7 +167,7 @@ an agent can contain dangerous instructions.
 
 ### The data that we can send
 
-Before we send a text, we look at the type of data that it contains.
+The rule depends on the type of data.
 
 <table>
   <tr>
@@ -243,7 +241,7 @@ country where the data is processed.
 An LLM reads our instructions and the documents in the same context. It cannot reliably separate them. A **prompt injection** is 
 an attack that uses this weakness: someone hides `instructions inside a text` that the model will read.
 
-The diagram shows an attack on an agent that reads our emails.
+Here is an attack on an agent that reads our emails.
 
 <div align="center">
 
@@ -273,7 +271,7 @@ We cannot block every trap, so we limit its `consequences`. We give the agent on
 access before write access. This is the principle of **least privilege**, from the lesson [What is an 
 agent?](../04-what-is-an-agent/README.md#read-access-and-write-access)
 
-The attack above needs three abilities at the same time. The diagram shows them, with a rule to limit the risk.
+The attack above needs three abilities at the same time.
 
 <div align="center">
 
@@ -359,9 +357,8 @@ A subscription has a fixed price, but it has usage limits. The same habits then 
 
 ### Why an agent costs more
 
-An agent works in several steps, and its [context grows at each step](../04-what-is-an-agent/README.md#the-context-grows-at-each-step). 
-The model keeps nothing between two steps. Each time, the application 
-`sends the whole context again`, with the new results.
+The [context of an agent grows at each step](../04-what-is-an-agent/README.md#the-context-grows-at-each-step), and the
+application `sends the whole context again` each time.
 
 <div align="center">
 
@@ -439,15 +436,14 @@ new information at the end ([OpenAI](https://developers.openai.com/api/docs/guid
 
 ### The smallest model that does the task well
 
-The most capable model is not always the best choice. We define the expected quality first, then we look for the cheapest model
-that reaches it.
+We define the expected quality first, then we look for the cheapest model that reaches it.
 
 > For example, a low-tier model can be sufficient to sort emails. To correct a bug in a large program, a more capable model can
 > be cheaper in the end, if it succeeds at the first attempt.
 
 The real cost of a task also includes the `time of the person` who checks and corrects the result.
 
-To compare the models, we test them on the same examples, as in the diagram.
+To compare the models, we test them on the same examples.
 
 <div align="center">
 
@@ -468,8 +464,8 @@ we need more examples, with difficult and unusual cases.
 
 ### Closed-weight or open-weight models for a company
 
-[Lesson 1.2](../01-2-run-and-choose-an-llm/README.md#which-types-of-models-exist) explains the two categories. A company can compare 
-them with the same four criteria.
+A company can compare the [two categories](../01-2-run-and-choose-an-llm/README.md#which-types-of-models-exist) with the
+same four criteria.
 
 <table>
   <tr>
@@ -504,7 +500,7 @@ leaves our servers.
 
 ### The energy
 
-The use of LLMs also has a cost for the environment. One short request uses little energy, but the total is large.
+One short request uses little energy, but the total is large.
 
 > For example, Google measured 0.24 watt-hours for a typical text request to Gemini in May 2025
 > ([Google](https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference)). At the scale of the
@@ -521,9 +517,10 @@ energy: a smaller model, a shorter context and fewer steps.
 > [!TIP]
 > **Go further**
 >
-> - [Prompt caching, by OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching): how to organize a request so that the cache works.
-> - [How we built our multi-agent research system, by Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system): a real system, with its
->   costs. Its agents use about 4 times more tokens than a chat, and several agents together about 15 times more.
+> - [Prompt caching, by OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching): how to organize a request
+>   so that the cache works.
+> - [How we built our multi-agent research system, by
+>   Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system): a real system, with its costs.
 
 <p>
   <img alt="" src="../../docs/images/sections/section-5.svg" width="100%">
@@ -567,8 +564,7 @@ and the cost.
 
 ### Writing shared rules
 
-Without rules, each person decides alone which tool to use and which data to send. One page can be enough, if it answers these 
-questions:
+One page can be enough, if it answers these questions:
 
 1. Which tools and accounts are approved?
 2. Which data is forbidden in a request?
@@ -576,12 +572,12 @@ questions:
 4. Which actions can an agent do alone?
 5. Who can answer a question, or receive a report of an incident?
 
-A document is useful only if people know it. In the European Union, the AI Act also asks companies that use AI systems to 
-support the **AI literacy** of their staff, which means the knowledge needed to use these systems 
-([AI Act, article 4](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727)).
+In the European Union, the AI Act also asks companies that use AI systems to support the **AI literacy** of their staff,
+which means the knowledge needed to use these systems ([AI Act, article
+4](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727)).
 
-For an agent, some of these rules can become technical. Permissions, automatic checks and shared instructions belong in the 
-[harness](../07-what-is-a-harness/README.md). A program then applies them each time.
+For an agent, some of these rules can go in the [harness](../07-what-is-a-harness/README.md). A program then applies
+them each time.
 
 ### The levels of risk in European law
 
@@ -693,7 +689,7 @@ We therefore keep our test examples, and `run them again` at each change of mode
 - We choose the smallest model that reaches the expected quality on real examples.
 - A team starts with one task, measures the gain, writes its rules, and tests its tools again over time.
 
-This lesson is the last one of the course for now. The tools will change, but these habits apply to every model and every agent.
+This lesson is the last one of the course for now.
 
 ## Sources
 

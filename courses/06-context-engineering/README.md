@@ -27,19 +27,19 @@ This lesson also uses the [context window](../02-characteristics-of-an-llm/READM
 
 ## What is context engineering?
 
-Context engineering is the work of choosing everything that the model reads, at each step of a task. The prompt is only one part of it.
+Context engineering is the work of choosing everything that the model reads, at each step of a task. The prompt is only
+one part of it.
 
 ### Definition
 
-The **context** is all the text that the model receives for one request. **Context engineering** is the method to put in it the
-information that the next step needs, and nothing more.
+**Context engineering** is the method to put in the context the information that the next step needs, and nothing more.
 
 Anthropic describes the goal as the `smallest set of useful tokens` that makes the expected result likely
 ([Anthropic, 2025](https://anthropic.com/engineering/effective-context-engineering-for-ai-agents)).
 
 ### From the prompt to the context
 
-The diagram shows what the model reads when an agent works.
+When an agent works, the model reads six types of text.
 
 <div align="center">
 
@@ -134,7 +134,7 @@ We attach the five files in OpenCode, and we ask for this value. The model is Qw
 
 </div>
 
-The answer is false: the model took the value of the old sheet. We then attach only the current sheet:
+The model took the value of the old sheet. We then attach only the current sheet:
 
 <div align="center">
 
@@ -143,7 +143,7 @@ The answer is false: the model took the value of the old sheet. We then attach o
 
 </div>
 
-The answer is correct, and the context is more than three times smaller. The model and the question are the same.
+The answer is correct, and the context is more than three times smaller. We repeated each test 8 times.
 
 <table>
   <tr>
@@ -210,8 +210,8 @@ When two documents contradict each other, we choose `before` we send them. If we
 
 ### The right level of detail for instructions
 
-The instructions can fail in two opposite ways. Very detailed rules try to describe each case, and they break with a new case. Very general rules give
-no useful signal. The table shows a level between the two.
+Very detailed rules try to describe each case, and they break with a new case. Very general rules do not help. The table
+shows a level between the two.
 
 <table>
   <tr>
@@ -234,7 +234,7 @@ no useful signal. The table shows a level between the two.
 
 ### The tools also take space
 
-Each tool has a description, and the model reads it even when it does not use the tool. With many tools, the descriptions take a large part of the window.
+The model reads the description of each tool, even when it does not use the tool.
 
 > For example, Anthropic measured five services with 58 tools: their descriptions take about 55,000 tokens before the conversation starts. With a search
 > tool that loads only the necessary descriptions, the model Opus 4.5 went from 79.5% to 88.1% on a test of tools
@@ -258,8 +258,6 @@ We load at the start what every step needs. The rest stays outside, and the agen
 
 ### At the start or on demand
 
-The diagram compares the two solutions.
-
 <div align="center">
 
 ![Two rows. At the start: all the documents enter the model, which answers. On demand: the model receives the names of the files, asks for one file, reads it, then answers](../../docs/images/06-context-engineering/when-to-load.svg#gh-light-mode-only)
@@ -271,13 +269,13 @@ The diagram compares the two solutions.
 2. **Names of the files**: the model receives a short list, and chooses.
 3. **One file**: a tool reads it, and only this text enters the context.
 
-A `reference` is a short text that tells where the information is: the name of a file, a link or the number of a recording. It costs a few tokens, and the agent can
-open it at any moment. The lesson on skills shows the same principle, called
+A `reference` is a short text that tells where the information is: the name of a file, a link or the number of a
+recording. It costs a few tokens, and the agent can open it at any moment. Skills use the same principle, called
 [progressive disclosure](../05-what-is-a-skill/README.md#a-smaller-context).
 
 ### How to choose
 
-Each solution has a weakness. The table helps to choose.
+Each solution has a weakness.
 
 <table>
   <tr>
@@ -312,9 +310,9 @@ Most agents combine the two. For example, Claude Code reads the rules file of th
 
 ### Help the agent to find the right file
 
-On demand, the agent chooses from the names that it sees. We gave our question 8 times to an agent that could list and read the files itself. It gave the current value 5 times, and the
-old value of `delta-2023.txt` 3 times. The context has about 1,400 tokens instead of 2,000. Loading on demand reduces the context, but it `does not always choose the
-right version` for us.
+On demand, the agent chooses from the names that it sees. We gave our question 8 times to an agent that could list and
+read the files itself. It gave the current value 5 times, and the old value of `delta-2023.txt` 3 times. Its context is
+smaller, about 1,400 tokens instead of 2,000, but the agent `does not always choose the right version`.
 
 We then renamed the two files of Delta, `delta-2023-old.txt` and `delta-2026-current.txt`. The agent gave the current value 8 times out of 8.
 
@@ -374,8 +372,8 @@ The table gives four actions, from the lightest to the strongest.
   </tr>
 </table>
 
-Lesson 2 explains the summary, called [compaction](../02-characteristics-of-an-llm/README.md#when-the-context-window-is-full). A
-[subagent](../04-what-is-an-agent/README.md#several-agents) is a second agent with its own context.
+Lesson 2 explains the summary, called
+[compaction](../02-characteristics-of-an-llm/README.md#when-the-context-window-is-full).
 
 ### Clearing the old results
 
@@ -411,7 +409,8 @@ A summary must keep what the agent cannot find again. Before a compaction, we ca
 
 ### Using a subagent
 
-A subagent does one part of the task in its own context, and returns only its result.
+A [subagent](../04-what-is-an-agent/README.md#several-agents) does one part of the task in its own context, and returns
+only its result.
 
 > For example, one agent must compare the sampling frequencies of 40 microphones. A subagent reads the sheets, and returns a table of 40 lines. The main agent
 > never sees the text of the sheets.
@@ -443,7 +442,7 @@ We write it in a file. The file stays when the context is reduced, or when a new
 
 ### Notes for the next session
 
-A **session** is one conversation with the agent. A new session starts with an empty context. The diagram shows how a file links two sessions.
+A **session** is one conversation with the agent. A new session starts with an empty context, so a file links the two.
 
 <div align="center">
 
@@ -453,7 +452,7 @@ A **session** is one conversation with the agent. A new session starts with an e
 </div>
 
 1. **Session 1**: the agent finishes a part of the task, then writes what is done and what remains.
-2. **Progress file**: the file stays on the disk when the session ends.
+2. **Progress file**: it stays on the disk.
 3. **Session 2**: the new session reads the file first, and continues the work.
 
 ### What a good note contains
@@ -473,7 +472,7 @@ To do
 - Nova, Orion
 ```
 
-It gives the rule, the results with their `source`, and the next action. It does not tell the story of the conversation.
+It gives the rule, the results with their `source`, and the next action, but not the story of the conversation.
 
 > [!WARNING]
 > A note can be false or old, and the agent reads it as a fact in each session. We give the source of each result, we read the notes regularly, and we delete
@@ -481,9 +480,10 @@ It gives the rule, the results with their `source`, and the next action. It does
 
 ### Notes also help during one session
 
-On a long task, the goal is at the beginning of the context, far from the current step. An agent can write its list of tasks again after each step. The goal and the
-next action are then at the end of the context, among the most recent text. Manus uses this method for tasks of about 50 actions
-([Ji, 2025](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus)).
+On a long task, the goal is at the beginning of the context, far from the current step. If the agent writes its list of
+tasks again after each step, the goal and the next action are among the most recent text. Manus uses this method for
+tasks of about 50 actions ([Ji,
+2025](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus)).
 
 > [!TIP]
 > **Go further**
@@ -497,7 +497,7 @@ next action are then at the end of the context, among the most recent text. Manu
 
 ## How do you correct a bad context?
 
-When an answer is wrong, we look at what the model read before we change our request. We then correct one part, and we try again.
+When an answer is wrong, we look at what the model read before we change our request.
 
 ### Find the cause
 

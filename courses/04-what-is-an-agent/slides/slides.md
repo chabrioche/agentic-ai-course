@@ -199,7 +199,7 @@ Each step is one request to the model. The model finds the filtered signals in t
 The application sends everything again at each step. This run read 7,562 tokens in total.
 
 <!--
-The model keeps nothing between two requests. Two consequences: cost, because the same text is read several times, and quality, because a long context can fill the context window and the model can use some parts of it less well. See the lesson on the characteristics of an LLM. Compaction replaces the oldest steps with a summary.
+The model keeps nothing between two requests. Two consequences: cost, because the same text is read several times, and quality, because a long context can fill the context window and the model can use some parts of it less well. See the lesson on the characteristics of an LLM.
 -->
 
 ---

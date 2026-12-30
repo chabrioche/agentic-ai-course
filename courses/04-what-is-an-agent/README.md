@@ -2,9 +2,8 @@
 
 **What is an agent, and how is it different from a chatbot?**
 
-An agent is an LLM that uses `tools`, in several steps, to reach a `goal`.
-This lesson compares an agent with a chatbot, then explains its loop and its tools.
-It ends with the tasks for which an agent is useful, and its limits.
+An agent is an LLM that uses `tools`, in several steps, to reach a `goal`. This lesson explains its loop, its tools, and
+the tasks for which it is useful.
 
 ## What you will learn
 
@@ -56,12 +55,12 @@ to do next.
 We gave the same request to a chatbot and to an agent, with the same model. The folder contains two text files: a list of
 recorded signals, and the filters applied this week.
 
-> For example, the request is: "Read filters.txt, then update the status of the filtered signals in signals.txt."
+> The request is: "Read filters.txt, then update the status of the filtered signals in signals.txt."
 
 A **low-pass filter** keeps the low frequencies of a signal, and removes the high ones. We often use it to reduce the noise. In the list, a
 signal is `raw` before this step, and `filtered` after it.
 
-This is the answer of the chatbot in OpenCode:
+This is the answer of the chatbot:
 
 <div align="center">
 
@@ -82,13 +81,11 @@ The diagram compares the chatbot with the agent:
 - **The chatbot** cannot open the files. The user must do the work, or paste the data in the conversation.
 - **The agent** reads the two files, and changes the status of two signals in `signals.txt`.
 
-We follow the work of the agent [step by step](#a-real-run-step-by-step) in the next part. You can repeat
-this comparison in the [lab](lab/README.md).
+You can repeat this comparison in the [lab](lab/README.md).
 
 ### Between a chatbot and an agent
 
-The limit between the two is not always clear, because most chatbots now have tools, such as a web search. The useful question
-is: `who decides the next step`?
+Most chatbots now have tools, such as a web search. The useful question is: `who decides the next step`?
 
 <table>
   <tr>
@@ -118,13 +115,13 @@ is: `who decides the next step`?
   </tr>
 </table>
 
-A **workflow** is a program that calls an LLM in steps that are written in advance. This difference between workflows and
-agents comes from Anthropic ([Building effective agents](https://www.anthropic.com/research/building-effective-agents)).
+A **workflow** is a program that calls an LLM in steps that are written in advance
+([Anthropic](https://www.anthropic.com/research/building-effective-agents)).
 
 ### Agents before LLMs
 
-The word "agent" is older than LLMs. In AI, an agent is any system that observes its environment and acts on it. The table gives the five 
-classic types, from the simplest to the most advanced ([IBM](https://www.ibm.com/think/topics/ai-agent-types)).
+In AI, an agent is any system that observes its environment and acts on it. There are five classic types
+([IBM](https://www.ibm.com/think/topics/ai-agent-types)).
 
 <table>
   <tr>
@@ -139,18 +136,18 @@ classic types, from the simplest to the most advanced ([IBM](https://www.ibm.com
   </tr>
   <tr>
     <td>Model-based reflex</td>
-    <td>Rules, and a memory of what it cannot see now</td>
-    <td>A robot vacuum that remembers the cleaned areas</td>
+    <td>Rules, and a memory of the past</td>
+    <td>A robot vacuum with a map</td>
   </tr>
   <tr>
     <td>Goal-based</td>
     <td>It looks for the actions that lead to a goal</td>
-    <td>A navigation system that finds a route</td>
+    <td>A navigation system</td>
   </tr>
   <tr>
     <td>Utility-based</td>
     <td>It compares several solutions, and takes the one with the best score</td>
-    <td>A route that balances time, energy and price</td>
+    <td>A route that balances time and price</td>
   </tr>
   <tr>
     <td>Learning</td>
@@ -159,8 +156,8 @@ classic types, from the simplest to the most advanced ([IBM](https://www.ibm.com
   </tr>
 </table>
 
-An LLM agent is close to the `goal-based` type: we give it a goal, and it chooses the actions. It does not learn by itself, because the 
-parameters of its model are fixed. It can only write notes, and read them again later.
+An LLM agent is close to the `goal-based` type: we give it a goal, and it chooses the actions. It does not learn by
+itself: it can only write notes, and read them again later.
 
 > [!TIP]
 > **Go further**
@@ -193,8 +190,7 @@ The application around it therefore runs the loop.
 1. **Goal**: the user describes the result that they want.
 2. **Decide**: the model reads the context, and chooses an action.
 3. **Act**: the application runs this action with a tool.
-4. **Observe**: the application adds the result to the `context`, which is the text that the model reads. The loop goes back to
-   step 2.
+4. **Observe**: the application adds the result to the `context`. The loop goes back to step 2.
 5. **Answer**: when the model chooses no more action, it writes its answer, and the loop stops.
 
 In 2022, the **ReAct** method (for "reasoning" and "acting") showed the value of this loop. The model writes a short reasoning
@@ -207,8 +203,8 @@ combine the two: they propose a plan, then correct it during the work.
 
 ### A real run, step by step
 
-The two images show the work of the agent for the same request. First, it reads the two files, then it changes one line. The line
-with `-` is removed, and the line with `+` is added.
+For the same request, the agent first reads the two files, then it changes one line. The line with `-` is removed, and
+the line with `+` is added.
 
 <div align="center">
 
@@ -226,7 +222,7 @@ Then it changes a second line, and writes its answer:
 
 </div>
 
-The table gives the five steps of this run. Each step is one request to the model.
+This run has five steps. Each step is one request to the model.
 
 <table>
   <tr>
@@ -266,9 +262,8 @@ second one.
 
 ### The context grows at each step
 
-The model keeps nothing between two requests, so the application sends `everything again` at each step: the instructions, the goal,
-the earlier actions and their results. The diagram shows the number of tokens that the model read at each step of our run, as recorded by
-OpenCode.
+At each step, the application sends `everything again`: the instructions, the goal, the earlier actions and their
+results. The diagram shows the number of tokens that the model read in our run, as recorded by OpenCode.
 
 <div align="center">
 
@@ -279,18 +274,18 @@ OpenCode.
 
 This has two consequences:
 
-- **Cost**: the model reads the same text several times. In our run, it read 7,562 tokens in total, but the context had only about
-  1,800 tokens at the end. This is the number at the bottom of the second image.
-- **Quality**: a long context can fill the context window, and the model can use some parts of it less well. The
-  [lesson on the characteristics of an LLM](../02-characteristics-of-an-llm/README.md) explains why.
+- **Cost**: the model reads the same text several times. In our run, it read 7,562 tokens in total, but the context had
+  only about 1,800 tokens at the end.
+- **Quality**: the model can use some parts of a [long context](../02-characteristics-of-an-llm/README.md#long-contexts)
+  less well.
 
-Applications for long tasks therefore reduce the context. For example, they replace the oldest steps with a summary, which is called
-**compaction** ([Anthropic, 2025](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)). The lesson
-[What is context engineering?](../06-context-engineering/README.md) presents this method and the others.
+Applications for long tasks therefore reduce the context ([Anthropic,
+2025](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)). The lesson [What is context
+engineering?](../06-context-engineering/README.md) explains how.
 
 ### When the agent stops
 
-An agent must not run forever. The loop stops in one of these cases:
+The loop stops in one of these cases:
 
 - **The model answers**: it asks for no more tool, because it considers that the goal is reached.
 - **The limit is reached**: the developer sets a maximum number of steps, of tokens or of time.
@@ -299,8 +294,8 @@ An agent must not run forever. The loop stops in one of these cases:
 
 ### Check the result
 
-"The model considers that the goal is reached" does not mean that the goal is reached. In the next session, we sent the same request. The images
-show one of its actions, then its final message.
+"The model considers that the goal is reached" does not mean that the goal is reached. In the next session, we sent the
+same request.
 
 <div align="center">
 
@@ -321,8 +316,8 @@ message.
 
 ### Several agents
 
-One agent can give parts of its work to other agents. This is called a **multi-agent system**. The diagram shows the most common form: 
-a lead agent divides the work, then combines the results.
+One agent can give parts of its work to other agents. This is called a **multi-agent system**. In the most common form,
+a lead agent divides the work.
 
 <div align="center">
 
@@ -357,13 +352,13 @@ or leave a gap ([Anthropic, 2025](https://www.anthropic.com/engineering/multi-ag
 
 ## How does an agent act on other software?
 
-The model never acts directly. It writes the name of a tool and its arguments, then the application runs the tool. MCP is a
-standard way to connect tools to an application.
+The model never acts directly: it asks for a tool, and the application runs it. MCP is a standard way to connect tools
+to an application.
 
 ### Tools
 
-A **tool** is a function that the application offers to the model. A **tool call** is a text with a fixed format, in which the
-model asks for a tool. The diagram shows the path of one call.
+A **tool** is a function that the application offers to the model. A **tool call** is a text with a fixed format, in
+which the model asks for a tool.
 
 <div align="center">
 
@@ -382,9 +377,8 @@ read it and try another action.
 
 ### The description of a tool
 
-The model does not see how a tool is made. It only sees a description, which the application sends with each request. The format changes
-a little from one provider to another, but it has the same three parts. The table shows them for the tool that changed the signals,
-in a shorter form.
+The model does not see how a tool is made. It only sees a description, which has three parts. The table shows them for
+the tool that changed the signals, in a shorter form.
 
 <table>
   <tr>
@@ -408,8 +402,6 @@ in a shorter form.
     <td>The file, the old text and the new text</td>
   </tr>
 </table>
-
-In the images of the run, the old text is the line with `-`, and the new text is the line with `+`.
 
 A vague description leads to wrong choices, so we write it with care. Each description also `uses tokens` at each step.
 
@@ -441,8 +433,8 @@ Visual Studio Code support it ([Linux Foundation, 2025](https://linuxfoundation.
 
 ### Read access and write access
 
-A tool that reads does not change anything. A tool that writes, sends, pays or deletes has effects that are sometimes `impossible to undo`.
-We therefore do not give them the same permissions.
+A tool that writes, sends, pays or deletes has effects that are sometimes `impossible to undo`. We therefore do not give
+it the same permissions as a tool that only reads.
 
 <table>
   <tr>
@@ -479,7 +471,7 @@ In our sessions, the agent reads files freely, but OpenCode asks for our permiss
 
 </div>
 
-We compare the two lines with `filters.txt`, then we accept or reject the change. If we reject it, the file does not change.
+We compare the two lines with `filters.txt`, then we accept or reject the change.
 
 > For example, in February 2026, a developer asked a coding agent to remove duplicate resources in the cloud. The agent ran a command that deleted
 > the real database, with 2.5 years of student work, and its automatic backups. The provider restored the data about 24 hours later. Since then,
@@ -521,11 +513,10 @@ A task is adapted to an agent when it has these four properties:
 
 ### Choose the simplest solution
 
-Anthropic, OpenAI and Hugging Face give the same advice: start with the `simplest solution`, and use an agent only if it is not
-enough ([Anthropic](https://www.anthropic.com/research/building-effective-agents),
-[OpenAI](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/),
-[Hugging Face](https://huggingface.co/docs/smolagents/en/conceptual_guides/intro_agents)).
-The diagram gives three questions to ask, in this order.
+Anthropic, OpenAI and Hugging Face give the same advice: start with the `simplest solution`, and use an agent only if it
+is not enough ([Anthropic](https://www.anthropic.com/research/building-effective-agents),
+[OpenAI](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/), [Hugging
+Face](https://huggingface.co/docs/smolagents/en/conceptual_guides/intro_agents)). We ask three questions, in this order.
 
 <div align="center">
 
@@ -534,7 +525,7 @@ The diagram gives three questions to ask, in this order.
 
 </div>
 
-The table applies these questions to four tasks.
+The table gives four examples.
 
 <table>
   <tr>
@@ -568,7 +559,7 @@ We can also combine them. For example, a script can find the signals above 5 V, 
 
 ### Cost and time
 
-An agent calls the model several times, with a context that grows. It therefore uses more tokens than a chatbot, and takes longer.
+An agent uses more tokens than a chatbot, and takes longer.
 
 > For example, for the same request, the chatbot used 307 tokens in total, and the agent 7,816, which is about 25 times more. However, only
 > the agent did the work.
@@ -641,8 +632,8 @@ verified ([METR, 2026](https://metr.org/blog/2026-11-20-q4-2026-capability-updat
 - An agent gets only the access that it needs, and a person approves the actions that cannot be undone.
 - We use an agent when the steps are unknown and the result can be checked. If a simpler solution is enough, we choose it.
 
-The next lesson, [What is a skill?](../05-what-is-a-skill/README.md), explains how to give an agent a method for one type of task.
-The lesson [What is a harness?](../07-what-is-a-harness/README.md) then presents everything that surrounds the model in an agent.
+The next lesson, [What is a skill?](../05-what-is-a-skill/README.md), explains how to give an agent a method for one
+type of task.
 
 ## Sources
 
