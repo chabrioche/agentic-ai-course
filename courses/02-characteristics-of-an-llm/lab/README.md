@@ -152,8 +152,6 @@ Read the number again.
 On this computer, the window has 4,096 tokens. Qwen3.5 2B accepts up to 262,144 tokens, but a larger window needs more memory,
 so Ollama gives a small one by default.
 
-<!-- page break -->
-
 <p>
   <img alt="" src="../../../docs/images/sections/section-6.svg" width="100%">
 </p>

@@ -57,8 +57,10 @@ section.section[data-part]::before {
   text-align: left;
 }
 
+/* Less room next to a picture: the part is on the right, before the page number. */
 section.picture[data-part]::before {
-  left: 440px;
+  right: 112px;
+  text-align: right;
 }
 
 section.terminal[data-part]::before {
@@ -91,7 +93,7 @@ section.title.long h1 {
 section.section {
   align-content: center;
   background: url('backgrounds/section-1.svg') center / 100% 100% no-repeat;
-  padding: 72px 540px 72px 72px;
+  padding: 72px 480px 72px 72px;
 }
 
 section.section :is(h1, p) {

@@ -53,6 +53,25 @@ function findPages(pdf) {
   )
 }
 
+// A part can end with a few lines alone on a page. Make its spaces a little smaller, but only if this saves the page.
+async function savePages(page, print) {
+  const countPages = async () => Buffer.from(await page.pdf(print)).toString('latin1').match(/\/Type\s*\/Page\b/g).length
+  const setTight = (index, isTight) =>
+    page.evaluate((index, isTight) => {
+      const parts = document.querySelectorAll('.lesson section:has(> h2 > .number), body.lab')
+      parts[index]?.classList.toggle('tight', isTight)
+      return parts.length
+    }, index, isTight)
+  let best = await countPages()
+  const parts = await setTight(-1, false)
+  for (let index = 0; index < parts; index++) {
+    await setTight(index, true)
+    const count = await countPages()
+    if (count < best) best = count
+    else await setTight(index, false)
+  }
+}
+
 // A booklet is a lesson or a lab, with a cover.
 async function exportBooklet(source, output, isPreview, design, { kind, label }) {
   const md = new MarkdownIt({
@@ -99,6 +118,7 @@ async function exportBooklet(source, output, isPreview, design, { kind, label })
     }
     await page.evaluate(() => document.fonts.ready) // the booklet can need other weights
     const print = { preferCSSPageSize: true, printBackground: true, outline: true }
+    await savePages(page, print)
     if (kind === 'lesson') {
       const missingPages = await page.evaluate((pages) => {
         const targets = [...document.querySelectorAll('.contents [data-target]')]

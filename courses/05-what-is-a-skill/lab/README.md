@@ -89,8 +89,6 @@ The answer takes about one minute without a graphics card.
 **Check:** look at the titles in the answer. The model chose them alone. We obtained a long text, with parts such as
 "Signal Analysis", "Observations & Conclusions" and "Recommendations".
 
-<!-- page break -->
-
 <p>
   <img alt="" src="../../../docs/images/sections/section-4.svg" width="100%">
 </p>

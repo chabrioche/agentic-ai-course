@@ -127,8 +127,6 @@ that separate the messages. Subtract 169 from each number to obtain the tokens o
 **Check:** the English sentence has 13 words and 14 tokens. The French sentence has 12 words and 16 tokens. The formula is the
 shortest line, and it has 35 tokens, because each digit and each sign is a token.
 
-<!-- page break -->
-
 <p>
   <img alt="" src="../../../docs/images/sections/section-4.svg" width="100%">
 </p>

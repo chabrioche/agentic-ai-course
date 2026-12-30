@@ -156,8 +156,6 @@ The image is a screenshot of a real session on our computer.
 **Check:** the count is between 40 and 50, or you stopped after 4 rounds. In the image, the agent says "exactly 40 words", and
 the command counts 42. The check passes, but only the command gives the true number.
 
-<!-- page break -->
-
 <p>
   <img alt="" src="../../../docs/images/sections/section-5.svg" width="100%">
 </p>
